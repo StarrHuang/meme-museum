@@ -1,0 +1,980 @@
+{
+  "source": "Wikimedia REST API pageviews",
+  "retrieved_at": "2026-12-11T10:46:41.004126+00:00",
+  "method": "sum daily all-access user pageviews over Monday–Sunday; retain only complete 7-day periods; language edition is not geography",
+  "region": "global",
+  "weeks": [
+    {
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29"
+    },
+    {
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06"
+    }
+  ],
+  "coverage_definition": "observed tracked page-edition pairs / 37 mapped catalog page-edition pairs; missing pages or incomplete periods omitted, not zero-filled",
+  "records": [
+    {
+      "region": "global",
+      "locale": "en",
+      "slug": "distracted-boyfriend",
+      "page_title": "Distracted boyfriend",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 1350,
+      "previous_views": 1775,
+      "change_pct": -23.943661971830984,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Distracted_boyfriend/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:27.958881+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 238
+        },
+        {
+          "date": "20261124",
+          "views": 190
+        },
+        {
+          "date": "20261125",
+          "views": 202
+        },
+        {
+          "date": "20261126",
+          "views": 158
+        },
+        {
+          "date": "20261127",
+          "views": 209
+        },
+        {
+          "date": "20261128",
+          "views": 191
+        },
+        {
+          "date": "20261129",
+          "views": 162
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 1350
+      }
+    },
+    {
+      "region": "global",
+      "locale": "en",
+      "slug": "distracted-boyfriend",
+      "page_title": "Distracted boyfriend",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 1515,
+      "previous_views": 1350,
+      "change_pct": 12.222222222222221,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Distracted_boyfriend/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:27.958887+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 165
+        },
+        {
+          "date": "20261201",
+          "views": 201
+        },
+        {
+          "date": "20261202",
+          "views": 175
+        },
+        {
+          "date": "20261203",
+          "views": 293
+        },
+        {
+          "date": "20261204",
+          "views": 340
+        },
+        {
+          "date": "20261205",
+          "views": 185
+        },
+        {
+          "date": "20261206",
+          "views": 156
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 1515
+      }
+    },
+    {
+      "region": "global",
+      "locale": "zh",
+      "slug": "distracted-boyfriend",
+      "page_title": "分心男友",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 172,
+      "previous_views": 104,
+      "change_pct": 65.38461538461539,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E5%88%86%E5%BF%83%E7%94%B7%E5%8F%8B/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:30.813246+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 24
+        },
+        {
+          "date": "20261124",
+          "views": 22
+        },
+        {
+          "date": "20261125",
+          "views": 27
+        },
+        {
+          "date": "20261126",
+          "views": 18
+        },
+        {
+          "date": "20261127",
+          "views": 26
+        },
+        {
+          "date": "20261128",
+          "views": 24
+        },
+        {
+          "date": "20261129",
+          "views": 31
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 172
+      }
+    },
+    {
+      "region": "global",
+      "locale": "zh",
+      "slug": "distracted-boyfriend",
+      "page_title": "分心男友",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 140,
+      "previous_views": 172,
+      "change_pct": -18.6046511627907,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E5%88%86%E5%BF%83%E7%94%B7%E5%8F%8B/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:30.813271+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 30
+        },
+        {
+          "date": "20261201",
+          "views": 19
+        },
+        {
+          "date": "20261202",
+          "views": 15
+        },
+        {
+          "date": "20261203",
+          "views": 9
+        },
+        {
+          "date": "20261204",
+          "views": 22
+        },
+        {
+          "date": "20261205",
+          "views": 19
+        },
+        {
+          "date": "20261206",
+          "views": 26
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 140
+      }
+    },
+    {
+      "region": "global",
+      "locale": "es",
+      "slug": "distracted-boyfriend",
+      "page_title": "Meme del novio distraído",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 54,
+      "previous_views": 29,
+      "change_pct": 86.20689655172413,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Meme_del_novio_distra%C3%ADdo/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:32.315041+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 7
+        },
+        {
+          "date": "20261124",
+          "views": 19
+        },
+        {
+          "date": "20261125",
+          "views": 11
+        },
+        {
+          "date": "20261126",
+          "views": 5
+        },
+        {
+          "date": "20261127",
+          "views": 5
+        },
+        {
+          "date": "20261128",
+          "views": 2
+        },
+        {
+          "date": "20261129",
+          "views": 5
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 54
+      }
+    },
+    {
+      "region": "global",
+      "locale": "es",
+      "slug": "distracted-boyfriend",
+      "page_title": "Meme del novio distraído",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 26,
+      "previous_views": 54,
+      "change_pct": -51.85185185185185,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Meme_del_novio_distra%C3%ADdo/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:32.315062+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 3
+        },
+        {
+          "date": "20261201",
+          "views": 5
+        },
+        {
+          "date": "20261202",
+          "views": 4
+        },
+        {
+          "date": "20261203",
+          "views": 3
+        },
+        {
+          "date": "20261204",
+          "views": 1
+        },
+        {
+          "date": "20261205",
+          "views": 3
+        },
+        {
+          "date": "20261206",
+          "views": 7
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 26
+      }
+    },
+    {
+      "region": "global",
+      "locale": "pt",
+      "slug": "distracted-boyfriend",
+      "page_title": "Meme do namorado distraído",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 60,
+      "previous_views": 76,
+      "change_pct": -21.052631578947366,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/pt.wikipedia/all-access/user/Meme_do_namorado_distra%C3%ADdo/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:34.411301+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 15
+        },
+        {
+          "date": "20261124",
+          "views": 6
+        },
+        {
+          "date": "20261125",
+          "views": 6
+        },
+        {
+          "date": "20261126",
+          "views": 10
+        },
+        {
+          "date": "20261127",
+          "views": 9
+        },
+        {
+          "date": "20261128",
+          "views": 7
+        },
+        {
+          "date": "20261129",
+          "views": 7
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 60
+      }
+    },
+    {
+      "region": "global",
+      "locale": "pt",
+      "slug": "distracted-boyfriend",
+      "page_title": "Meme do namorado distraído",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 74,
+      "previous_views": 60,
+      "change_pct": 23.333333333333332,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/pt.wikipedia/all-access/user/Meme_do_namorado_distra%C3%ADdo/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:34.411322+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 11
+        },
+        {
+          "date": "20261201",
+          "views": 12
+        },
+        {
+          "date": "20261202",
+          "views": 10
+        },
+        {
+          "date": "20261203",
+          "views": 9
+        },
+        {
+          "date": "20261204",
+          "views": 14
+        },
+        {
+          "date": "20261205",
+          "views": 11
+        },
+        {
+          "date": "20261206",
+          "views": 7
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 74
+      }
+    },
+    {
+      "region": "global",
+      "locale": "es",
+      "slug": "yoda",
+      "page_title": "Yoda",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 278,
+      "previous_views": 282,
+      "change_pct": -1.4184397163120568,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Yoda/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:51.314657+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 45
+        },
+        {
+          "date": "20261124",
+          "views": 42
+        },
+        {
+          "date": "20261125",
+          "views": 40
+        },
+        {
+          "date": "20261126",
+          "views": 27
+        },
+        {
+          "date": "20261127",
+          "views": 44
+        },
+        {
+          "date": "20261128",
+          "views": 39
+        },
+        {
+          "date": "20261129",
+          "views": 41
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 278
+      }
+    },
+    {
+      "region": "global",
+      "locale": "es",
+      "slug": "yoda",
+      "page_title": "Yoda",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 303,
+      "previous_views": 278,
+      "change_pct": 8.992805755395683,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Yoda/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:51.314678+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 40
+        },
+        {
+          "date": "20261201",
+          "views": 44
+        },
+        {
+          "date": "20261202",
+          "views": 39
+        },
+        {
+          "date": "20261203",
+          "views": 41
+        },
+        {
+          "date": "20261204",
+          "views": 45
+        },
+        {
+          "date": "20261205",
+          "views": 42
+        },
+        {
+          "date": "20261206",
+          "views": 52
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 303
+      }
+    },
+    {
+      "region": "global",
+      "locale": "fr",
+      "slug": "yoda",
+      "page_title": "Yoda",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 402,
+      "previous_views": 463,
+      "change_pct": -13.174946004319654,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Yoda/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:54.131570+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 62
+        },
+        {
+          "date": "20261124",
+          "views": 54
+        },
+        {
+          "date": "20261125",
+          "views": 72
+        },
+        {
+          "date": "20261126",
+          "views": 62
+        },
+        {
+          "date": "20261127",
+          "views": 45
+        },
+        {
+          "date": "20261128",
+          "views": 52
+        },
+        {
+          "date": "20261129",
+          "views": 55
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 402
+      }
+    },
+    {
+      "region": "global",
+      "locale": "fr",
+      "slug": "yoda",
+      "page_title": "Yoda",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 420,
+      "previous_views": 402,
+      "change_pct": 4.477611940298507,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/Yoda/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:54.131584+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 51
+        },
+        {
+          "date": "20261201",
+          "views": 62
+        },
+        {
+          "date": "20261202",
+          "views": 57
+        },
+        {
+          "date": "20261203",
+          "views": 61
+        },
+        {
+          "date": "20261204",
+          "views": 51
+        },
+        {
+          "date": "20261205",
+          "views": 69
+        },
+        {
+          "date": "20261206",
+          "views": 69
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 420
+      }
+    },
+    {
+      "region": "global",
+      "locale": "ja",
+      "slug": "yoda",
+      "page_title": "ヨーダ",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 748,
+      "previous_views": 694,
+      "change_pct": 7.780979827089338,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%83%A8%E3%83%BC%E3%83%80/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:45:54.907688+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 97
+        },
+        {
+          "date": "20261124",
+          "views": 106
+        },
+        {
+          "date": "20261125",
+          "views": 100
+        },
+        {
+          "date": "20261126",
+          "views": 109
+        },
+        {
+          "date": "20261127",
+          "views": 124
+        },
+        {
+          "date": "20261128",
+          "views": 114
+        },
+        {
+          "date": "20261129",
+          "views": 98
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 748
+      }
+    },
+    {
+      "region": "global",
+      "locale": "ja",
+      "slug": "yoda",
+      "page_title": "ヨーダ",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 688,
+      "previous_views": 748,
+      "change_pct": -8.02139037433155,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/%E3%83%A8%E3%83%BC%E3%83%80/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:45:54.907717+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 107
+        },
+        {
+          "date": "20261201",
+          "views": 89
+        },
+        {
+          "date": "20261202",
+          "views": 87
+        },
+        {
+          "date": "20261203",
+          "views": 96
+        },
+        {
+          "date": "20261204",
+          "views": 120
+        },
+        {
+          "date": "20261205",
+          "views": 88
+        },
+        {
+          "date": "20261206",
+          "views": 101
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 688
+      }
+    },
+    {
+      "region": "global",
+      "locale": "zh",
+      "slug": "darth-vader",
+      "page_title": "達斯·維達",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 609,
+      "previous_views": 664,
+      "change_pct": -8.283132530120483,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E9%81%94%E6%96%AF%C2%B7%E7%B6%AD%E9%81%94/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:46:02.570214+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 83
+        },
+        {
+          "date": "20261124",
+          "views": 107
+        },
+        {
+          "date": "20261125",
+          "views": 79
+        },
+        {
+          "date": "20261126",
+          "views": 96
+        },
+        {
+          "date": "20261127",
+          "views": 82
+        },
+        {
+          "date": "20261128",
+          "views": 73
+        },
+        {
+          "date": "20261129",
+          "views": 89
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 609
+      }
+    },
+    {
+      "region": "global",
+      "locale": "zh",
+      "slug": "darth-vader",
+      "page_title": "達斯·維達",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 723,
+      "previous_views": 609,
+      "change_pct": 18.7192118226601,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/zh.wikipedia/all-access/user/%E9%81%94%E6%96%AF%C2%B7%E7%B6%AD%E9%81%94/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:46:02.570238+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 95
+        },
+        {
+          "date": "20261201",
+          "views": 113
+        },
+        {
+          "date": "20261202",
+          "views": 124
+        },
+        {
+          "date": "20261203",
+          "views": 95
+        },
+        {
+          "date": "20261204",
+          "views": 89
+        },
+        {
+          "date": "20261205",
+          "views": 93
+        },
+        {
+          "date": "20261206",
+          "views": 114
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 723
+      }
+    },
+    {
+      "region": "global",
+      "locale": "es",
+      "slug": "darth-vader",
+      "page_title": "Darth Vader",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 648,
+      "previous_views": 619,
+      "change_pct": 4.68497576736672,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Darth_Vader/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:46:04.303888+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 80
+        },
+        {
+          "date": "20261124",
+          "views": 88
+        },
+        {
+          "date": "20261125",
+          "views": 70
+        },
+        {
+          "date": "20261126",
+          "views": 106
+        },
+        {
+          "date": "20261127",
+          "views": 93
+        },
+        {
+          "date": "20261128",
+          "views": 113
+        },
+        {
+          "date": "20261129",
+          "views": 98
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 648
+      }
+    },
+    {
+      "region": "global",
+      "locale": "es",
+      "slug": "darth-vader",
+      "page_title": "Darth Vader",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 648,
+      "previous_views": 648,
+      "change_pct": 0.0,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/es.wikipedia/all-access/user/Darth_Vader/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:46:04.303918+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 101
+        },
+        {
+          "date": "20261201",
+          "views": 93
+        },
+        {
+          "date": "20261202",
+          "views": 109
+        },
+        {
+          "date": "20261203",
+          "views": 71
+        },
+        {
+          "date": "20261204",
+          "views": 94
+        },
+        {
+          "date": "20261205",
+          "views": 91
+        },
+        {
+          "date": "20261206",
+          "views": 89
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 648
+      }
+    },
+    {
+      "region": "global",
+      "locale": "pt",
+      "slug": "darth-vader",
+      "page_title": "Darth Vader",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "views": 551,
+      "previous_views": 572,
+      "change_pct": -3.6713286713286712,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/pt.wikipedia/all-access/user/Darth_Vader/daily/20261123/20261129",
+      "observed_at": "2026-12-11T10:46:07.446503+00:00",
+      "daily_views": [
+        {
+          "date": "20261123",
+          "views": 72
+        },
+        {
+          "date": "20261124",
+          "views": 71
+        },
+        {
+          "date": "20261125",
+          "views": 66
+        },
+        {
+          "date": "20261126",
+          "views": 77
+        },
+        {
+          "date": "20261127",
+          "views": 79
+        },
+        {
+          "date": "20261128",
+          "views": 86
+        },
+        {
+          "date": "20261129",
+          "views": 100
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 551
+      }
+    },
+    {
+      "region": "global",
+      "locale": "pt",
+      "slug": "darth-vader",
+      "page_title": "Darth Vader",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "views": 563,
+      "previous_views": 551,
+      "change_pct": 2.1778584392014517,
+      "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/pt.wikipedia/all-access/user/Darth_Vader/daily/20261130/20261206",
+      "observed_at": "2026-12-11T10:46:07.446525+00:00",
+      "daily_views": [
+        {
+          "date": "20261130",
+          "views": 88
+        },
+        {
+          "date": "20261201",
+          "views": 92
+        },
+        {
+          "date": "20261202",
+          "views": 67
+        },
+        {
+          "date": "20261203",
+          "views": 67
+        },
+        {
+          "date": "20261204",
+          "views": 69
+        },
+        {
+          "date": "20261205",
+          "views": 90
+        },
+        {
+          "date": "20261206",
+          "views": 90
+        }
+      ],
+      "raw_revalidation": {
+        "status": "verified against original weekly sum",
+        "checked_at": "2026-12-11T10:52:05.775394+00:00",
+        "revalidated_sum": 563
+      }
+    }
+  ],
+  "raw_daily_note": "Daily values were re-fetched from the cited Wikimedia API during revalidation; each is recorded only when all seven unique expected dates were returned. Weekly observations remain the original fetched values."
+}

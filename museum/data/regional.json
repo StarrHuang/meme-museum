@@ -1,0 +1,62 @@
+[
+  {
+    "region": "US",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "GB",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "TW",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "JP",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "KR",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "BR",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "MX",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "FR",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "ES",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  },
+  {
+    "region": "PT",
+    "observed": "2026-12-11T10:44:13.906127",
+    "checked": 10,
+    "items": []
+  }
+]

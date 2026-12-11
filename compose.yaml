@@ -1,0 +1,49 @@
+name: meme-museum
+x-service: &service
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+    PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://trends-world.com}
+    MUSEUM_HTTPS: ${MUSEUM_HTTPS:-1}
+  volumes:
+    - uploads:/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: museum
+      POSTGRES_USER: museum
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U museum -d museum"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  init:
+    <<: *service
+    command: ["flask","--app","wsgi","init-museum"]
+  web:
+    <<: *service
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8088:8088"]
+  collector:
+    <<: *service
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["python","-m","museum.collector"]
+volumes:
+  uploads:
+  database:

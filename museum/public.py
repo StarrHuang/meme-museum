@@ -1,0 +1,217 @@
+"""公开馆藏、榜单、多语言导航与搜索引擎入口。"""
+from datetime import date, datetime, timedelta, timezone
+from xml.etree import ElementTree as ET
+from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
+from sqlalchemy import func, or_
+from . import LOCALES, translate as L
+from .models import Entry, Work, User, db
+from .regions import RegionDay, REGIONS
+from .trends import Trend, weekly_rankings, available_weeks
+
+bp=Blueprint("public",__name__)
+PUBLIC=("basic","published")
+
+def local(value,lang):
+    """优先读取当前语言，保留原始语言的文本。"""
+    if isinstance(value,dict):
+        return value.get(lang) or value.get("en") or next((v for v in value.values() if isinstance(v,str)),"")
+    return value or ""
+
+def display_name(entry):
+    """提供不随展示语言改变的档案链接文字。"""
+    return local(entry.names,g.lang)
+
+def public_entries():
+    """仅查询已允许公开的基础或完整档案。"""
+    return Entry.query.filter(Entry.status.in_(PUBLIC))
+
+def public_works():
+    """作品和所属档案必须同时可见。"""
+    return Work.query.join(Entry,Work.entry_slug==Entry.slug).filter(Work.status=="published",Entry.status.in_(PUBLIC))
+
+def page(template,title,description,typ="CollectionPage",index=True,**values):
+    """生成对人和爬虫一致的页面元数据及结构化内容。"""
+    lang=g.lang
+    origin=current_app.config["PUBLIC_ORIGIN"]
+    path=request.path
+    canonical=origin+path
+    alternates={code:origin+path.replace(f"/memes/{lang}/",f"/memes/{code}/",1) for code in LOCALES}
+    extra=values.pop("structured",{})
+    structured={"@context":"https://schema.org","@type":typ,"@id":canonical,"url":canonical,"name":title,"description":description,"inLanguage":lang,**extra}
+    image=values.get("social_image") or ""
+    if image.startswith("/memes/static/exhibits/") and image.endswith(".svg"):
+        values["social_image"]=image[:-4]+".png"
+    return render_template(template,title=title,description=description,canonical=canonical,alternates=alternates,indexable=index,schema=structured,local=local,display_name=display_name,**values)
+
+@bp.get("/")
+def entrance():
+    """永久指向默认语言入口，独立语言版本各有网址。"""
+    return redirect("/memes/en/",301)
+
+def chart(lang,edition="all",week=None):
+    """公开可复查的周榜与历史。"""
+    if edition not in (*LOCALES,"all"):
+        abort(404)
+    if week:
+        try:
+            if date.fromisoformat(week).weekday()!=0:
+                abort(404)
+        except ValueError:
+            abort(404)
+    result=weekly_rankings(region="global",locale=edition,week_start=week)
+    rows=result["rankings"]
+    if week and not rows:
+        abort(404)
+    entries={e.slug:e for e in public_entries().all()}
+    rows=[r for r in rows if r["slug"] in entries]
+    weeks=[item["week_start"] for item in available_weeks("global",edition)]
+    edition_query=db.session.query(Trend.locale).distinct()
+    if week:
+        edition_query=edition_query.filter(Trend.week_start==date.fromisoformat(week))
+    editions={code for code, in edition_query}
+    title=L("Culture charts","文化趋势榜","Tendencias culturales","Tendências culturais","Tendances culturelles","カルチャーランキング","문화 트렌드 차트")
+    desc=L("Follow fictional characters and meme templates through weekly public signals.","从每周公开数据追踪虚拟角色和表情模板。","Sigue personajes y plantillas con datos públicos semanales.","Acompanhe personagens e memes com sinais públicos semanais.","Suivez les personnages et les mèmes à partir de données publiques hebdomadaires.","公開データで架空のキャラクターとミームの週間動向を追跡。","공개 데이터로 캐릭터와 밈의 주간 동향을 확인하세요.")
+    if week or edition!="all":
+        title+=" · "+(LOCALES.get(edition) or L("All editions","全部语言版","Todas","Todas","Toutes","全言語版","모든 언어판"))+(" · "+week if week else "")
+    art=public_works().filter_by(slug="signal-moth-lost-frequency").first()
+    if not art:
+        art=public_works().order_by(Work.slug).first()
+    return page("chart.html",title,desc,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,art=art,social_image=art.media_path if art else None,
+        structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
+
+@bp.get("/<lang>/")
+def home(lang):
+    """展示最新可核验的跨语言文化数据。"""
+    return chart(lang)
+
+@bp.get("/<lang>/charts/<edition>/")
+@bp.get("/<lang>/charts/<edition>/<week>/")
+def history(lang,edition,week=None):
+    """历史周与语言版具有独立可分享地址。"""
+    if edition=="all" and not week:
+        return redirect(f"/memes/{lang}/",301)
+    return chart(lang,edition,week)
+
+@bp.get("/<lang>/charts/creations/")
+def creative_chart(lang):
+    """过去七天按不同作者数和公开作品数计算馆内热度。"""
+    since=datetime.now(timezone.utc)-timedelta(days=7)
+    counts=public_works().filter(Work.created_at>=since).with_entities(Work.entry_slug,func.count(func.distinct(Work.author_id)),func.count(Work.slug)).group_by(Work.entry_slug).order_by(func.count(func.distinct(Work.author_id)).desc(),func.count(Work.slug).desc(),Work.entry_slug).all()
+    title=L("Creation charts","创作热度榜","Creación popular","Criações em alta","Palmarès des créations","創作ランキング","창작 차트")
+    desc=L("Last seven days, ordered by distinct contributing creators, then published works.","近七日按参与创作者人数排序，人数相同时按公开作品数排序。","Últimos siete días, por autores distintos y luego por obras.","Últimos sete dias, por autores distintos e depois obras.","Sept derniers jours, par nombre de créateurs puis d’œuvres.","過去7日間の作者数、次に作品数で集計。","최근 7일간 창작자 수와 공개 작품 수 순입니다.")
+    return page("listing.html",title,desc,items=[(db.session.get(Entry,s),f"{a} × {w}") for s,a,w in counts],mode="heat")
+
+@bp.get("/<lang>/wiki/")
+@bp.get("/<lang>/works/")
+@bp.get("/<lang>/wiki/page/<int:number>/")
+@bp.get("/<lang>/works/page/<int:number>/")
+def directory(lang,number=1):
+    """支持多语言姓名和原文搜索，使用静态内链发现内容。"""
+    is_wiki="/wiki/" in request.path
+    if number<1:
+        abort(404)
+    directory_url=f"/memes/{lang}/"+("wiki/" if is_wiki else "works/")
+    if number==1 and "/page/" in request.path:
+        return redirect(directory_url,301)
+    q=request.args.get("q","").strip().casefold()[:120]
+    if is_wiki:
+        query=public_entries().order_by(Entry.slug)
+        if q:
+            columns=[Entry.slug]+[field[code].as_string() for field in (Entry.names,Entry.summaries) for code in LOCALES]
+            query=query.filter(or_(*(column.icontains(q,autoescape=True) for column in columns)))
+        title=L("Character index","角色与模板图鉴","Índice de personajes","Índice de personagens","Index des personnages","キャラクター名鑑","캐릭터 도감")
+        desc=L("Explore characters and named meme templates by their names in seven languages.","用七种语言的名字查找角色和有固定用法的表情模板。","Busca personajes y plantillas por sus nombres en siete idiomas.","Pesquise personagens e modelos por seus nomes em sete idiomas.","Retrouvez personnages et modèles par leurs noms dans sept langues.","7言語の名前からキャラクターやテンプレートを探せます。","일곱 언어의 이름으로 캐릭터와 밈 템플릿을 찾아보세요.")
+    else:
+        query=public_works().order_by(Work.created_at.desc(),Work.slug)
+        if q:
+            columns=[Work.title,Work.body,Work.entry_slug]+[Entry.names[code].as_string() for code in LOCALES]
+            query=query.filter(or_(*(column.icontains(q,autoescape=True) for column in columns)))
+        title=L("Meme collection","Meme 作品库","Colección de memes","Coleção de memes","Collection de mèmes","ミームコレクション","밈 컬렉션")
+        desc=L("Find original images, animations and stories. Follow each work back to its creator.","发现图片、动图与故事，从每件作品追溯到创作者。","Descubre imágenes, animaciones e historias y sus autores.","Descubra imagens, animações e histórias e seus autores.","Découvrez images, animations, récits et leurs auteurs.","画像、アニメ、物語を作者とともに発見。","이미지와 애니메이션, 이야기와 작가를 찾아보세요.")
+    batch=query.paginate(page=number,per_page=30,error_out=False)
+    if number>1 and not batch.items:
+        abort(404)
+    if number>1:
+        title+=f" · {number}"
+    return page("listing.html",title,desc,index=not bool(q),items=[(obj,None) for obj in batch.items],batch=batch,directory_url=directory_url,mode="wiki" if is_wiki else "works",q=request.args.get("q",""))
+
+@bp.get("/<lang>/wiki/<slug>/")
+def entry(lang,slug):
+    """展示来源、版本与可追溯的作品关联。"""
+    e=public_entries().filter_by(slug=slug).first_or_404()
+    works=public_works().filter(Work.entry_slug==slug).all()
+    detail=e.details or {}
+    related=[]
+    for rel in detail.get("relations",detail.get("related",[])):
+        key=(rel.get("slug") or rel.get("target") or rel.get("entry_slug")) if isinstance(rel,dict) else rel
+        other=public_entries().filter_by(slug=key).first() if isinstance(key,str) else None
+        if other:
+            related.append((other,local(rel.get("label",rel.get("relation","")),lang) if isinstance(rel,dict) else "",rel.get("source_urls",[]) or [s["url"] for s in rel.get("sources",[]) if s.get("url")] if isinstance(rel,dict) else []))
+    observations=Trend.query.filter_by(slug=slug).order_by(Trend.week_start.desc(),Trend.locale).limit(50).all()
+    owner=db.session.get(User,e.owner_id) if e.owner_id else None
+    return page("entry.html",display_name(e),local(e.summaries,lang),"WebPage",index=bool(local(e.summaries,lang)),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,structured={"about":{"@type":"Thing","name":display_name(e),"alternateName":list(set(e.names.values()))},"citation":[s["url"] for s in e.sources if s.get("url")]})
+
+@bp.get("/<lang>/works/<slug>/")
+def work(lang,slug):
+    """显示作品出处、创作者、上游与续作。"""
+    w=public_works().filter(Work.slug==slug).first_or_404()
+    e=db.session.get(Entry,w.entry_slug)
+    u=db.session.get(User,w.author_id)
+    parent=public_works().filter(Work.slug==w.parent_slug).first() if w.parent_slug else None
+    children=public_works().filter(Work.parent_slug==slug).all()
+    return page("work.html",w.title,w.body or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,social_image=w.media_path,structured={"creator":{"@type":"Organization" if u.role=="museum" else "Person","name":u.handle,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/creators/{u.handle}/"},"datePublished":w.created_at.date().isoformat()})
+
+@bp.get("/<lang>/creators/<handle>/")
+def creator(lang,handle):
+    """通过作者的公开作品发现其创作。"""
+    u=User.query.filter_by(handle=handle).first_or_404()
+    records=[(w,None) for w in public_works().filter(Work.author_id==u.id).all()]
+    return page("listing.html",u.handle,L("Published works","已发布作品","Obras publicadas","Obras publicadas","Œuvres publiées","公開作品","공개 작품"),"ProfilePage",index=bool(records),mode="creator",items=records)
+
+@bp.get("/<lang>/method/")
+def method(lang):
+    """公开统计口径与编辑、许可和广告规则。"""
+    title=L("Chart methodology","榜单与馆藏规则","Metodología","Metodologia","Méthodologie","集計と収録の方針","집계 및 수록 기준")
+    return page("method.html",title,L("Sources, coverage and editorial policy.","数据来源、覆盖与编辑政策。","Fuentes, cobertura y política editorial.","Fontes, cobertura e política editorial.","Sources, couverture et politique éditoriale.","出典、カバレッジ、編集方針。","출처, 범위 및 편집 정책."),"AboutPage")
+
+@bp.get("/sitemap.xml")
+def sitemap():
+    """根据真实公开对象生成 XML，不枚举草稿、搜索或管理页面。"""
+    origin=current_app.config["PUBLIC_ORIGIN"]
+    root=ET.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    tails=["","wiki/","works/","studio/","method/","charts/creations/"]
+    tails += [f"wiki/{e.slug}/" for e in public_entries() if any((e.summaries or {}).values())]
+    tails += [f"works/{w.slug}/" for w in public_works()]
+    tails += [f"creators/{u.handle}/" for u in User.query.join(Work,User.id==Work.author_id).join(Entry,Work.entry_slug==Entry.slug).filter(Work.status=="published",Entry.status.in_(PUBLIC)).distinct()]
+    observed=db.session.query(Trend.locale,Trend.week_start).distinct().all()
+    tails += [f"charts/{code}/{week.isoformat()}/" for code,week in observed]
+    tails += [f"charts/all/{week.isoformat()}/" for week in sorted({week for _,week in observed})]
+    for kind,count in (("wiki",public_entries().count()),("works",public_works().count())):
+        tails.extend(f"{kind}/page/{n}/" for n in range(2,(count+29)//30+1))
+    for row in RegionDay.query:
+        if row.items:
+            tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
+    for lang in LOCALES:
+        for tail in dict.fromkeys(tails):
+            tag=ET.SubElement(root,"url")
+            ET.SubElement(tag,"loc").text=f"{origin}/memes/{lang}/{tail}"
+    return Response(ET.tostring(root,encoding="utf-8",xml_declaration=True),mimetype="application/xml")
+
+@bp.get("/<lang>/regions/<region>/")
+@bp.get("/<lang>/regions/<region>/<day>/")
+def region_chart(lang,region,day=None):
+    """按地理市场呈现可验证的搜索趋势，保留空样本。"""
+    from .regions import REGIONS, RegionDay, feed
+    region=region.upper()
+    if region not in REGIONS:
+        abort(404)
+    query=RegionDay.query.filter_by(region=region)
+    if day:
+        try:
+            obs=query.filter_by(day=date.fromisoformat(day)).first_or_404()
+        except ValueError:
+            abort(404)
+    else:
+        obs=query.order_by(RegionDay.day.desc()).first()
+    dates=[d.isoformat() for (d,) in query.with_entities(RegionDay.day).order_by(RegionDay.day.desc()).limit(30)]
+    return page("region.html",REGIONS[region]+" · Google Trends"+(" · "+day if day else ""),L("Exact character and template matches in regional trending searches.","地区热搜中精确匹配的角色与模板。","Personajes y plantillas identificados en búsquedas regionales.","Personagens e modelos nas buscas regionais.","Personnages et modèles identifiés dans les recherches régionales.","地域の急上昇検索に一致するキャラクターとテンプレート。","지역 인기 검색어에서 확인된 캐릭터와 템플릿."),index=bool(obs and obs.items),region=region,obs=obs,dates=dates,countries=REGIONS,source=feed(region))

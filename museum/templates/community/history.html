@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Revision history{% endblock %}
+{% block content %}<section><h1>Revision history: {{ entry.slug }}</h1><ol>{% for rev in revisions %}<li><h2>Version {{ rev.version }} · {{ rev.created_at }}</h2><pre>{{ rev.changes|tojson(indent=2) }}</pre>{% if rev.sources %}<ul>{% for source in rev.sources %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% endfor %}</ul>{% endif %}</li>{% else %}<li>No approved revisions yet.</li>{% endfor %}</ol></section>{% endblock %}

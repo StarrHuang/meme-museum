@@ -1,0 +1,437 @@
+[
+  {
+    "slug": "milky-frog",
+    "kind": "character",
+    "names": {
+      "en": "Milky Frog",
+      "zh": "奶蛙 / Milky Frog",
+      "ja": "Milky Frog",
+      "es": "Milky Frog",
+      "fr": "Milky Frog",
+      "pt": "Milky Frog",
+      "ko": "밀키 프로그"
+    },
+    "summaries": {
+      "en": "Naiwa (奶蛙, sometimes rendered “Milk Frog”) is reported in Chinese media as a meme variant that emerged from AI-generated alterations of the animated character Nailong. Accounts differ on the exact prompt, first creator and first post; those details remain unverified. A creator page separately identifies Li Xiang as the designer behind a Milky Frog project, which should not be assumed to settle the meme origin.",
+      "zh": "奶蛙（Naiwa，英文也写作 Milk Frog）被中文媒体描述为由 AI 对动画角色奶龙进行错误生成后发展出的迷因变体。关于具体提示词、最初创作者和首发帖，各来源并未提供可独立核实的一致证据，故仍标为未知。另有创作者页面称李想设计了 Milky Frog 项目，但不能据此直接认定它就是网络奶蛙迷因的起源。",
+      "ja": "奶蛙（Naiwa、英語表記例 Milk Frog）は、アニメキャラクター奶龙のAI生成上の変形から生まれたミームの派生形として中国メディアに紹介されています。具体的なプロンプト、最初の作者、初投稿については情報が一致せず、未確認です。別の作者ページは Li Xiang を Milky Frog プロジェクトのデザイナーとしていますが、それだけでネットミームの起源が確定するわけではありません。",
+      "es": "Naiwa (奶蛙, también escrito “Milk Frog”) aparece en medios chinos como una variante meme surgida de alteraciones generadas por IA del personaje animado Nailong. Las fuentes no establecen de forma verificable el prompt, la primera persona creadora ni la primera publicación. Una página de autor identifica aparte a Li Xiang como diseñador de un proyecto Milky Frog, lo que no demuestra por sí solo el origen del meme.",
+      "fr": "Naiwa (奶蛙, parfois écrit « Milk Frog ») est décrit par des médias chinois comme une variante mème issue d’altérations générées par IA du personnage animé Nailong. Les sources ne vérifient pas la consigne exacte, le premier créateur ni la première publication. Une page d’auteur attribue séparément à Li Xiang la conception d’un projet Milky Frog, ce qui ne suffit pas à établir l’origine du mème.",
+      "pt": "Naiwa (奶蛙, também grafado “Milk Frog”) é descrito por veículos chineses como uma variante de meme surgida de alterações geradas por IA da personagem animada Nailong. As fontes não confirmam o prompt exato, a primeira pessoa criadora nem a primeira publicação. Uma página de autor identifica separadamente Li Xiang como designer de um projeto Milky Frog, o que não comprova por si só a origem do meme.",
+      "ko": "Naiwa(奶蛙, “Milk Frog” 표기도 사용)는 중국 매체에서 애니메이션 캐릭터 Nailong이 AI 생성 과정에서 변형되며 나온 밈 변형으로 소개됩니다. 구체적인 프롬프트, 최초 창작자와 첫 게시물은 출처 간 검증 가능한 합의가 없어 미확인입니다. 별도의 작가 페이지는 Li Xiang을 Milky Frog 프로젝트 디자이너로 소개하지만, 이것만으로 인터넷 밈의 기원이 확정되지는 않습니다."
+    },
+    "sources": [
+      {
+        "title": "Li Xiang, creator of Milky Frog — project page (creator account)",
+        "url": "https://milkyfrog.com/en/author"
+      },
+      {
+        "title": "从“奶龙”到“奶蛙”：一个深圳原创IP的意外出海与赛博进化 — 读特",
+        "url": "https://m.dutenews.com/n/article/60130922"
+      },
+      {
+        "title": "“奶龙”被玩坏后刷屏全网：AI二创，正在重写IP规则 — 南方网",
+        "url": "https://news.southcn.com/node_08203b6b14/5c38574ae9.shtml"
+      },
+      {
+        "title": "奶蛙和奶龙是什么关系？ — naiwa.meme",
+        "url": "https://naiwa.meme/wiki/naiwa-nailong/"
+      },
+      {
+        "title": "Neta · 奶蛙百科与奶龙谱系",
+        "url": "https://neta.art/app/milk-frog-wiki"
+      },
+      {
+        "title": "Milky Frog · Design",
+        "url": "https://milkyfrog.com/en/design"
+      },
+      {
+        "title": "奶蛙 Hub · 图库、动作和台词",
+        "url": "https://naiwahub.com/zh"
+      }
+    ],
+    "details": {
+      "provenance": "Origin account is reported by media, but exact first prompt, creator and first post remain unverified; the creator-page claim refers to a named Milky Frog project and is not treated as proof that it is the same origin.",
+      "article_titles": {},
+      "relations": [
+        {
+          "slug": "milk-dragon",
+          "label": "reported meme derivation / AI misrendering",
+          "evidence": "Two Chinese media reports describe Milk Frog as emerging from AI alterations of Nailong; the precise first prompt and creator are not verified.",
+          "source_urls": [
+            "https://m.dutenews.com/n/article/60130922",
+            "https://news.southcn.com/node_08203b6b14/5c38574ae9.shtml"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "milk-dragon",
+    "kind": "character",
+    "names": {
+      "en": "Nailong / Milk Dragon",
+      "zh": "奶龙",
+      "ja": "ナイロン（奶龙）",
+      "es": "Nailong / Dragón de leche",
+      "fr": "Nailong / Dragon de lait",
+      "pt": "Nailong / Dragão de leite",
+      "ko": "나이룽 / 밀크 드래곤"
+    },
+    "summaries": {
+      "en": "Nailong (奶龙, often translated as Milk Dragon) is a Chinese animated character created by Shenzhen studio Seventh Impression Culture & Media. Know Your Meme documents its later circulation as an online meme; this record contains no copied character art.",
+      "zh": "奶龙是深圳第七印象文化传媒创作的中国动画角色。“Milk Dragon”是常见英文译名；Know Your Meme 也记录了它后来作为网络迷因传播。本档案不收录角色美术素材。",
+      "ja": "奶龙（Nailong、英訳例は Milk Dragon）は、中国のアニメーションキャラクターです。Know Your Meme は後のネットミームとしての広がりを記録しています。この記録にはキャラクター画像を複製していません。",
+      "es": "Nailong (奶龙, traducido a menudo como Milk Dragon) es un personaje animado chino creado por el estudio Shenzhen Seventh Impression Culture & Media. Know Your Meme documenta su circulación posterior como meme. No se copia arte del personaje.",
+      "fr": "Nailong (奶龙, souvent traduit par Milk Dragon) est un personnage d'animation chinois créé par le studio Shenzhen Seventh Impression Culture & Media. Know Your Meme documente sa diffusion ultérieure comme mème. Aucune illustration n'est reproduite ici.",
+      "pt": "Nailong (奶龙, frequentemente traduzido como Milk Dragon) é um personagem de animação chinês criado pelo estúdio Shenzhen Seventh Impression Culture & Media. Know Your Meme registra sua circulação posterior como meme. Esta ficha não copia arte do personagem.",
+      "ko": "奶龙(Nailong, 흔히 Milk Dragon으로 번역)은 중국 애니메이션 캐릭터입니다. Know Your Meme은 이후 인터넷 밈으로 확산된 과정을 기록합니다. 이 기록에는 캐릭터 이미지가 복제되어 있지 않습니다."
+    },
+    "sources": [
+      {
+        "title": "Nailong — Know Your Meme",
+        "url": "https://knowyourmeme.com/memes/nailong/"
+      },
+      {
+        "title": "Who Is Nailong? — Know Your Meme",
+        "url": "https://knowyourmeme.com/editorials/guides/who-is-nailong-the-yellow-dino-cartoon-gucci-bucket-hat-memes-and-stickers-featuring-the-chinese-cartoon-explained"
+      }
+    ],
+    "details": {
+      "provenance": "Publicly documented Chinese character; publisher and permissions should be independently reviewed.",
+      "article_titles": {},
+      "relations": [
+        {
+          "slug": "milky-frog",
+          "label": "reported meme derivation / AI misrendering",
+          "evidence": "Chinese media report an AI-generated frog-like alteration of Nailong; this is a reported account, not verified first-person provenance.",
+          "source_urls": [
+            "https://m.dutenews.com/n/article/60130922",
+            "https://news.southcn.com/node_08203b6b14/5c38574ae9.shtml"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "distracted-boyfriend",
+    "kind": "template",
+    "names": {
+      "en": "Distracted Boyfriend",
+      "zh": "分心男友",
+      "ja": "よそ見する彼氏",
+      "es": "Novio distraído",
+      "fr": "Petit ami distrait",
+      "pt": "Namorado distraído",
+      "ko": "한눈파는 남자친구"
+    },
+    "summaries": {
+      "en": "A three-person stock photograph became an object-labeling meme: the central figure looks toward a passerby while a companion reacts. The photo was made by Antonio Guillem in 2015; reuse of the photograph is subject to its own rights and is not granted by this record.",
+      "zh": "一张三人街景图库照片后来成为物体标注式迷因：画面中央人物望向路人，身旁同伴作出反应。摄影师 Antonio Guillem 于 2015 年拍摄该照片；本档案不授予照片的使用权。",
+      "ja": "3人が写るストック写真は、中央の人物が通行人を見て隣の相手が反応する「物体ラベル」型ミームになりました。写真は2015年に Antonio Guillem が撮影しました。この記録は写真の利用権を付与しません。",
+      "es": "Una fotografía de archivo con tres personas se convirtió en un meme de etiquetado de objetos: la figura central mira a una transeúnte mientras su acompañante reacciona. Antonio Guillem tomó la foto en 2015; esta ficha no concede derechos de uso.",
+      "fr": "Une photo d'agence montrant trois personnes est devenue un mème à légendes : la personne au centre regarde une passante tandis que sa partenaire réagit. Antonio Guillem a pris la photo en 2015 ; cette fiche n'accorde aucun droit d'utilisation de l'image.",
+      "pt": "Uma foto de banco de imagens com três pessoas virou um meme de rotulagem: a figura central olha para uma transeunte enquanto a acompanhante reage. Antonio Guillem fotografou a cena em 2015; este registro não concede direitos de uso da imagem.",
+      "ko": "세 사람이 등장하는 스톡 사진은 중앙 인물이 지나가는 사람을 바라보고 동행자가 반응하는 사물 라벨링 밈이 되었습니다. 사진은 2015년 Antonio Guillem이 촬영했습니다. 이 기록은 사진 이용 권리를 부여하지 않습니다."
+    },
+    "sources": [
+      {
+        "title": "The story behind that weird 'distracted boyfriend' meme — WIRED",
+        "url": "https://www.wired.com/story/man-looking-women-street-meme-photo/"
+      },
+      {
+        "title": "Distracted boyfriend — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Distracted_boyfriend"
+      },
+      {
+        "title": "Distracted Boyfriend — Know Your Meme",
+        "url": "https://knowyourmeme.com/memes/distracted-boyfriend"
+      },
+      {
+        "title": "Wikidata entity; language-edition links verify article identity",
+        "url": "https://www.wikidata.org/wiki/Q55691704"
+      }
+    ],
+    "details": {
+      "provenance": "Stock-photo origin is attributed to Antonio Guillem; source photo and human likeness are not included or cleared for remix.",
+      "article_titles": {
+        "en": "Distracted boyfriend",
+        "zh": "分心男友",
+        "es": "Meme del novio distraído",
+        "pt": "Meme do namorado distraído",
+        "fr": "Mème du petit ami distrait"
+      },
+      "article_sources": {
+        "en": "https://en.wikipedia.org/wiki/Distracted_boyfriend",
+        "zh": "https://zh.wikipedia.org/wiki/%E5%88%86%E5%BF%83%E7%94%B7%E5%8F%8B",
+        "es": "https://es.wikipedia.org/wiki/Meme_del_novio_distra%C3%ADdo",
+        "pt": "https://pt.wikipedia.org/wiki/Meme_do_namorado_distra%C3%ADdo",
+        "fr": "https://fr.wikipedia.org/wiki/M%C3%A8me_du_petit_ami_distrait"
+      },
+      "relations": []
+    }
+  },
+  {
+    "slug": "shrek",
+    "kind": "character",
+    "names": {
+      "en": "Shrek",
+      "zh": "史瑞克",
+      "ja": "シュレック",
+      "es": "Shrek",
+      "fr": "Shrek",
+      "pt": "Shrek",
+      "ko": "슈렉"
+    },
+    "summaries": {
+      "en": "Shrek is the ogre protagonist of DreamWorks Animation's 2001 feature film, adapted from William Steig's 1990 picture book. This record describes the character without reproducing film artwork.",
+      "zh": "史瑞克是梦工厂动画 2001 年电影的主角，该片改编自 William Steig 于 1990 年出版的图画书。本档案只作事实介绍，不复制电影美术素材。",
+      "ja": "シュレックは、William Steig の1990年の絵本を原作とする DreamWorks Animation の2001年長編映画の主人公です。この記録では映画の美術素材を複製しません。",
+      "es": "Shrek es el protagonista ogro de la película de DreamWorks Animation de 2001, adaptada del libro ilustrado de William Steig de 1990. Esta ficha no reproduce arte de la película.",
+      "fr": "Shrek est l'ogre protagoniste du long métrage de DreamWorks Animation sorti en 2001, adapté de l'album illustré de William Steig publié en 1990. Cette fiche ne reproduit pas d'illustration du film.",
+      "pt": "Shrek é o ogro protagonista do longa da DreamWorks Animation de 2001, adaptado do livro ilustrado de William Steig de 1990. Esta ficha não reproduz arte do filme.",
+      "ko": "슈렉은 William Steig의 1990년 그림책을 각색한 DreamWorks Animation의 2001년 장편 영화 주인공입니다. 이 기록은 영화 이미지를 복제하지 않습니다."
+    },
+    "sources": [
+      {
+        "title": "Shrek — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shrek_(character)"
+      },
+      {
+        "title": "Wikidata entity; language-edition links verify article identity",
+        "url": "https://www.wikidata.org/wiki/Q52401"
+      }
+    ],
+    "details": {
+      "article_titles": {
+        "en": "Shrek (character)",
+        "es": "Shrek (personaje)",
+        "fr": "Shrek (personnage)",
+        "ja": "シュレック (キャラクター)"
+      },
+      "article_sources": {
+        "en": "https://en.wikipedia.org/wiki/Shrek_(character)",
+        "es": "https://es.wikipedia.org/wiki/Shrek_(personaje)",
+        "fr": "https://fr.wikipedia.org/wiki/Shrek_(personnage)",
+        "ja": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%A5%E3%83%AC%E3%83%83%E3%82%AF_(%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC)"
+      },
+      "relations": []
+    }
+  },
+  {
+    "slug": "yoda",
+    "kind": "character",
+    "names": {
+      "en": "Yoda",
+      "zh": "尤达",
+      "ja": "ヨーダ",
+      "es": "Yoda",
+      "fr": "Yoda",
+      "pt": "Yoda",
+      "ko": "요다"
+    },
+    "summaries": {
+      "en": "Yoda is a fictional Jedi Master in the Star Wars franchise. The character first appeared in The Empire Strikes Back (1980). This factual summary does not reproduce film art or dialogue.",
+      "zh": "尤达是《星球大战》系列中的虚构绝地大师，首次登场于 1980 年电影《帝国反击战》。本条事实摘要不复制电影美术或台词。",
+      "ja": "ヨーダは『スター・ウォーズ』シリーズの架空のジェダイ・マスターで、1980年の『帝国の逆襲』で初登場しました。この事実要約では映画の画像や台詞を複製しません。",
+      "es": "Yoda es un maestro Jedi ficticio de Star Wars. Apareció por primera vez en The Empire Strikes Back (1980). Este resumen no reproduce imágenes ni diálogos.",
+      "fr": "Yoda est un maître Jedi fictif de la saga Star Wars. Il apparaît pour la première fois dans L'Empire contre-attaque (1980). Ce résumé ne reproduit ni images ni dialogues.",
+      "pt": "Yoda é um mestre Jedi fictício da franquia Star Wars. Sua primeira aparição foi em The Empire Strikes Back (1980). Este resumo não reproduz imagens nem diálogos.",
+      "ko": "요다는 Star Wars 시리즈의 가상 제다이 마스터로, 1980년 영화 The Empire Strikes Back에서 처음 등장했습니다. 이 사실 요약에는 영화 이미지나 대사가 포함되지 않습니다."
+    },
+    "sources": [
+      {
+        "title": "Yoda — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Yoda"
+      },
+      {
+        "title": "Wikidata entity; language-edition links verify article identity",
+        "url": "https://www.wikidata.org/wiki/Q51730"
+      }
+    ],
+    "details": {
+      "article_titles": {
+        "en": "Yoda",
+        "zh": "尤達",
+        "es": "Yoda",
+        "pt": "Yoda",
+        "fr": "Yoda",
+        "ja": "ヨーダ",
+        "ko": "요다"
+      },
+      "article_sources": {
+        "en": "https://en.wikipedia.org/wiki/Yoda",
+        "zh": "https://zh.wikipedia.org/wiki/%E5%B0%A4%E9%81%94",
+        "es": "https://es.wikipedia.org/wiki/Yoda",
+        "pt": "https://pt.wikipedia.org/wiki/Yoda",
+        "fr": "https://fr.wikipedia.org/wiki/Yoda",
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%A8%E3%83%BC%E3%83%80",
+        "ko": "https://ko.wikipedia.org/wiki/%EC%9A%94%EB%8B%A4"
+      },
+      "relations": []
+    }
+  },
+  {
+    "slug": "darth-vader",
+    "kind": "character",
+    "names": {
+      "en": "Darth Vader",
+      "zh": "达斯·维达",
+      "ja": "ダース・ベイダー",
+      "es": "Darth Vader",
+      "fr": "Dark Vador",
+      "pt": "Darth Vader",
+      "ko": "다스 베이더"
+    },
+    "summaries": {
+      "en": "Darth Vader is a fictional antagonist in Star Wars, introduced in the 1977 film. The character's story and design remain the property of their respective rights holders; no artwork is included here.",
+      "zh": "达斯·维达是《星球大战》系列的虚构反派，首次出现于 1977 年电影。角色故事与设计仍归相应权利人所有；本档案不包含美术素材。",
+      "ja": "ダース・ベイダーは『スター・ウォーズ』の架空の敵役で、1977年の映画で初登場しました。物語とデザインの権利は各権利者に帰属し、この記録に画像は含まれません。",
+      "es": "Darth Vader es un antagonista ficticio de Star Wars, presentado en la película de 1977. Los derechos de la historia y el diseño pertenecen a sus titulares; aquí no se incluye arte.",
+      "fr": "Dark Vador est un antagoniste fictif de Star Wars, introduit dans le film de 1977. Les droits de l'histoire et du design restent à leurs titulaires ; aucune illustration n'est incluse ici.",
+      "pt": "Darth Vader é um antagonista fictício de Star Wars, apresentado no filme de 1977. Os direitos da história e do design pertencem aos respectivos titulares; nenhuma arte é incluída aqui.",
+      "ko": "다스 베이더는 1977년 영화에서 처음 소개된 Star Wars의 가상 악역입니다. 이야기와 디자인의 권리는 각 권리자에게 있으며 이 기록에는 이미지가 없습니다."
+    },
+    "sources": [
+      {
+        "title": "Darth Vader — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Darth_Vader"
+      },
+      {
+        "title": "Wikidata entity; language-edition links verify article identity",
+        "url": "https://www.wikidata.org/wiki/Q12206942"
+      }
+    ],
+    "details": {
+      "article_titles": {
+        "en": "Darth Vader",
+        "zh": "達斯·維達",
+        "es": "Darth Vader",
+        "pt": "Darth Vader",
+        "fr": "Dark Vador",
+        "ja": "ダース・ベイダー",
+        "ko": "다스 베이더"
+      },
+      "article_sources": {
+        "en": "https://en.wikipedia.org/wiki/Darth_Vader",
+        "zh": "https://zh.wikipedia.org/wiki/%E9%81%94%E6%96%AF%C2%B7%E7%B6%AD%E9%81%94",
+        "es": "https://es.wikipedia.org/wiki/Darth_Vader",
+        "pt": "https://pt.wikipedia.org/wiki/Darth_Vader",
+        "fr": "https://fr.wikipedia.org/wiki/Dark_Vador",
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%BC%E3%82%B9%E3%83%BB%E3%83%99%E3%82%A4%E3%83%80%E3%83%BC",
+        "ko": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EC%8A%A4_%EB%B2%A0%EC%9D%B4%EB%8D%94"
+      },
+      "relations": []
+    }
+  },
+  {
+    "slug": "spongebob-squarepants",
+    "kind": "character",
+    "names": {
+      "en": "SpongeBob SquarePants",
+      "zh": "海绵宝宝",
+      "ja": "スポンジ・ボブ",
+      "es": "Bob Esponja",
+      "fr": "Bob l'éponge",
+      "pt": "Bob Esponja",
+      "ko": "네모바지 스폰지밥"
+    },
+    "summaries": {
+      "en": "SpongeBob SquarePants is the title character of the animated television series created by Stephen Hillenburg, which premiered in 1999. This record uses factual text only and does not include show assets.",
+      "zh": "海绵宝宝是 Stephen Hillenburg 创作的同名动画电视系列主角，该剧于 1999 年首播。本档案只使用事实文字，不包含节目素材。",
+      "ja": "スポンジ・ボブは Stephen Hillenburg が制作した同名アニメシリーズの主人公で、1999年に放送開始しました。この記録は事実情報のみで、番組素材を含みません。",
+      "es": "Bob Esponja es el personaje principal de la serie animada creada por Stephen Hillenburg, estrenada en 1999. Esta ficha solo contiene texto factual, sin material de la serie.",
+      "fr": "Bob l'éponge est le personnage principal de la série animée créée par Stephen Hillenburg et lancée en 1999. Cette fiche contient uniquement des faits, sans éléments de la série.",
+      "pt": "Bob Esponja é o personagem-título da série animada criada por Stephen Hillenburg, lançada em 1999. Esta ficha contém apenas texto factual, sem materiais do programa.",
+      "ko": "네모바지 스폰지밥은 Stephen Hillenburg가 만든 동명 애니메이션 시리즈의 주인공으로, 1999년에 처음 방영되었습니다. 이 기록은 사실 정보만 담고 프로그램 자료는 포함하지 않습니다."
+    },
+    "sources": [
+      {
+        "title": "SpongeBob SquarePants — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)"
+      },
+      {
+        "title": "Wikidata entity; language-edition links verify article identity",
+        "url": "https://www.wikidata.org/wiki/Q935079"
+      }
+    ],
+    "details": {
+      "article_titles": {
+        "en": "SpongeBob SquarePants (character)",
+        "zh": "海绵宝宝 (角色)",
+        "es": "Bob Esponja Pantalones Cuadrados",
+        "pt": "SpongeBob SquarePants (personagem)",
+        "fr": "Bob l'éponge (personnage)",
+        "ja": "スポンジ・ボブ (キャラクター)",
+        "ko": "네모바지 스폰지밥 (캐릭터)"
+      },
+      "article_sources": {
+        "en": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)",
+        "zh": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E7%BB%B5%E5%AE%9D%E5%AE%9D_(%E8%A7%92%E8%89%B2)",
+        "es": "https://es.wikipedia.org/wiki/Bob_Esponja_Pantalones_Cuadrados",
+        "pt": "https://pt.wikipedia.org/wiki/SpongeBob_SquarePants_(personagem)",
+        "fr": "https://fr.wikipedia.org/wiki/Bob_l%27%C3%A9ponge_(personnage)",
+        "ja": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B8%E3%83%BB%E3%83%9C%E3%83%96_(%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC)",
+        "ko": "https://ko.wikipedia.org/wiki/%EB%84%A4%EB%AA%A8%EB%B0%94%EC%A7%80_%EC%8A%A4%ED%8F%B0%EC%A7%80%EB%B0%A5_(%EC%BA%90%EB%A6%AD%ED%84%B0)"
+      },
+      "relations": []
+    }
+  },
+  {
+    "slug": "pepe-the-frog",
+    "kind": "character",
+    "names": {
+      "en": "Pepe the Frog",
+      "zh": "青蛙佩佩",
+      "ja": "カエルのペペ",
+      "es": "Pepe the Frog",
+      "fr": "Pepe the Frog",
+      "pt": "Pepe the Frog",
+      "ko": "페페 더 프로그"
+    },
+    "summaries": {
+      "en": "Pepe the Frog is a cartoon character created by Matt Furie for the comic Boy's Club. Online use turned it into a widely circulated meme; some later variants were adopted by extremist groups, a context that should not be erased in a full archive.",
+      "zh": "Pepe the Frog 是 Matt Furie 为漫画《Boy's Club》创作的卡通角色。网络传播使其成为广泛流通的迷因；部分后期变体被极端团体挪用，完整档案不应抹去这一背景。",
+      "ja": "Pepe the Frog は Matt Furie が漫画『Boy's Club』のために描いたキャラクターです。ネット上で広くミーム化し、一部の後年の派生形は過激派に利用されました。詳しい記録ではこの背景を省くべきではありません。",
+      "es": "Pepe the Frog es un personaje de cómic creado por Matt Furie para Boy's Club. Su circulación en línea lo convirtió en un meme ampliamente difundido; algunos usos posteriores fueron adoptados por grupos extremistas, contexto que una ficha completa debe conservar.",
+      "fr": "Pepe the Frog est un personnage créé par Matt Furie pour la bande dessinée Boy's Club. Sa diffusion en ligne en a fait un mème très répandu ; certaines variantes ultérieures ont été reprises par des groupes extrémistes, un contexte à conserver dans une archive complète.",
+      "pt": "Pepe the Frog é um personagem criado por Matt Furie para a história em quadrinhos Boy's Club. A circulação on-line transformou-o em meme difundido; algumas variantes posteriores foram apropriadas por grupos extremistas, contexto que um arquivo completo deve preservar.",
+      "ko": "Pepe the Frog는 Matt Furie가 만화 Boy’s Club을 위해 만든 캐릭터입니다. 온라인에서 널리 밈으로 퍼졌고 이후 일부 변형은 극단주의 단체에 의해 사용되었습니다. 전체 기록에서 이 배경을 생략해서는 안 됩니다."
+    },
+    "sources": [
+      {
+        "title": "Pepe the Frog — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pepe_the_Frog"
+      },
+      {
+        "title": "Matt Furie's Pepe the Frog and the Alt-Right — The Atlantic",
+        "url": "https://www.theatlantic.com/technology/archive/2016/09/the-story-behind-pepe-the-frog-and-the-alt-right/502061/"
+      },
+      {
+        "title": "Wikidata entity; language-edition links verify article identity",
+        "url": "https://www.wikidata.org/wiki/Q21994166"
+      }
+    ],
+    "details": {
+      "article_titles": {
+        "en": "Pepe the Frog",
+        "zh": "佩佩蛙",
+        "es": "Pepe the Frog",
+        "pt": "Pepe (meme)",
+        "fr": "Pepe the Frog",
+        "ja": "カエルのペペ",
+        "ko": "페페 더 프로그"
+      },
+      "article_sources": {
+        "en": "https://en.wikipedia.org/wiki/Pepe_the_Frog",
+        "zh": "https://zh.wikipedia.org/wiki/%E4%BD%A9%E4%BD%A9%E8%9B%99",
+        "es": "https://es.wikipedia.org/wiki/Pepe_the_Frog",
+        "pt": "https://pt.wikipedia.org/wiki/Pepe_(meme)",
+        "fr": "https://fr.wikipedia.org/wiki/Pepe_the_Frog",
+        "ja": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%82%A8%E3%83%AB%E3%81%AE%E3%83%9A%E3%83%9A",
+        "ko": "https://ko.wikipedia.org/wiki/%ED%8E%98%ED%8E%98_%EB%8D%94_%ED%94%84%EB%A1%9C%EA%B7%B8"
+      },
+      "relations": []
+    }
+  }
+]

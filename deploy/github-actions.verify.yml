@@ -1,0 +1,23 @@
+name: Verify museum
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+      - name: Verify Docker and PostgreSQL
+        shell: bash
+        run: |
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          export DATABASE_URL="postgresql+psycopg://museum:$POSTGRES_PASSWORD@postgres:5432/museum"
+          docker compose up -d --build web
+          curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8088/memes/zh/wiki/milky-frog/ | grep -q 'canonical'
+          curl -fsS http://127.0.0.1:8088/memes/sitemap.xml | grep -q 'studio/'
