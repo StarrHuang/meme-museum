@@ -1,4 +1,5 @@
 """建立可单独托管的博物馆服务。"""
+import fcntl
 import hmac
 import os
 import secrets
@@ -28,23 +29,27 @@ def create_app(config=None):
         app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1)
     if os.getenv("OLLAMA_URL"):
         from .services.ollama import OllamaReviewer
-        app.config["AI_MODERATION_ADAPTER"]=OllamaReviewer(os.environ["OLLAMA_URL"],os.getenv("OLLAMA_MODEL","gemma3:4b"))
+        reviewer=OllamaReviewer(os.environ["OLLAMA_URL"],os.getenv("OLLAMA_MODEL","gemma3:4b"))
+        app.config.update(AI_MODERATION_ADAPTER=reviewer,STUDIO_AI_PREFLIGHT=reviewer.screen_canvas)
+    if os.getenv("MUSEUM_DIFFUSION_URL"):
+        from .services.generation import ImageToImage
+        app.config["STUDIO_AI_CREATOR"]=ImageToImage(os.environ["MUSEUM_DIFFUSION_URL"])
     if config:
         app.config.update(config)
     data = Path(app.config["DATA_DIR"])
     data.mkdir(parents=True,exist_ok=True)
     if not app.config["SECRET_KEY"]:
         key = data / "session-key"
-        if not key.exists():
-            try:
-                with os.fdopen(os.open(key,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600),"w") as out:
-                    os.chmod(key,0o600)
-                    out.write(secrets.token_hex(48))
-            except FileExistsError:
-                pass
-        app.config["SECRET_KEY"] = key.read_text().strip()
-        if not app.config["SECRET_KEY"]:
-            raise RuntimeError("Empty signing key")
+        with os.fdopen(os.open(key,os.O_CREAT|os.O_RDWR,0o600),"r+") as out:
+            fcntl.flock(out,fcntl.LOCK_EX)
+            value=out.read().strip()
+            if not value:
+                value=secrets.token_hex(48)
+                out.seek(0)
+                out.write(value)
+                out.flush()
+                os.fsync(out.fileno())
+            app.config["SECRET_KEY"]=value
     db.init_app(app)
     from . import public, community, studio, trends, work_edits
     for module in (public,community,studio,work_edits):
@@ -60,7 +65,7 @@ def create_app(config=None):
         if request.method in {"POST","PUT","PATCH","DELETE"}:
             expected=session.get("csrf","")
             supplied=request.form.get("csrf_token") or request.form.get("_csrf") or request.headers.get("X-CSRF-Token","")
-            if not expected or not hmac.compare_digest(expected,supplied):
+            if not expected or not supplied.isascii() or not hmac.compare_digest(expected,supplied):
                 abort(400)
             check_traffic()
     @app.context_processor

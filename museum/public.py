@@ -38,6 +38,11 @@ def page(template,title,description,typ="CollectionPage",index=True,**values):
     alternates={code:origin+path.replace(f"/memes/{lang}/",f"/memes/{code}/",1) for code in LOCALES}
     extra=values.pop("structured",{})
     structured={"@context":"https://schema.org","@type":typ,"@id":canonical,"url":canonical,"name":title,"description":description,"inLanguage":lang,**extra}
+    if request.endpoint in {"public.entry","public.work"}:
+        section="wiki" if request.endpoint=="public.entry" else "works"
+        section_name="Wiki" if section=="wiki" else L("Collection","馆藏","Colección","Coleção","Collection","コレクション","컬렉션")
+        trail=[("Meme Museum",f"{origin}/memes/{lang}/"),(section_name,f"{origin}/memes/{lang}/{section}/"),(title,canonical)]
+        structured["breadcrumb"]={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":pos,"name":name,"item":href} for pos,(name,href) in enumerate(trail,1)]}
     image=values.get("social_image") or ""
     if image.startswith("/memes/static/exhibits/") and image.endswith(".svg"):
         values["social_image"]=image[:-4]+".png"
@@ -149,7 +154,7 @@ def entry(lang,slug):
             related.append((other,local(rel.get("label",rel.get("relation","")),lang) if isinstance(rel,dict) else "",rel.get("source_urls",[]) or [s["url"] for s in rel.get("sources",[]) if s.get("url")] if isinstance(rel,dict) else []))
     observations=Trend.query.filter_by(slug=slug).order_by(Trend.week_start.desc(),Trend.locale).limit(50).all()
     owner=db.session.get(User,e.owner_id) if e.owner_id else None
-    return page("entry.html",display_name(e),local(e.summaries,lang),"WebPage",index=bool(local(e.summaries,lang)),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,structured={"about":{"@type":"Thing","name":display_name(e),"alternateName":list(set(e.names.values()))},"citation":[s["url"] for s in e.sources if s.get("url")]})
+    return page("entry.html",display_name(e),local(e.summaries,lang),"WebPage",index=bool(local(e.summaries,lang)),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,structured={"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":list(set(e.names.values()))},"citation":[s["url"] for s in e.sources if s.get("url")]})
 
 @bp.get("/<lang>/works/<slug>/")
 def work(lang,slug):
@@ -174,11 +179,8 @@ def method(lang):
     title=L("Chart methodology","榜单与馆藏规则","Metodología","Metodologia","Méthodologie","集計と収録の方針","집계 및 수록 기준")
     return page("method.html",title,L("Sources, coverage and editorial policy.","数据来源、覆盖与编辑政策。","Fuentes, cobertura y política editorial.","Fontes, cobertura e política editorial.","Sources, couverture et politique éditoriale.","出典、カバレッジ、編集方針。","출처, 범위 및 편집 정책."),"AboutPage")
 
-@bp.get("/sitemap.xml")
-def sitemap():
+def _sitemap_paths():
     """根据真实公开对象生成 XML，不枚举草稿、搜索或管理页面。"""
-    origin=current_app.config["PUBLIC_ORIGIN"]
-    root=ET.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     tails=["","wiki/","works/","studio/","method/","charts/creations/"]
     tails += [f"wiki/{e.slug}/" for e in public_entries() if any((e.summaries or {}).values())]
     tails += [f"works/{w.slug}/" for w in public_works()]
@@ -191,11 +193,32 @@ def sitemap():
     for row in RegionDay.query:
         if row.items:
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
-    for lang in LOCALES:
-        for tail in dict.fromkeys(tails):
-            tag=ET.SubElement(root,"url")
-            ET.SubElement(tag,"loc").text=f"{origin}/memes/{lang}/{tail}"
+    return sorted(set(tails))
+
+def _xml_urls(urls,index=False):
+    """按 sitemap 协议输出页面或分片列表。"""
+    root=ET.Element("sitemapindex" if index else "urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for url in urls:
+        ET.SubElement(ET.SubElement(root,"sitemap" if index else "url"),"loc").text=url
     return Response(ET.tostring(root,encoding="utf-8",xml_declaration=True),mimetype="application/xml")
+
+@bp.get("/sitemap.xml")
+def sitemap():
+    """小型馆藏直接返回页面，大型馆藏按语言和页数拆分。"""
+    paths=_sitemap_paths()
+    origin=current_app.config["PUBLIC_ORIGIN"]
+    if len(paths)*len(LOCALES)>10000:
+        return _xml_urls((f"{origin}/memes/sitemaps/{lang}/{n}.xml" for lang in LOCALES for n in range(1,(len(paths)+9999)//10000+1)),index=True)
+    return _xml_urls(f"{origin}/memes/{lang}/{tail}" for lang in LOCALES for tail in paths)
+
+@bp.get("/sitemaps/<lang>/<int:n>.xml")
+def sitemap_part(lang,n):
+    """稳定排序保证分片不会因为数据库扫描顺序而丢失对象。"""
+    paths=_sitemap_paths()[(n-1)*10000:n*10000] if n>0 else []
+    if not paths:
+        abort(404)
+    origin=current_app.config["PUBLIC_ORIGIN"]
+    return _xml_urls(f"{origin}/memes/{lang}/{tail}" for tail in paths)
 
 @bp.get("/<lang>/regions/<region>/")
 @bp.get("/<lang>/regions/<region>/<day>/")

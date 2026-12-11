@@ -1,15 +1,16 @@
 {% extends 'base.html' %}
-{% block title %}{{ L('Join the community', '加入社区', 'Únete a la comunidad', 'Participe da comunidade', 'Rejoindre la communauté', 'コミュニティに参加', '커뮤니티 참여') if mode == 'join' else L('Sign in', '登录', 'Iniciar sesión', 'Entrar', 'Se connecter', 'ログイン', '로그인') }}{% endblock %}
+{% set action_title = L('Join the community','加入社区','Unirse a la comunidad','Participe da comunidade','Rejoindre la communauté','コミュニティに参加','커뮤니티 가입') if mode == 'join' else L('Sign in','登录','Iniciar sesión','Entrar','Se connecter','ログイン','로그인') %}
+{% block title %}{{ action_title }}{% endblock %}
 {% block content %}
 <section class="community-form">
-  <h1>{{ 'Create your account' if mode == 'join' else 'Sign in' }}</h1>
+  <h1>{{ L('Create your account','创建账号','Crear una cuenta','Criar conta','Créer un compte','アカウントを作成','계정 만들기') if mode == 'join' else L('Sign in','登录','Iniciar sesión','Entrar','Se connecter','ログイン','로그인') }}</h1>
   {% for category, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}
   <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px">
-    <label>Handle<input name="handle" minlength="3" maxlength="40" required autocomplete="username"></label>
-    <label>Password<input type="password" name="password" minlength="{{ 12 if mode == 'join' else 1 }}" required autocomplete="{{ 'new-password' if mode == 'join' else 'current-password' }}"></label>
-    <button type="submit">{{ 'Create account' if mode == 'join' else 'Sign in' }}</button>
+    <label>{{ L('Handle','用户名','Nombre de usuario','Usuário','Identifiant','ハンドル','핸들') }}<input name="handle" minlength="3" maxlength="40" required autocomplete="username"></label>
+    <label>{{ L('Password','密码','Contraseña','Senha','Mot de passe','パスワード','비밀번호') }}<input type="password" name="password" minlength="{{ 12 if mode == 'join' else 1 }}" required autocomplete="{{ 'new-password' if mode == 'join' else 'current-password' }}"></label>
+    <button type="submit">{{ L('Create account','创建账号','Crear cuenta','Criar conta','Créer un compte','アカウントを作成','계정 만들기') if mode == 'join' else L('Sign in','登录','Iniciar sesión','Entrar','Se connecter','ログイン','로그인') }}</button>
   </form>
-  <p><a href="{{ url_for('community.login' if mode == 'join' else 'community.join', lang=lang) }}">{{ 'Already a member? Sign in' if mode == 'join' else 'Create an account' }}</a></p>
+  <p><a href="{{ url_for('community.login' if mode == 'join' else 'community.join', lang=lang) }}">{{ L('Already a member? Sign in','已有账号？登录','¿Ya tienes cuenta? Inicia sesión','Já tem conta? Entre','Déjà membre ? Connectez-vous','登録済みですか？ログイン','이미 계정이 있나요? 로그인') if mode == 'join' else L('Create an account','创建账号','Crear una cuenta','Criar conta','Créer un compte','アカウントを作成','계정 만들기') }}</a></p>
 </section>
 {% endblock %}

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import requests
 
@@ -10,6 +11,11 @@ import requests
 class HTTPModerationAdapter:
     """将投稿文本和可选图片送至配置的审核服务，异常时抛错供上层隔离。"""
     def __init__(self, endpoint: str, api_key: str, timeout: int = 20):
+        parsed = urlsplit(endpoint)
+        if parsed.scheme != "https" and parsed.hostname not in {"localhost", "127.0.0.1", "::1"}:
+            raise ValueError("Moderation endpoint must use HTTPS")
+        if parsed.scheme not in {"https", "http"} or not parsed.netloc:
+            raise ValueError("Moderation endpoint must be an absolute HTTP URL")
         self.endpoint = endpoint.rstrip("/")
         self.api_key = api_key
         self.timeout = timeout

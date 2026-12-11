@@ -14,7 +14,7 @@ class TrafficWindow(db.Model):
     window=db.Column(db.BigInteger,nullable=False)
     hits=db.Column(db.Integer,nullable=False)
 
-LIMITS={"community.join":(12,3600),"community.login":(40,900),"studio.create_ai_variation":(12,600),"studio.export_gif":(50,300),"community.submit":(50,600)}
+LIMITS={"studio.preflight_image":(20,600),"work_edits.edit":(30,600),"community.join":(12,3600),"community.login":(40,900),"studio.create_ai_variation":(12,600),"studio.export_gif":(50,300),"community.submit":(50,600)}
 
 def check_traffic():
     """用一次原子写入处理同一操作及来源的并发请求。"""

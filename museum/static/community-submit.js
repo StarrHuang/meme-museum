@@ -16,6 +16,7 @@
     if (value.character_slug || value.entry_slug) document.querySelector("#submission-character").value ||= value.character_slug || value.entry_slug;
     if (value.source_permission) document.querySelector("#source-permission-confirm").checked = true;
     if (value.license) document.querySelector("#submission-license").value = value.license;
+    document.querySelector("#created-with-ai").value = value.created_with_ai ? "yes" : "no";
     if (value.title) document.querySelector("#submission-title").value ||= value.title.slice(0, 180);
     if (value.body) document.querySelector("#submission-body").value ||= value.body.slice(0, 12000);
     const status = document.querySelector("#studio-import-status");

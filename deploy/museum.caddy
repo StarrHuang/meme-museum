@@ -1,6 +1,6 @@
 # 在 trends-world.com HTTPS 站点内使用互斥 handle。原有处理器保留在最后的 handle 中。
 handle /memes {
-    redir /memes/ 308
+    redir * /memes/ 308
 }
 handle /memes/* {
     reverse_proxy 127.0.0.1:8088

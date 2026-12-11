@@ -85,7 +85,8 @@ def _user():
 
 def _login_required():
     if not _user():
-        return redirect(url_for("community.login", lang=request.view_args.get("lang", "en"), next=request.path))
+        return redirect(url_for("community.login", lang=request.view_args.get("lang", "en"),
+                                next=request.full_path.rstrip("?")))
     return None
 
 
@@ -148,36 +149,41 @@ def _save_upload(file) -> tuple[str, str, str, bool] | None:
     if not file or not file.filename:
         return None
     from io import BytesIO
-    from PIL import Image, ImageOps, ImageSequence
+    from PIL import Image, ImageOps
     try:
         image = Image.open(file.stream)
         source_format = image.format
         mime = Image.MIME.get(source_format)
         if mime not in ALLOWED_IMAGES:
             raise ValueError("Unsupported image type")
-        if image.width > 10000 or image.height > 10000 or image.width * image.height > 40_000_000:
+        if image.width > 10000 or image.height > 10000 or image.width * image.height > 24_000_000:
             raise ValueError("Image dimensions exceed the upload limit")
         requires_human = bool(getattr(image, "is_animated", False) and getattr(image, "n_frames", 1) > 1)
-        if requires_human and image.n_frames > 120:
-            raise ValueError("Animation exceeds the frame limit")
+        frame_count = image.n_frames if requires_human else 1
+        if requires_human and (frame_count > 120 or image.width * image.height * frame_count > 24_000_000):
+            raise ValueError("Animation exceeds the decoded pixel or frame limit")
         image.verify()
         file.stream.seek(0)
         image = Image.open(file.stream)
-        source_frames = list(ImageSequence.Iterator(image)) if requires_human else [image]
         frames = []
-        for frame in source_frames:
-            clean_frame = ImageOps.exif_transpose(frame)
+        durations = []
+        for index in range(frame_count):
+            if requires_human:
+                image.seek(index)
+                durations.append(image.info.get("duration", 100))
+            clean_frame = ImageOps.exif_transpose(image)
             clean_frame = Image.frombytes(clean_frame.mode, clean_frame.size, clean_frame.tobytes())
             if requires_human:
                 clean_frame = clean_frame.convert("RGBA")
             elif source_format == "JPEG":
                 clean_frame = clean_frame.convert("RGB")
             frames.append(clean_frame)
+        if requires_human:
+            source_format, mime = "GIF", "image/gif"
         clean = BytesIO()
         options = {"JPEG": {"quality": 95, "optimize": True}, "PNG": {"optimize": True},
                    "WEBP": {"quality": 95, "method": 4}, "GIF": {"optimize": True}}
         if requires_human:
-            durations = [frame.info.get("duration", 100) for frame in source_frames]
             frames[0].save(clean, format="GIF", save_all=True, append_images=frames[1:],
                            duration=durations, loop=image.info.get("loop", 0), optimize=True)
         else:
@@ -194,12 +200,16 @@ def _save_upload(file) -> tuple[str, str, str, bool] | None:
     return stored, mime, secure_filename(file.filename)[:120], requires_human
 
 
-def _slug(raw: str) -> str:
+def _slug(raw: str, fallback: str) -> str:
     import re
     value = re.sub(r"[^a-z0-9-]+", "-", raw.lower()).strip("-")[:120]
-    if not value:
-        raise ValueError("Slug must contain Latin letters or numbers")
-    return value
+    return value or fallback
+
+
+def _valid_public_slug(value: str) -> bool:
+    """验证版主填写的永久标识，拒绝路径与非规范分隔符。"""
+    import re
+    return len(value) <= 160 and bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value))
 
 
 def _safe_local_next(target: str | None) -> str | None:
@@ -240,11 +250,13 @@ def _publish_work(row: CommunitySubmission, slug: str | None = None) -> Work:
             raise ValueError("Upstream remix permission was withdrawn")
         if p["allow_ai"] and not permissions.get("allow_ai"):
             raise ValueError("Upstream AI permission was withdrawn")
+        if p.get("created_with_ai") and not permissions.get("allow_ai"):
+            raise ValueError("Upstream AI creation permission was withdrawn")
         if p["allow_story"] and not permissions.get("allow_story"):
             raise ValueError("Upstream story permission was withdrawn")
-    work_slug = slug or p.get("work_slug") or _slug(p["title"])
+    work_slug = slug or p.get("work_slug") or _slug(p["title"], f"work-{row.id}")
     if Work.query.filter_by(slug=work_slug).first():
-        work_slug = f"{work_slug[:140]}-{row.id}"
+        raise ValueError("That work slug already exists")
     p["work_slug"] = work_slug
     work = Work(slug=work_slug, entry_slug=entry.slug, title=p["title"], body=p["body"],
                 language=p["language"], author_id=row.submitter_id, parent_slug=p.get("parent_slug"),
@@ -266,15 +278,28 @@ def _publish_character(row: CommunitySubmission, slug: str | None = None) -> Ent
         parent_entry = db.session.get(Entry, p["parent_character_slug"])
         if not parent_entry or parent_entry.status != "published":
             raise ValueError("The parent character is no longer publicly approved")
+    if p.get("parent_slug"):
+        parent_work = db.session.get(Work, p["parent_slug"])
+        if not parent_work or parent_work.status != "published":
+            raise ValueError("The parent work is no longer publicly approved")
+        if parent_work.license != p["license"] or not parent_work.allow_remix:
+            raise ValueError("The parent work license does not authorize this derivative character")
+        work_entry = db.session.get(Entry, parent_work.entry_slug)
+        if parent_entry and parent_entry.slug != parent_work.entry_slug:
+            raise ValueError("The parent work and character do not match")
+        parent_entry = parent_entry or work_entry
+    if parent_entry:
         details = parent_entry.details or {}
         if details.get("license") != p["license"] or not details.get("allow_remix"):
             raise ValueError("The parent character license does not authorize this derivative")
         for field in ("allow_ai", "allow_story"):
             if p[field] and not details.get(field):
                 raise ValueError(f"The parent character does not authorize {field[6:]} use")
-    entry_slug = slug or _slug(p["title"])
+        if p.get("created_with_ai") and not details.get("allow_ai"):
+            raise ValueError("The parent character does not authorize AI creation")
+    entry_slug = slug or _slug(p["title"], f"character-{row.id}")
     if Entry.query.filter_by(slug=entry_slug).first():
-        entry_slug = f"{entry_slug[:140]}-{row.id}"
+        raise ValueError("That character slug already exists")
     entry = Entry(slug=entry_slug, kind="character", status="published", names={p["language"]: p["title"]},
                   summaries={p["language"]: p["body"]}, sources=[], owner_id=row.submitter_id,
                   details={"license": p["license"], "allow_remix": p["allow_remix"],
@@ -288,6 +313,11 @@ def _publish_character(row: CommunitySubmission, slug: str | None = None) -> Ent
         asset.approved = True
     row.status = "approved"
     return entry
+
+
+def _requires_human(row: CommunitySubmission) -> bool:
+    """识别动态图等 AI 未能完整判断的媒介，强制进入人工队列。"""
+    return any(asset.requires_human for asset in CommunityAsset.query.filter_by(submission_id=row.id).all())
 
 
 @bp.route("/<lang>/join/", methods=["GET", "POST"])
@@ -363,7 +393,7 @@ def retry_screening(lang, item_id):
     row.ai_status, row.ai_reason = ai_state, reason
     if ai_state in {"passed", "flagged"}:
         row.status = "pending"
-        if row.submission_type in {"work", "story"} and ai_state == "passed":
+        if row.submission_type in {"work", "story"} and ai_state == "passed" and not _requires_human(row):
             try:
                 _publish_work(row)
                 flash("Your low-risk work is now published.", "success")
@@ -411,8 +441,6 @@ def submit(lang):
     if request.method == "POST":
         if request.form.get("website", "").strip():
             abort(400)
-        if request.form.get("website", "").strip():
-            abort(400)
         kind = request.form.get("submission_type")
         title = request.form.get("title", "").strip()
         body = request.form.get("body", "").strip()
@@ -441,9 +469,14 @@ def submit(lang):
         payload = {"title": title, "body": body, "language": lang, "license": license_name,
                    "allow_remix": allow_remix, "allow_ai": allow_ai, "allow_story": allow_story,
                    "kind": kind,
+                   "created_with_ai": request.form.get("created_with_ai") == "yes",
                    "parent_slug": request.form.get("parent_slug", "").strip() or None,
-                   "character_slug": request.form.get("character_slug", "").strip() or None,
-                   "parent_character_slug": request.form.get("parent_character_slug", "").strip() or None}
+                   "character_slug": (request.form.get("character_slug", "").strip() or None) if kind in {"work", "story"} else None,
+                   "parent_character_slug": request.form.get("parent_character_slug", "").strip() or None,
+                   "source_permission_confirm": request.form.get("source_permission_confirm") == "yes"}
+        if any(payload.get(key) for key in ("parent_slug", "character_slug", "parent_character_slug")) and not payload["source_permission_confirm"]:
+            flash("Confirm that you have permission to use the selected source.", "error")
+            return render_template("community/submit.html", lang=lang)
         if kind in {"work", "story"} and not payload.get("character_slug"):
             flash("Works must be connected to a publicly approved character.", "error")
             return render_template("community/submit.html", lang=lang)
@@ -468,6 +501,13 @@ def submit(lang):
                 if kind in {"work", "story"} and (not inherited_license or inherited_license != license_name):
                     flash("The work must keep the exact license of its character and parent work.", "error")
                     return render_template("community/submit.html", lang=lang)
+                if kind == "character" and parent_key == "parent_slug":
+                    if inherited_license != license_name or not permissions.get("allow_remix", False):
+                        flash("The parent work license does not allow this derivative character.", "error")
+                        return render_template("community/submit.html", lang=lang)
+                    if payload.get("parent_character_slug") and parent.entry_slug != payload["parent_character_slug"]:
+                        flash("The parent work and parent character must belong together.", "error")
+                        return render_template("community/submit.html", lang=lang)
                 if kind in {"work", "story"} and not permissions.get("allow_remix", False):
                     flash("The character or parent work does not allow derivative work.", "error")
                     return render_template("community/submit.html", lang=lang)
@@ -480,6 +520,9 @@ def submit(lang):
                     return render_template("community/submit.html", lang=lang)
                 if allow_ai and not permissions.get("allow_ai", False):
                     flash("The parent license does not allow AI adaptation.", "error")
+                    return render_template("community/submit.html", lang=lang)
+                if payload["created_with_ai"] and not permissions.get("allow_ai", False):
+                    flash("The selected source does not permit AI-created derivatives.", "error")
                     return render_template("community/submit.html", lang=lang)
                 if allow_story and not permissions.get("allow_story", False):
                     flash("The parent license does not allow story use.", "error")
@@ -525,7 +568,7 @@ def submit(lang):
             flash("AI screening is unavailable. Your submission stays private and can be retried from its status page.", "error")
         elif row.status == "ai_rejected":
             flash("AI screening identified a prohibited real-person likeness. The submission was not published.", "error")
-        elif kind in {"work", "story"} and ai_state == "passed" and not any(a.requires_human for a in CommunityAsset.query.filter_by(submission_id=row.id).all()):
+        elif kind in {"work", "story"} and ai_state == "passed" and not _requires_human(row):
             try:
                 _publish_work(row)
                 flash("Your low-risk work is published.", "success")
@@ -578,7 +621,7 @@ def revisions(lang, slug):
                 if not related_slug or related_slug == slug or not label or not related or related.status not in {"basic", "published"}:
                     flash("Each relation needs another public entry slug and a label.", "error")
                     return render_template("community/revisions.html", lang=lang, entry=entry)
-                relations.append({"entry_slug": related_slug, "label": label, "language": language})
+                relations.append({"entry_slug": related_slug, "label": {language: label}, "language": language})
         sources = []
         titles, urls = request.form.getlist("source_title"), request.form.getlist("source_url")
         for title, url in zip(titles, urls):
@@ -646,6 +689,11 @@ def review_submission(lang, item_id):
         abort(400)
     if action == "approve":
         requested_slug = request.form.get("slug", "").strip() or None
+        if requested_slug and (not _valid_public_slug(requested_slug) or
+                               (row.submission_type == "character" and db.session.get(Entry, requested_slug)) or
+                               (row.submission_type != "character" and db.session.get(Work, requested_slug))):
+            flash("Use a unique lowercase slug with letters, numbers, and single hyphens.", "error")
+            return redirect(url_for("community.review_queue", lang=lang))
         try:
             if row.submission_type == "character":
                 _publish_character(row, requested_slug)
@@ -673,7 +721,7 @@ def review_revision(lang, revision_id):
     if request.form.get("action") not in {"approve", "reject"}:
         abort(400)
     if request.form["action"] == "approve":
-        entry = db.session.get(Entry, row.entry_slug)
+        entry = Entry.query.filter_by(slug=row.entry_slug).with_for_update().first()
         if not entry or entry.status not in {"basic", "published"}:
             abort(404)
         current_version = db.session.query(db.func.max(WikiRevision.version)).filter_by(entry_slug=row.entry_slug).scalar() or 0

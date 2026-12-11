@@ -8,6 +8,7 @@
   let drag = null;
   let sourceImage = null;
   const labels = JSON.parse(root.dataset.aux || '{}');
+  let createdWithAi = false;
   let sourceSlug = root.dataset.selected;
   const artSrc = document.querySelector(`[data-work="${root.dataset.selected}"]`)?.dataset.imageUrl;
   const image = new Image();
@@ -56,12 +57,23 @@
   document.getElementById('item-size').addEventListener('input', (e) => { if (selected) { selected.size = Number(e.target.value); if (selected.type === 'image') { selected.w = selected.baseW * selected.size / 100; selected.h = selected.baseH * selected.size / 100; } draw(); } });
   document.getElementById('remove-item').addEventListener('click', () => { const i = objects.indexOf(selected); if (i >= 0) objects.splice(i, 1); selected = null; syncSelected(); draw(); });
   document.getElementById('caption-input').addEventListener('input', () => draw());
-  document.getElementById('image-input').addEventListener('change', (event) => {
+  document.getElementById('image-input').addEventListener('change', async (event) => {
     const file = event.target.files[0]; if (!file) return;
-    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type) || file.size > 5_000_000) { status(labels.image_type); event.target.value = ''; return; }
-    const local = new Image(); local.onload = () => { if (!local.width || !local.height || local.width > 10000 || local.height > 10000 || local.width * local.height > 20000000) { status(labels.image_size); return; } const ratio = Math.min(1, 340 / local.width, 340 / local.height); const baseW = local.width * ratio; const baseH = local.height * ratio; selected = { type: 'image', image: local, x: 280, y: 270, w: baseW, h: baseH, baseW, baseH, size: 100 }; objects.push(selected); syncSelected(); draw(); }; local.src = URL.createObjectURL(file);
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 5_000_000) { status(labels.image_type); event.target.value = ''; return; }
+    if (!document.getElementById('source-ok').checked) { status(labels.confirm_source); event.target.value = ''; return; }
+    status(labels.preflight_wait);
+    try {
+      const sourceData = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error(labels.preflight_failed)); reader.readAsDataURL(file); });
+      const response = await fetch(root.dataset.preflightUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': root.dataset.csrf }, body: JSON.stringify({ image: sourceData, source_permission: true }) });
+      const result = await response.json();
+      if (!response.ok || typeof result.image !== 'string') throw new Error(labels.preflight_failed);
+      const reviewed = new Image();
+      reviewed.onload = () => { if (!reviewed.width || !reviewed.height || reviewed.width > 10000 || reviewed.height > 10000 || reviewed.width * reviewed.height > 20000000) { status(labels.image_size); return; } const ratio = Math.min(1, 340 / reviewed.width, 340 / reviewed.height); const baseW = reviewed.width * ratio; const baseH = reviewed.height * ratio; selected = { type: 'image', image: reviewed, x: 280, y: 270, w: baseW, h: baseH, baseW, baseH, size: 100 }; objects.push(selected); syncSelected(); draw(); status(labels.image_added); };
+      reviewed.onerror = () => status(labels.preflight_failed);
+      reviewed.src = result.image;
+    } catch { status(labels.preflight_failed); } finally { event.target.value = ''; }
   });
-  document.getElementById('download-png').addEventListener('click', () => { draw(); const link = document.createElement('a'); link.download = 'signal-moth-remix.png'; link.href = canvas.toDataURL('image/png'); link.click(); });
+  document.getElementById('download-png').addEventListener('click', () => { draw(); const link = document.createElement('a'); link.download = 'meme-studio-remix.png'; link.href = canvas.toDataURL('image/png'); link.click(); });
   document.getElementById('export-gif').addEventListener('click', async (event) => {
     const button = event.currentTarget; button.disabled = true; status(labels.gif_wait);
     try {
@@ -69,7 +81,7 @@
       for (let i = 0; i < 6; i++) { draw((Math.sin(i * Math.PI / 3) + 1) / 2); frames.push(canvas.toDataURL('image/png')); }
       const response = await fetch(root.dataset.gifUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': root.dataset.csrf }, body: JSON.stringify({ frames }) });
       if (!response.ok) throw new Error((await response.json()).error || 'GIF export failed.');
-      const blob = await response.blob(); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'signal-moth-remix.gif'; link.click(); URL.revokeObjectURL(link.href); status(labels.gif_saved);
+      const blob = await response.blob(); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'meme-studio-remix.gif'; link.click(); URL.revokeObjectURL(link.href); status(labels.gif_saved);
     } catch (error) { status(error.message); } finally { button.disabled = false; draw(); }
   });
   const allowAi = document.getElementById('allow-ai');
@@ -83,7 +95,7 @@
       const response = await fetch(root.dataset.aiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': root.dataset.csrf }, body: JSON.stringify({ source_slug: sourceSlug, source_permission: true, allow_ai: true, prompt: document.getElementById('ai-prompt').value.trim() }) });
       const result = await response.json();
       if (!response.ok) { document.getElementById('ai-note').hidden = false; status(result.error); return; }
-      const variation = new Image(); variation.onload = () => { selected = { type: 'image', image: variation, x: 250, y: 250, w: 400, h: 400, baseW: 400, baseH: 400, size: 100 }; objects.push(selected); syncSelected(); draw(); }; variation.src = result.image;
+      const variation = new Image(); variation.onload = () => { createdWithAi = true; selected = { type: 'image', image: variation, x: 250, y: 250, w: 400, h: 400, baseW: 400, baseH: 400, size: 100 }; objects.push(selected); syncSelected(); draw(); }; variation.src = result.image;
     } catch (error) { status(error.message); } finally { makeAi.disabled = false; }
   });
   document.querySelectorAll('.submit-work, .workbench-foot a').forEach((link) => link.addEventListener('click', (event) => {
@@ -100,7 +112,7 @@
       source_allow_remix: root.dataset.sourceRemix === 'true',
       source_allow_ai: root.dataset.sourceAi === 'true',
       source_allow_story: root.dataset.sourceStory === 'true',
-      allow_ai: allowAi.checked
+      created_with_ai: createdWithAi
     }));
   }));
   syncSelected();

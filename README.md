@@ -31,6 +31,12 @@ flask --app wsgi run --port 8088
 - 默认上传由应用控制访问。可选 S3 私有桶通过 `MUSEUM_S3_BUCKET` 启用，兼容服务可设置 `MUSEUM_S3_ENDPOINT`。桶应禁止公共读取；使用部署环境的凭据链，应用在授权后交付文件。
 - 榜单、档案、作品、作者及历史期次具有可分享网址。语言路径为 `en zh es pt fr ja ko`。服务器直接输出 HTML、canonical、双向 hreflang 和结构化数据。地图位于 `/memes/sitemap.xml`。公开不等于已被搜索引擎索引或被 AI 引用。
 
+## 创作工厂的模型服务
+
+自托管时，可将 `OLLAMA_URL` 指向安装视觉模型的 Ollama，将 `MUSEUM_DIFFUSION_URL` 指向启用 API 的内部 Stable Diffusion WebUI。工厂将已获准的源图发给图生图模型，审核提示词和返回图像后再交给编辑器。也可以在 `STUDIO_AI_URL` 配置兼容的内部服务。没有配置模型时，已批准的馆藏仍可手工配字和导出，待审图片保留在审核流程内。额度发放与计费不在本次实现范围内。
+
+公开的是网站代码和可再分发的馆藏。真实第三方角色目前以有出处的基础档案形式提供，完整展品由人工编辑审查来源与素材使用依据。提交社区贡献、授权和审核接口见 [Community workflows](docs/community-workflows.md)。
+
 ## 许可
 
 程序采用 AGPL-3.0，详见 LICENSE。原创 Signal Moth 的两件示范作品采用 CC BY 4.0；署名为 Museum Atelier。上传作品和外部来源各自保留其授权。站内工厂根据作者的改编、故事和 AI 许可开关开放操作。站内不提供对真人肖像的改编。

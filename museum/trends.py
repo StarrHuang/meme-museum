@@ -132,11 +132,16 @@ def ingest_weekly(start_date: date, end_date: date, locales=None, session=None, 
     locales = locales or list(LANGUAGE_EDITIONS)
     if _monday(start_date) != start_date or (end_date - start_date).days != 6:
         raise ValueError("仅支持一个完整自然周；start_date 必须是星期一，end_date 必须是其后第六天。")
+    if end_date >= datetime.now(timezone.utc).date():
+        raise ValueError("Only completed UTC weeks may be published")
+    already=session.query(Trend.id).filter_by(region="global",week_start=start_date).first()
+    if already:
+        return {"fetched":0,"inserted":0,"status":"published","week_start":start_date.isoformat(),"week_end":end_date.isoformat()}
     previous_start, previous_end = start_date - timedelta(days=7), start_date - timedelta(days=1)
     records = []
     for item in load_catalog_for_tracking(session):
         for locale in locales:
-            title = item.get("article_titles", {}).get(locale)
+            title = item.get("details", {}).get("article_titles", {}).get(locale)
             if not title or locale not in LANGUAGE_EDITIONS:
                 continue
             daily, url = _fetch_daily(locale, title, start_date, end_date)
