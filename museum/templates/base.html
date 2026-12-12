@@ -6,7 +6,7 @@
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
 {% if indexable %}{% for code,href in alternates.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ href }}">{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ alternates.en }}">{% else %}<meta name="robots" content="noindex,follow">{% endif %}
 <meta name="twitter:card" content="{{'summary_large_image' if social_image else 'summary'}}"><meta property="og:type" content="website"><meta property="og:site_name" content="Meme Museum"><meta property="og:title" content="{{ title|default('Meme Museum') }}"><meta property="og:description" content="{{ description|default('Meme Museum') }}">{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
-{% if social_image %}<meta property="og:image" content="{{ origin }}{{ social_image }}">{% endif %}
+{% if social_image %}<meta property="og:image" content="{{ social_image }}">{% endif %}
 <meta name="theme-color" content="#f7f5ec">
 <link rel="icon" href="/memes/static/favicon.png"><link rel="stylesheet" href="/memes/static/museum.css">
 {% if schema %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endif %}{% block head %}{% endblock %}</head>

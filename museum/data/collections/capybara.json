@@ -27,23 +27,23 @@
       "ko": "머리에 귤을 얹은 카피바라 Capylulu. 톄관 애니메이션이 만든 이 캐릭터는 목욕과 쉬는 날을 좋아한다. 공식 계정에서는 긴 하루를 보낸 사람에게 수고했다는 인사도 건넨다."
     },
     "hero": {
-      "src": "/memes/static/identifiers/capylulu.webp",
-      "width": 1080,
-      "height": 720,
-      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
-      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "https://i.ytimg.com/vi/y0P8Ew3d6NI/hqdefault.jpg",
+      "width": 480,
+      "height": 360,
+      "credit": "水豚噜噜 · YouTube @ptgptg6",
+      "url": "https://www.youtube.com/watch?v=y0P8Ew3d6NI",
+      "original_url": "https://img.tjpa-china.org/uploads/product/20250827/ca8cd840a3ea00a37c8e65898b483d39.png",
+      "reviewed_media_sha256": "93dfeace2ba02fdbc3bac58553aab5ab6527275f200b5a7f27b51143f2d15bcf",
       "alt": {
-        "zh": "一颗带叶的橘子，在冒着蒸汽的木浴桶里漂浮。",
-        "en": "A mandarin with a leaf floats in a steaming wooden bath.",
-        "es": "Una mandarina con hoja flota en una tina de madera humeante.",
-        "pt": "Uma tangerina com folha flutua numa tina de madeira fumegante.",
-        "fr": "Une mandarine avec sa feuille flotte dans un bain de bois fumant.",
-        "ja": "湯気の立つ木の湯船に、葉のついたミカンが浮かぶ。",
-        "ko": "김이 오르는 나무 욕조에 잎 달린 귤 하나가 떠 있다."
+        "zh": "金黄色的水豚噜噜头顶橘子，挎着小包，手拿冰淇淋站在街边。",
+        "en": "Golden-yellow Capylulu stands in the street with a mandarin on its head, a shoulder bag and an ice cream cone.",
+        "es": "Capylulu, de color amarillo dorado, está en la calle con una mandarina en la cabeza, un bolso al hombro y un helado en la mano.",
+        "pt": "Capylulu, de cor amarelo-dourada, está na rua com uma tangerina na cabeça, uma bolsa a tiracolo e um sorvete na mão.",
+        "fr": "Capylulu, jaune doré, se tient dans la rue, une mandarine sur la tête, un sac en bandoulière et un cornet de glace à la main.",
+        "ja": "金色のルルが頭にミカンをのせ、肩からバッグを掛けてアイスクリームを手に街角に立っている。",
+        "ko": "황금빛 루루가 머리에 귤을 얹고 가방을 멘 채 길가에 서서 아이스크림 콘을 들고 있다."
       },
-      "original_url": "https://img.tjpa-china.org/uploads/product/20250827/ca8cd840a3ea00a37c8e65898b483d39.png"
+      "video_id": "y0P8Ew3d6NI"
     },
     "sections": [
       {

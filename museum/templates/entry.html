@@ -3,7 +3,13 @@
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
 <header class="collection-hero">
-  <figure><img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">
+  <figure>{% if hero.video_id %}
+    {% set watch = L('Watch original video','看原片','Ver el vídeo original','Ver o vídeo original','Voir la vidéo originale','元の動画を見る','원본 영상 보기') %}
+    <a class="collection-film" href="{{hero.url}}" data-video-id="{{hero.video_id}}">
+      <img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">
+      <span class="film-action"><span aria-hidden="true">▶</span> {{watch}}</span>
+    </a>
+    {% else %}<img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">{% endif %}
     <figcaption><span>{{caption(hero)}}</span>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}">{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</figcaption>
   </figure>
   <div><h1>{{title}}</h1><p class="intro">{{description}}</p></div>
@@ -24,3 +30,5 @@
 {% if observations %}<section class="section"><h2>{{L('Chart history','上榜记录','Historial en listas','Histórico na parada','Historique du classement','ランキング掲載歴','차트 기록')}}</h2><div class="tags">{% for obs in observations %}<a class="tag" href="/memes/{{lang}}/charts/{{obs.locale}}/{{obs.week_start.isoformat()}}/">{{obs.week_start}} · {{obs.locale|upper}} · {{obs.views}}</a>{% endfor %}</div></section>{% endif %}
 <section class="section"><h2>{{L('Sources','来源','Fuentes','Fontes','Sources','出典','출처')}}</h2><ul class="refs">{% for src in item.sources %}<li><a href="{{src.url}}">{{local(src.title or src.label or src.url,lang)}}</a></li>{% endfor %}</ul></section>
 <a href="/memes/{{lang}}/revisions/{{item.slug}}/">{{L('Propose an edit','提交修订','Proponer un cambio','Propor alteração','Proposer une modification','修正を提案','수정 제안')}}</a> · <a href="/memes/{{lang}}/revision-history/{{item.slug}}/">{{L('Revision history','修订历史','Historial','Histórico','Historique','改訂履歴','수정 내역')}}</a></article>{% endblock %}
+
+{% block scripts %}{% if hero and hero.video_id %}<script src="/memes/static/collection-film.js" defer></script>{% endif %}{% endblock %}

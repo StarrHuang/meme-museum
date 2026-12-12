@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
 from sqlalchemy import func, or_, case
 from . import LOCALES, translate as L
-from .collections import FEATURED, alias_matches
+from .collections import FEATURED, alias_matches, youtube_cover_id
 from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
 from .studio import _eligible_source
@@ -33,6 +33,15 @@ def public_works():
     """作品和所属档案必须同时可见。"""
     return Work.query.join(Entry,Work.entry_slug==Entry.slug).filter(Work.status=="published",Entry.status.in_(PUBLIC))
 
+def absolute_image(src):
+    """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
+    if youtube_cover_id(src):
+        return src
+    if src and src.startswith("/memes/"):
+        return current_app.config["PUBLIC_ORIGIN"] + src
+    return None
+
+
 def page(template,title,description,typ="CollectionPage",index=True,**values):
     """生成对人和爬虫一致的页面元数据及结构化内容。"""
     lang=g.lang
@@ -49,7 +58,8 @@ def page(template,title,description,typ="CollectionPage",index=True,**values):
         structured["breadcrumb"]={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":pos,"name":name,"item":href} for pos,(name,href) in enumerate(trail,1)]}
     image=values.get("social_image") or ""
     if image.startswith("/memes/static/exhibits/") and image.endswith(".svg"):
-        values["social_image"]=image[:-4]+".png"
+        image=image[:-4]+".png"
+    values["social_image"]=absolute_image(image)
     def feature_frog():
         """只有公开展馆才提供首页入口。"""
         frog = public_entries().filter_by(slug="milky-frog",status="published").first()
@@ -187,7 +197,7 @@ def entry(lang,slug):
         references=list(dict.fromkeys(citations(data)+references))
     image=cover_for(e)
     exhibit["social_image"]=image
-    metadata={"image":current_app.config["PUBLIC_ORIGIN"]+image} if image else {}
+    metadata={"image":absolute_image(image)} if image else {}
     aliases = sorted(set(e.names.values()) | set(detail.get("aliases", [])))
     return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":aliases},"citation":references})
 
@@ -206,7 +216,7 @@ def work(lang,slug):
         if credit.get("license_url"):
             metadata["license"]=credit["license_url"]
     if w.media_path:
-        metadata["image"]=current_app.config["PUBLIC_ORIGIN"]+w.media_path
+        metadata["image"]=absolute_image(w.media_path)
     return page("work.html",work_text(w,"title",lang),work_text(w,"alt",lang) or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,work_source=credit,reference_only=depicts_real_people(e),social_image=w.media_path,structured=metadata)
 
 

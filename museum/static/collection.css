@@ -15,3 +15,9 @@
 @media(max-width:680px){.collection-hero{grid-template-columns:1fr;gap:12px}.collection-hero h1{margin-bottom:8px}.collection-essays{grid-template-columns:1fr;gap:4px}.acquisition-grid .catalog-image{aspect-ratio:1.1}}
 
 .original-art {display:inline-block;color:var(--ink);padding:4px 0;font-weight:650;white-space:nowrap}
+
+.collection-film {position:relative;display:block}
+.collection-film img,.collection-player {aspect-ratio:4/3;width:100%;display:block}
+.collection-player {border:0;border-radius:4px;background:#111}
+.film-action {position:absolute;left:12px;bottom:12px;background:#151712eb;color:white;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.collection-film:hover .film-action,.collection-film:focus-visible .film-action {background:#383b31}
