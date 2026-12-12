@@ -92,6 +92,8 @@ def create_app(config=None):
         return response
     from .ops import grant_review
     from .weekly import weekly_command, screen_command
+    from .cover_queue import cover_command
+    app.cli.add_command(cover_command)
     app.cli.add_command(screen_command)
     app.cli.add_command(weekly_command)
     app.cli.add_command(grant_review)

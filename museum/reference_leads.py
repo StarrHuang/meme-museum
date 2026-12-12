@@ -1,10 +1,15 @@
-"""以七语维基条目的实际链接和锚点为审核线索。只读 HTML，不抓图片或推断授权。"""
+"""核实七语维基条目和图片线索，仅将可追溯的候选交给复审。"""
 from collections import Counter
+from hashlib import sha1, sha256
+from html import unescape
 from html.parser import HTMLParser
+from io import BytesIO
+import json
 import re
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
 import requests
+from PIL import Image
 
 from . import LOCALES
 from .discovery import HEADERS, QID
@@ -146,3 +151,120 @@ def find_leads(candidate):
         if len(best) == 3:
             break
     return [best[role][1] for role in ("art", "design", "meme") if role in best]
+
+
+def _bounded_get(url, limit, **kwargs):
+    """只读取成功且不跳转的有限响应，按解压后的字节数再次限制。"""
+    with requests.get(url, headers=HEADERS, timeout=(4, 8), allow_redirects=False,
+                      stream=True, **kwargs) as response:
+        if response.status_code != 200 or int(response.headers.get("Content-Length", "0")) > limit:
+            raise ValueError("上游未提供可核验文件")
+        data = bytearray()
+        for chunk in response.iter_content(65536):
+            if len(data) + len(chunk) > limit:
+                raise ValueError("文件超出预算")
+            data.extend(chunk)
+        return bytes(data), response.headers.get("Content-Type", "").partition(";")[0].lower()
+
+
+def _art_source(candidate, lead):
+    """仅接受已经按实体核验的语言版内、与角色名匹配的文件说明页。"""
+    hosts = {f"{lang}.wikipedia.org" for lang in LOCALES if candidate.get("titles", {}).get(lang)}
+    source = urlsplit(lead["url"])
+    match = FILE.fullmatch(unquote(source.path))
+    if (not hosts or source.hostname not in hosts | {"commons.wikimedia.org"} or not match
+            or not _safe_url(lead["url"]) or source.query or source.fragment):
+        return None
+    name = match[1].replace("_", " ")
+    if re.search(r"[/\\|:#?\x00-\x1f]", name) or NOT_ART.search(name + " " + lead["title"]):
+        return None
+    aliases = {_key(s.split(" (")[0]) for s in (*candidate["titles"].values(),
+               *candidate.get("names", {}).values()) if isinstance(s, str)}
+    if not any(len(a) >= 2 and (a in _key(name) or a in _key(lead["title"])) for a in aliases):
+        return None
+    return source.hostname, name
+
+
+def _metadata(info, field):
+    """仅抽取原始元数据中可阅读的署名与许可文本，不保留外部 HTML。"""
+    value = info.get("extmetadata", {}).get(field, {}).get("value", "")
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", value)).split())[:320]
+
+
+def _rights(info):
+    """开放声明和链接须相符，仍要人工核对作品身份、署名和展示范围。"""
+    label = _metadata(info, "LicenseShortName")
+    license_url = _metadata(info, "LicenseUrl")
+    if license_url.startswith("http://creativecommons.org/"):
+        license_url = "https://" + license_url[7:]
+    if not _safe_url(license_url):
+        license_url = ""
+    decision = "unknown"
+    if re.search(r"fair use|non[- ]free|all rights reserved|copyrighted|\bNC\b|\bND\b", label, re.I):
+        decision = "restricted"
+    elif not _metadata(info, "Restrictions"):
+        slug = re.fullmatch(r"CC (BY(?:-SA)?) (\d\.\d)", label, re.I)
+        if ((label in {"CC0", "CC0 1.0"} and license_url.startswith(
+                "https://creativecommons.org/publicdomain/zero/1.0/")) or
+                (slug and license_url.startswith(
+                    f"https://creativecommons.org/licenses/{slug[1].lower()}/{slug[2]}/"))):
+            decision = "open_candidate"
+    return label or "unknown", license_url, decision
+
+
+def _art_bytes(info, name):
+    """只从维基媒体图床获取对应文件，检查真实格式、原件摘要和缩略图比例。"""
+    width, height = info["width"], info["height"]
+    if not (isinstance(width, int) and isinstance(height, int) and min(width, height) >= 80):
+        raise ValueError("文件尺寸过小")
+    preview = info["size"] > 2_000_000 or width * height > 4_000_000 or info["mime"] == "image/svg+xml"
+    image = info["thumburl" if preview else "url"]
+    link = urlsplit(image)
+    parts = unquote(link.path).split("/")
+    if (not _safe_url(image) or link.hostname not in {"upload.wikimedia.org", "thumb.wikimedia.org"}
+            or link.fragment or not link.path.startswith("/wikipedia/") or ".." in parts
+            or name.replace(" ", "_") != parts[-2 if preview else -1]):
+        raise ValueError("图床与原件不符")
+    raw, mime = _bounded_get(image, 2_000_000)
+    if not preview and (mime != info["mime"] or len(raw) != info["size"]
+                        or sha1(raw).hexdigest() != info["sha1"]):
+        raise ValueError("原件已发生变化")
+    with Image.open(BytesIO(raw), formats=["JPEG", "PNG", "WEBP"]) as im:
+        w, h = im.size
+        if (Image.MIME[im.format] != mime or w * h > 4_000_000 or min(w, h) < 80 or getattr(im, "is_animated", False)
+                or (not preview and im.size != (width, height))
+                or abs(w * height - width * h) > max(width, height)):
+            raise ValueError("图片格式或尺寸不符")
+        im.load()
+    return dict(image=image, mime=mime, width=w, height=h, sha256=sha256(raw).hexdigest(), preview=preview)
+
+
+def find_art(candidate, leads):
+    """最多请求一次文件元数据和一次图像。任何候选都须先经复审，不替代三视图。"""
+    try:
+        qid = candidate["qid"]
+        if (not QID.fullmatch(qid) or candidate.get("kind", "character") != "character"
+                or candidate.get("depicts_real_people") or "Q5" in candidate.get("claims", {}).get("P31", [])):
+            return []
+        lead = next((row for row in leads if row.get("role") == "art"), None)
+        source = _art_source(candidate, lead) if lead else None
+        if not source:
+            return []
+        host, name = source
+        params = dict(action="query", format="json", formatversion=2, prop="imageinfo",
+                      titles="File:" + name, iiprop="url|size|mime|sha1|extmetadata", iiurlwidth=640,
+                      iiextmetadatafilter="Artist|Attribution|Credit|LicenseShortName|LicenseUrl|Restrictions")
+        raw, _ = _bounded_get(f"https://{host}/w/api.php", 160_000, params=params)
+        page, = json.loads(raw)["query"]["pages"]
+        if (page.get("ns") != 6 or page["title"].partition(":")[2].replace("_", " ") != name
+                or page.get("imagerepository") not in {"local", "shared"}):
+            return []
+        info, = page["imageinfo"]
+        filedata = _art_bytes(info, name)
+        license_name, license_url, rights = _rights(info)
+        credit = _metadata(info, "Attribution") or _metadata(info, "Artist") or _metadata(info, "Credit")
+        return [dict(role="art", title=lead["title"], url=lead["url"], qid=qid, state="needs_review",
+                     credit=credit, license=license_name, license_url=license_url, rights_status=rights, **filedata)]
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, OSError, SyntaxError,
+            Image.DecompressionBombError, requests.RequestException):
+        return []

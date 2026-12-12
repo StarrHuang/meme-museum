@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
 from sqlalchemy import func, or_, case
 from . import LOCALES, translate as L
-from .covers import cover_aliases, examples, editions
+from .covers import cover_aliases, examples
 from .collections import FEATURED, alias_matches, youtube_cover_id
 from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
@@ -36,7 +36,13 @@ def public_works():
 
 def absolute_image(src):
     """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
-    if youtube_cover_id(src) or (src and any(v["hero"]["src"] == src for v in editions().values())):
+    if src and src.startswith("https://"):
+        from .cover_queue import WIKI_CDNS, _publisher_pairs
+        from .reference_leads import _safe_url
+        from urllib.parse import urlsplit
+        if _safe_url(src) and urlsplit(src).hostname in WIKI_CDNS | {cdn for _, cdn in _publisher_pairs()}:
+            return src
+    if youtube_cover_id(src):
         return src
     if src and src.startswith("/memes/"):
         return current_app.config["PUBLIC_ORIGIN"] + src

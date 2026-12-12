@@ -196,7 +196,9 @@ def run_week(week, *, scheduled=False, refresh=False, now=None):
         if report["done"] or not report.get("drafts"):
             quota = MAX_SCREENS - report.get("screens", 0) if metrics.get("status") == "published" else 0
             drafts, calls = prepare_drafts(report["queue"], max(0, quota), week, supplement=report.get("supplement", {}), refresh=refresh)
-            report.update(drafts=drafts, screens=report.get("screens", 0) + calls)
+            from .cover_queue import retry_covers
+            report.update(drafts=drafts, screens=report.get("screens", 0) + calls,
+                          cover_retries=retry_covers(week, {e["slug"] for e in drafts}))
         run.result = report
         db.session.commit()
         return report

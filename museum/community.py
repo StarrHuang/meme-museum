@@ -686,7 +686,10 @@ def review_queue(lang):
                                               (WikiRevision.status == "ai_blocked")),
         WikiRevision.author_id != moderator.id).order_by(WikiRevision.created_at.asc()).all()
     assets = {item.id: CommunityAsset.query.filter_by(submission_id=item.id).all() for item in submissions}
-    return render_template("community/review.html", lang=lang, submissions=submissions, revisions=revisions, assets=assets)
+    from .cover_queue import CoverReview
+    covers = CoverReview.query.filter(CoverReview.state.in_(("pending", "unregistered", "inspect", "missing", "deferred"))).all()
+    return render_template("community/review.html", lang=lang, submissions=submissions,
+                           revisions=revisions, assets=assets, covers=covers)
 
 
 @bp.post("/<lang>/review/submissions/<int:item_id>/")
@@ -854,3 +857,34 @@ def weekly_plate(lang, slug, angle, digest):
                 abort(404)
             return send_file(BytesIO(raw), download_name=angle + path.suffix)
     abort(404)
+
+
+@bp.post("/<lang>/review/covers/<slug>/")
+def review_cover(lang, slug):
+    """独立复审开放许可或经管理员登记的新图源。审核角色文字不会自动放行图片。"""
+    from PIL import Image
+    import requests
+    from .cover_queue import CoverReview, install_cover
+    from .covers import eligible
+    _lang(lang)
+    moderator = _moderator()
+    entry = db.session.get(Entry, slug, with_for_update=True)
+    row = db.session.get(CoverReview, slug, with_for_update=True)
+    if (not entry or not eligible(entry) or not row or row.state not in ("pending", "unregistered")
+            or row.qid != entry.details.get("qid")):
+        abort(404)
+    if request.form.get("digest") != row.digest():
+        abort(409)
+    if request.form.get("action") == "approve" and request.form.get("verified") == "yes":
+        try:
+            install_cover(entry, row.candidate)
+        except (ValueError, TypeError, KeyError, OSError, requests.RequestException, Image.DecompressionBombError):
+            abort(409)
+        row.state = "approved"
+    elif request.form.get("action") == "reject":
+        row.state = "rejected"
+    else:
+        abort(400)
+    row.reviewed_by = moderator.id
+    db.session.commit()
+    return redirect(url_for("community.review_queue", lang=lang))

@@ -45,7 +45,7 @@
   {% endif %}
 </div>
 {% if highlights %}
-<section class="new-acquisitions">
+<section class="new-acquisitions" id="new-arrivals">
   <div class="sectionhead"><h2>{{ L('New in the museum','新入馆','Nuevas incorporaciones','Novidades no museu','Nouvelles acquisitions','新着の収蔵品','신규 소장품') }}</h2><a href="/memes/{{lang}}/wiki/">Wiki ↗</a></div>
   <div class="acquisition-grid{% if highlights|length > 3 %} with-arrivals{% endif %}">{% for obj in highlights %}<a class="catalog-item" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><div class="catalog-image"><img src="{{cover_for(obj)}}" class="shot-{{obj.details.catalog_hero.framing or 'default'}}" loading="lazy" referrerpolicy="no-referrer" alt="{{display_name(obj)}}"></div><h3>{{display_name(obj)}}</h3></a>{% endfor %}</div>
 </section>

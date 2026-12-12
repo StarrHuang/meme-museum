@@ -146,6 +146,7 @@ def approve_weekly(entry, row):
 def prepare_drafts(queue, quota, week, *, supplement=None, refresh=False):
     """全部生成可追溯稿件。只按限额给有变化且证据合格的高关注档案调用一次初审。"""
     from .reference_leads import find_leads
+    from .cover_queue import collect_cover
     curator = User.query.filter_by(handle="museum-collections", role="archive").one()
     counts = db.session.query(Trend.slug, db.func.sum(Trend.views), db.func.count(Trend.id)).filter_by(
         region="global", week_start=week).group_by(Trend.slug).all()
@@ -168,6 +169,7 @@ def prepare_drafts(queue, quota, week, *, supplement=None, refresh=False):
             leads = prior.changes.get("leads", [])
         else:
             leads = find_leads(item)
+        cover_state = collect_cover(entry, item, leads, week)
         doc = {"qid": item["qid"], "sections": sections, "relations": _relations(item),
                "model": model, "leads": leads, "names": entry.names}
         doc["digest"] = _digest(doc)
@@ -202,6 +204,6 @@ def prepare_drafts(queue, quota, week, *, supplement=None, refresh=False):
                         row.status = "pending"
         db.session.flush()
         results.append({"slug": entry.slug, "revision": row.id, "status": row.status, "ai": row.ai_status,
-                        "views": traffic.get(entry.slug), "facts": len(row.changes["sections"]), "leads": len(leads), "model": model["state"] if model else "excluded",
+                        "cover": cover_state, "views": traffic.get(entry.slug), "facts": len(row.changes["sections"]), "leads": len(leads), "model": model["state"] if model else "excluded",
                         "missing": model["missing"] if model else []})
     return results, calls

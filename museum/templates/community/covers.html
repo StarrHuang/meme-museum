@@ -1,0 +1,25 @@
+<h2>{{ L('Cover images','主图核验','Portadas','Capas','Visuels','メイン画像','대표 이미지') }}</h2>
+{% for row in covers %}
+{% set art = row.candidate %}
+<article>
+<h3><a href="/memes/{{lang}}/wiki/{{row.slug}}/">{{row.qid}}</a> · {{row.state}}</h3>
+{% if art.image %}
+<figure>
+{% if row.state != 'unregistered' %}<img style="max-width:100%;max-height:19rem" src="{{art.image}}" loading="lazy" referrerpolicy="no-referrer" alt="{{art.title or row.qid}}">{% endif %}
+<figcaption><a href="{{art.url}}" rel="noreferrer">{{art.credit or art.title or row.qid}}</a> · <a href="{{art.image}}" rel="noreferrer">{{art.version or art.rights_status}} ↗</a>
+{% if art.license_url %} · <a href="{{art.license_url}}" rel="license noreferrer">{{art.license}}</a>{% endif %}</figcaption>
+</figure>
+{% endif %}
+{% if row.note %}<p>{{row.note}}</p>{% endif %}
+{% if row.state == 'unregistered' %}<p>{{L('Register both publisher and image host before approval.','请先登记原站和图床域名，再核准展示。','Registra ambos dominios antes de aprobar.','Cadastre ambos os domínios antes de aprovar.','Enregistrez les deux domaines avant validation.','承認前に配信元と画像サイトを登録してください。','승인 전에 두 도메인을 등록하세요.')}}</p>{% endif %}
+{% if row.state in ('pending','unregistered') %}
+<form method="post" action="{{url_for('community.review_cover',lang=lang,slug=row.slug)}}">
+<input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<input type="hidden" name="digest" value="{{row.digest()}}">
+<label><input type="checkbox" name="verified" value="yes" required>{{L('I checked the character, edition, source and display terms.','已核对角色、版本、出处与展示条件。','Verifiqué personaje, versión, origen y uso.','Conferi personagem, edição, fonte e uso.','Personnage, édition, source et usage vérifiés.','キャラクター、版、出典、掲載条件を確認しました。','캐릭터, 버전, 출처 및 게시 조건을 확인했습니다.')}}</label>
+<button name="action" value="approve">{{L('Use as cover','设为主图','Usar como portada','Usar como capa','Utiliser en couverture','採用','대표 이미지로 사용')}}</button>
+<button name="action" value="reject" formnovalidate>{{L('Reject','拒绝','Rechazar','Recusar','Refuser','却下','거부')}}</button>
+</form>
+{% endif %}
+</article>
+{% endfor %}

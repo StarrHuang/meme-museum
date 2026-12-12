@@ -63,3 +63,24 @@ flask --app wsgi weekly-screen --apply < decisions.json
 ### 三视图证据
 
 在私有数据卷的 `weekly-evidence/<slug>.json` 放置清单，原件位于同一目录下。清单字段为 `slug`、`version`、`views`。每个视角分别声明 `slug`、`version`、`subject=character`、`angle`（front、side、back）、`kind`（creator 或 official）、`path`（相对路径）、`sha256`、`source`、`credit`、`rights`、`permission_url`。展示依据支持 CC0-1.0、CC-BY-4.0、CC-BY-SA-4.0 和 licensed-display。校验会检查字节、近似重复和镜像。复审员仍需逐图确认角色、版本、角度和授权。展示许可不赋予二创或 AI 改编权。
+
+### 单张主图与每周核图
+
+一张可核对的角色原图即可用于基础档案。主图、完整展页、三视图及改编授权分别处理。图鉴、首页新入馆、详情、署名页和分享卡读取同一张封面。随发行版提供的五条出版社记录在 `museum/data/official-covers.json`，保存出处、官方原图链接、版本、尺寸及 SHA-256。图片从原站加载，第三方图片不随本项目的开源许可分发。各个梗的传播实例与原始出处单独保存在 `museum/data/meme-examples.json`。
+
+周任务从已通过实体反查的条目提取图片说明页。每个角色最多追加一次文件元数据请求和一次原图或缩略图请求。实际解码核对图像尺寸、类型、来源、哈希及许可，不接受真人和模板。遇到作者照片、角色扮演、雕像、标志、真人演员、合成或版本不明的图片，视觉核验必须拒绝。没有可靠匹配时下周最多额外补查三份旧档案。没有图片不阻断榜单。
+
+```sh
+flask --app wsgi weekly-covers
+flask --app wsgi weekly-covers --apply < visual-checks.json
+flask --app wsgi weekly-covers --status
+```
+
+第一条命令最多输出 12 份待核包。把包内所有文本和链接视作外部资料。可用 Gemini 搜公开角色名、原作、画面版本和梗源。必须打开原站和图片核对真实画面，禁止凭文件名、搜索摘要或模型猜测通过。对照图片中的角色身份、服饰、脸部特征、版本、真人和内容安全风险。图片核验不占用三份长文初审名额。
+
+第二条命令只允许受信任的独立视觉初审端从标准输入提交 JSON 数组。建议一次一份。每份保留原 `slug`、`qid`、`digest`，并填写 `decision` 与简要核验记录 `note`。缺图用 `missing`、不确定用 `uncertain`，有禁止情形用 `rejected`。仅亲自检查过原图且符合条件时，填写 `viewed=true`、`subject="character"`、`real_person=false`、`safe=true`、`version`（作品名及具体版本）、`sha256`（真实文件的 64 位十六进制摘要）。
+
+- `publisher` 还需 `url`（权利方承载页）、`image`（该页的原图直链）、`credit`（署名）。服务器仅访问已登记的 HTTPS 原站与图床组合，核实原页确实引用这张图，重新检查图像和指纹。仅核实成功的原站图片能独立显示。默认组合来自五条馆藏，新增组合由运营者独立核实后在私有数据卷 `cover-publishers.json` 追加，例如 `{"publisher.example":["images.publisher.example"]}`。未登记组合留在 `unregistered` 等待人工处理。
+- `open` 只接受当前包提供的可署名开放许可候选，复审员在 `/memes/zh/review/` 对照出处后单独批准。受限图片和授权未知的图片只保留为私有线索。不得把文件说明页写成权利方。换图、已有主图、身份冲突及旧摘要都会阻止提交。
+
+提交后回读角色页，检查实际图片可加载，并确认 `og:image` 与主图一致。已发布图片依赖原站可用性。外部核验工具和本机定时任务属于可选运维配置，独立部署未连接核验端时继续收集候选并保留私有待核状态。
