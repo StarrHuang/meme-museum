@@ -1,0 +1,269 @@
+{
+  "hero": {
+    "src": "/memes/static/portraits/darth-vader.webp",
+    "credit": "Wikimedia Foundation · CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Q125-Darth_Vader_Helmet_-_August_2024_%280032%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "zh": "黑色维达头盔正面，眼罩下方是三角呼吸格栅。",
+      "en": "A black Vader helmet, seen head-on, with a triangular grille below the lenses.",
+      "es": "Casco negro de Vader de frente, con rejilla triangular bajo las lentes.",
+      "pt": "Capacete preto de Vader de frente, com grelha triangular sob as lentes.",
+      "fr": "Casque noir de Vador vu de face, grille triangulaire sous les verres.",
+      "ja": "正面から見たベイダーの黒いヘルメット。レンズの下には三角の通気口がある。",
+      "ko": "정면에서 본 베이더의 검은 헬멧. 렌즈 아래에는 삼각형 통풍구가 있다."
+    }
+  },
+  "intro": {
+    "zh": "黑色头盔、披风，一呼一吸之间的机械声。达斯·维达是投向黑暗面的阿纳金·天行者。到了表情包里，这位西斯尊主的一句家世揭秘、一声长叹，都能接上日常对话。",
+    "en": "Black helmet, cape, mechanical breath. Darth Vader is Anakin Skywalker after his turn to the dark side. Online, his family revelation and drawn-out cry turn ordinary conversations into space opera.",
+    "es": "Casco negro, capa y respiración mecánica. Darth Vader es Anakin Skywalker tras su caída al lado oscuro. En los memes, una revelación familiar o un grito suyo convierten una charla en ópera espacial.",
+    "pt": "Capacete preto, capa e respiração mecânica. Darth Vader é Anakin Skywalker depois de se voltar para o lado sombrio. Nos memes, sua revelação familiar e seu grito alongado transformam conversas em óperas espaciais.",
+    "fr": "Casque noir, cape et souffle mécanique. Dark Vador est Anakin Skywalker après son passage du côté obscur. En ligne, sa révélation familiale et son cri prolongé donnent des airs de space opera aux conversations.",
+    "ja": "黒いヘルメットとマント、機械のような呼吸音。ダース・ベイダーは暗黒面に落ちたアナキン・スカイウォーカーだ。ネットでは、親子の告白や長い叫びが日常の会話を宇宙劇に変える。",
+    "ko": "검은 헬멧과 망토, 기계처럼 들리는 숨소리. 다스 베이더는 어두운 면으로 돌아선 아나킨 스카이워커다. 그의 출생의 비밀 고백과 긴 외침은 밈 속에서 평범한 대화를 우주극으로 바꾼다."
+  },
+  "design": [
+    {
+      "title": {
+        "zh": "一张为太空旅行画的面具",
+        "en": "A mask for crossing space",
+        "es": "Una máscara para cruzar el espacio",
+        "pt": "Uma máscara para o espaço",
+        "fr": "Un masque pour traverser le vide",
+        "ja": "宇宙空間を渡るためのマスク",
+        "ko": "우주를 건너기 위한 마스크"
+      },
+      "text": {
+        "zh": "道格·蒋回忆，概念画师拉尔夫·麦夸里曾向他解释，维达得能在太空中呼吸。宽檐借鉴武士头盔，面部则像一副黑色的骷髅面罩。",
+        "en": "Doug Chiang recalls Ralph McQuarrie explaining that Vader needed to breathe in space. The concept brought a skull-like black face together with the flared brim of a samurai helmet.",
+        "es": "Doug Chiang recuerda que Ralph McQuarrie le explicó que Vader debía respirar en el espacio. El diseño unió una cara negra de calavera con el ala abierta de un casco samurái.",
+        "pt": "Doug Chiang lembra que Ralph McQuarrie lhe explicou que Vader precisava respirar no espaço. O desenho combinou um rosto negro de caveira com a aba larga de um capacete samurai.",
+        "fr": "Doug Chiang se souvient de l’explication de Ralph McQuarrie : Vador devait respirer dans le vide. Le dessin associe un visage noir de crâne au large rebord d’un casque de samouraï.",
+        "ja": "ダグ・チャンによれば、ラルフ・マクォーリーは宇宙空間での呼吸を想定していた。頭蓋骨のような黒い顔に、侍の兜を思わせる広い縁を組み合わせた。",
+        "ko": "더그 치앙은 랠프 매쿼리가 베이더가 우주에서 숨을 쉬어야 한다고 설명했다고 회고한다. 검은 해골 같은 얼굴에 사무라이 투구를 떠올리는 넓은 테가 붙었다."
+      },
+      "url": "https://www.lego.com/cdn/cs/set/assets/bltf07f161c323bec1e/Transcription_The_Sith_31200.pdf#page=27",
+      "source": "LEGO Art · Doug Chiang"
+    },
+    {
+      "title": {
+        "zh": "第二部里的细微变化",
+        "en": "Look under the chin",
+        "es": "Mira bajo la barbilla",
+        "pt": "Olhe sob o queixo",
+        "fr": "Sous le menton",
+        "ja": "あごの下に注目",
+        "ko": "턱 아래의 변화"
+      },
+      "text": {
+        "zh": "《帝国反击战》把下巴的 V 形通气口加大，眼罩也更偏琥珀色。剧组为这部电影制作了六顶头盔。图为后来线下演出中的角色造型。",
+        "en": "For The Empire Strikes Back, the chin vent grew larger and the lenses took on a stronger amber tint. The crew made six helmets for the film. The photo shows a later live performance.",
+        "es": "Para El Imperio contraataca se amplió la rejilla de la barbilla y se acentuó el tono ámbar de las lentes. El equipo hizo seis cascos. La foto muestra una actuación posterior.",
+        "pt": "Em O Império Contra-Ataca, a abertura no queixo ficou maior, e as lentes ganharam um tom de âmbar mais forte. A equipe fez seis capacetes. A foto mostra uma apresentação posterior.",
+        "fr": "Pour L’Empire contre-attaque, la grille du menton s’agrandit et les verres deviennent plus ambrés. L’équipe fabrique six casques. La photo montre un spectacle ultérieur.",
+        "ja": "『帝国の逆襲』ではあごの通気口が大きくなり、レンズの琥珀色も濃くなった。撮影用に作られたヘルメットは六つ。写真は後年のステージの姿。",
+        "ko": "《제국의 역습》에서는 턱의 통풍구가 커지고 렌즈의 호박색이 더 짙어졌다. 제작진은 촬영용 헬멧 여섯 개를 만들었다. 사진은 이후의 무대 공연 모습이다."
+      },
+      "url": "https://www.starwars.com/news/empire-at-40-costume-evolution",
+      "source": "StarWars.com · Empire at 40",
+      "src": "/memes/static/darth-vader/stage-entrance.webp",
+      "credit": "Star Wars / Ron Riccio · Disney Weekends, 2007 · CC BY 2.0",
+      "image_url": "https://commons.wikimedia.org/wiki/File:Darth_Vader_-_2007_Disney_Weekends.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "title": {
+        "zh": "先听到他，再看到他",
+        "en": "Breath before the entrance",
+        "es": "El aliento antes de la entrada",
+        "pt": "A respiração antes da entrada",
+        "fr": "Un souffle avant l’entrée",
+        "ja": "姿に先立つ呼吸音",
+        "ko": "등장에 앞서는 숨소리"
+      },
+      "text": {
+        "zh": "声音设计师本·贝尔特把麦克风放进潜水调节器，试着用不同方式呼吸。那一下吸气、一下呼气的节奏，让维达还没露面就能被认出来。",
+        "en": "Sound designer Ben Burtt recorded himself breathing into a scuba regulator with a microphone inside. The slow in-and-out rhythm can announce Vader before his helmet comes into view.",
+        "es": "Ben Burtt colocó un micrófono en un regulador de buceo y grabó su propia respiración. Ese ritmo anuncia a Vader antes de que aparezca el casco.",
+        "pt": "Ben Burtt colocou um microfone num regulador de mergulho e gravou a própria respiração. O ritmo anuncia Vader antes de o capacete aparecer.",
+        "fr": "Ben Burtt a placé un micro dans un détendeur de plongée et enregistré sa propre respiration. Ce rythme annonce Vador avant même que son casque apparaisse.",
+        "ja": "ベン・バートは潜水用レギュレーターの中にマイクを入れ、自分の呼吸を録音した。そのリズムで、登場前からベイダーだと分かる。",
+        "ko": "벤 버트는 스쿠버 조절기 안에 마이크를 넣고 자신의 호흡을 녹음했다. 그 리듬만으로 헬멧이 보이기도 전에 베이더의 등장을 알아챌 수 있다."
+      },
+      "url": "https://www.starwars.com/news/5-iconic-star-wars-sound-effects-and-how-they-were-made-starwars-com",
+      "source": "StarWars.com · Ben Burtt"
+    }
+  ],
+  "memes": [
+    {
+      "title": {
+        "zh": "「我是你父亲」",
+        "en": "“I am your father”",
+        "es": "«Yo soy tu padre»",
+        "pt": "“Eu sou seu pai”",
+        "fr": "« Je suis ton père »",
+        "ja": "「私がお前の父親だ」",
+        "ko": "“내가 네 아버지다”"
+      },
+      "text": {
+        "zh": "《帝国反击战》（1980）里，维达先说的是“No”，流传版常换成“Luke”。替换最后的身份，就能把一次普通的自我介绍做成身世大反转。",
+        "en": "In The Empire Strikes Back (1980), Vader begins with “No”. The familiar misquote starts with “Luke”. Switching out the final identity turns an ordinary introduction into a family-sized plot twist.",
+        "es": "En El Imperio contraataca (1980), Vader empieza con «No». La cita popular lo cambia por «Luke». Sustituye la identidad al final para convertir una presentación en un giro de guion.",
+        "pt": "Em O Império Contra-Ataca (1980), Vader começa com “Não”. A versão popular troca a palavra por “Luke”. Mudar a identidade no fim transforma uma apresentação numa revelação.",
+        "fr": "Dans L’Empire contre-attaque (1980), Vador commence par « Non ». La réplique circule souvent avec « Luke » à la place. Changer l’identité à la fin transforme une présentation en coup de théâtre.",
+        "ja": "『帝国の逆襲』（1980年）の台詞は「No」で始まるが、「Luke」として広まった。最後の身分をすり替えると、いつもの自己紹介が衝撃の告白になる。",
+        "ko": "《제국의 역습》(1980)에서 첫 단어는 “No”다. 널리 퍼진 인용은 이를 “Luke”로 바꾼다. 끝의 정체를 바꾸면 흔한 자기소개가 반전이 된다."
+      },
+      "url": "https://knowyourmeme.com/memes/luke-i-am-your-father",
+      "source": "Know Your Meme",
+      "slug": "vader-i-am-your-father",
+      "src": "/memes/static/darth-vader/father-reveal.webp",
+      "credit": "Meme Museum · editorial typography"
+    },
+    {
+      "title": {
+        "zh": "「你缺少信念」",
+        "en": "“Your lack of faith”",
+        "es": "«Tu falta de fe»",
+        "pt": "“Sua falta de fé”",
+        "fr": "« Ton manque de foi »",
+        "ja": "「信念が足りない」",
+        "ko": "“믿음이 부족하군”"
+      },
+      "text": {
+        "zh": "《新希望》（1977）中，莫提质疑原力，维达冷冷地回了一句。网友用它回复质疑自己计划的人，也把“faith”换成正缺的东西。",
+        "en": "In A New Hope (1977), Motti questions the Force and Vader delivers a chilling rebuke. As a reply meme, it greets a doubter or swaps “faith” for whatever is missing.",
+        "es": "En Una nueva esperanza (1977), Motti cuestiona la Fuerza y Vader le reprende. El meme sirve para contestar a quien duda o cambiar «fe» por lo que falta.",
+        "pt": "Em Uma Nova Esperança (1977), Motti questiona a Força e Vader o repreende. O meme responde a quem duvida ou troca “fé” por aquilo que falta.",
+        "fr": "Dans Un nouvel espoir (1977), Motti met la Force en doute et Vador le réprimande. Le mème répond à un sceptique ou remplace « foi » par ce qui manque.",
+        "ja": "『新たなる希望』（1977年）でフォースを疑うモッティにベイダーが返した台詞。計画を疑う相手への返信にしたり、「信念」の部分を別の足りないものに入れ替えたりする。",
+        "ko": "《새로운 희망》(1977)에서 모티가 포스를 의심하자 베이더가 차갑게 꾸짖는다. 계획을 못 믿는 이에게 답장하거나 “믿음” 대신 부족한 것을 넣어 쓴다."
+      },
+      "url": "https://knowyourmeme.com/memes/darth-vaders-i-find-your-lack-of-faith-disturbing",
+      "source": "Know Your Meme",
+      "slug": "vader-lack-of-faith",
+      "src": "/memes/static/darth-vader/lack-of-faith.webp",
+      "credit": "Meme Museum · editorial typography"
+    },
+    {
+      "title": {
+        "zh": "「Nooooo!」",
+        "en": "“Nooooo!”",
+        "es": "«¡Nooooo!»",
+        "pt": "“Nãããão!”",
+        "fr": "« Noooon ! »",
+        "ja": "「Nooooo!」",
+        "ko": "“Nooooo!”"
+      },
+      "text": {
+        "zh": "维达在《西斯的复仇》（2005）听到帕德梅的死讯时长喊一声。2005 年已有 YTMND 网页循环这段声音。今天一句拉长的“No”，足以把「文件没保存」配成银河级惨剧。",
+        "en": "Vader cries out on hearing of Padmé’s death in Revenge of the Sith (2005). A YTMND page looped the sound that year. Dragging out the “No” gives a lost file the weight of a galactic tragedy.",
+        "es": "Vader grita al enterarse de la muerte de Padmé en La venganza de los Sith (2005). Una página de YTMND repitió el sonido ese año. Alargar el «No» convierte la pérdida de un archivo en tragedia galáctica.",
+        "pt": "Vader grita ao saber da morte de Padmé em A Vingança dos Sith (2005). Uma página do YTMND repetia o som naquele ano. Esticar o “não” transforma um arquivo perdido em tragédia galáctica.",
+        "fr": "Vador crie en apprenant la mort de Padmé dans La Revanche des Sith (2005). Une page YTMND faisait tourner le son en boucle cette année-là. Un « non » prolongé transforme un fichier perdu en tragédie galactique.",
+        "ja": "『シスの復讐』（2005年）でパドメの死を知らされたベイダーの叫び。同年、YTMNDで音声がループ再生された。「No」を引き伸ばせば、保存し忘れたファイルも銀河規模の悲劇になる。",
+        "ko": "《시스의 복수》(2005)에서 파드메의 죽음을 전해 들은 베이더의 외침. 그해 YTMND에 그 소리를 반복하는 페이지가 등장했다. “No”를 길게 늘이면 파일 저장 실패도 은하계의 비극이 된다."
+      },
+      "url": "https://knowyourmeme.com/sensitive/memes/darth-vaders-noooo",
+      "source": "Know Your Meme",
+      "slug": "vader-nooooo",
+      "src": "/memes/static/darth-vader/long-no.webp",
+      "credit": "Meme Museum · editorial typography"
+    }
+  ],
+  "relations": [
+    {
+      "title": {
+        "zh": "尤达和卢克",
+        "en": "Yoda and Luke",
+        "es": "Yoda y Luke",
+        "pt": "Yoda e Luke",
+        "fr": "Yoda et Luke",
+        "ja": "ヨーダとルーク",
+        "ko": "요다와 루크"
+      },
+      "text": {
+        "zh": "卢克回到达戈巴时，尤达向他证实维达就是他父亲。这段对话把师徒关系与父子关系交织在一起。",
+        "en": "Back on Dagobah, Yoda confirms to Luke that Vader is his father. The exchange brings a mentor’s story and a son’s story together.",
+        "es": "En Dagobah, Yoda confirma a Luke que Vader es su padre. La conversación une al maestro con el hijo.",
+        "pt": "Em Dagobah, Yoda confirma a Luke que Vader é seu pai. A conversa une a história do mestre à do filho.",
+        "fr": "Sur Dagobah, Yoda confirme à Luke que Vador est son père. Le dialogue relie l’histoire du maître à celle du fils.",
+        "ja": "ダゴバに戻ったルークに、ヨーダはベイダーが実の父だと認める。師弟と親子の物語がここで交わる。",
+        "ko": "다고바로 돌아온 루크에게 요다는 베이더가 그의 아버지임을 확인해 준다. 스승과 제자의 이야기가 부자의 이야기와 만나는 순간이다."
+      },
+      "url": "https://www.starwars.com/video/yodas-final-moments",
+      "source": "StarWars.com · Return of the Jedi",
+      "target": "yoda"
+    },
+    {
+      "title": {
+        "zh": "凯洛·伦的面具",
+        "en": "Kylo Ren’s mask",
+        "es": "La máscara de Kylo Ren",
+        "pt": "A máscara de Kylo Ren",
+        "fr": "Le masque de Kylo Ren",
+        "ja": "カイロ・レンのマスク",
+        "ko": "카일로 렌의 가면"
+      },
+      "text": {
+        "zh": "凯洛·伦是维达的外孙。他戴面具模仿外祖父，旧头盔也成了他追随维达的信物。",
+        "en": "Kylo Ren models his mask on the grandfather he reveres. Vader’s old helmet becomes a relic for him.",
+        "es": "Kylo Ren imita con su máscara al abuelo que venera. Conserva el antiguo casco de Vader como una reliquia.",
+        "pt": "Kylo Ren imita na máscara o avô que venera. O velho capacete de Vader torna-se sua relíquia.",
+        "fr": "Kylo Ren modèle son masque sur celui de son grand-père vénéré. L’ancien casque de Vador devient sa relique.",
+        "ja": "カイロ・レンのマスクは敬愛する祖父に倣ったもの。ベイダーの古いヘルメットは彼にとって遺物となる。",
+        "ko": "카일로 렌은 숭배하는 외할아버지를 본떠 가면을 쓴다. 베이더의 낡은 헬멧은 그에게 유물이 된다."
+      },
+      "url": "https://www.starwars.com/news/the-introduction-of-kylo-ren-and-the-meaning-of-a-mask",
+      "source": "StarWars.com"
+    },
+    {
+      "title": {
+        "zh": "头盔飞上天空",
+        "en": "A helmet takes flight",
+        "es": "Un casco en el cielo",
+        "pt": "Um capacete no céu",
+        "fr": "Un casque dans le ciel",
+        "ja": "空に浮かぶヘルメット",
+        "ko": "하늘에 뜬 헬멧"
+      },
+      "text": {
+        "zh": "在墨西哥莱昂的热气球节，维达的头盔轮廓成了热气球的球囊。吊篮里的人与巨大的面罩同框，能看出这次改编的尺度。",
+        "en": "At the balloon festival in León, Mexico, Vader’s helmet became the envelope of a hot-air balloon. The tiny basket beneath the mask gives the adaptation its scale.",
+        "es": "En el festival de globos de León, México, el casco de Vader se convirtió en un globo aerostático. La pequeña cesta bajo la máscara revela su escala.",
+        "pt": "No festival de balões de León, no México, o capacete de Vader virou um balão de ar quente. O pequeno cesto sob a máscara revela a escala.",
+        "fr": "Au festival de León, au Mexique, le casque de Vador devient une montgolfière. La petite nacelle sous le masque donne l’échelle.",
+        "ja": "メキシコのレオンで開かれた気球祭には、ベイダーの頭の形をした熱気球が登場。マスクの下にぶら下がる小さなかごから、その大きさが伝わる。",
+        "ko": "멕시코 레온의 열기구 축제에서는 베이더의 헬멧이 열기구가 되었다. 가면 밑에 매달린 작은 바구니가 실제 크기를 짐작하게 한다."
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Darth_vader_hot_air_balloon.jpg",
+      "source": "Tomas Castelazo · Wikimedia Commons",
+      "src": "/memes/static/darth-vader/leon-balloon.webp",
+      "credit": "Tomas Castelazo · CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "extra_sources": [
+    {
+      "title": "Darth Vader · Star Wars Databank",
+      "url": "https://www.starwars.com/databank/darth-vader"
+    },
+    {
+      "title": "Mark Hamill · The Empire Strikes Back at 40",
+      "url": "https://www.starwars.com/news/mark-hamill-interview-empire-strikes-back-40th"
+    },
+    {
+      "title": "xkcd 307 · Excessive Quotation",
+      "url": "https://xkcd.com/307/"
+    },
+    {
+      "title": "Photo · Star Wars / Ron Riccio · CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Darth_Vader_-_2007_Disney_Weekends.jpg"
+    },
+    {
+      "title": "Photo · Tomas Castelazo · CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Darth_vader_hot_air_balloon.jpg"
+    }
+  ]
+}

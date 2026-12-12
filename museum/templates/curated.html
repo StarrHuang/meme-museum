@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/memes/static/curated.css">{% endblock %}
+{% block content %}
+{% macro image_credit(row) %}{% if row.credit %}<small class="cite">{% if row.image_url %}<a href="{{row.image_url}}">{{local(row.credit,lang)}}</a>{% else %}{{local(row.credit,lang)}}{% endif %}</small>{% endif %}{% endmacro %}
+{% set photo = item.kind == 'template' %}
+{% set design = L('Origins and usage','来源与用法','Origen y uso','Origem e uso','Origine et usages','起源と使い方','기원과 용례') if photo else L('Character design','形象设计','Diseño del personaje','Design do personagem','Conception du personnage','キャラクターデザイン','캐릭터 디자인') %}
+{% set memes = L('Meme history','流行实例','Ejemplos del meme','Exemplos do meme','Exemples du mème','ミームの実例','밈 사례') if photo else L('Memes','热门 meme','Memes','Memes','Mèmes','人気ミーム','주요 밈') %}
+{% set relations = L('Related records','关联档案','Fichas relacionadas','Arquivos relacionados','Notices associées','関連する資料','연관 기록') %}
+<article class="casebook {{item.slug}}">
+<nav class="crumb"><a href="/memes/{{lang}}/">{{L('Charts','热榜','Listas','Paradas','Classements','ランキング','순위')}}</a> / <a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</nav>
+<header class="case-hero">
+  <div class="case-heading">
+  {% if lang != 'en' and title != item.names.en %}<span lang="en">{{item.names.en}}</span>{% endif %}
+  <h1>{{title}}</h1>
+  <nav><a href="#memes">{{memes}} ↓</a><a href="#design">{{design}}</a><a href="#relations">{{relations}}</a></nav>
+  </div>
+  <figure><a href="{{data.hero.url}}" rel="external"><img src="{{data.hero.src}}" alt="{{local(data.hero.alt,lang)}}" fetchpriority="high"></a>
+  <figcaption><a href="{{data.hero.url}}">{{data.hero.credit}} ↗</a>{% if data.hero.license_url %} · <a href="{{data.hero.license_url}}" rel="license">{{data.hero.license or 'License'}}</a>{% endif %}</figcaption></figure>
+</header>
+<p class="case-intro">{{description}}</p>
+{% if photo %}<p class="case-policy">{{L('The stock photograph is available from its original catalogue. The museum documents the template and does not offer remixes of the people depicted.','可在原图库查看摄影原作。本馆收录模板史与用法，真人影像不开放二创。','La foto se consulta en su catálogo original. Documentamos la plantilla sin ofrecer remezclas de las personas retratadas.','A fotografia está no catálogo original. O museu documenta o modelo e não permite remixar as pessoas retratadas.','La photographie figure au catalogue d’origine. Le musée documente le modèle sans proposer de remix des personnes représentées.','原写真は所蔵元で閲覧できます。当館は資料として紹介し、実在人物の二次創作は扱いません。','원본 사진은 원래 카탈로그에서 확인할 수 있습니다. 이곳은 템플릿을 기록하며 실존 인물의 2차 창작을 제공하지 않습니다.')}} <a href="{{data.hero.url}}">{{L('View original','查看原图','Ver original','Ver original','Voir l’original','原写真を見る','원본 보기')}} ↗</a></p>{% endif %}
+<section id="design"><h2>{{design}}</h2>
+<div class="case-design">{% for row in data.design %}<div class="case-note">
+{% if row.src %}<figure><img loading="lazy" src="{{row.src}}" alt="{{local(row.alt or row.title,lang)}}"><figcaption>{{image_credit(row)}}</figcaption></figure>{% endif %}
+<h3>{{local(row.title,lang)}}</h3><p>{{local(row.text,lang)}}</p><a class="cite" href="{{row.url}}">{{row.source}} ↗</a></div>{% endfor %}</div></section>
+<section id="memes"><h2>{{memes}}</h2><div class="case-memes">
+{% for row in data.memes if row.slug in published %}
+<div><a class="case-tile" href="/memes/{{lang}}/works/{{row.slug}}/">{% if row.src %}<img loading="lazy" src="{{row.src}}" alt="{{local(row.alt or row.title,lang)}}">{% endif %}
+<h3>{{local(row.title,lang)}}</h3></a>{{image_credit(row)}}<p>{{local(row.text,lang)}}</p><a class="cite" href="{{row.url}}">{{row.source}} ↗</a></div>
+{% endfor %}</div></section>
+<section id="relations"><h2>{{relations}}</h2><div class="case-relations">{% for row in data.relations %}<div>
+{% if row.src %}<figure><img loading="lazy" src="{{row.src}}" alt="{{local(row.alt or row.title,lang)}}"><figcaption>{{image_credit(row)}}</figcaption></figure>{% endif %}
+<h3>{% if row.target in visible %}<a href="/memes/{{lang}}/wiki/{{row.target}}/">{{local(row.title,lang)}} →</a>{% else %}{{local(row.title,lang)}}{% endif %}</h3><p>{{local(row.text,lang)}}</p><a class="cite" href="{{row.url}}">{{row.source}} ↗</a>
+</div>{% endfor %}</div></section>
+{% if detail.get('community_history') %}<section><h2>{{L('Documented history','传播记录','Historia documentada','História documentada','Histoire documentée','記録された歴史','기록된 역사')}}</h2>{% for note in detail.community_history %}<p>{{note.get('claims',{}).get('summary') or note.get('text','')}}</p>{% for ref in note.sources or [] %}<a href="{{ref.url}}">{{ref.title}}</a> {% endfor %}{% endfor %}</section>{% endif %}
+{% set other=works|rejectattr('slug','in',data.memes|map(attribute='slug')|list)|list %}
+{% if other %}<section><h2>{{L('Collection','馆藏','Colección','Coleção','Collection','所蔵作品','소장 작품')}}</h2>{% for w in other %}<a href="/memes/{{lang}}/works/{{w.slug}}/">{{work_title(w)}}</a> {% endfor %}</section>{% endif %}
+<footer class="case-footer">
+<details><summary>{{L('Sources','参考来源','Fuentes','Fontes','Sources','出典','출처')}}</summary><ul>{% for ref in data.extra_sources+item.sources %}<li><a href="{{ref.url}}">{{local(ref.title or ref.label,lang) or ref.url}}</a></li>{% endfor %}</ul></details>
+{% if observations %}<details><summary>{{L('Chart history','上榜记录','Historial de la lista','Histórico','Historique du classement','ランキング履歴','차트 기록')}}</summary><div class="tags">{% for obs in observations %}<a href="/memes/{{lang}}/charts/{{obs.locale}}/{{obs.week_start}}/">{{obs.week_start}} · {{obs.locale|upper}} · {{obs.views}}</a>{% endfor %}</div></details>{% endif %}
+<a href="/memes/{{lang}}/revisions/{{item.slug}}/">{{L('Propose an edit','提交修订','Proponer un cambio','Propor alteração','Proposer une modification','修正を提案','수정 제안')}}</a> · <a href="/memes/{{lang}}/revision-history/{{item.slug}}/">{{L('Revision history','修订历史','Historial','Histórico','Historique','改訂履歴','수정 내역')}}</a>
+</footer></article>
+{% endblock %}

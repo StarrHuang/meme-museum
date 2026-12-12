@@ -1,0 +1,249 @@
+{
+  "hero": {
+    "src": "/memes/static/distracted-boyfriend/attention.webp",
+    "credit": "Meme Museum · 馆绘关系图 / original diagram · 原照 / photo: Antonio Guillem, Shutterstock #297886754",
+    "url": "https://www.shutterstock.com/image-photo/disloyal-man-walking-his-girlfriend-looking-297886754",
+    "alt": {
+      "zh": "馆绘关系图：指针偏向左侧红星，离开右侧蓝色方块。",
+      "en": "Museum diagram: a dial swings from a blue tile toward a red star.",
+      "es": "Diagrama del museo: la aguja gira desde una ficha azul hacia una estrella roja.",
+      "pt": "Diagrama do museu: o ponteiro sai de uma peça azul e aponta para uma estrela vermelha.",
+      "fr": "Schéma du musée : l’aiguille quitte une pièce bleue pour une étoile rouge.",
+      "ja": "館の図解：針が青い札から赤い星へと向きを変える。",
+      "ko": "박물관 도해: 바늘이 파란 패에서 붉은 별 쪽으로 향한다."
+    }
+  },
+  "intro": {
+    "zh": "笑点在两道视线里：一个人回头去看新吸引，身边的伴侣正看着他的反应。网络用三个标签，把这种关系从街头搬进音乐、政治和工作。",
+    "en": "One glance follows a new attraction. Another catches the first glance in the act. Three labels carried this street scene into jokes about music, politics and work.",
+    "es": "Una mirada sigue una nueva atracción. Otra sorprende a quien mira. Con tres etiquetas, la escena pasó de la calle a los chistes sobre música, política y trabajo.",
+    "pt": "Um olhar segue uma nova atração. Outro flagra o primeiro. Com três rótulos, a cena de rua virou piada sobre música, política e trabalho.",
+    "fr": "Un regard suit une nouvelle attirance. Un autre surprend le premier. Trois étiquettes ont fait passer cette scène de rue dans les blagues sur la musique, la politique et le travail.",
+    "ja": "新しいものを目で追う人と、その様子を隣で見ている人。三つのラベルを付け替えるだけで、街角の一瞬が音楽や政治、仕事のジョークになった。",
+    "ko": "새로운 대상에 한눈을 파는 시선, 그리고 그 모습을 알아챈 시선. 이 거리 장면에 이름표 세 개를 붙이자 음악, 정치, 직장에 관한 농담이 됐다."
+  },
+  "design": [
+    {
+      "title": {
+        "zh": "街头摆拍，2015",
+        "en": "Girona, 2015",
+        "es": "Girona, 2015",
+        "pt": "Girona, 2015",
+        "fr": "Gérone, 2015",
+        "ja": "2015年、ジローナ",
+        "ko": "2015년, 지로나"
+      },
+      "text": {
+        "zh": "摄影师安东尼奥·吉列姆在西班牙赫罗纳安排这次图库拍摄，用夸张的表情表现感情中的不忠。2017 年受访时，他回忆最难的是让同场的模特忍住笑，把表情做到可信。",
+        "en": "Photographer Antonio Guillem staged the shoot in Girona, Spain, as a playful take on infidelity. In a 2017 interview he recalled how hard it was to get a convincing expression when someone kept laughing.",
+        "es": "El fotógrafo Antonio Guillem preparó la sesión en Girona para representar la infidelidad con humor. En 2017 recordó lo difícil que era lograr una expresión convincente sin que alguien se echara a reír.",
+        "pt": "O fotógrafo Antonio Guillem montou a cena em Girona, na Espanha, para tratar da infidelidade com humor. Em 2017 contou como era difícil obter uma expressão convincente sem que alguém caísse na risada.",
+        "fr": "À Gérone, le photographe Antonio Guillem a mis en scène l’infidélité sur un ton léger. En 2017, il a expliqué combien il était difficile de saisir une expression crédible quand les modèles riaient.",
+        "ja": "撮影者アントニオ・ギレムはスペインのジローナで、浮気をユーモラスに表す素材写真を演出した。2017年の取材では、誰かが笑ってしまい、自然な表情を撮るのが難しかったと振り返る。",
+        "ko": "사진가 안토니오 기옘은 스페인 지로나에서 불성실한 연인의 모습을 익살스럽게 연출했다. 2017년 인터뷰에 따르면 출연자들이 자꾸 웃는 바람에 그럴듯한 표정을 찍기가 어려웠다."
+      },
+      "source": "Antonio Guillem · Inverse",
+      "url": "https://www.inverse.com/article/35948-disloyal-boyfriend-meme-man-looking-at-other-woman-stock-photography"
+    },
+    {
+      "title": {
+        "zh": "怎样读三个位置",
+        "en": "Read the three positions",
+        "es": "Cómo leer las tres posiciones",
+        "pt": "Como ler as três posições",
+        "fr": "Lire les trois places",
+        "ja": "三つの位置の読み方",
+        "ko": "세 자리 읽는 법"
+      },
+      "text": {
+        "zh": "先看中间：谁改变了注意力？沿着他的视线往左，是突然想要的东西。右边的标签是原本的选择；伴侣的反应让冲突变得清楚。馆绘图用指针、红星和蓝方块解释这三个位置。原始摄影见图库链接。",
+        "en": "Start in the middle with the chooser. Follow the glance to the left for the new attraction. The label at right names the existing commitment; the partner’s reaction makes the conflict legible. Our diagram uses a dial, red star and blue tile. The source link opens the photograph.",
+        "es": "Empieza por quien elige, en el centro. A la izquierda está la nueva atracción; a la derecha, el compromiso previo. La reacción de la pareja revela el conflicto. El diagrama del museo usa una aguja, una estrella roja y una ficha azul. El enlace lleva a la foto original.",
+        "pt": "Comece por quem escolhe, no centro. À esquerda está a nova atração e à direita, o compromisso anterior. A reação da parceira revela o conflito. Nosso diagrama usa uma agulha, uma estrela vermelha e uma peça azul. O link abre a fotografia.",
+        "fr": "Au centre se trouve la personne qui choisit. Son regard va à gauche, vers la nouveauté. À droite, la réaction de sa partenaire rappelle son engagement. Notre schéma utilise une aiguille, une étoile rouge et une pièce bleue. Le lien mène à la photo originale.",
+        "ja": "中央は目移りする主体。視線の先の左に新しい魅力、右にもともと選んでいた相手がいる。隣の反応から対立が伝わる。館の図解では針、赤い星、青い札で表した。リンク先で元写真を見られる。",
+        "ko": "가운데는 마음이 흔들리는 주체다. 시선을 따라 왼쪽을 보면 새로운 끌림이, 오른쪽에는 기존 선택이 있다. 곁에 있는 연인의 반응이 갈등을 드러낸다. 박물관 도해는 바늘, 붉은 별, 파란 패로 이 구도를 보여 준다. 출처에서 원본 사진을 볼 수 있다."
+      },
+      "source": "Antonio Guillem · Shutterstock #297886754",
+      "url": "https://www.shutterstock.com/image-photo/disloyal-man-walking-his-girlfriend-looking-297886754"
+    }
+  ],
+  "memes": [
+    {
+      "title": {
+        "zh": "从前卫摇滚到流行乐",
+        "en": "From prog to pop",
+        "es": "Del prog al pop",
+        "pt": "Do prog ao pop",
+        "fr": "Du rock progressif à la pop",
+        "ja": "プログレからポップへ",
+        "ko": "프로그레시브 록에서 팝으로"
+      },
+      "text": {
+        "zh": "2017 年初流传的版本给中间位置贴上「Phil Collins」，左边是「Pop」，右边是「Prog」。唱片风格的转向成了笑点。这是已有记录的早期例子，首发归属仍有不同说法。",
+        "en": "An early 2017 version put “Phil Collins” in the middle, “Pop” at left and “Prog” at right. The joke reads a musical change of direction as a wandering eye. This is a documented early use; accounts of the first post differ.",
+        "es": "Una versión de principios de 2017 puso «Phil Collins» en el centro, «Pop» a la izquierda y «Prog» a la derecha. El cambio de estilo musical se convierte en un coqueteo. Es un uso temprano documentado; la primera publicación sigue discutida.",
+        "pt": "Uma versão do início de 2017 colocou “Phil Collins” no centro, “Pop” à esquerda e “Prog” à direita. A mudança de estilo musical virou um flerte. É um uso inicial documentado; há divergências sobre a primeira publicação.",
+        "fr": "Début 2017, une version plaçait « Phil Collins » au centre, « Pop » à gauche et « Prog » à droite. Un changement de style musical devenait une infidélité. Cet exemple précoce est documenté ; les avis divergent sur la première publication.",
+        "ja": "2017年初めの作例では中央が「Phil Collins」、左が「Pop」、右が「Prog」。音楽性の転換をよそ見になぞらえた。記録が残る初期例の一つで、最初の投稿には諸説がある。",
+        "ko": "2017년 초에 유통된 판본은 가운데에 ‘Phil Collins’, 왼쪽에 ‘Pop’, 오른쪽에 ‘Prog’를 붙였다. 음악적 방향 전환을 한눈파는 장면에 빗댔다. 기록된 초기 사례이며 최초 게시물에 대해서는 설이 갈린다."
+      },
+      "source": "Conner Allen · University of Stirling · fig. 9.11",
+      "url": "https://dspace.stir.ac.uk/bitstream/1893/34904/7/Allen-Conner%20-%20Memeing%20and%20Meaning%20Thesis%20Final%20Submission.pdf#page=253",
+      "slug": "distracted-boyfriend-prog-pop",
+      "src": "/memes/static/distracted-boyfriend/prog-pop.webp",
+      "credit": "Meme Museum · 馆绘关系图 / original diagram",
+      "alt": {
+        "zh": "两张红蓝唱片封套和一枚转动的指针。",
+        "en": "Red and blue record sleeves and a turning dial.",
+        "es": "Dos fundas de discos y una aguja.",
+        "pt": "Duas capas de discos e um ponteiro.",
+        "fr": "Deux pochettes de disques et une aiguille.",
+        "ja": "赤と青のレコードジャケットと針。",
+        "ko": "빨강과 파랑 음반 재킷과 돌아가는 바늘."
+      }
+    },
+    {
+      "title": {
+        "zh": "把一次转头读成政治立场",
+        "en": "A political change of heart",
+        "es": "Un giro político",
+        "pt": "Uma guinada política",
+        "fr": "Un regard politique",
+        "ja": "視線を政治に置き換える",
+        "ko": "시선이 정치적 입장이 될 때"
+      },
+      "text": {
+        "zh": "2017 年 8 月广为流传的一版写的是「青年」「社会主义」「资本主义」。三个人的位置依次承载群体、新吸引和旧选择。这些标签表达发帖者的讽刺，并非青年态度的调查。",
+        "en": "An August 2017 version cast “the youth” as the chooser, socialism as the attraction and capitalism as the existing commitment. The labels make a political joke, a very different claim from a survey of young people.",
+        "es": "En agosto de 2017 circuló una versión con la juventud en el centro, el socialismo como atracción y el capitalismo como compromiso previo. Las etiquetas construyen un chiste político, sin medir las opiniones de la juventud.",
+        "pt": "Em agosto de 2017 circulou uma versão com a juventude no centro, o socialismo como atração e o capitalismo como compromisso anterior. Os rótulos fazem uma sátira política, sem medir as opiniões dos jovens.",
+        "fr": "En août 2017, une version mettait la jeunesse au centre, le socialisme à la place de la nouveauté et le capitalisme à celle de l’engagement précédent. Ces étiquettes proposent une satire politique, sans mesurer l’opinion des jeunes.",
+        "ja": "2017年8月に広まった作例では、中央が「若者」、視線の先が「社会主義」、隣が「資本主義」。投稿者による政治風刺として読める。若者の意識を調べたものではない。",
+        "ko": "2017년 8월에 퍼진 판본은 가운데에 ‘청년’, 시선 끝에 ‘사회주의’, 곁에 ‘자본주의’를 놓았다. 게시자가 만든 정치 풍자이며 청년들의 실제 태도를 조사한 결과는 아니다."
+      },
+      "source": "Gabriele Marino · Signata",
+      "url": "https://iris.unito.it/retrieve/e27ce435-7eb2-2581-e053-d805fe0acbaa/Marino_2022_Signata_Semiotics-of-Virality.pdf#page=13",
+      "slug": "distracted-boyfriend-capitalism-socialism",
+      "src": "/memes/static/distracted-boyfriend/systems.webp",
+      "credit": "Meme Museum · 馆绘关系图 / original diagram",
+      "alt": {
+        "zh": "红蓝两块题签和一枚指针。",
+        "en": "Two coloured plaques and a dial.",
+        "es": "Dos placas de colores y una aguja.",
+        "pt": "Duas placas e um ponteiro.",
+        "fr": "Deux plaques colorées et une aiguille.",
+        "ja": "色違いの札二枚と針。",
+        "ko": "두 색의 패와 바늘."
+      }
+    },
+    {
+      "title": {
+        "zh": "招聘广告里的「你」",
+        "en": "“You” in a recruitment ad",
+        "es": "«Tú» en un anuncio de empleo",
+        "pt": "“Você” em um anúncio de emprego",
+        "fr": "« Vous » dans une offre d’emploi",
+        "ja": "求人広告の「あなた」",
+        "ko": "채용 광고 속 ‘당신’"
+      },
+      "text": {
+        "zh": "2018 年，瑞典公司 Bahnhof 用「你」「你现在的工作单位」「Bahnhof」给画面贴标签，邀请读者考虑跳槽。瑞典广告自律机构在 1804-63 号裁决中认定这则广告包含性别歧视。",
+        "en": "In 2018, Swedish company Bahnhof used “you”, “your current workplace” and “Bahnhof” to invite a job change. Sweden’s advertising self-regulator found the ad gender-discriminatory in decision 1804-63.",
+        "es": "En 2018 la empresa sueca Bahnhof invitó a cambiar de empleo mediante las etiquetas «tú», «tu trabajo actual» y «Bahnhof». El organismo sueco de autorregulación publicitaria consideró el anuncio discriminatorio por razón de sexo en la resolución 1804-63.",
+        "pt": "Em 2018 a empresa sueca Bahnhof convidou o público a mudar de emprego com os rótulos “você”, “seu trabalho atual” e “Bahnhof”. O órgão sueco de autorregulação publicitária considerou o anúncio discriminatório por sexo na decisão 1804-63.",
+        "fr": "En 2018, l’entreprise suédoise Bahnhof incitait à changer d’emploi avec « vous », « votre lieu de travail actuel » et « Bahnhof ». Dans sa décision 1804-63, l’organisme suédois d’autorégulation publicitaire a jugé l’annonce sexiste.",
+        "ja": "2018年、スウェーデンの Bahnhof は「あなた」「現在の職場」「Bahnhof」とラベルを付け、転職を呼びかけた。同国の広告自主規制機関は判断1804-63で、この広告を性差別的と認定した。",
+        "ko": "2018년 스웨덴 기업 Bahnhof는 ‘당신’, ‘현재 직장’, ‘Bahnhof’라는 이름표로 이직을 권했다. 스웨덴 광고 자율규제기구는 결정 1804-63에서 이 광고가 성차별적이라고 판단했다."
+      },
+      "source": "Reklamombudsmannen · 1804-63",
+      "url": "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1804-63",
+      "slug": "distracted-boyfriend-recruitment",
+      "src": "/memes/static/distracted-boyfriend/workplaces.webp",
+      "credit": "Meme Museum · 馆绘关系图 / original diagram",
+      "alt": {
+        "zh": "红蓝两个工作文件夹和一枚指针。",
+        "en": "Two office folders and a dial.",
+        "es": "Dos carpetas de oficina y una aguja.",
+        "pt": "Duas pastas de trabalho e um ponteiro.",
+        "fr": "Deux dossiers de bureau et une aiguille.",
+        "ja": "仕事用フォルダー二つと針。",
+        "ko": "업무 폴더 두 개와 바늘."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "title": {
+        "zh": "分心女友",
+        "en": "Distracted Girlfriend",
+        "es": "Novia distraída",
+        "pt": "Namorada distraída",
+        "fr": "Petite amie distraite",
+        "ja": "よそ見する彼女",
+        "ko": "한눈파는 여자친구"
+      },
+      "text": {
+        "zh": "2017 年 10 月，吉列姆的另一张图库照把视线反过来：一位女性看向路人，同行的男性转向她。这张照片有独立的图库编号 735436885。",
+        "en": "Another Guillem stock photo reverses the gaze: a woman looks at a passer-by while her partner turns toward her. This photograph has its own catalogue entry, 735436885, dated October 2017.",
+        "es": "Otra foto de Guillem invierte las miradas: una mujer mira a un transeúnte y su pareja se vuelve hacia ella. Su ficha independiente, 735436885, está fechada en octubre de 2017.",
+        "pt": "Outra foto de Guillem inverte os olhares: a mulher olha para um pedestre e o companheiro se volta para ela. A fotografia tem ficha própria, 735436885, de outubro de 2017.",
+        "fr": "Une autre photo de Guillem inverse les regards : la femme observe un passant, son compagnon se tourne vers elle. Cette photo a sa propre fiche, 735436885, datée d’octobre 2017.",
+        "ja": "ギレムの別の素材写真では、女性が通行人を目で追い、同行の男性が女性の方を向く。2017年10月登録の独立した写真で、素材番号は735436885。",
+        "ko": "기옘의 또 다른 사진에서는 여성이 지나가는 사람을 바라보고 남성이 여성을 돌아본다. 2017년 10월에 등록된 별도 사진으로 자료 번호는 735436885다."
+      },
+      "source": "Antonio Guillem · Shutterstock #735436885",
+      "url": "https://www.shutterstock.com/image-photo/disloyal-woman-looking-another-man-her-735436885",
+      "target": "distracted-girlfriend",
+      "target_name": {
+        "zh": "分心女友",
+        "en": "Distracted Girlfriend",
+        "es": "Novia distraída",
+        "pt": "Namorada distraída",
+        "fr": "Petite amie distraite",
+        "ja": "よそ見する彼女",
+        "ko": "한눈파는 여자친구"
+      }
+    },
+    {
+      "title": {
+        "zh": "喜剧与悲剧之间",
+        "en": "Between comedy and tragedy",
+        "es": "Entre comedia y tragedia",
+        "pt": "Entre comédia e tragédia",
+        "fr": "Entre comédie et tragédie",
+        "ja": "喜劇と悲劇のあいだ",
+        "ko": "희극과 비극 사이"
+      },
+      "text": {
+        "zh": "后来有人把这套构图与雷诺兹约 1761 年的画作相提并论。画里一个人物被喜剧与悲剧拉向两边。这是对构图的事后比较；摄影师没有把此画列为拍摄来源。",
+        "en": "A later comparison points to Reynolds’s painting of about 1761, in which Comedy and Tragedy pull one figure in opposite directions. It is a retrospective visual parallel; the photographer has not named it as an influence.",
+        "es": "Una comparación posterior remite a un cuadro de Reynolds de hacia 1761: Comedia y Tragedia atraen a una figura en direcciones opuestas. Es un paralelismo visual posterior; el fotógrafo no lo citó como inspiración.",
+        "pt": "Uma comparação posterior lembra a pintura de Reynolds de cerca de 1761, na qual a Comédia e a Tragédia puxam uma figura em sentidos opostos. É um paralelo visual posterior; o fotógrafo não citou a obra como inspiração.",
+        "fr": "Un rapprochement ultérieur évoque un tableau de Reynolds, vers 1761. La Comédie et la Tragédie y attirent une figure en sens opposés. Ce parallèle est rétrospectif ; le photographe n’a pas cité le tableau comme inspiration.",
+        "ja": "後になって、喜劇と悲劇が一人の人物を両側から誘うレノルズの絵（1761年頃）との類似が指摘された。後世の構図の比較であり、写真家が着想源に挙げた作品ではない。",
+        "ko": "후대에는 희극과 비극이 한 인물을 서로 반대쪽으로 끌어당기는 레이놀즈의 그림(1761년경)과 비교되었다. 나중에 제기된 구도의 유사성이며 사진가가 밝힌 촬영 모티프는 아니다."
+      },
+      "source": "Waddesdon Manor · National Trust",
+      "url": "https://waddesdon.org.uk/whats-on/saved-for-the-nation/"
+    }
+  ],
+  "extra_sources": [
+    {
+      "title": "Antonio Guillem · stock photograph #297886754",
+      "url": "https://www.shutterstock.com/image-photo/disloyal-man-walking-his-girlfriend-looking-297886754"
+    },
+    {
+      "title": "Antonio Guillem · 2017 interview",
+      "url": "https://www.inverse.com/article/35948-disloyal-boyfriend-meme-man-looking-at-other-woman-stock-photography"
+    },
+    {
+      "title": "Know Your Meme · chronology and later parallels",
+      "url": "https://knowyourmeme.com/memes/distracted-boyfriend"
+    },
+    {
+      "title": "Waddesdon Manor · 1761 painting",
+      "url": "https://waddesdon.org.uk/whats-on/saved-for-the-nation/"
+    }
+  ]
+}

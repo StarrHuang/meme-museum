@@ -3,6 +3,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
+from .exhibitions import catalogued_example
 from .models import Entry, User, Work, db
 
 PIXEL_ENTRY = "nai-wa-codex-pet"
@@ -50,6 +51,10 @@ def work_credit(work, lang):
                     credit = credit.get(lang) or credit["en"]
                 return dict(title="Milk Frog Wiki", credit=credit, url=row["source_url"],
                             remix_url=row.get("external_remix_url"), license_url=row.get("permission_url"))
+    example = catalogued_example(work)
+    if example:
+        return dict(title=example["source"], url=example["url"], credit=example.get("credit") or example["source"],
+                    image_url=example.get("image_url"), license_url=example.get("license_url"))
     return {}
 
 
@@ -126,4 +131,8 @@ def work_text(work, field, lang):
             return _words("捧腹大笑 · 像素奶蛙","Belly Laugh · Pixel Naiwa","Carcajada · Naiwa píxel","Gargalhada · Naiwa pixel","Fou rire · Naiwa pixel","大笑いするピクセル奶蛙","배꼽 웃음 · 픽셀 나이와")[lang]
         if lang != "zh":
             return "Maple498 · 奶蛙 Codex Pet · CC BY 4.0"
+    example = catalogued_example(work)
+    if example:
+        values = example["title" if field == "title" else "text"]
+        return values.get(lang) or values["en"]
     return work.title if field == "title" else work.body

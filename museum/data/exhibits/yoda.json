@@ -1,0 +1,259 @@
+{
+  "hero": {
+    "src": "/memes/static/portraits/yoda.webp",
+    "width": 800,
+    "height": 533,
+    "url": "https://commons.wikimedia.org/wiki/File:Yoda_Sculpt.jpg",
+    "credit": "Star Wars / Lawrence Noble / Scott Ruether · CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "zh": "劳伦斯·诺布尔制作的尤达雕塑原型，眉骨下方双眼微垂。",
+      "en": "Lawrence Noble’s original Yoda sculpt, eyes lowered beneath a furrowed brow.",
+      "es": "Modelo original de Yoda de Lawrence Noble, con la mirada baja bajo el ceño fruncido.",
+      "pt": "Modelo original de Yoda por Lawrence Noble, com os olhos baixos sob a testa franzida.",
+      "fr": "Modèle sculpté de Yoda par Lawrence Noble, les yeux baissés sous un front plissé.",
+      "ja": "ローレンス・ノーブルによるヨーダの彫刻原型。しわの寄った眉の下で目を伏せている。",
+      "ko": "로런스 노블이 만든 요다 조각 원형. 주름진 눈썹 아래로 시선이 내려간다."
+    }
+  },
+  "intro": {
+    "zh": "达戈巴的沼泽里，一个拄着手杖的小个子让卢克重新认识了原力。这位绝地大师的说话方式后来也成了梗：把一句日常小事说得像一句古老的教诲。",
+    "en": "In the swamps of Dagobah, a small figure with a cane changes how Luke understands the Force. Yoda’s unusual word order took on a second life online, where even a remark about lunch can sound like ancient wisdom.",
+    "es": "En los pantanos de Dagobah, una pequeña figura con bastón cambia la idea que Luke tiene de la Fuerza. En internet, el peculiar orden de las palabras de Yoda convierte hasta un comentario sobre el almuerzo en sabiduría ancestral.",
+    "pt": "Nos pântanos de Dagobah, uma pequena figura de bengala muda a maneira como Luke entende a Força. Na internet, a ordem das palavras de Yoda dá a um comentário sobre o almoço o peso de um ensinamento antigo.",
+    "fr": "Dans les marais de Dagobah, un petit être à la canne change la façon dont Luke comprend la Force. En ligne, les tournures de Yoda donnent même à une remarque sur le déjeuner des airs de sagesse ancestrale.",
+    "ja": "ダゴバの沼地で、杖をついた小柄な師がルークにフォースを教える。ヨーダ独特の語順はネットにも広がり、昼食の話さえ古い格言めいて聞こえる。",
+    "ko": "다고바의 늪에서 지팡이를 짚은 작은 스승이 루크에게 포스를 가르친다. 요다의 독특한 어순은 인터넷에서도 살아남아 점심 이야기조차 오래된 가르침처럼 들리게 한다."
+  },
+  "design": [
+    {
+      "title": {
+        "zh": "先看眼睛，再看皱纹",
+        "en": "Start with the eyes",
+        "es": "Primero, los ojos",
+        "pt": "Primeiro, os olhos",
+        "fr": "Tout commence par les yeux",
+        "ja": "まずは目元から",
+        "ko": "먼저 눈을 보자"
+      },
+      "text": {
+        "zh": "制作《帝国反击战》的木偶时，斯图尔特·弗里伯恩把自己的面部特征揉进造型，并说眼部参考了爱因斯坦，希望观众在尤达开口前就读出聪慧。图中眉眼取自后来制作的雕塑原型。",
+        "en": "For the puppet in The Empire Strikes Back, Stuart Freeborn drew on his own features and said he borrowed Einstein’s eyes to suggest intelligence. The brow shown here is a detail of a later sculpture.",
+        "es": "Para la marioneta de El Imperio contraataca, Stuart Freeborn se inspiró en sus propios rasgos y dijo que tomó los ojos de Einstein para sugerir inteligencia. La imagen muestra el ceño de una escultura posterior.",
+        "pt": "Para o boneco de O Império Contra-Ataca, Stuart Freeborn usou traços do próprio rosto e contou que se inspirou nos olhos de Einstein para sugerir inteligência. A imagem detalha uma escultura posterior.",
+        "fr": "Pour la marionnette de L’Empire contre-attaque, Stuart Freeborn a repris ses propres traits et, selon son témoignage, les yeux d’Einstein pour suggérer l’intelligence. Ce détail du front provient d’une sculpture ultérieure.",
+        "ja": "『帝国の逆襲』の人形を手がけたスチュアート・フリーボーンは、自分の顔立ちを取り入れ、知性を表すためにアインシュタインの目を参考にしたと語っている。写真は後年の彫刻の目元。",
+        "ko": "《제국의 역습》 인형을 만든 스튜어트 프리본은 자신의 얼굴을 참고했고, 지성을 표현하려 아인슈타인의 눈에서 영감을 얻었다고 회고했다. 사진은 훗날 만든 조각의 눈가를 확대한 것이다."
+      },
+      "url": "https://www.starwars.com/news/unmasking-the-moviemaking-magic-of-star-wars-creatures-and-aliens",
+      "source": "StarWars.com · Mark Salisbury / Stuart Freeborn",
+      "src": "/memes/static/yoda/brow.webp",
+      "credit": "Star Wars / Lawrence Noble / Scott Ruether · CC BY 2.0 · detail / 局部",
+      "image_url": "https://commons.wikimedia.org/wiki/File:Yoda_Sculpt.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "title": {
+        "zh": "沼泽地板下的表演",
+        "en": "Beneath the floor of Dagobah",
+        "es": "Bajo el suelo de Dagobah",
+        "pt": "Sob o chão de Dagobah",
+        "fr": "Sous le plancher de Dagobah",
+        "ja": "ダゴバの床下で",
+        "ko": "다고바 세트 바닥 아래"
+      },
+      "text": {
+        "zh": "在 1980 年的《帝国反击战》中，弗兰克·奥兹在布景地板下操演尤达。导演有时直接对着木偶说话。乔治·卢卡斯后来回忆，直到看见完成的镜头，他才相信这场表演成立。",
+        "en": "For The Empire Strikes Back (1980), Frank Oz performed Yoda beneath the set. The director sometimes spoke directly to the puppet. George Lucas recalled that it took seeing the finished film to convince him the performance worked.",
+        "es": "En El Imperio contraataca (1980), Frank Oz manejaba a Yoda desde debajo del decorado. A veces el director le hablaba a la propia marioneta. George Lucas contó que solo al ver la película terminada quedó convencido.",
+        "pt": "Em O Império Contra-Ataca (1980), Frank Oz manipulava Yoda debaixo do cenário. Às vezes o diretor falava diretamente com o boneco. George Lucas contou que só se convenceu ao ver o filme pronto.",
+        "fr": "Pour L’Empire contre-attaque (1980), Frank Oz animait Yoda sous le décor. Le réalisateur s’adressait parfois à la marionnette. George Lucas a raconté que c’est en voyant le film achevé qu’il a été convaincu.",
+        "ja": "1980年の『帝国の逆襲』で、フランク・オズはセットの床下からヨーダを操った。監督が人形に直接話しかけることもあった。ジョージ・ルーカスは、完成した映画を見て初めて演技の手応えを確信したという。",
+        "ko": "1980년 《제국의 역습》에서 프랭크 오즈는 세트 아래에서 요다 인형을 움직였다. 감독은 때로 인형에게 직접 말을 걸었다. 조지 루커스는 완성된 영화를 보고서야 그 연기를 확신했다고 회상했다。"
+      },
+      "url": "https://www.starwars.com/news/empire-at-40-george-lucas-interview",
+      "source": "StarWars.com · George Lucas"
+    },
+    {
+      "title": {
+        "zh": "从塑像到喷泉",
+        "en": "From sculpt to fountain",
+        "es": "Del modelo a la fuente",
+        "pt": "Do modelo à fonte",
+        "fr": "Du modèle à la fontaine",
+        "ja": "原型から噴水の像へ",
+        "ko": "조각 원형에서 분수대로"
+      },
+      "text": {
+        "zh": "首图记录雕塑家劳伦斯·诺布尔制作的尤达原型。卢卡斯影业总部门前喷泉的青铜尤达由这件原型发展而来。",
+        "en": "The opening photograph shows the original Yoda sculpt by Lawrence Noble. It became the bronze figure at the fountain outside Lucasfilm’s headquarters.",
+        "es": "La foto de portada muestra el modelo original de Lawrence Noble. De él surgió el Yoda de bronce de la fuente frente a la sede de Lucasfilm.",
+        "pt": "A foto de abertura mostra o modelo original de Lawrence Noble, que deu origem ao Yoda de bronze da fonte em frente à sede da Lucasfilm.",
+        "fr": "La photo d’ouverture montre le modèle original de Lawrence Noble. Il a donné naissance au Yoda de bronze de la fontaine devant le siège de Lucasfilm.",
+        "ja": "冒頭の写真はローレンス・ノーブルによる彫刻原型。これがルーカスフィルム本社前の噴水に立つブロンズ像のもとになった。",
+        "ko": "첫 사진은 로런스 노블의 조각 원형이다. 이 원형을 바탕으로 루커스필름 본사 앞 분수대의 청동 요다가 만들어졌다."
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Yoda_Sculpt.jpg",
+      "source": "Star Wars / Lawrence Noble / Scott Ruether"
+    }
+  ],
+  "memes": [
+    {
+      "slug": "yoda-speak",
+      "title": {
+        "zh": "尤达倒装体",
+        "en": "Yodaspeak",
+        "es": "Hablar como Yoda",
+        "pt": "Falar como Yoda",
+        "fr": "Parler comme Yoda",
+        "ja": "ヨーダ構文",
+        "ko": "요다식 어순"
+      },
+      "text": {
+        "zh": "把重点挪到句首，再把平常话当成训诫说出来。馆编例句「咖啡，先喝再说」配上尤达的凝重表情，小事立刻有了大师开示的口气。",
+        "en": "Move the important bit to the front and deliver an everyday remark like a lesson. Our example, “Coffee first, I need,” turns a morning habit into a solemn pronouncement.",
+        "es": "Adelanta lo importante y di algo cotidiano como si fuera una lección. Nuestro ejemplo, «Café primero, necesito», convierte una costumbre matutina en un solemne consejo.",
+        "pt": "Ponha o essencial no começo e transforme uma frase banal em lição. No exemplo do museu, «Café primeiro, preciso», o hábito da manhã vira um conselho solene.",
+        "fr": "Placer l’essentiel en tête donne à une remarque banale le ton d’une leçon. Notre exemple, « Du café d’abord, il me faut », transforme la routine du matin en sentence solennelle.",
+        "ja": "要点を先に出し、日常のひと言を教訓のように語る。当館の例文では「まずコーヒーを、わしには必要じゃ」と、朝の習慣が師匠のお告げに変わる。",
+        "ko": "핵심을 앞으로 옮기고 평범한 말을 가르침처럼 건넨다. 박물관이 만든 예문 ‘커피부터, 내게 필요한 것은’은 아침 습관을 근엄한 훈계로 바꾼다."
+      },
+      "url": "https://knowyourmeme.com/memes/yodaspeak",
+      "source": "Know Your Meme · Yodaspeak",
+      "src": "/memes/static/yoda/yodaspeak.webp",
+      "credit": "Meme Museum · 馆编示例 / editorial example · Star Wars / Lawrence Noble / Scott Ruether · CC BY 2.0",
+      "image_url": "https://commons.wikimedia.org/wiki/File:Yoda_Sculpt.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "slug": "yoda-there-is-another",
+      "title": {
+        "zh": "「还有一个」",
+        "en": "There Is Another",
+        "es": "Hay otro",
+        "pt": "Há outro",
+        "fr": "Il y en a un autre",
+        "ja": "「ほかにもいる」",
+        "ko": "“또 있다”"
+      },
+      "text": {
+        "zh": "在《帝国反击战》中，欧比旺把卢克称作最后的希望，尤达却留了一手。这个梗用来揭晓被遗漏的选项：终于关完所有标签页，背后竟然还开着另一个窗口。",
+        "en": "In The Empire Strikes Back, Obi-Wan calls Luke their last hope. Yoda knows of another. The reaction meme reveals an overlooked option, like discovering a second browser window just after closing every tab.",
+        "es": "En El Imperio contraataca, Obi-Wan llama a Luke su última esperanza. Yoda sabe que hay otra. El meme revela una opción olvidada, como una segunda ventana del navegador al cerrar la última pestaña.",
+        "pt": "Em O Império Contra-Ataca, Obi-Wan diz que Luke é a última esperança. Yoda conhece outra. O meme revela uma opção esquecida, como descobrir outra janela depois de fechar todas as abas.",
+        "fr": "Dans L’Empire contre-attaque, Obi-Wan voit en Luke leur dernier espoir. Yoda en connaît un autre. Le mème révèle une option oubliée, comme une deuxième fenêtre du navigateur après la fermeture du dernier onglet.",
+        "ja": "『帝国の逆襲』でオビ＝ワンがルークを最後の希望と呼ぶと、ヨーダは「ほかにもいる」と返す。タブを全部閉じた後、背後にもう一つウィンドウがあった、といった見落としのオチに使う。",
+        "ko": "《제국의 역습》에서 오비완이 루크를 마지막 희망이라 부르자 요다는 다른 희망이 있다고 답한다. 마지막 탭을 닫고 보니 브라우저 창이 하나 더 있었을 때처럼 뜻밖의 선택지를 드러내는 밈이다."
+      },
+      "url": "https://knowyourmeme.com/memes/there-is-another",
+      "source": "Know Your Meme · There Is Another",
+      "src": "/memes/static/yoda/another.webp",
+      "credit": "Meme Museum · 馆编示例 / editorial example"
+    },
+    {
+      "slug": "yoda-seagulls-stop-it-now",
+      "title": {
+        "zh": "海鸥，住手！",
+        "en": "SEAGULLS! (Stop It Now)",
+        "es": "¡Gaviotas, basta ya!",
+        "pt": "Gaivotas, parem!",
+        "fr": "Les mouettes, ça suffit !",
+        "ja": "カモメよ、もうやめて！",
+        "ko": "갈매기들아, 그만해!"
+      },
+      "text": {
+        "zh": "2016 年，Bad Lip Reading 给《帝国反击战》的师徒训练片段重新配音，尤达张口唱起了海鸥的烦恼。想用一首荒唐小曲打断严肃对话时，可以直接分享原作者的视频。",
+        "en": "In 2016, Bad Lip Reading redubbed the training scenes from The Empire Strikes Back. Yoda opens his mouth and sings about troublesome seagulls. Share the original video when a serious conversation could use an absurd musical interruption.",
+        "es": "En 2016, Bad Lip Reading redobló el entrenamiento de El Imperio contraataca. Yoda abre la boca y canta sobre unas gaviotas molestas. El vídeo original sirve para interrumpir una conversación seria con un número musical absurdo.",
+        "pt": "Em 2016, Bad Lip Reading redublou o treino de O Império Contra-Ataca. Yoda abre a boca e canta sobre gaivotas irritantes. O vídeo original cabe naquela conversa séria que pede uma pausa musical absurda.",
+        "fr": "En 2016, Bad Lip Reading a redoublé l’entraînement de L’Empire contre-attaque. Yoda se met à chanter ses déboires avec des mouettes. La vidéo originale fait une pause musicale absurde dans une conversation sérieuse.",
+        "ja": "2016年、Bad Lip Readingは『帝国の逆襲』の修行場面に別の音声を当てた。ヨーダが口を開くと、カモメに悩まされた歌が始まる。真面目な会話に妙な歌を挟みたいときは作者の動画へ。",
+        "ko": "2016년 Bad Lip Reading은 《제국의 역습》 수련 장면에 새로운 목소리를 입혔다. 요다가 입을 열자 성가신 갈매기에 관한 노래가 나온다. 진지한 대화에 엉뚱한 노래를 끼워 넣고 싶을 때 원작 영상을 공유해 보자."
+      },
+      "url": "https://www.youtube.com/watch?v=U9t-slLl30E",
+      "source": "Bad Lip Reading · YouTube · 2016",
+      "src": "/memes/static/yoda/seagulls.webp",
+      "credit": "Meme Museum · 馆编配图 / editorial illustration · R. Havell after J. J. Audubon, National Gallery of Art (public domain)",
+      "image_url": "https://www.nga.gov/artworks/32379-black-backed-gull"
+    }
+  ],
+  "relations": [
+    {
+      "target": "darth-vader",
+      "title": {
+        "zh": "尤达、卢克与维达",
+        "en": "Yoda, Luke and Vader",
+        "es": "Yoda, Luke y Vader",
+        "pt": "Yoda, Luke e Vader",
+        "fr": "Yoda, Luke et Vador",
+        "ja": "ヨーダ、ルーク、ベイダー",
+        "ko": "요다와 루크, 베이더"
+      },
+      "text": {
+        "zh": "尤达在达戈巴训练卢克。在《绝地归来》中，卢克回到病重的导师身边，尤达亲口确认了维达是他的父亲。",
+        "en": "Yoda trains Luke on Dagobah. In Return of the Jedi, Luke comes back to his ailing teacher, who confirms that Vader is his father.",
+        "es": "Yoda entrena a Luke en Dagobah. En El retorno del Jedi, Luke vuelve junto a su maestro enfermo, quien le confirma que Vader es su padre.",
+        "pt": "Yoda treina Luke em Dagobah. Em O Retorno de Jedi, Luke volta para junto do mestre enfermo, que confirma que Vader é seu pai.",
+        "fr": "Yoda forme Luke sur Dagobah. Dans Le Retour du Jedi, Luke retrouve son maître malade, qui lui confirme que Vador est son père.",
+        "ja": "ヨーダはダゴバでルークを鍛える。『ジェダイの帰還』でルークが病床の師を再訪すると、ヨーダはベイダーが彼の父だと認める。",
+        "ko": "요다는 다고바에서 루크를 훈련한다. 《제다이의 귀환》에서 루크가 쇠약해진 스승을 다시 찾자, 요다는 베이더가 그의 아버지임을 확인해 준다."
+      },
+      "url": "https://www.starwars.com/video/yodas-final-moments",
+      "source": "StarWars.com · Return of the Jedi"
+    },
+    {
+      "target": "grogu",
+      "target_name": {
+        "zh": "格罗古",
+        "en": "Grogu",
+        "es": "Grogu",
+        "pt": "Grogu",
+        "fr": "Grogu",
+        "ja": "グローグー",
+        "ko": "그로구"
+      },
+      "title": {
+        "zh": "同族角色：格罗古",
+        "en": "Grogu, a member of Yoda’s species",
+        "es": "Grogu, de la misma especie",
+        "pt": "Grogu, da mesma espécie",
+        "fr": "Grogu, de la même espèce",
+        "ja": "同じ種族のグローグー",
+        "ko": "같은 종족의 그로구"
+      },
+      "text": {
+        "zh": "《曼达洛人》中随丁·贾林旅行的孩子叫格罗古。“Baby Yoda” 是观众给他的昵称。故事里的尤达和格罗古同属一个种族，各有自己的经历。",
+        "en": "Grogu is the child who travels with Din Djarin in The Mandalorian. Viewers nicknamed him “Baby Yoda”. In the story, Grogu and Yoda are two members of the same species with separate lives.",
+        "es": "Grogu es el niño que viaja con Din Djarin en The Mandalorian. El público lo apodó «Baby Yoda». Grogu y Yoda pertenecen a la misma especie y tienen historias propias.",
+        "pt": "Grogu é a criança que viaja com Din Djarin em The Mandalorian. O público o apelidou de “Baby Yoda”. Grogu e Yoda pertencem à mesma espécie e têm histórias próprias.",
+        "fr": "Grogu est l’enfant qui accompagne Din Djarin dans The Mandalorian. Les spectateurs l’ont surnommé « Bébé Yoda ». Grogu et Yoda appartiennent à la même espèce et ont chacun leur histoire.",
+        "ja": "グローグーは『マンダロリアン』でディン・ジャリンと旅する子ども。視聴者から「ベビーヨーダ」と呼ばれた。同じ種族に属するヨーダとグローグーには、それぞれの人生がある。",
+        "ko": "그로구는 《만달로리안》에서 딘 자린과 동행하는 아이다. 시청자들은 그에게 ‘베이비 요다’라는 별명을 붙였다. 요다와 그로구는 같은 종족에 속하며 각자의 이야기를 지닌다."
+      },
+      "url": "https://www.starwars.com/news/the-mandalorian-and-grogu-everything-we-know",
+      "source": "StarWars.com · The Mandalorian and Grogu"
+    }
+  ],
+  "extra_sources": [
+    {
+      "title": "Star Wars Databank · Yoda",
+      "url": "https://www.starwars.com/databank/yoda"
+    },
+    {
+      "title": "StarWars.com · Do or Do Not · The Empire Strikes Back",
+      "url": "https://www.starwars.com/video/do-or-do-not"
+    },
+    {
+      "title": "Star Wars Databank · Grogu",
+      "url": "https://www.starwars.com/databank/grogu"
+    },
+    {
+      "title": "National Gallery of Art · Black-Backed Gull (1835) · 1945.8.241",
+      "url": "https://www.nga.gov/artworks/32379-black-backed-gull"
+    },
+    {
+      "title": "Star Wars / Lawrence Noble / Scott Ruether · Yoda Sculpt · CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yoda_Sculpt.jpg"
+    }
+  ]
+}

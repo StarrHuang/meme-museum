@@ -11,7 +11,7 @@
         {% if item.body %}<p class="work-description" lang="{{lang if work_source else item.language}}">{{description if work_source else item.body}}</p>{% endif %}
         <dl class="work-facts">
           <dt>{{L('Character / template','角色或模板','Personaje / plantilla','Personagem / modelo','Personnage ou modèle','キャラクター・テンプレート','캐릭터·템플릿')}}</dt><dd><a href="/memes/{{lang}}/wiki/{{entry.slug}}/">{{display_name(entry)}}</a></dd>
-          {% if work_source and work_source.url %}<dt>{{L('Source','原始出处','Fuente','Fonte','Source','出典','출처')}}</dt><dd><a href="{{ work_source.url }}" rel="external">{{ work_source.title or work_source.credit or work_source.url }} ↗</a>{% if work_source.credit and work_source.credit != work_source.title %}<small>{{work_source.credit}}</small>{% endif %}</dd>{% endif %}
+          {% if work_source and work_source.url %}<dt>{{L('Source','原始出处','Fuente','Fonte','Source','出典','출처')}}</dt><dd><a href="{{ work_source.url }}" rel="external">{{ work_source.title or work_source.credit or work_source.url }} ↗</a>{% if work_source.credit and work_source.credit != work_source.title %}<small>{% if work_source.image_url %}<a href="{{work_source.image_url}}">{{work_source.credit}}</a>{% else %}{{work_source.credit}}{% endif %}</small>{% endif %}</dd>{% endif %}
           <dt>{% if work_source %}{{L('Catalogued by','馆藏整理','Catalogación','Catalogação','Catalogué par','収蔵編集','소장 편집')}}{% else %}{{L('Creator','作者','Autoría','Autoria','Création','作者','창작자')}}{% endif %}</dt><dd><a href="/memes/{{lang}}/creators/{{author.handle}}/">{{author.handle}}</a></dd>
           {% if parent %}<dt>{{L('Adapted from','改编自','Basado en','Adaptado de','Adapté de','原作','원작')}}</dt><dd><a href="/memes/{{lang}}/works/{{parent.slug}}/">{{parent.title}}</a></dd>{% endif %}
           <dt>{{L('Added','入藏日期','Incorporación','Incorporação','Date d’entrée','収蔵日','소장일')}}</dt><dd><time datetime="{{item.created_at.date()}}">{{item.created_at.date()}}</time></dd>
@@ -19,9 +19,9 @@
         </dl>
         <div class="work-actions">
           {% if can_remix(item) %}<a class="work-cta" href="/memes/{{lang}}/studio/?work={{item.slug}}">{{L('Remix this','做同款','Hacer un remix','Criar remix','Remixer','リミックス','리믹스')}} ↗</a>
-          {% else %}<a class="secondary-action" href="/memes/{{lang}}/studio/">{{L('Browse remixable works','浏览可改编作品','Ver obras remezclables','Ver obras para remix','Voir les œuvres à remixer','リミックスできる作品を見る','리믹스할 작품 보기')}} ↗</a>{% endif %}
+          {% elif not reference_only %}<a class="secondary-action" href="/memes/{{lang}}/studio/">{{L('Browse remixable works','浏览可改编作品','Ver obras remezclables','Ver obras para remix','Voir les œuvres à remixer','リミックスできる作品を見る','리믹스할 작품 보기')}} ↗</a>{% endif %}
           {% if work_source and work_source.remix_url and not can_remix(item) %}<a class="secondary-action" href="{{ work_source.remix_url }}" rel="external">{{L('Visit the source studio','前往原站创作','Ir al taller de origen','Abrir o estúdio de origem','Atelier de la source','公開元のスタジオへ','원본 스튜디오 열기')}} ↗</a>{% endif %}
-          {% if item.allow_story %}<a class="secondary-action" href="/memes/{{lang}}/submit/?type=story&amp;entry={{entry.slug}}&amp;parent={{item.slug}}">{{L('Continue the story','续写故事','Continuar la historia','Continuar a história','Continuer le récit','続きを書く','이야기 이어쓰기')}}</a>{% endif %}
+          {% if item.allow_story and not reference_only %}<a class="secondary-action" href="/memes/{{lang}}/submit/?type=story&amp;entry={{entry.slug}}&amp;parent={{item.slug}}">{{L('Continue the story','续写故事','Continuar la historia','Continuar a história','Continuer le récit','続きを書く','이야기 이어쓰기')}}</a>{% endif %}
         </div>
       </div>
     </div>

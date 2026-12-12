@@ -11,6 +11,7 @@ import secrets
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from .exhibitions import depicts_real_people
 from .frog import work_text, PIXEL_WORK, PIXEL_ROOT
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file
 from werkzeug.security import generate_password_hash
@@ -113,7 +114,7 @@ def studio(lang: str):
 def _entry_permission(entry_slug: str, permission: str) -> bool:
     """只允许公开角色档案明确授予的权利进入创作工具。"""
     entry = MuseumEntry.query.filter_by(slug=entry_slug, status="published").first()
-    return bool(entry and isinstance(entry.details, dict) and entry.details.get(permission) is True)
+    return bool(entry and not depicts_real_people(entry) and isinstance(entry.details, dict) and entry.details.get(permission) is True)
 
 
 def _eligible_source(work) -> bool:
@@ -121,7 +122,7 @@ def _eligible_source(work) -> bool:
     if not work or not work.media_path or not work.allow_remix:
         return False
     entry = MuseumEntry.query.filter_by(slug=work.entry_slug, status="published").first()
-    return bool(entry and entry.kind in {"character", "template"} and isinstance(entry.details, dict)
+    return bool(entry and not depicts_real_people(entry) and entry.kind in {"character", "template"} and isinstance(entry.details, dict)
                 and entry.details.get("allow_remix") is True)
 
 

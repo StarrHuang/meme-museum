@@ -11,6 +11,8 @@ from flask import (Blueprint, abort, current_app, flash, redirect, render_templa
                    request, send_from_directory, session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
+from museum import translate as L
+from museum.exhibitions import depicts_real_people
 from museum.models import db, Entry, Work, User
 
 bp = Blueprint("community", __name__, template_folder="templates")
@@ -225,6 +227,8 @@ def _publish_work(row: CommunitySubmission, slug: str | None = None) -> Work:
     entry = db.session.get(Entry, p.get("character_slug"))
     if not entry or entry.status != "published":
         raise ValueError("The character is no longer publicly approved")
+    if depicts_real_people(entry):
+        raise ValueError("Real-person imagery is for reference only")
     parents = [entry]
     if p.get("parent_slug"):
         parent = db.session.get(Work, p["parent_slug"])
@@ -288,6 +292,8 @@ def _publish_character(row: CommunitySubmission, slug: str | None = None) -> Ent
         if parent_entry and parent_entry.slug != parent_work.entry_slug:
             raise ValueError("The parent work and character do not match")
         parent_entry = parent_entry or work_entry
+    if depicts_real_people(parent_entry):
+        raise ValueError("Real-person imagery is for reference only")
     if parent_entry:
         details = parent_entry.details or {}
         if details.get("license") != p["license"] or not details.get("allow_remix"):
@@ -485,6 +491,10 @@ def submit(lang):
             if parent_slug:
                 is_work = parent_key == "parent_slug"
                 parent = db.session.get(Work if is_work else Entry, parent_slug)
+                source_entry = db.session.get(Entry, parent.entry_slug) if is_work and parent else parent
+                if depicts_real_people(source_entry):
+                    flash(L("Real-person templates are for documentation only.","真人模板仅供建档与考证。","Las plantillas con personas reales son solo documentales.","Modelos com pessoas reais são apenas documentais.","Les modèles avec des personnes réelles sont documentaires.","実在人物のテンプレートは資料閲覧専用です。","실제 인물 템플릿은 기록 전용입니다."), "error")
+                    return render_template("community/submit.html", lang=lang)
                 if not parent or parent.status != "published":
                     flash("The selected parent or character must be publicly approved.", "error")
                     return render_template("community/submit.html", lang=lang)
