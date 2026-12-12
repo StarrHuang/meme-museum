@@ -310,6 +310,12 @@ def _utc(value):
     return value.astimezone(timezone.utc)
 
 
+def live_schedule_week(clock):
+    """沿用原建档服务的周一 UTC 12 时切换点，给上周最后一天的日统计留出时间。"""
+    from .weekly import last_week
+    return last_week(_utc(clock)) + timedelta(days=7)
+
+
 def _request_budget(session, schedule_week):
     """返回本 UTC 周外部流行信号的剩余免费请求数。"""
     from .radar import RadarCall
@@ -360,6 +366,8 @@ def capture_external_signals(*, entries=None, as_of=None, force=False, max_entri
     window_start = window_end - timedelta(days=7)
     period_start = window_start.date()
     if not force:
+        if schedule_week > live_schedule_week(clock):
+            return {"status": "waiting-for-weekly-data", "http_calls": 0, "observations": 0}
         existing = RadarSignalSnapshot.query.filter_by(schedule_week=schedule_week).order_by(
             RadarSignalSnapshot.captured_at.desc()).first()
         if existing:
@@ -561,6 +569,8 @@ def live_ranking(week=None, *, entries=None, at=None):
     all_slugs = sorted(set(entry_map) | {row.slug for row in rows})
     ranked_rows, unranked_rows = [], []
     status_counts = {"fresh": 0, "empty": 0, "stale": 0, "failed": 0, "unavailable": 0}
+    window_end = _utc(batch.window_end)
+    stale_batch = selected_period is None and batch.schedule_week < live_schedule_week(at)
     for slug in all_slugs:
         if slug not in entry_map:
             continue
@@ -626,10 +636,6 @@ def live_ranking(week=None, *, entries=None, at=None):
                     "stale_window_end": prior.window_end.isoformat() if prior and state == "stale" else None,
                     "source_url": source_url, "empty_source_family": family_state[family] == "empty"}
 
-        # 时间戳从 SQLite 读回后可能不带时区，统一按 UTC 比较与输出。
-        window_end = _utc(batch.window_end)
-        expected_end = datetime.combine(_utc(at).date(), time.min, tzinfo=timezone.utc)
-        stale_batch = selected_period is None and window_end < expected_end
         dimensions = [source_scores[family][slug] for family in scored_families
                       if slug in source_scores[family]]
         score = sum(dimensions) / len(dimensions) if len(dimensions) >= 2 else None

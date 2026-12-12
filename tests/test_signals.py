@@ -159,6 +159,11 @@ def test_capture_and_rank_uses_two_active_families_and_preserves_zero_state(app,
         historical = signals.live_ranking(START.date(), at=AS_OF + timedelta(days=2))
         assert historical["freshness"] == "historical"
         assert len(historical["rows"]) == 3
+        due = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+        before = due - timedelta(minutes=1)
+        assert signals.capture_external_signals(as_of=before)["status"] == "waiting-for-weekly-data"
+        assert signals.live_ranking(at=before)["indexable"]
+        assert signals.live_ranking(at=due)["freshness"] == "stale"
         current = signals.live_ranking(at=AS_OF + timedelta(days=2))
         assert current["freshness"] == "stale"
         assert len(current["rows"]) == 3
@@ -189,6 +194,8 @@ def test_live_entry_cards_contract_and_cli_registration(app, monkeypatch):
         monkeypatch.setattr(signals, "fetch_hacker_news", _fake_hn)
         monkeypatch.setattr(signals, "fetch_wikimedia_en", _fake_wiki)
         signals.capture_external_signals(as_of=AS_OF, force=True)
+        utc = signals._utc
+        monkeypatch.setattr(signals, "_utc", lambda value: utc(AS_OF if value is None else value))
         cards = signals.live_entry_cards(limit=2)
         assert cards["window_end"] == END.isoformat()
         assert cards["freshness"] == "current"

@@ -1,5 +1,5 @@
 """在同一后台服务内分别推进每日地区采样和自然周任务。"""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import logging
 import time
 
@@ -27,9 +27,11 @@ def tick(app, now):
     with app.app_context():
         try:
             from .scout import scout
-            report = scout(now)
-            if not report.get("reused"):
-                logging.info("scout complete=%s templates=%s", report.get("complete"), report.get("templates"))
+            from .signals import live_schedule_week
+            if live_schedule_week(now) == now.date() - timedelta(days=now.weekday()):
+                report = scout(now)
+                if not report.get("reused"):
+                    logging.info("scout complete=%s templates=%s", report.get("complete"), report.get("templates"))
         except Exception:
             logging.exception("Extra weekly sources unavailable")
     with app.app_context():
