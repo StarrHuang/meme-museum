@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "two-buttons",
+    "kind": "template",
+    "external": "87743020",
+    "names": {
+      "en": "Two Buttons",
+      "zh": "两个按钮",
+      "es": "Two Buttons",
+      "pt": "Two Buttons",
+      "fr": "Two Buttons",
+      "ja": "Two Buttons",
+      "ko": "Two Buttons"
+    },
+    "summaries": {
+      "en": "Two red buttons, one sweating decision maker. Give both choices a reason to hurt.",
+      "zh": "把两个都舍不得放弃的选项写在红按钮上。下一格，做决定的人已经汗流满面。",
+      "es": "Dos botones rojos y una decisión que hace sudar. Las dos opciones tienen un coste.",
+      "pt": "Dois botões vermelhos e uma escolha que faz suar. As duas opções têm um custo.",
+      "fr": "Deux boutons rouges et un choix qui fait transpirer. Les deux options ont un prix.",
+      "ja": "赤いボタンに両立しない選択肢を置く。次のコマでは選ぶ人が汗だくになる。",
+      "ko": "빨간 버튼 두 개에 양립할 수 없는 선택지를 적는다. 다음 칸에서 고르는 사람이 땀을 뻘뻘 흘린다."
+    },
+    "src": "https://i.imgflip.com/1g8my4.jpg",
+    "page": "https://imgflip.com/memetemplate/87743020",
+    "credit": "Jake Clark · Daily Struggle",
+    "source": "https://jake-clark.tumblr.com/post/100946716432",
+    "sha": "08687760b78d7ae87731865c631ddf414c6a0b0fe349e54947290ecc7fd19e07",
+    "width": 600,
+    "height": 908
+  },
+  {
+    "slug": "grus-plan",
+    "kind": "template",
+    "external": "131940431",
+    "names": {
+      "en": "Gru's Plan",
+      "zh": "格鲁的计划",
+      "es": "Gru's Plan",
+      "pt": "Gru's Plan",
+      "fr": "Gru's Plan",
+      "ja": "Gru's Plan",
+      "ko": "Gru's Plan"
+    },
+    "summaries": {
+      "en": "Gru pitches a plan in four panels. Repeat the fatal flaw in the last panel as he turns to read it.",
+      "zh": "前三格让格鲁信心满满地讲计划，最后一格重复第三格的漏洞。笑点在他回头才发现出了错。",
+      "es": "Gru presenta su plan. Al mirar atrás en la última viñeta, ve el fallo que acaba de anunciar.",
+      "pt": "Gru apresenta seu plano. No último quadro, ele se vira e percebe a falha que acabou de anunciar.",
+      "fr": "Gru présente son plan. Dans la dernière case, il se retourne et découvre la faille de la troisième.",
+      "ja": "グルーが計画を披露する。最後のコマで振り返り、直前の失敗に気づく。",
+      "ko": "그루가 계획을 설명한다. 마지막 칸에서 뒤돌아보고 방금 말한 허점을 알아챈다."
+    },
+    "src": "https://i.imgflip.com/26jxvz.jpg",
+    "page": "https://imgflip.com/memetemplate/131940431",
+    "credit": "Despicable Me · Gru’s Plan",
+    "source": "https://knowyourmeme.com/memes/grus-plan",
+    "sha": "3af337f3ec5d4e5bcc69df4e038922a5c158bf40f4ced615d67360db423aa653",
+    "width": 700,
+    "height": 449
+  },
+  {
+    "slug": "mocking-spongebob",
+    "kind": "template",
+    "external": "102156234",
+    "names": {
+      "en": "Mocking Spongebob",
+      "zh": "嘲讽海绵宝宝",
+      "es": "Mocking Spongebob",
+      "pt": "Mocking Spongebob",
+      "fr": "Mocking Spongebob",
+      "ja": "Mocking Spongebob",
+      "ko": "Mocking Spongebob"
+    },
+    "summaries": {
+      "en": "SpongeBob bends forward like a chicken. Alternating upper and lower case mimics a taunting echo.",
+      "zh": "海绵宝宝弓着背学鸡。英文配文常把对方的话大小写交替重写，读起来像故意学舌。",
+      "es": "Bob Esponja imita a una gallina. Las mayúsculas y minúsculas alternadas se burlan de una frase.",
+      "pt": "Bob Esponja imita uma galinha. Letras maiúsculas e minúsculas alternadas dão um tom de deboche.",
+      "fr": "Bob fait la poule. Alterner majuscules et minuscules donne un ton moqueur à une citation.",
+      "ja": "ニワトリのまねをするスポンジ・ボブ。英語では大文字と小文字を交ぜて相手の言葉をからかう。",
+      "ko": "스폰지밥이 몸을 구부리고 닭을 흉내 낸다. 영어에서는 대소문자를 섞어 비꼬는 말투를 표현한다."
+    },
+    "src": "https://i.imgflip.com/1otk96.jpg",
+    "page": "https://imgflip.com/memetemplate/102156234",
+    "credit": "SpongeBob SquarePants · Mocking SpongeBob",
+    "source": "https://knowyourmeme.com/memes/mocking-spongebob",
+    "sha": "f885daba8a50c65dd2fbb4144560a9b5d876ec70096f0621d9b1c81aef6ea5f7",
+    "width": 502,
+    "height": 353
+  },
+  {
+    "slug": "this-is-fine",
+    "kind": "template",
+    "external": "55311130",
+    "names": {
+      "en": "This Is Fine",
+      "zh": "一切都好",
+      "es": "This Is Fine",
+      "pt": "This Is Fine",
+      "fr": "This Is Fine",
+      "ja": "This Is Fine",
+      "ko": "This Is Fine"
+    },
+    "summaries": {
+      "en": "In the first two panels of On Fire, a dog sits calmly in a burning room. The calm reply makes the disaster funnier.",
+      "zh": "KC Green 漫画《On Fire》的前两格。屋里已经烧起来了，狗还坐在咖啡杯旁说一切都好，常用来调侃强装镇定。",
+      "es": "En las dos primeras viñetas de On Fire un perro mantiene la calma mientras arde la habitación.",
+      "pt": "Nos dois primeiros quadros de On Fire um cachorro mantém a calma enquanto a sala pega fogo.",
+      "fr": "Dans les deux premières cases de On Fire, un chien garde son calme alors que la pièce brûle.",
+      "ja": "『On Fire』の冒頭二コマ。部屋が燃えても平静を装う犬のひと言が笑いを誘う。",
+      "ko": "〈On Fire〉의 첫 두 칸이다. 방이 불타는데도 태연한 강아지가 침착한 척하는 상황을 보여 준다."
+    },
+    "src": "https://i.imgflip.com/wxica.jpg",
+    "page": "https://imgflip.com/memetemplate/55311130",
+    "credit": "KC Green · Gunshow #648",
+    "source": "https://gunshowcomic.com/648",
+    "sha": "35b6aab01999cd2249178d006cb31a7b2aca278c7e3dc3c424851f8e4e9b9f8b",
+    "width": 580,
+    "height": 282
+  },
+  {
+    "slug": "monkey-d-luffy",
+    "kind": "character",
+    "external": "Q477948",
+    "names": {
+      "en": "Monkey D. Luffy",
+      "zh": "蒙奇·D·路飞",
+      "es": "Monkey D. Luffy",
+      "pt": "Monkey D. Luffy",
+      "fr": "Monkey D. Luffy",
+      "ja": "モンキー・D・ルフィ",
+      "ko": "몽키 D. 루피"
+    },
+    "titles": {
+      "en": "Monkey D. Luffy",
+      "zh": "蒙其·D·魯夫",
+      "es": "Monkey D. Luffy",
+      "pt": "Monkey D. Luffy",
+      "fr": "Monkey D. Luffy",
+      "ja": "モンキー・D・ルフィ",
+      "ko": "몽키 D. 루피"
+    },
+    "summaries": {
+      "en": "The straw hat and the scar below his left eye identify the captain of the Straw Hat Pirates.",
+      "zh": "草帽海贼团船长。草帽、红上衣和左眼下的短疤，是这版路飞最醒目的特征。",
+      "es": "El sombrero de paja y la cicatriz bajo el ojo izquierdo distinguen al capitán.",
+      "pt": "O chapéu de palha e a cicatriz sob o olho esquerdo identificam o capitão.",
+      "fr": "Le chapeau de paille et la cicatrice sous son œil gauche distinguent le capitaine.",
+      "ja": "麦わらの一味の船長。麦わら帽子と左目の下の傷が目印。",
+      "ko": "밀짚모자 일당의 선장. 밀짚모자와 왼쪽 눈 아래 흉터가 특징이다."
+    },
+    "src": "https://the-one-piece.net/img/chara/cr-luffy.webp",
+    "page": "https://the-one-piece.net/en/",
+    "credit": "THE ONE PIECE · © Eiichiro Oda / Shueisha",
+    "source": "https://one-piece.com/character/luffy/index.html",
+    "sha": "71adfcdc6df038e3fde5bc19c5a22f0ddd687931cc959643a4ed7abb1f029bce",
+    "width": 1000,
+    "height": 2357
+  },
+  {
+    "slug": "roronoa-zoro",
+    "kind": "character",
+    "external": "Q858432",
+    "names": {
+      "en": "Roronoa Zoro",
+      "zh": "罗罗诺亚·索隆",
+      "es": "Roronoa Zoro",
+      "pt": "Roronoa Zoro",
+      "fr": "Zorro Roronoa",
+      "ja": "ロロノア・ゾロ",
+      "ko": "롤로노아 조로"
+    },
+    "titles": {
+      "en": "Roronoa Zoro",
+      "zh": "羅羅亞·索隆",
+      "es": "Roronoa Zoro",
+      "pt": "Roronoa Zoro",
+      "fr": "Roronoa Zoro",
+      "ja": "ロロノア・ゾロ",
+      "ko": "롤로노아 조로"
+    },
+    "summaries": {
+      "en": "Green hair, three earrings and a white shirt distinguish this portrayal of the Straw Hat crew member.",
+      "zh": "草帽海贼团成员。这版索隆留着绿色短发，耳边并排挂着三枚金色耳坠。",
+      "es": "El pelo verde y tres pendientes distinguen a este miembro de los Sombrero de Paja.",
+      "pt": "O cabelo verde e três brincos distinguem este integrante dos Chapéus de Palha.",
+      "fr": "Les cheveux verts et trois boucles d’oreille distinguent ce membre de l’équipage au chapeau de paille.",
+      "ja": "麦わらの一味の一員。緑の短髪と三つのピアスが目印。",
+      "ko": "밀짚모자 일당의 일원. 짧은 초록색 머리와 귀걸이 세 개가 특징이다."
+    },
+    "src": "https://the-one-piece.net/img/chara/cr-zoro.webp",
+    "page": "https://the-one-piece.net/en/",
+    "credit": "THE ONE PIECE · © Eiichiro Oda / Shueisha",
+    "source": "https://one-piece.com/character/zoro/index.html",
+    "sha": "9bd2d779e11260fa4caff6b6a9bf10b09ec294c05bbf49aca50e0cab609532e7",
+    "width": 1000,
+    "height": 2357
+  }
+]

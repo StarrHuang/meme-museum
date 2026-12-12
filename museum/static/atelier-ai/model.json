@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "engine": "local-tfidf-intent-v1",
+  "description": "Browser-local TF-IDF intent matching over fixed phrases and museum-written caption templates. It does not generate an image; no prompt is sent to a server or third-party model.",
+  "intents": [
+    {
+      "id": "support",
+      "examples": {
+        "en": ["cheer someone up after a hard day", "send a little encouragement", "tell a friend I am here for them", "a gentle message for a difficult week"],
+        "zh": ["今天很辛苦给朋友打气", "安慰一下正在难过的人", "告诉朋友我会陪着你", "这一周不容易想鼓励一下"],
+        "es": ["animar a alguien después de un día difícil", "mandar un poco de ánimo", "decirle a una amiga que estoy aquí", "un mensaje amable para una semana dura"],
+        "pt": ["animar alguém depois de um dia difícil", "mandar um pouco de força", "dizer a uma amiga que estou aqui", "uma mensagem gentil para uma semana difícil"],
+        "fr": ["réconforter après une journée difficile", "envoyer un peu de courage", "dire à une amie que je suis là", "un message doux pour une semaine dure"],
+        "ja": ["大変な一日を過ごした人を励ます", "少し元気づけるメッセージ", "そばにいると友達に伝えたい", "つらい一週間にやさしい言葉"],
+        "ko": ["힘든 하루를 보낸 친구를 응원하고 싶어", "작은 용기를 전하는 말", "곁에 있다고 친구에게 말하기", "힘든 한 주에 건네는 다정한 문장"]
+      },
+      "captions": {
+        "en": ["One small step is still a step.", "You don’t have to carry it alone.", "Here for the next little while."],
+        "zh": ["走出一小步，也算前进。", "不用一个人扛着。", "接下来这一会儿，我陪你。"],
+        "es": ["Un paso pequeño también cuenta.", "No tienes que cargar con todo a solas.", "Aquí estoy, un ratito más."],
+        "pt": ["Um passo pequeno também conta.", "Você não precisa carregar tudo sozinho.", "Fico aqui com você mais um pouco."],
+        "fr": ["Un petit pas reste un pas.", "Tu n’as pas à tout porter seul·e.", "Je reste là encore un moment."],
+        "ja": ["小さな一歩も、ちゃんと一歩。", "ひとりで抱えなくていいよ。", "もう少し、ここにいるね。"],
+        "ko": ["작은 한 걸음도 분명한 한 걸음이야.", "혼자 다 짊어지지 않아도 돼.", "조금 더 여기 있을게."]
+      },
+      "layout": {"x": 450, "y": 735, "size": 48, "align": "center"}
+    },
+    {
+      "id": "celebrate",
+      "examples": {
+        "en": ["celebrate good news and a small win", "say congratulations for finishing", "share excitement about a success", "a happy message for a friend"],
+        "zh": ["庆祝一个好消息和小小胜利", "恭喜终于完成了", "分享成功的喜悦", "给朋友发一条开心的话"],
+        "es": ["celebrar una buena noticia y una pequeña victoria", "felicitar por haber terminado", "compartir la emoción de un logro", "un mensaje alegre para una amiga"],
+        "pt": ["comemorar uma boa notícia e uma pequena vitória", "dar parabéns por terminar", "compartilhar a alegria de uma conquista", "uma mensagem feliz para uma amiga"],
+        "fr": ["fêter une bonne nouvelle et une petite victoire", "féliciter pour avoir terminé", "partager la joie d’une réussite", "un message joyeux pour une amie"],
+        "ja": ["いい知らせと小さな成功を祝う", "やり遂げたことをお祝いする", "達成の喜びを分かち合う", "友達に明るいメッセージを送る"],
+        "ko": ["좋은 소식과 작은 성공을 축하하기", "끝까지 해낸 것을 축하하기", "성취의 기쁨을 나누기", "친구에게 밝은 말을 보내기"]
+      },
+      "captions": {
+        "en": ["A little win deserves a little sparkle.", "You did the thing!", "Good news, orbiting your way."],
+        "zh": ["小小的胜利，也值得闪闪发光。", "你真的做到了！", "好消息正在向你靠近。"],
+        "es": ["Una pequeña victoria merece un brillo.", "¡Lo lograste!", "Una buena noticia va hacia ti."],
+        "pt": ["Uma pequena vitória merece brilho.", "Você conseguiu!", "Uma boa notícia está a caminho."],
+        "fr": ["Une petite victoire mérite sa lumière.", "Tu l’as fait !", "Une bonne nouvelle arrive vers toi."],
+        "ja": ["小さな勝利にも、きらめきを。", "やったね、できた！", "いい知らせが近づいてるよ。"],
+        "ko": ["작은 승리에도 반짝임을.", "해냈어!", "좋은 소식이 너에게 가고 있어."]
+      },
+      "layout": {"x": 450, "y": 205, "size": 58, "align": "center"}
+    },
+    {
+      "id": "waiting",
+      "examples": {
+        "en": ["waiting for a reply or for someone to arrive", "checking the message again", "patiently waiting for a plan", "where are you I am waiting"],
+        "zh": ["等回复等人来", "又看了一遍消息", "耐心等一个安排", "你到哪了我在等你"],
+        "es": ["esperar una respuesta o que alguien llegue", "mirar el mensaje otra vez", "esperar con paciencia un plan", "dónde estás te estoy esperando"],
+        "pt": ["esperar uma resposta ou alguém chegar", "olhar a mensagem outra vez", "esperar com paciência por um plano", "onde você está estou esperando"],
+        "fr": ["attendre une réponse ou l’arrivée de quelqu’un", "relire le message encore une fois", "attendre patiemment un programme", "tu es où je t’attends"],
+        "ja": ["返事や到着を待っている", "またメッセージを確認した", "予定を気長に待つ", "どこにいるの待ってるよ"],
+        "ko": ["답장이나 도착을 기다리고 있어", "메시지를 또 확인했어", "약속을 차분히 기다리는 중", "어디야 기다리고 있어"]
+      },
+      "captions": {
+        "en": ["Still here, still orbiting.", "No rush. I saved you a place.", "Signal received. Reply whenever."],
+        "zh": ["我还在，继续绕着你转。", "不着急，位置给你留着。", "信号收到了，方便时再回。"],
+        "es": ["Sigo aquí, dando una vuelta más.", "Sin prisa. Te guardé un sitio.", "Recibí tu señal; responde cuando puedas."],
+        "pt": ["Continuo aqui, dando mais uma volta.", "Sem pressa. Guardei seu lugar.", "Recebi seu sinal; responda quando puder."],
+        "fr": ["Je suis encore là, sur la même orbite.", "Prends ton temps, je t’ai gardé une place.", "Signal reçu ; réponds quand tu peux."],
+        "ja": ["まだここにいるよ、もう一周。", "急がなくて大丈夫。場所を取っておくね。", "合図は届いたよ。返事はいつでも。"],
+        "ko": ["아직 여기 있어, 한 바퀴 더 돌게.", "천천히 와. 자리는 남겨 둘게.", "신호는 받았어. 편할 때 답해 줘."]
+      },
+      "layout": {"x": 450, "y": 760, "size": 42, "align": "center"}
+    },
+    {
+      "id": "tired",
+      "examples": {
+        "en": ["feeling tired after work and ready to rest", "I need a quiet moment", "too sleepy to do more today", "a soft message about taking a break"],
+        "zh": ["下班很累想休息", "我需要安静一会儿", "今天太困不想再做了", "想发一句好好休息的话"],
+        "es": ["cansancio después del trabajo y ganas de descansar", "necesito un momento tranquilo", "tengo sueño y hoy ya no puedo más", "un mensaje suave para tomar un descanso"],
+        "pt": ["cansaço depois do trabalho e vontade de descansar", "preciso de um momento tranquilo", "estou com sono e hoje não consigo mais", "uma mensagem leve para fazer uma pausa"],
+        "fr": ["fatigué après le travail et prêt à me reposer", "j’ai besoin d’un moment calme", "trop sommeil pour continuer aujourd’hui", "un mot doux pour faire une pause"],
+        "ja": ["仕事のあと疲れたので休みたい", "静かな時間がほしい", "今日は眠くてもう頑張れない", "休憩をすすめるやさしい言葉"],
+        "ko": ["퇴근 후 피곤해서 쉬고 싶어", "조용한 시간이 필요해", "오늘은 너무 졸려서 더 못 하겠어", "잠깐 쉬라고 다정하게 말하기"]
+      },
+      "captions": {
+        "en": ["Rest is part of the route.", "The next thing can wait until tomorrow.", "A quiet orbit for a while."],
+        "zh": ["休息也是行程的一部分。", "剩下的事，明天再说。", "安静地绕一会儿就好。"],
+        "es": ["Descansar también es parte del camino.", "Lo demás puede esperar hasta mañana.", "Un rato en una órbita tranquila."],
+        "pt": ["Descansar também faz parte do caminho.", "O resto pode esperar até amanhã.", "Um tempo em uma órbita tranquila."],
+        "fr": ["Le repos fait aussi partie du trajet.", "La suite peut attendre demain.", "Un moment sur une orbite tranquille."],
+        "ja": ["休むことも道のりの一部。", "続きは明日でも大丈夫。", "しばらく静かな軌道で。"],
+        "ko": ["쉬는 것도 여정의 일부야.", "나머지는 내일까지 기다려도 돼.", "잠시 조용한 궤도에 머물자."]
+      },
+      "layout": {"x": 450, "y": 755, "size": 44, "align": "center"}
+    },
+    {
+      "id": "thanks",
+      "examples": {
+        "en": ["thank someone for helping me", "say I appreciate your kindness", "a message to show gratitude", "thanks for being there"],
+        "zh": ["谢谢你帮了我", "感谢你的善意", "表达一下感激", "谢谢你一直都在"],
+        "es": ["dar las gracias por ayudarme", "decir que aprecio tu amabilidad", "un mensaje para mostrar gratitud", "gracias por estar ahí"],
+        "pt": ["agradecer por me ajudar", "dizer que aprecio sua gentileza", "uma mensagem para mostrar gratidão", "obrigado por estar presente"],
+        "fr": ["remercier quelqu’un de m’avoir aidé", "dire que j’apprécie sa gentillesse", "un message pour exprimer ma gratitude", "merci d’avoir été là"],
+        "ja": ["手伝ってくれた人にありがとうを伝える", "親切に感謝していると伝える", "感謝の気持ちを表すメッセージ", "そばにいてくれてありがとう"],
+        "ko": ["도와준 사람에게 고맙다고 말하기", "친절에 감사한다고 전하기", "고마움을 표현하는 메시지", "곁에 있어 줘서 고마워"]
+      },
+      "captions": {
+        "en": ["Thanks for keeping the signal bright.", "Your kindness made the route warmer.", "A small orbit of gratitude."],
+        "zh": ["谢谢你，让信号一直明亮。", "你的善意让这段路更暖。", "绕一圈，把感谢送给你。"],
+        "es": ["Gracias por mantener la señal encendida.", "Tu amabilidad hizo el camino más cálido.", "Una pequeña órbita de gratitud."],
+        "pt": ["Obrigado por manter o sinal aceso.", "Sua gentileza deixou o caminho mais acolhedor.", "Uma pequena órbita de gratidão."],
+        "fr": ["Merci de garder le signal allumé.", "Ta gentillesse a réchauffé le chemin.", "Une petite orbite de gratitude."],
+        "ja": ["合図を灯してくれてありがとう。", "あなたのやさしさで道があたたかくなった。", "感謝を届ける小さな軌道。"],
+        "ko": ["신호를 밝혀 줘서 고마워.", "네 다정함 덕분에 길이 따뜻해졌어.", "감사를 전하는 작은 궤도."]
+      },
+      "layout": {"x": 450, "y": 735, "size": 46, "align": "center"}
+    },
+    {
+      "id": "surprise",
+      "examples": {
+        "en": ["react to a surprising message", "I did not expect that", "a playful wow or really moment", "show amazement and curiosity"],
+        "zh": ["对一条意外消息作反应", "完全没想到会这样", "想表达哇真的假的", "表现惊讶和好奇"],
+        "es": ["reaccionar a un mensaje sorprendente", "no me lo esperaba", "un momento divertido de sorpresa", "mostrar asombro y curiosidad"],
+        "pt": ["reagir a uma mensagem surpreendente", "não esperava por isso", "um momento divertido de surpresa", "mostrar espanto e curiosidade"],
+        "fr": ["réagir à un message surprenant", "je ne m’y attendais pas", "un moment de surprise amusant", "montrer de l’étonnement et de la curiosité"],
+        "ja": ["意外なメッセージに反応する", "そんなことになるとは思わなかった", "驚きのワオという気持ち", "驚きと好奇心を表す"],
+        "ko": ["놀라운 메시지에 반응하기", "전혀 예상하지 못했어", "재미있게 놀라는 순간", "놀라움과 호기심 표현"]
+      },
+      "captions": {
+        "en": ["Signal received. Plot twist detected.", "Wait, that was the surprise?", "Orbit recalculating… wow."],
+        "zh": ["收到信号：发现剧情转弯。", "等等，这就是惊喜吗？", "轨道重新计算……哇。"],
+        "es": ["Señal recibida: giro inesperado.", "Espera, ¿esa era la sorpresa?", "Recalculando la órbita… vaya."],
+        "pt": ["Sinal recebido: mudança inesperada.", "Espera, essa era a surpresa?", "Recalculando a órbita… nossa."],
+        "fr": ["Signal reçu : un rebondissement !", "Attends, c’était ça la surprise ?", "Orbite en recalcul… oh !"],
+        "ja": ["合図を受信。まさかの展開。", "えっ、それがサプライズ？", "軌道を再計算中……わあ。"],
+        "ko": ["신호 수신: 예상 밖의 전개!", "잠깐, 이게 그 놀라움이야?", "궤도 재계산 중… 우와."]
+      },
+      "layout": {"x": 450, "y": 200, "size": 56, "align": "center"}
+    },
+    {
+      "id": "calm",
+      "examples": {
+        "en": ["a calm hello for a quiet morning", "send a peaceful little greeting", "a gentle good night message", "keep the mood soft and simple"],
+        "zh": ["给安静的早晨发一个平和问候", "送上一句平静的招呼", "写一句温柔的晚安", "保持轻柔简单的感觉"],
+        "es": ["un saludo tranquilo para una mañana silenciosa", "enviar un pequeño saludo en paz", "un mensaje suave de buenas noches", "mantener un tono sencillo y sereno"],
+        "pt": ["um oi tranquilo para uma manhã silenciosa", "mandar uma pequena saudação em paz", "uma mensagem suave de boa noite", "manter um clima simples e sereno"],
+        "fr": ["un bonjour calme pour un matin tranquille", "envoyer un petit salut paisible", "un doux message de bonne nuit", "garder une ambiance simple et sereine"],
+        "ja": ["静かな朝に落ち着いた挨拶を送る", "穏やかな挨拶を届ける", "やさしいおやすみの言葉", "柔らかくシンプルな雰囲気"],
+        "ko": ["조용한 아침에 차분한 인사 보내기", "평온한 인사 전하기", "다정한 잘 자라는 말", "부드럽고 단순한 분위기"]
+      },
+      "captions": {
+        "en": ["A quiet hello from this orbit.", "Good night, little signal.", "The sky can wait with us."],
+        "zh": ["从这条轨道，轻轻问声好。", "晚安，小小信号。", "天空也可以陪我们慢一点。"],
+        "es": ["Un saludo tranquilo desde esta órbita.", "Buenas noches, pequeña señal.", "El cielo también puede esperar con nosotros."],
+        "pt": ["Uma saudação tranquila desta órbita.", "Boa noite, pequeno sinal.", "O céu também pode esperar conosco."],
+        "fr": ["Un bonjour paisible depuis cette orbite.", "Bonne nuit, petit signal.", "Le ciel peut prendre son temps avec nous."],
+        "ja": ["この軌道から、そっとこんにちは。", "おやすみ、小さな合図。", "空も一緒にゆっくり待てるよ。"],
+        "ko": ["이 궤도에서 조용히 인사해.", "잘 자, 작은 신호야.", "하늘도 우리와 천천히 기다릴 수 있어."]
+      },
+      "layout": {"x": 450, "y": 745, "size": 44, "align": "center"}
+    }
+  ],
+  "blocked_terms": {
+    "en": ["kill", "murder", "rape", "sexual assault", "nazi", "genocide", "suicide", "self harm", "bomb", "terrorist"],
+    "zh": ["杀死", "谋杀", "强奸", "性侵", "纳粹", "种族灭绝", "自杀", "自残", "炸弹", "恐怖袭击"],
+    "es": ["matar", "asesinar", "violar", "agresión sexual", "nazi", "genocidio", "suicidio", "autolesión", "bomba", "terrorista"],
+    "pt": ["matar", "assassinar", "estuprar", "agressão sexual", "nazista", "genocídio", "suicídio", "automutilação", "bomba", "terrorista"],
+    "fr": ["tuer", "assassiner", "violer", "agression sexuelle", "nazi", "génocide", "suicide", "automutilation", "bombe", "terroriste"],
+    "ja": ["殺す", "殺害", "強姦", "性的暴行", "ナチス", "大量虐殺", "自殺", "自傷", "爆弾", "テロ"],
+    "ko": ["죽이다", "살인", "강간", "성폭행", "나치", "집단 학살", "자살", "자해", "폭탄", "테러"]
+  }
+}

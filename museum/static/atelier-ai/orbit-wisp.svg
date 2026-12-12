@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit Wisp</title>
+  <desc id="desc">Original geometric signal with orbit rings and a faceted light core.</desc>
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#183b57"/><stop offset="1" stop-color="#101a2e"/></radialGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9f0bc"/><stop offset=".52" stop-color="#a7dfc0"/><stop offset="1" stop-color="#69a7b9"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="800" rx="48" fill="url(#sky)"/>
+  <g fill="#d4f2dc" opacity=".7">
+    <circle cx="116" cy="153" r="4"/><circle cx="684" cy="194" r="5"/><circle cx="601" cy="593" r="3"/><circle cx="183" cy="626" r="5"/><circle cx="379" cy="91" r="3"/><circle cx="720" cy="439" r="3"/><circle cx="93" cy="427" r="3"/>
+  </g>
+  <g fill="none" stroke="#8bd3d0" stroke-width="5" opacity=".72">
+    <ellipse cx="400" cy="397" rx="268" ry="116" transform="rotate(-28 400 397)"/>
+    <ellipse cx="400" cy="397" rx="240" ry="157" transform="rotate(44 400 397)" stroke="#d6bb7e" stroke-width="3"/>
+  </g>
+  <g fill="#f1d98e" stroke="#17263b" stroke-width="8">
+    <path d="M151 251l25-41 25 41-25 41z"/><path d="M633 521l24-39 24 39-24 39z" fill="#9fe0ca"/><circle cx="237" cy="590" r="17" fill="#f4b58c"/>
+  </g>
+  <g filter="url(#glow)">
+    <path d="M400 219 539 300 563 447 459 559 314 536 231 419 278 281z" fill="url(#core)" stroke="#d9f4d6" stroke-width="8"/>
+    <path d="M400 219 400 390 278 281z" fill="#f8e7ad" opacity=".8"/><path d="M400 390 539 300 459 559z" fill="#4c91a5" opacity=".46"/><path d="M400 390 314 536 231 419z" fill="#f2bd92" opacity=".52"/>
+    <path d="M400 219 400 390 563 447 539 300z" fill="#a4ddcf" opacity=".52"/>
+    <path d="M400 390 459 559 314 536z" fill="#c1e8ca" opacity=".76"/>
+  </g>
+  <g fill="#15253a"><circle cx="373" cy="380" r="8"/><circle cx="425" cy="380" r="8"/></g>
+  <path d="M380 414q20 16 40 0" fill="none" stroke="#29465b" stroke-width="7" stroke-linecap="round"/>
+  <text x="400" y="714" fill="#e7efd9" font-family="sans-serif" font-size="25" letter-spacing="7" text-anchor="middle">ORBIT WISP</text>
+</svg>

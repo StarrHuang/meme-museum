@@ -271,7 +271,8 @@ def _source_url(src):
 
 def _approved_image_hosts():
     """只从馆藏封面、已核版次及运维许可配置生成图源域名白名单。"""
-    hosts = set()
+    from .visual_proof import trusted_hosts
+    hosts = trusted_hosts()
     from .covers import editions as cover_editions
     from .editions import catalogue as verified_editions
     from .cover_queue import _publisher_pairs
@@ -496,12 +497,15 @@ def run_due_jobs(*, max_jobs=24, http_budget=None):
 
 
 def run_maintenance(day=None):
-    """将周巡检排入持久队列并在当日免费额度内执行。"""
+    """排入并执行图源巡检；每个 UTC 周另采一批公开热度信号。"""
     created = ensure_weekly_image_jobs(day)
     report = run_due_jobs()
+    from .signals import capture_external_signals
+    signal_capture = capture_external_signals()
     published = publish_weekly_rankings()
     db.session.commit()
-    return {"created": created, "ranking_snapshots_published": published, **report}
+    return {"created": created, "ranking_snapshots_published": published,
+            "external_signals": signal_capture, **report}
 
 
 def _percentiles(values, *, higher_is_better=True):
@@ -976,6 +980,36 @@ def _localized_coverage(lang, board, data):
         f"보존된 {facts.get('weeks', 0)}주 동안 {facts.get('entries', 0)}개 항목입니다.")
 
 
+def _localized_live_method(lang):
+    """为七种语言解释全网热榜的来源、时间窗和空值规则。"""
+    return _t(lang,
+        "Scope: entries currently tracked in the public archive. Every source uses the same seven complete UTC days. Google News counts exact-alias matches among returned RSS items in four selected editions; it may omit results and does not measure all web coverage. Hacker News uses Algolia story results. Wikimedia uses English Wikipedia all-access user pageviews. Source percentiles are calculated within the tracked archive; Google editions are averaged within Google News, then active source families receive equal weight. A family with zero across all measured entries is excluded. A ranked entry needs at least two active families. Missing, empty, failed, and stale values remain distinct. This is not an estimate of total internet popularity.",
+        "范围：当前公开馆藏中已跟踪的条目。所有来源使用相同的七个完整 UTC 日。Google News 只统计四个指定语言版 RSS 返回项中经别名核验的结果，RSS 可能截断，不代表全网新闻总量；Hacker News 使用 Algolia 可检索 story；Wikimedia 使用英语维基百科 all-access user 页面浏览量。各源先在馆藏内换算百分位，Google 多语言版先在 Google News 家族内平均，再对有区分度的来源家族等权合成。全体观测为零的来源家族不计分；条目至少要有两类有效来源才排名。缺测、空结果、请求失败和陈旧数据分开保留。本榜不代表全网总体人气。",
+        "Alcance: fichas seguidas actualmente en el archivo público. Todas las fuentes usan los mismos siete días UTC completos. Google News cuenta coincidencias exactas entre los elementos RSS devueltos en cuatro ediciones; el RSS puede omitir resultados y no representa toda la web. Hacker News usa historias de Algolia. Wikimedia usa visitas de usuario de Wikipedia en inglés. Los percentiles se calculan dentro del archivo seguido; las ediciones de Google se promedian dentro de Google News y las familias activas reciben el mismo peso. Se excluye una familia con cero en todas las fichas medidas. Cada ficha necesita al menos dos familias activas. Los datos ausentes, vacíos, fallidos y antiguos se distinguen. No estima toda la popularidad de internet.",
+        "Escopo: registros acompanhados atualmente no acervo público. Todas as fontes usam os mesmos sete dias UTC completos. O Google News conta correspondências exatas entre itens RSS retornados em quatro edições; o RSS pode omitir resultados e não representa toda a web. O Hacker News usa histórias pesquisáveis pelo Algolia. O Wikimedia usa visualizações de usuário da Wikipédia em inglês. Os percentis são calculados no acervo; as edições do Google são médias dentro do Google News e as famílias ativas têm peso igual. Uma família com zero em todos os registros medidos é excluída. Cada registro precisa de pelo menos duas famílias ativas. Dados ausentes, vazios, com falha e antigos permanecem distintos. Não estima a popularidade total da internet.",
+        "Périmètre : fiches actuellement suivies dans les archives publiques. Toutes les sources couvrent les mêmes sept jours UTC complets. Google News compte les correspondances exactes parmi les éléments RSS renvoyés dans quatre éditions ; le flux peut omettre des résultats et ne représente pas tout le Web. Hacker News utilise les articles indexés par Algolia. Wikimedia utilise les consultations utilisateur de Wikipédia en anglais. Les percentiles sont calculés dans l’archive ; les éditions Google sont moyennées au sein de Google News, puis les familles actives ont le même poids. Une famille nulle pour toutes les fiches est exclue. Une fiche doit avoir au moins deux familles actives. Les données absentes, vides, en échec et anciennes restent distinctes. Ce classement n’est pas une mesure de toute la popularité sur Internet.",
+        "範囲：公開アーカイブで現在追跡中の項目です。すべての出典は同じ7つの完全なUTC日を使います。Google Newsは4つの選択版でRSSが返した項目から別名を確認して数えます。RSSには欠落があり、ウェブ全体の総量ではありません。Hacker NewsはAlgoliaの記事検索結果、Wikimediaは英語版Wikipediaのユーザー閲覧数です。パーセンタイルは追跡中の項目内で計算し、Googleの各版はGoogle News内で平均してから、有効な出典群を等加重します。全項目で0の出典群は除外します。順位には有効な出典群が2種類以上必要です。欠測、空、失敗、古い値を区別します。インターネット全体の人気を推定するものではありません。",
+        "범위: 공개 아카이브에서 현재 추적 중인 항목입니다. 모든 출처는 동일한 7개의 완전한 UTC 일을 사용합니다. Google News는 선택한 4개 에디션의 RSS 반환 항목에서 별칭을 정확히 확인해 계산하며, RSS는 결과를 일부 생략할 수 있어 웹 전체 수치를 나타내지 않습니다. Hacker News는 Algolia story 검색 결과, Wikimedia는 영어 Wikipedia 사용자 조회수입니다. 백분위는 추적 아카이브 안에서 계산하고 Google 에디션은 Google News 안에서 평균한 뒤 활성 출처군에 같은 가중치를 줍니다. 모든 항목에서 0인 출처군은 제외하며 순위에는 활성 출처군이 두 종류 이상 필요합니다. 누락, 빈 결과, 실패, 오래된 값은 구분합니다. 인터넷 전체 인기를 추정하지 않습니다.")
+
+
+def _localized_live_coverage(lang, data):
+    """以访客语言概述实时榜可比条目与当前来源覆盖。"""
+    stats = data.get("coverage_stats", {})
+    ranked = stats.get("eligible_entries", 0)
+    tracked = stats.get("tracked_entries", 0)
+    captured = stats.get("captured_entries", 0)
+    families = ", ".join(stats.get("families", [])) or "none"
+    empty = ", ".join(stats.get("empty_families", [])) or "none"
+    return _t(lang,
+        f"{ranked} tracked entries meet the two-family ranking rule; {captured} were sampled in this capture out of {tracked} currently tracked. Active source families: {families}. All-zero families excluded: {empty}.",
+        f"{tracked} 条在馆藏跟踪，{captured} 条纳入本批采集；其中 {ranked} 条达到至少两类有效来源，可比较排序。当前有效来源：{families}；全零而排除：{empty}。",
+        f"{ranked} de {tracked} fichas seguidas cumplen la regla de dos fuentes; {captured} se midieron en esta captura. Fuentes activas: {families}. Fuentes con todo en cero excluidas: {empty}.",
+        f"{ranked} de {tracked} registros monitorados cumprem a regra de duas fontes; {captured} foram medidos nesta captura. Fontes ativas: {families}. Fontes totalmente zeradas excluídas: {empty}.",
+        f"{ranked} fiches sur {tracked} suivies respectent la règle des deux sources ; {captured} ont été mesurées dans cette capture. Sources actives : {families}. Sources entièrement nulles exclues : {empty}.",
+        f"追跡中の{tracked}件中、{captured}件を今回取得し、{ranked}件が2種類の有効出典の条件を満たしました。有効な出典群：{families}。全件ゼロで除外：{empty}。",
+        f"추적 중인 {tracked}개 중 {captured}개를 이번에 수집했으며, {ranked}개가 두 출처군 조건을 충족합니다. 활성 출처군: {families}. 전체 0으로 제외된 출처군: {empty}.")
+
+
 def _localized_fallback(lang, board, data):
     """说明榜单回退的实时数据依据。"""
     if not data.get("fallback"):
@@ -1027,16 +1061,26 @@ def _status_payload():
     """读取只读运营计数与当日免费调用账本。"""
     today = datetime.now(timezone.utc).date()
     midnight = datetime.combine(today, time.min, tzinfo=timezone.utc)
+    week_start = today - timedelta(days=today.weekday())
+    week_midnight = datetime.combine(week_start, time.min, tzinfo=timezone.utc)
     counts = dict(db.session.query(RadarJob.status, db.func.count()).group_by(RadarJob.status).all())
     evidence = dict(db.session.query(RadarEvidence.status, db.func.count()).group_by(RadarEvidence.status).all())
     audits = dict(db.session.query(RadarImageAudit.source_state, db.func.count()).group_by(RadarImageAudit.source_state).all())
     snapshots = RadarRankingSnapshot.query.count()
     calls = db.session.query(db.func.coalesce(db.func.sum(RadarCall.units), 0)).filter(
-        RadarCall.created_at >= midnight, RadarCall.cost_usd == 0.0).scalar() or 0
+        RadarCall.created_at >= midnight, RadarCall.cost_usd == 0.0,
+        RadarCall.operation != "signal_capture").scalar() or 0
+    signal_calls = db.session.query(db.func.coalesce(db.func.sum(RadarCall.units), 0)).filter(
+        RadarCall.created_at >= week_midnight, RadarCall.cost_usd == 0.0,
+        RadarCall.operation == "signal_capture").scalar() or 0
+    from .signals import MAX_SIGNAL_HTTP_CALLS_PER_UTC_WEEK
     return {"date_utc": today.isoformat(), "jobs": counts, "evidence": evidence,
             "image_audits": audits, "calls_today": int(calls),
             "call_budget_today": FREE_HTTP_CALLS_PER_UTC_DAY,
             "call_budget_remaining": max(0, FREE_HTTP_CALLS_PER_UTC_DAY - int(calls)),
+            "signal_calls_this_week": int(signal_calls),
+            "signal_call_budget_this_week": MAX_SIGNAL_HTTP_CALLS_PER_UTC_WEEK,
+            "signal_call_budget_remaining": max(0, MAX_SIGNAL_HTTP_CALLS_PER_UTC_WEEK - int(signal_calls)),
             "ranking_snapshots": snapshots, "paid_spend_usd": 0.0}
 
 
@@ -1044,16 +1088,41 @@ def _status_payload():
 @bp.get("/<lang>/rankings/<board>/<week>/")
 def ranking_page(lang, board, week=None):
     """显示有来源、可复算的全球、增长、模板或历史榜。"""
-    if board not in BOARD_KEYS:
+    if board not in (*BOARD_KEYS, "live"):
         abort(404)
-    data = _published_ranking_data(board, week)
-    data["coverage"] = _localized_coverage(lang, board, data)
-    data["method"] = _localized_method(lang, board)
+    if board == "live":
+        from .signals import live_ranking
+        try:
+            data = live_ranking(week)
+        except ValueError:
+            abort(404)
+    else:
+        data = _published_ranking_data(board, week)
+    if board == "live":
+        data["coverage"] = _localized_live_coverage(lang, data)
+        data["method"] = _localized_live_method(lang)
+        data["signal_state_labels"] = {
+            "observed": _t(lang, "observed", "有观测", "observado", "observado", "observé", "観測あり", "관측됨"),
+            "empty": _t(lang, "zero results", "空结果", "sin resultados", "sem resultados", "aucun résultat", "結果なし", "결과 없음"),
+            "stale": _t(lang, "stale", "陈旧数据", "antiguo", "desatualizado", "périmé", "古いデータ", "오래된 데이터"),
+            "error": _t(lang, "request failed", "请求失败", "fallo de solicitud", "falha da solicitação", "échec de requête", "取得失敗", "요청 실패"),
+            "truncated": _t(lang, "truncated", "结果截断", "truncado", "truncado", "tronqué", "上限で切り詰め", "잘림"),
+            "unavailable": _t(lang, "unavailable", "无可用别名", "no disponible", "indisponível", "indisponible", "別名なし", "사용 불가"),
+            "no-alias": _t(lang, "no usable alias", "无可用别名", "sin alias útil", "sem alias útil", "aucun alias utilisable", "有効な別名なし", "사용 가능한 별칭 없음"),
+            "not-collected": _t(lang, "not collected", "尚未采集", "no recopilado", "não coletado", "non collecté", "未取得", "미수집"),
+            "failed": _t(lang, "request failed", "请求失败", "fallo de solicitud", "falha da solicitação", "échec de requête", "取得失敗", "요청 실패"),
+            "not-comparable": _t(lang, "not comparable", "暂无可比值", "no comparable", "não comparável", "non comparable", "比較できない", "비교 불가"),
+            "insufficient-sources": _t(lang, "insufficient sources", "独立来源不足", "fuentes insuficientes", "fontes insuficientes", "sources insuffisantes", "出典不足", "출처 부족"),
+        }
+    else:
+        data["coverage"] = _localized_coverage(lang, board, data)
+        data["method"] = _localized_method(lang, board)
     data["fallback_reason"] = _localized_fallback(lang, board, data)
     from .public import page
 
     names = {
         "global": _t(lang, "Global signal ranking", "全球综合信号榜", "Clasificación global", "Sinais globais", "Classement global", "総合シグナルランキング", "글로벌 종합 신호 순위"),
+        "live": _t(lang, "Live global chart", "全网热榜", "Lista global reciente", "Lista global recente", "Classement global récent", "全体の注目ランキング", "전체 인기 순위"),
         "rising": _t(lang, "Rising", "增长榜", "En ascenso", "Em alta", "En hausse", "上昇中", "상승 순위"),
         "memes": _t(lang, "Meme templates", "模板榜", "Plantillas de memes", "Modelos de memes", "Modèles de mèmes", "ミームテンプレート", "밈 템플릿"),
         "classic": _t(lang, "Archive history", "历史累计榜", "Historial del archivo", "Histórico do acervo", "Historique des archives", "アーカイブ履歴", "아카이브 기록"),
@@ -1074,7 +1143,8 @@ def ranking_page(lang, board, week=None):
         "growth": _t(lang, "Growth", "增长", "Crecimiento", "Crescimento", "Croissance", "成長", "성장"),
         "cross_cultural": _t(lang, "Cross-language proxy", "跨语言代理", "Indicador intercultural", "Indicador intercultural", "Indicateur interculturel", "言語横断の代理指標", "언어 간 대리지표"),
     }
-    return page("rankings.html", names[board], desc, index=data["indexable"] and data.get("published", False), board=board,
+    return page("rankings.html", names[board], desc,
+                index=data["indexable"] and (data.get("published", False) or board == "live"), board=board,
                 board_name=names[board], board_names=names, data=data, rows=data["rows"], entries=data["entries"],
                 periods=data["periods"], dimension_labels=dimension_labels,
                 structured={"mainEntity": {"@type": "ItemList", "itemListElement": [
@@ -1220,6 +1290,8 @@ def radar_publish_command():
 def install(app):
     """注册后台榜单命令与视觉审核审计监听器。"""
     _register_visual_review_audit()
+    from .signals import _install_command
+    _install_command(app)
     if "radar-run" not in app.cli.commands:
         app.cli.add_command(radar_run_command)
     if "radar-status" not in app.cli.commands:

@@ -39,6 +39,6 @@
 
 {% macro rank_tabs() %}
 <nav class="rail-links" aria-label="{{L('Charts','榜单','Listas','Paradas','Classements','ランキング','차트')}}">
-{% for path,label in [('',L('Weekly','周榜','Semanal','Semanal','Hebdo','週間','주간')),('rankings/global/',L('Global','综合','Global','Global','Global','世界','종합')),('rankings/rising/',L('Rising','爆发','En alza','Em alta','En hausse','急上昇','급상승')),('rankings/memes/','Meme'),('charts/creations/',L('Creation','创作','Creación','Criação','Création','創作','창작')),('rankings/classic/',L('Classics','经典','Clásicos','Clássicos','Classiques','定番','클래식'))] %}{% set href='/memes/'+lang+'/'+path %}<a {% if request.path==href %}aria-current="page"{% endif %} href="{{href}}">{{label}}</a>{% endfor %}
+{% for path,label in [('',L('Weekly','周榜','Semanal','Semanal','Hebdo','週間','주간')),('rankings/live/',L('Across the web','全网热榜','En la red','Na rede','Sur le Web','ネットの話題','웹 트렌드')),('rankings/global/',L('Global','综合','Global','Global','Global','世界','종합')),('rankings/rising/',L('Rising','爆发','En alza','Em alta','En hausse','急上昇','급상승')),('rankings/memes/','Meme'),('charts/creations/',L('Creation','创作','Creación','Criação','Création','創作','창작')),('rankings/classic/',L('Classics','经典','Clásicos','Clássicos','Classiques','定番','클래식'))] %}{% set href='/memes/'+lang+'/'+path %}<a {% if request.path==href %}aria-current="page"{% endif %} href="{{href}}">{{label}}</a>{% endfor %}
 </nav>
 {% endmacro %}

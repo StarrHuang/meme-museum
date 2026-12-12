@@ -1,0 +1,30 @@
+{% set evidence_item = item if item is defined else entry if entry is defined else none %}
+{% set model_evidence = model_evidence_status(evidence_item, lang) %}
+{% if model_evidence %}
+<details class="model-evidence" data-model-evidence="{{ model_evidence.slug }}">
+  <summary>
+    <span>{{ model_evidence.title }}</span>
+    <strong>{{ model_evidence.short_status }}</strong>
+  </summary>
+  <div class="model-evidence-body">
+    <dl>
+      <div>
+        <dt>{{ model_evidence.source_image_label }}</dt>
+        <dd>{{ model_evidence.image_status }}</dd>
+      </div>
+      <div>
+        <dt>{{ model_evidence.turnaround_label }}</dt>
+        <dd>{{ model_evidence.turnaround_status }}</dd>
+      </div>
+      <div>
+        <dt>{{ model_evidence.permission_label }}</dt>
+        <dd>{{ model_evidence.rights_status }}</dd>
+      </div>
+    </dl>
+    <p>{{ model_evidence.reason }}</p>
+    {% if model_evidence.source_url %}
+    <a href="{{ model_evidence.source_url }}" target="_blank" rel="noreferrer">{{ model_evidence.source_label }} ↗</a>
+    {% endif %}
+  </div>
+</details>
+{% endif %}

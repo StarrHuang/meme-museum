@@ -1,11 +1,27 @@
 {% extends 'base.html' %}
-{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css"><link rel="stylesheet" href="/memes/static/collection.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css"><link rel="stylesheet" href="/memes/static/collection.css?v=14a">{% endblock %}
 {% block content %}{% from 'atlas/macros.html' import tile,ribbon,look,rank_tabs with context %}
 <div class="discovery museum-home">
 <header class="discovery-heading">
   <h1>{{ L('Culture charts','文化趋势榜','Tendencias culturales','Tendências culturais','Tendances culturelles','カルチャーランキング','문화 트렌드 차트') }}</h1>
   {{look()}}</header>
 {{rank_tabs()}}
+{% if front and live.rows %}
+<section class="web-now">
+  <div class="sectionhead">
+    <h2>{{ L('Across the web','全网热榜','En la red','Na rede','Sur le Web','ネットの話題','웹 트렌드') }}</h2>
+    <a href="/memes/{{lang}}/rankings/live/">{{ L('Full chart','完整榜单','Ver lista','Ver lista','Classement','一覧','전체 순위') }} ↗</a>
+  </div>
+  <ol>{% for row in live.rows if row.slug in entries %}
+    {% set obj=entries[row.slug] %}
+    <li><a href="/memes/{{lang}}/wiki/{{obj.slug}}/">
+      {% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="" referrerpolicy="no-referrer" {% if loop.first %}fetchpriority="high"{% endif %}>{% endif %}
+      <b>{{row.rank}}</b><span>{{display_name(obj)}}<small>{{row.display_value}}</small></span>
+    </a></li>
+  {% endfor %}</ol>
+  <div class="web-period">{{live.window_start[:10]}} – {{live.through}} UTC</div>
+</section>
+{% endif %}
 <div class="chart-dates">
   {% if result.week_start %}<p class="chart-period"><time datetime="{{ result.week_start }}">{{ result.week_start }}</time><span aria-hidden="true">—</span><time datetime="{{ result.week_end }}">{{ result.week_end }}</time></p>{% endif %}
   <span>Wikimedia · {{L('Article views','条目阅读量','Visitas a artículos','Visualizações de artigos','Consultations des articles','記事閲覧数','문서 조회수')}}</span>

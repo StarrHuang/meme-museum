@@ -7,6 +7,7 @@ from .frog import seed_frog
 from .models import db, Entry, Work, User
 from .trends import seed_portable_data
 from .studio import seed_exhibit
+from .assist import seed_ai_assist_exhibit
 from .regions import import_regions
 
 def initialize_database():
@@ -15,8 +16,11 @@ def initialize_database():
     seed_portable_data()
     import_regions()
     seed_exhibit(db, Entry, Work, User)
+    seed_ai_assist_exhibit(db, Entry, Work, User)
     seed_frog()
     seed_exhibitions()
     seed_collections()
     seed_official_covers()
     register_editions()
+    from .visual_proof import apply_proof
+    apply_proof()

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ copy.title }} · Meme Museum{% endblock %}
 {% block content %}
-<div class="atelier" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}">
+<div class="atelier" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-ai-configured="{{ 'true' if ai_configured else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-assist-url="{{ url_for('studio.authorize_ai_assist') }}" data-assist-model-url="{{ url_for('static', filename='atelier-ai/model.json') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}" data-assist-ui="{{ assist_ui|tojson|forceescape }}">
   <header class="atelier-head">
     <div class="atelier-heading">
       <p class="atelier-kicker">{{ copy.eyebrow }}</p>
@@ -10,6 +10,7 @@
     </div>
     <div class="atelier-links">
       <a class="source-link" href="/memes/{{ lang }}/works/{{ selected }}/">{{ source.title.get(lang,source.title.get('en','')) }} ↗</a>
+      {% if assist_demo_available %}<a class="source-link ai-demo-link" href="/memes/{{ lang }}/studio/?work=orbit-wisp-local-ai#ai-assist">{{ assist_ui.title }} ↗</a>{% endif %}
       {% if source.entry_slug == 'signal-moth' %}
       <a class="model-link" href="/memes/{{ lang }}/wiki/signal-moth/model/">{{ ui.model_3d }} ↗</a>
       <a class="source-link" href="/memes/static/exhibits/signal-moth-model-sheet.svg" target="_blank" rel="noopener">{{ copy.model_sheet }} ↗</a>
@@ -73,18 +74,31 @@
         <p class="rights-source"><strong>{{ source.license }}</strong><br>{{ source.title.get(lang,source.title.get('en','')) }}</p>
         <label><input type="checkbox" id="source-ok"> {{ copy.source }}</label>
         <div class="permission-flags"><span class="flag{% if source.allow_remix %} allowed{% endif %}">{{ ui.right_remix }} {{ '✓' if source.allow_remix else '—' }}</span><span class="flag{% if source.allow_story %} allowed{% endif %}">{{ ui.right_story }} {{ '✓' if source.allow_story else '—' }}</span><span class="flag{% if source.allow_ai %} allowed{% endif %}">{{ ui.right_ai }} {{ '✓' if source.allow_ai else '—' }}</span></div>
-        <label class="ai-consent"><input type="checkbox" id="allow-ai" {% if not ai_allowed or not ai_configured %}disabled{% endif %}> {{ copy.ai }}</label>
-        <small>{{ aux.ai_restricted if not ai_allowed else copy.ai_note }}</small>
+        <label class="ai-consent"><input type="checkbox" id="allow-ai" {% if not ai_allowed %}disabled{% endif %}> {{ copy.ai }}</label>
+        <small>{% if ai_allowed %}{{ source.ai_notice.get(lang,source.ai_notice.get('en',copy.ai_note)) }}{% else %}{{ assist_ui.denied }}{% endif %}</small>
+        {% if ai_allowed %}<p class="assist-scope">{{ assist_ui.caption_only }}</p>{% endif %}
         <label class="field-label" for="ai-prompt">{{ aux.prompt_label }}</label><textarea id="ai-prompt" rows="2" placeholder="{{ aux.prompt_hint }}" {% if not ai_allowed or not ai_configured %}disabled{% endif %}></textarea>
         <button type="button" class="primary ai-button" id="make-ai" hidden>{{ aux.make_ai }}</button><p id="ai-note" class="ai-note" hidden>{{ copy.not_configured }}</p>
         {% if not ai_configured %}<p class="ai-note">{{ copy.not_configured }}</p>{% endif %}
+      </section>
+      <section class="panel-block local-assist" id="ai-assist" hidden>
+        <div class="section-heading"><div><span class="section-kicker">LOCAL MODEL / 01</span><h2>{{ assist_ui.title }}</h2></div></div>
+        <p class="assist-dek">{{ assist_ui.dek }}</p>
+        <label class="field-label" for="assist-prompt">{{ assist_ui.prompt }}</label>
+        <textarea id="assist-prompt" rows="3" maxlength="180" placeholder="{{ assist_ui.prompt_hint }}"></textarea>
+        <div class="assist-controls"><button type="button" class="primary" id="assist-run">{{ assist_ui.run }}</button><span id="assist-status" role="status">{{ assist_ui.ready }}</span></div>
+        <div id="assist-results" class="assist-results" hidden>
+          <p class="assist-meta"><span>{{ assist_ui.confidence }}: <strong id="assist-confidence"></strong></span><span>{{ assist_ui.layout }}: <strong id="assist-layout-name"></strong></span></p>
+          <fieldset><legend>{{ assist_ui.pick }}</legend><div id="assist-options" class="assist-options"></div></fieldset>
+          <div class="assist-controls"><button type="button" class="primary" id="assist-apply">{{ assist_ui.apply }}</button><button type="button" id="assist-clear">{{ assist_ui.clear }}</button></div>
+        </div>
       </section>
       <p class="provenance">{{ copy.provenance }}</p>
     </aside>
   </div>
 
-  <section class="gallery"><div class="section-heading"><div><span class="section-kicker">COLLECTION / {{ '%02d'|format(works|length) }}</span><h2>{{ copy.works }}</h2></div></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span><small>{{ work.license }} · Remix {{ '✓' if work.allow_remix else '—' }}</small></a>{% endfor %}</div></section>
+  <section class="gallery"><div class="section-heading"><div><span class="section-kicker">COLLECTION / {{ '%02d'|format(works|length) }}</span><h2>{{ copy.works }}</h2></div></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span><small>{{ work.license }} · Remix {{ '✓' if work.allow_remix else '—' }} · AI {{ '✓' if work.allow_ai else '—' }}</small></a>{% endfor %}</div></section>
 </div>
-<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}">
-<script src="{{ url_for('studio.static', filename='studio.js') }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}?v=14a">
+<script src="{{ url_for('studio.static', filename='studio.js') }}?v=14a" defer></script>
 {% endblock %}

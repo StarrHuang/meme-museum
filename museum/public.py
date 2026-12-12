@@ -66,7 +66,13 @@ def absolute_image(src):
     """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
     if src and src.startswith("https://"):
         from .editions import catalogue
-        if src in {obj["src"] for obj in catalogue()}:
+        from .scout import catalogue as acquisitions
+        from .visual_proof import portraits as upgraded
+        if src in {obj["src"] for obj in (*catalogue(), *acquisitions(), *upgraded())}:
+            return src
+        if src.startswith("https://i.imgflip.com/") and any(
+                (e.details or {}).get("scout_id") and (e.details.get("catalog_hero") or {}).get("src") == src
+                for e in public_entries().filter(Entry.slug.like("imgflip-%"), Entry.owner_id.is_(None))):
             return src
         from .cover_queue import WIKI_CDNS, _publisher_pairs
         from .reference_leads import _safe_url
@@ -144,12 +150,16 @@ def chart(lang,edition="all",week=None):
     if not week and edition == "all":
         newcomers = [item for item in entries.values() if (item.details or {}).get("discovery")
                      and (item.details or {}).get("catalog_hero") and item.slug not in FEATURED]
-        highlights = sorted(newcomers, key=lambda e: e.created_at, reverse=True)[:5]
+        highlights = sorted(newcomers, key=lambda e: (e.created_at, e.slug), reverse=True)[:12]
         highlights += [entries[key] for key in FEATURED
                       if key in entries and (entries[key].details or {}).get("catalog_hero")]
     from .atlas import featured_works, groups
     front=not week and edition=="all"
-    return page("chart.html",title,desc,front=front,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
+    from .signals import live_entry_cards
+    live = live_entry_cards(limit=5) if front else None
+    if live and live.get("window_end"):
+        live["through"] = (date.fromisoformat(live["window_end"][:10])-timedelta(days=1)).isoformat()
+    return page("chart.html",title,desc,front=front,live=live,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
 
 @bp.get("/<lang>/")
@@ -331,6 +341,15 @@ def _sitemap_paths():
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
     from .atlas import public_tails
     tails.extend(public_tails())
+    from .signals import live_ranking
+    current = live_ranking()
+    if current.get("indexable"):
+        tails.append("rankings/live/")
+    # 同期只提交一个入口。新档到来时，上一期才进入按日期归档的站点地图。
+    for period in current.get("periods", [])[1:]:
+        week = period["week_start"]
+        if live_ranking(week).get("indexable"):
+            tails.append("rankings/live/" + week + "/")
     tails.extend(f"wiki/{e.slug}/design/" for e in public_entries().filter(Entry.status=="published",Entry.slug.in_([*EXHIBITS,"milky-frog"])))
     tails.extend(f"wiki/{slug}/memes/" for slug, in public_works().with_entities(Work.entry_slug).distinct())
     return sorted(set(tails))

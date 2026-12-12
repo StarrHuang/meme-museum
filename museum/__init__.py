@@ -27,6 +27,12 @@ def create_app(config=None):
         MAX_CONTENT_LENGTH=18*1024*1024, SQLALCHEMY_TRACK_MODIFICATIONS=False)
     if os.getenv("MUSEUM_TRUST_PROXY")=="1":
         app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1)
+    if os.getenv("MUSEUM_LOCAL_SCREEN_MODEL_DIR"):
+        from .services.local_screen import screen_canvas
+        from .services.intake_screen import moderate
+        app.config["STUDIO_AI_PREFLIGHT"] = screen_canvas
+        if not os.getenv("AI_MODERATION_URL"):
+            app.config["AI_MODERATION_ADAPTER"] = moderate
     if os.getenv("OLLAMA_URL"):
         from .services.ollama import OllamaReviewer
         reviewer=OllamaReviewer(os.environ["OLLAMA_URL"],os.getenv("OLLAMA_MODEL","gemma3:4b"))
@@ -93,6 +99,10 @@ def create_app(config=None):
             response.headers["Cache-Control"]="private, no-store"
         return response
     from .ops import grant_review
+    from .visual_proof import proof_command
+    app.cli.add_command(proof_command)
+    from .scout import scout_command
+    app.cli.add_command(scout_command)
     from .weekly import weekly_command, screen_command
     from .cover_queue import cover_command
     app.cli.add_command(cover_command)

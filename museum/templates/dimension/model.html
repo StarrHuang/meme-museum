@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · Meme Museum{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('dimension.static', filename='dimension.css') }}?v=2">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('dimension.static', filename='dimension.css') }}?v=14a">{% endblock %}
 {% block content %}
 <div class="dimension" data-lang="{{ lang }}" data-model="{{ 'signal-moth' if interactive else 'evidence-only' }}">
   <header class="dimension-head">
@@ -36,6 +36,40 @@
       </dl></section>
     </aside>
   </section>
+  {% if geometry %}
+  <section class="geometry-review" aria-labelledby="geometry-title">
+    <header class="geometry-heading">
+      <span class="dimension-kicker">04 / {{ copy.geometry_title }}</span>
+      <h2 id="geometry-title">{{ copy.geometry_title }}</h2>
+      <p>{{ copy.geometry_note }}</p>
+    </header>
+    <div class="geometry-metrics">
+      {% for angle in ('front', 'side', 'back') %}
+      {% set result = geometry.views[angle] %}
+      {% set delta = geometry.change[angle] %}
+      <article class="geometry-metric">
+        <h3>{{ copy[angle] }}</h3>
+        <dl>
+          <div><dt>{{ copy.geometry_iou }}</dt><dd>{{ '%.2f'|format(result.silhouette_iou_pct) }}%</dd></div>
+          <div><dt>{{ copy.geometry_iou_delta }}</dt><dd>{{ '%+.2f'|format(delta.iou_delta_pp) }} pp</dd></div>
+          <div><dt>{{ copy.geometry_points }}</dt><dd>{{ '%.2f'|format(result.mean_landmark_deviation_pct_height) }}% H</dd></div>
+          <div><dt>{{ copy.geometry_points_delta }}</dt><dd>{{ '%+.2f'|format(delta.landmark_deviation_delta_pp) }} pp H</dd></div>
+        </dl>
+      </article>
+      {% endfor %}
+    </div>
+    <figure class="geometry-proof">
+      <a href="{{ geometry_image_url }}" target="_blank" rel="noopener">
+        <img src="{{ geometry_image_url }}" alt="{{ copy.geometry_alt }}">
+      </a>
+      <figcaption>{{ copy.geometry_evidence }}</figcaption>
+    </figure>
+    <nav class="geometry-downloads" aria-label="{{ copy.geometry_title }}">
+      <a href="{{ geometry_image_url }}" download="signal-moth-geometry.png">{{ copy.geometry_evidence }}</a>
+      <a href="{{ geometry_data_url }}" download="signal-moth-geometry.json">{{ copy.geometry_data }}</a>
+    </nav>
+  </section>
+  {% endif %}
   <script src="{{ url_for('dimension.static', filename='dimension.js') }}" defer></script>
   <script src="{{ url_for('dimension.static', filename='dimension-viewer.js') }}" defer></script>
   {% else %}

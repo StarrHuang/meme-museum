@@ -1,0 +1,613 @@
+{
+  "title": "馆内几何对照指标",
+  "status": "interpretive_reconstruction",
+  "official_accuracy_claim": false,
+  "registration": {
+    "camera": "orthographic; front=(x,y), side=(z,y), back=(-x,y)",
+    "scale": "uniform; align silhouette top and bottom to 320 px; center horizontal bounds",
+    "reference_crop_px": {
+      "front": [
+        20,
+        185,
+        536,
+        580
+      ],
+      "side": [
+        595,
+        185,
+        940,
+        580
+      ],
+      "back": [
+        960,
+        185,
+        1480,
+        580
+      ]
+    },
+    "model_pose": "bind/rest pose; GLB mesh positions before animation",
+    "mask": "reference RGB channel range > 41, then 13 px max filter; model triangle union",
+    "landmark_unit": "% of silhouette height; unweighted mean of named points"
+  },
+  "source": {
+    "path": "/memes/static/exhibits/signal-moth-model-sheet.svg",
+    "sha256": "f08521cf1496f005ad88c4b194b2f55f68bdd281798f606b9d8a30eee763b696"
+  },
+  "model": {
+    "path": "/memes/static/models/signal-moth-studio.glb",
+    "sha256": "c4de519655dc68c565d4cfeddf616ee662577a25493a0f2025a4f2d30839cd32"
+  },
+  "views": {
+    "front": {
+      "silhouette_iou_pct": 80.58,
+      "mean_landmark_deviation_pct_height": 3.11,
+      "reference_width_to_height": 1.2437,
+      "landmarks": {
+        "antenna_left_tip": {
+          "deviation_pct_height": 1.27,
+          "reference_xy_svg": [
+            -158,
+            -288
+          ],
+          "model_normalized_xy": [
+            -0.31894,
+            0.03952
+          ],
+          "reference_normalized_xy": [
+            -0.30633,
+            0.04112
+          ]
+        },
+        "antenna_right_tip": {
+          "deviation_pct_height": 1.54,
+          "reference_xy_svg": [
+            158,
+            -288
+          ],
+          "model_normalized_xy": [
+            0.32163,
+            0.03952
+          ],
+          "reference_normalized_xy": [
+            0.30633,
+            0.04112
+          ]
+        },
+        "wing_left_tip": {
+          "deviation_pct_height": 7.31,
+          "reference_xy_svg": [
+            -330,
+            -86
+          ],
+          "model_normalized_xy": [
+            -0.67384,
+            0.36812
+          ],
+          "reference_normalized_xy": [
+            -0.6398,
+            0.43276
+          ]
+        },
+        "wing_right_tip": {
+          "deviation_pct_height": 7.31,
+          "reference_xy_svg": [
+            330,
+            -86
+          ],
+          "model_normalized_xy": [
+            0.67384,
+            0.36812
+          ],
+          "reference_normalized_xy": [
+            0.6398,
+            0.43276
+          ]
+        },
+        "eye_left": {
+          "deviation_pct_height": 1.46,
+          "reference_xy_svg": [
+            -24,
+            -97
+          ],
+          "model_normalized_xy": [
+            -0.04307,
+            0.39724
+          ],
+          "reference_normalized_xy": [
+            -0.04653,
+            0.41143
+          ]
+        },
+        "eye_right": {
+          "deviation_pct_height": 1.44,
+          "reference_xy_svg": [
+            24,
+            -97
+          ],
+          "model_normalized_xy": [
+            0.04428,
+            0.39724
+          ],
+          "reference_normalized_xy": [
+            0.04653,
+            0.41143
+          ]
+        },
+        "beacon": {
+          "deviation_pct_height": 1.42,
+          "reference_xy_svg": [
+            0,
+            0
+          ],
+          "model_normalized_xy": [
+            0.00183,
+            0.61353
+          ],
+          "reference_normalized_xy": [
+            0.0,
+            0.59949
+          ]
+        }
+      }
+    },
+    "side": {
+      "silhouette_iou_pct": 66.43,
+      "mean_landmark_deviation_pct_height": 3.32,
+      "reference_width_to_height": 0.7812,
+      "landmarks": {
+        "antenna_left_tip": {
+          "deviation_pct_height": 2.65,
+          "reference_xy_svg": [
+            -134,
+            -273
+          ],
+          "model_normalized_xy": [
+            -0.22545,
+            0.03952
+          ],
+          "reference_normalized_xy": [
+            -0.20684,
+            0.05834
+          ]
+        },
+        "antenna_right_tip": {
+          "deviation_pct_height": 0.46,
+          "reference_xy_svg": [
+            150,
+            -283
+          ],
+          "model_normalized_xy": [
+            0.35688,
+            0.03952
+          ],
+          "reference_normalized_xy": [
+            0.35233,
+            0.03865
+          ]
+        },
+        "wing_rear_tip": {
+          "deviation_pct_height": 3.81,
+          "reference_xy_svg": [
+            -211,
+            -119
+          ],
+          "model_normalized_xy": [
+            -0.39599,
+            0.36812
+          ],
+          "reference_normalized_xy": [
+            -0.35845,
+            0.36155
+          ]
+        },
+        "eye": {
+          "deviation_pct_height": 1.79,
+          "reference_xy_svg": [
+            91,
+            -92
+          ],
+          "model_normalized_xy": [
+            0.23209,
+            0.39724
+          ],
+          "reference_normalized_xy": [
+            0.23617,
+            0.41472
+          ]
+        },
+        "beacon": {
+          "deviation_pct_height": 7.9,
+          "reference_xy_svg": [
+            49,
+            5
+          ],
+          "model_normalized_xy": [
+            0.23209,
+            0.61353
+          ],
+          "reference_normalized_xy": [
+            0.15347,
+            0.6057
+          ]
+        }
+      }
+    },
+    "back": {
+      "silhouette_iou_pct": 80.27,
+      "mean_landmark_deviation_pct_height": 4.03,
+      "reference_width_to_height": 1.2469,
+      "landmarks": {
+        "antenna_left_tip": {
+          "deviation_pct_height": 1.46,
+          "reference_xy_svg": [
+            -158,
+            -288
+          ],
+          "model_normalized_xy": [
+            -0.32163,
+            0.03952
+          ],
+          "reference_normalized_xy": [
+            -0.30711,
+            0.04123
+          ]
+        },
+        "antenna_right_tip": {
+          "deviation_pct_height": 1.19,
+          "reference_xy_svg": [
+            158,
+            -288
+          ],
+          "model_normalized_xy": [
+            0.31894,
+            0.03952
+          ],
+          "reference_normalized_xy": [
+            0.30711,
+            0.04123
+          ]
+        },
+        "wing_left_tip": {
+          "deviation_pct_height": 7.33,
+          "reference_xy_svg": [
+            -330,
+            -86
+          ],
+          "model_normalized_xy": [
+            -0.67384,
+            0.36812
+          ],
+          "reference_normalized_xy": [
+            -0.64143,
+            0.43386
+          ]
+        },
+        "wing_right_tip": {
+          "deviation_pct_height": 7.33,
+          "reference_xy_svg": [
+            330,
+            -86
+          ],
+          "model_normalized_xy": [
+            0.67384,
+            0.36812
+          ],
+          "reference_normalized_xy": [
+            0.64143,
+            0.43386
+          ]
+        },
+        "back_signal": {
+          "deviation_pct_height": 2.82,
+          "reference_xy_svg": [
+            0,
+            54
+          ],
+          "model_normalized_xy": [
+            -0.00189,
+            0.73416
+          ],
+          "reference_normalized_xy": [
+            0.0,
+            0.70598
+          ]
+        }
+      }
+    }
+  },
+  "baseline": {
+    "sha256": "47cd74fd16bbacb215bf8a420151d6eb0f952d06c2110fe82ac7a825c67eac0e",
+    "views": {
+      "front": {
+        "silhouette_iou_pct": 65.49,
+        "mean_landmark_deviation_pct_height": 7.01,
+        "reference_width_to_height": 1.2437,
+        "landmarks": {
+          "antenna_left_tip": {
+            "deviation_pct_height": 2.87,
+            "reference_xy_svg": [
+              -158,
+              -288
+            ],
+            "model_normalized_xy": [
+              -0.27841,
+              0.03449
+            ],
+            "reference_normalized_xy": [
+              -0.30633,
+              0.04112
+            ]
+          },
+          "antenna_right_tip": {
+            "deviation_pct_height": 2.64,
+            "reference_xy_svg": [
+              158,
+              -288
+            ],
+            "model_normalized_xy": [
+              0.28076,
+              0.03449
+            ],
+            "reference_normalized_xy": [
+              0.30633,
+              0.04112
+            ]
+          },
+          "wing_left_tip": {
+            "deviation_pct_height": 17.17,
+            "reference_xy_svg": [
+              -330,
+              -86
+            ],
+            "model_normalized_xy": [
+              -0.51809,
+              0.31164
+            ],
+            "reference_normalized_xy": [
+              -0.6398,
+              0.43276
+            ]
+          },
+          "wing_right_tip": {
+            "deviation_pct_height": 17.17,
+            "reference_xy_svg": [
+              330,
+              -86
+            ],
+            "model_normalized_xy": [
+              0.51809,
+              0.31164
+            ],
+            "reference_normalized_xy": [
+              0.6398,
+              0.43276
+            ]
+          },
+          "eye_left": {
+            "deviation_pct_height": 3.1,
+            "reference_xy_svg": [
+              -24,
+              -97
+            ],
+            "model_normalized_xy": [
+              -0.0376,
+              0.44116
+            ],
+            "reference_normalized_xy": [
+              -0.04653,
+              0.41143
+            ]
+          },
+          "eye_right": {
+            "deviation_pct_height": 3.08,
+            "reference_xy_svg": [
+              24,
+              -97
+            ],
+            "model_normalized_xy": [
+              0.03865,
+              0.44116
+            ],
+            "reference_normalized_xy": [
+              0.04653,
+              0.41143
+            ]
+          },
+          "beacon": {
+            "deviation_pct_height": 3.05,
+            "reference_xy_svg": [
+              0,
+              0
+            ],
+            "model_normalized_xy": [
+              0.00147,
+              0.62997
+            ],
+            "reference_normalized_xy": [
+              0.0,
+              0.59949
+            ]
+          }
+        }
+      },
+      "side": {
+        "silhouette_iou_pct": 31.72,
+        "mean_landmark_deviation_pct_height": 19.31,
+        "reference_width_to_height": 0.7812,
+        "landmarks": {
+          "antenna_left_tip": {
+            "deviation_pct_height": 19.86,
+            "reference_xy_svg": [
+              -134,
+              -273
+            ],
+            "model_normalized_xy": [
+              -0.00969,
+              0.03449
+            ],
+            "reference_normalized_xy": [
+              -0.20684,
+              0.05834
+            ]
+          },
+          "antenna_right_tip": {
+            "deviation_pct_height": 36.2,
+            "reference_xy_svg": [
+              150,
+              -283
+            ],
+            "model_normalized_xy": [
+              -0.00969,
+              0.03449
+            ],
+            "reference_normalized_xy": [
+              0.35233,
+              0.03865
+            ]
+          },
+          "wing_rear_tip": {
+            "deviation_pct_height": 27.95,
+            "reference_xy_svg": [
+              -211,
+              -119
+            ],
+            "model_normalized_xy": [
+              -0.08231,
+              0.40485
+            ],
+            "reference_normalized_xy": [
+              -0.35845,
+              0.36155
+            ]
+          },
+          "eye": {
+            "deviation_pct_height": 8.49,
+            "reference_xy_svg": [
+              91,
+              -92
+            ],
+            "model_normalized_xy": [
+              0.15551,
+              0.44116
+            ],
+            "reference_normalized_xy": [
+              0.23617,
+              0.41472
+            ]
+          },
+          "beacon": {
+            "deviation_pct_height": 4.05,
+            "reference_xy_svg": [
+              49,
+              5
+            ],
+            "model_normalized_xy": [
+              0.12102,
+              0.62997
+            ],
+            "reference_normalized_xy": [
+              0.15347,
+              0.6057
+            ]
+          }
+        }
+      },
+      "back": {
+        "silhouette_iou_pct": 64.68,
+        "mean_landmark_deviation_pct_height": 9.6,
+        "reference_width_to_height": 1.2469,
+        "landmarks": {
+          "antenna_left_tip": {
+            "deviation_pct_height": 2.72,
+            "reference_xy_svg": [
+              -158,
+              -288
+            ],
+            "model_normalized_xy": [
+              -0.28076,
+              0.03449
+            ],
+            "reference_normalized_xy": [
+              -0.30711,
+              0.04123
+            ]
+          },
+          "antenna_right_tip": {
+            "deviation_pct_height": 2.95,
+            "reference_xy_svg": [
+              158,
+              -288
+            ],
+            "model_normalized_xy": [
+              0.27841,
+              0.03449
+            ],
+            "reference_normalized_xy": [
+              0.30711,
+              0.04123
+            ]
+          },
+          "wing_left_tip": {
+            "deviation_pct_height": 17.36,
+            "reference_xy_svg": [
+              -330,
+              -86
+            ],
+            "model_normalized_xy": [
+              -0.51809,
+              0.31164
+            ],
+            "reference_normalized_xy": [
+              -0.64143,
+              0.43386
+            ]
+          },
+          "wing_right_tip": {
+            "deviation_pct_height": 17.36,
+            "reference_xy_svg": [
+              330,
+              -86
+            ],
+            "model_normalized_xy": [
+              0.51809,
+              0.31164
+            ],
+            "reference_normalized_xy": [
+              0.64143,
+              0.43386
+            ]
+          },
+          "back_signal": {
+            "deviation_pct_height": 7.6,
+            "reference_xy_svg": [
+              0,
+              54
+            ],
+            "model_normalized_xy": [
+              -0.00147,
+              0.62997
+            ],
+            "reference_normalized_xy": [
+              0.0,
+              0.70598
+            ]
+          }
+        }
+      }
+    }
+  },
+  "change": {
+    "front": {
+      "iou_delta_pp": 15.09,
+      "landmark_deviation_delta_pp": -3.9
+    },
+    "side": {
+      "iou_delta_pp": 34.71,
+      "landmark_deviation_delta_pp": -15.99
+    },
+    "back": {
+      "iou_delta_pp": 15.59,
+      "landmark_deviation_delta_pp": -5.57
+    }
+  }
+}

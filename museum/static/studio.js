@@ -6,6 +6,7 @@
   const objects = [];
   const labels = JSON.parse(root.dataset.aux || '{}');
   const ui = JSON.parse(root.dataset.ui || '{}');
+  const assistUi = JSON.parse(root.dataset.assistUi || '{}');
   const poses = Array.from({ length: 6 }, () => null);
   let selected = null;
   let drag = null;
@@ -60,6 +61,7 @@
       if (item.type === 'text') {
         ctx.font = `700 ${item.size}px "DM Sans", sans-serif`;
         ctx.textBaseline = 'middle';
+        ctx.textAlign = item.align || 'left';
         ctx.lineWidth = Math.max(3, item.size * .1);
         ctx.strokeStyle = 'rgba(15,27,43,.82)';
         ctx.fillStyle = item.color || '#fff4d9';
@@ -90,7 +92,7 @@
 
   function hit(p) {
     return [...objects].reverse().find(item => item.visible !== false && (item.type === 'text'
-      ? p.x >= item.x - 8 && p.x < item.x + Math.max(80, (item.text || '').length * item.size * .55) && p.y >= item.y - item.size && p.y < item.y + item.size / 2
+      ? (() => { ctx.font = `700 ${item.size}px "DM Sans", sans-serif`; const width = Math.max(80, ctx.measureText(item.text || '').width); const left = item.align === 'center' ? item.x - width / 2 : item.x; return p.x >= left - 8 && p.x < left + width + 8 && p.y >= item.y - item.size && p.y < item.y + item.size / 2; })()
       : p.x >= item.x && p.x <= item.x + item.w && p.y >= item.y && p.y <= item.y + item.h));
   }
 
@@ -344,7 +346,184 @@
 
   const allowAi = document.getElementById('allow-ai');
   const makeAi = document.getElementById('make-ai');
-  allowAi.addEventListener('change', () => { makeAi.hidden = !allowAi.checked; });
+  const assistPanel = document.getElementById('ai-assist');
+  const assistRun = document.getElementById('assist-run');
+  const assistStatus = document.getElementById('assist-status');
+  let assistModelPromise = null;
+  let assistResult = null;
+  let aiAuthorized = false;
+
+  async function authorizeLocalAssist() {
+    if (!document.getElementById('source-ok').checked || !allowAi.checked || root.dataset.aiAllowed !== 'true') return false;
+    const response = await fetch(root.dataset.assistUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': root.dataset.csrf },
+      body: JSON.stringify({ source_slug: sourceSlug, source_permission: true, allow_ai: true, consent: true })
+    });
+    const result = await response.json();
+    if (!response.ok || result.allowed !== true || result.engine !== 'browser-local-tfidf-v1') throw new Error(result.error || assistUi.denied);
+    return true;
+  }
+
+  async function loadAssistModel() {
+    if (!assistModelPromise) assistModelPromise = fetch(root.dataset.assistModelUrl, { credentials: 'same-origin', cache: 'force-cache' }).then(async response => {
+      if (!response.ok) throw new Error(assistUi.no_match);
+      const model = await response.json();
+      if (model.version !== 1 || !Array.isArray(model.intents)) throw new Error(assistUi.no_match);
+      return model;
+    });
+    return assistModelPromise;
+  }
+
+  function assistTokens(value) {
+    const tokens = [];
+    const normalized = value.normalize('NFKC').toLocaleLowerCase();
+    for (const part of normalized.match(/[\p{L}\p{N}]+/gu) || []) {
+      if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(part)) {
+        const chars = Array.from(part);
+        chars.forEach(char => tokens.push(`c:${char}`));
+        for (let index = 0; index < chars.length - 1; index += 1) tokens.push(`b:${chars[index]}${chars[index + 1]}`);
+      } else if (part.length > 1) tokens.push(`w:${part}`);
+    }
+    return tokens;
+  }
+
+  function vectorize(tokens, idf) {
+    const counts = new Map();
+    tokens.forEach(token => counts.set(token, (counts.get(token) || 0) + 1));
+    const vector = new Map();
+    counts.forEach((count, token) => { if (idf.has(token)) vector.set(token, (1 + Math.log(count)) * idf.get(token)); });
+    return vector;
+  }
+
+  function cosine(left, right) {
+    let dot = 0; let leftNorm = 0; let rightNorm = 0;
+    left.forEach((value, token) => { leftNorm += value * value; if (right.has(token)) dot += value * right.get(token); });
+    right.forEach(value => { rightNorm += value * value; });
+    return leftNorm && rightNorm ? dot / Math.sqrt(leftNorm * rightNorm) : 0;
+  }
+
+  function classifyAssist(model, prompt) {
+    const lang = root.dataset.lang;
+    const docs = model.intents.flatMap(intent => (intent.examples[lang] || intent.examples.en || []).map(example => ({ intent, tokens: assistTokens(example) })));
+    const documentFrequency = new Map();
+    docs.forEach(doc => new Set(doc.tokens).forEach(token => documentFrequency.set(token, (documentFrequency.get(token) || 0) + 1)));
+    const idf = new Map([...documentFrequency].map(([token, frequency]) => [token, Math.log((docs.length + 1) / (frequency + 1)) + 1]));
+    const query = vectorize(assistTokens(prompt), idf);
+    const scores = new Map();
+    docs.forEach(doc => {
+      const score = cosine(query, vectorize(doc.tokens, idf));
+      scores.set(doc.intent.id, Math.max(scores.get(doc.intent.id) || 0, score));
+    });
+    const ranked = model.intents.map(intent => ({ intent, score: scores.get(intent.id) || 0 })).sort((a, b) => b.score - a.score);
+    if (!ranked.length || ranked[0].score < 0.08) return null;
+    const total = ranked.reduce((sum, row) => sum + row.score, 0);
+    return { intent: ranked[0].intent, confidence: total ? ranked[0].score / total : 0 };
+  }
+
+  function setAssistStatus(message, isError = false) {
+    assistStatus.textContent = message;
+    assistStatus.className = isError ? 'assist-status-error' : 'assist-status-ok';
+  }
+
+  allowAi.addEventListener('change', async () => {
+    makeAi.hidden = !allowAi.checked || root.dataset.aiConfigured !== 'true';
+    assistPanel.hidden = true;
+    aiAuthorized = false;
+    if (!allowAi.checked) return;
+    if (!document.getElementById('source-ok').checked) {
+      allowAi.checked = false;
+      status(labels.confirm_source);
+      return;
+    }
+    setAssistStatus(assistUi.checking);
+    try {
+      aiAuthorized = await authorizeLocalAssist();
+      assistPanel.hidden = false;
+      setAssistStatus(assistUi.ready);
+    } catch (error) {
+      allowAi.checked = false;
+      makeAi.hidden = true;
+      setAssistStatus(error.message || assistUi.denied, true);
+    }
+  });
+
+  document.getElementById('source-ok').addEventListener('change', () => {
+    if (!document.getElementById('source-ok').checked) {
+      allowAi.checked = false;
+      aiAuthorized = false;
+      assistPanel.hidden = true;
+      makeAi.hidden = true;
+    }
+  });
+
+  assistRun.addEventListener('click', async () => {
+    const prompt = document.getElementById('assist-prompt').value.trim();
+    const results = document.getElementById('assist-results');
+    if (!prompt) { setAssistStatus(assistUi.no_match, true); return; }
+    if (prompt.length > 180 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(prompt)) { setAssistStatus(assistUi.blocked, true); return; }
+    if (!aiAuthorized || !allowAi.checked || !document.getElementById('source-ok').checked) { setAssistStatus(assistUi.denied, true); return; }
+    assistRun.disabled = true;
+    try {
+      const model = await loadAssistModel();
+      const blockedTerms = Object.values(model.blocked_terms || {}).flat();
+    const normalizedPrompt = prompt.normalize('NFKC').toLocaleLowerCase();
+    if (blockedTerms.some(term => normalizedPrompt.includes(term.toLocaleLowerCase()))) { results.hidden = true; setAssistStatus(assistUi.blocked, true); return; }
+
+
+      // This authorization request contains only the work slug and consent flags; the prompt remains in this browser.
+      await authorizeLocalAssist();
+      const match = classifyAssist(model, prompt);
+      if (!match) { results.hidden = true; setAssistStatus(assistUi.no_match, true); return; }
+      const captions = match.intent.captions[root.dataset.lang] || match.intent.captions.en || [];
+      const options = document.getElementById('assist-options');
+      options.replaceChildren();
+      captions.forEach((caption, index) => {
+        const label = document.createElement('label'); label.className = 'assist-option';
+        const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'assist-caption-choice'; radio.value = String(index); radio.checked = index === 0;
+        const text = document.createElement('span'); text.textContent = caption;
+        label.append(radio, text); options.append(label);
+      });
+      assistResult = { ...match, captions, layout: match.intent.layout };
+      document.getElementById('assist-confidence').textContent = `${Math.round(match.confidence * 100)}%`;
+      document.getElementById('assist-layout-name').textContent = match.intent.layout.y < 300 ? assistUi.layout_top : assistUi.layout_lower;
+      results.hidden = false;
+      setAssistStatus(assistUi.ready);
+    } catch (error) {
+      results.hidden = true;
+      setAssistStatus(error.message || assistUi.no_match, true);
+    } finally { assistRun.disabled = false; }
+  });
+
+  document.getElementById('assist-apply').addEventListener('click', () => {
+    if (!assistResult || !aiAuthorized || !allowAi.checked) return;
+    const selectedChoice = document.querySelector('input[name="assist-caption-choice"]:checked');
+    const caption = assistResult.captions[Number(selectedChoice?.value) || 0];
+    if (!caption) return;
+    recordHistory();
+    let layer = objects.find(item => item.aiSuggested === true);
+    if (!layer) {
+      layer = { id: crypto.randomUUID(), type: 'text', text: caption, x: 450, y: 730, size: 48, align: 'center', aiSuggested: true, visible: true };
+      objects.push(layer);
+    }
+    layer.text = caption;
+    layer.x = assistResult.layout.x;
+    layer.y = assistResult.layout.y;
+    layer.size = assistResult.layout.size;
+    layer.align = assistResult.layout.align || 'center';
+    layer.visible = true;
+    selected = layer;
+    createdWithAi = true;
+    syncSelected(); draw(); setPose();
+    status(assistUi.apply);
+  });
+
+  document.getElementById('assist-clear').addEventListener('click', () => {
+    document.getElementById('assist-prompt').value = '';
+    document.getElementById('assist-results').hidden = true;
+    assistResult = null;
+    setAssistStatus(assistUi.ready);
+  });
   makeAi.addEventListener('click', async () => {
     if (!document.getElementById('source-ok').checked) { status(labels.confirm_source); return; }
     if (!root.dataset.aiAllowed || root.dataset.aiAllowed !== 'true') { status(labels.ai_restricted); return; }

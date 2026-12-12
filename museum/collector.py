@@ -26,6 +26,14 @@ def tick(app, now):
             logging.exception("Weekly collection failed")
     with app.app_context():
         try:
+            from .scout import scout
+            report = scout(now)
+            if not report.get("reused"):
+                logging.info("scout complete=%s templates=%s", report.get("complete"), report.get("templates"))
+        except Exception:
+            logging.exception("Extra weekly sources unavailable")
+    with app.app_context():
+        try:
             from .radar import run_maintenance
             result = run_maintenance(now.date())
             logging.info("radar created=%d processed=%d calls=%d pending=%d",

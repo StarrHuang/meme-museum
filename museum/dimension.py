@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from flask import Blueprint, abort, current_app, render_template, url_for
 
 from .exhibitions import depicts_real_people
@@ -52,6 +55,194 @@ COPY["fr"]["fallback"] = "Le modèle interactif est indisponible. L’étude 2D 
 COPY["ja"]["fallback"] = "操作可能なモデルを読み込めません。2Dスタディを表示します。"
 COPY["ko"]["fallback"] = "인터랙티브 모델을 사용할 수 없습니다. 2D 스터디를 표시합니다."
 
+GEOMETRY_COPY = {
+    "en": {"geometry_title": "Three-view shape comparison", "geometry_note": "Measured from fixed orthographic views at equal silhouette height. These are museum review metrics, not an official accuracy rating.", "geometry_iou": "Silhouette overlap · IoU", "geometry_points": "Mean landmark deviation", "geometry_height": "% of silhouette height", "geometry_iou_delta": "IoU change vs baseline", "geometry_points_delta": "Deviation change vs baseline", "geometry_evidence": "Open silhouette overlay", "geometry_data": "Download measurement JSON"},
+    "zh": {"geometry_title": "三视图形体对照", "geometry_note": "按固定正交视角和等高比例测量；这是馆内复核指标，不是官方准确率。设定稿为参考源。", "geometry_iou": "轮廓重叠 · IoU", "geometry_points": "关键点平均偏差", "geometry_height": "占轮廓高度", "geometry_iou_delta": "较基线 IoU 变化", "geometry_points_delta": "较基线偏差变化", "geometry_evidence": "查看轮廓叠图", "geometry_data": "下载测量 JSON"},
+    "es": {"geometry_title": "Comparación de las tres vistas", "geometry_note": "Medición ortográfica con la misma altura de silueta. Son métricas internas del museo, no una calificación oficial.", "geometry_iou": "Solapamiento de silueta · IoU", "geometry_points": "Desviación media de puntos", "geometry_height": "% de la altura", "geometry_iou_delta": "Cambio de IoU frente a base", "geometry_points_delta": "Cambio de desviación frente a base", "geometry_evidence": "Abrir superposición", "geometry_data": "Descargar datos JSON"},
+    "pt": {"geometry_title": "Comparação das três vistas", "geometry_note": "Medição ortográfica com a mesma altura de silhueta. São métricas internas do museu, não uma nota oficial.", "geometry_iou": "Sobreposição da silhueta · IoU", "geometry_points": "Desvio médio dos pontos", "geometry_height": "% da altura", "geometry_iou_delta": "Variação do IoU frente à base", "geometry_points_delta": "Variação do desvio frente à base", "geometry_evidence": "Abrir sobreposição", "geometry_data": "Baixar dados JSON"},
+    "fr": {"geometry_title": "Comparaison des trois vues", "geometry_note": "Mesure orthographique avec une hauteur de silhouette identique. Ce sont des indicateurs internes au musée, pas une note officielle.", "geometry_iou": "Chevauchement de silhouette · IoU", "geometry_points": "Écart moyen des repères", "geometry_height": "% de la hauteur", "geometry_iou_delta": "Variation de l’IoU par rapport à la base", "geometry_points_delta": "Variation de l’écart par rapport à la base", "geometry_evidence": "Ouvrir la superposition", "geometry_data": "Télécharger les données JSON"},
+    "ja": {"geometry_title": "三方向の形状比較", "geometry_note": "正投影を固定し、シルエットの高さをそろえて測定しています。館内の確認指標であり、公式精度評価ではありません。", "geometry_iou": "シルエット重なり · IoU", "geometry_points": "基準点の平均偏差", "geometry_height": "シルエット高さに対する割合", "geometry_iou_delta": "基準版からの IoU 変化", "geometry_points_delta": "基準版からの偏差変化", "geometry_evidence": "シルエットの重ね合わせを見る", "geometry_data": "測定 JSON をダウンロード"},
+    "ko": {"geometry_title": "삼면 형상 비교", "geometry_note": "고정된 직교 투영에서 실루엣 높이를 같게 맞춰 측정했습니다. 박물관 내부 검토 지표이며 공식 정확도 평가는 아닙니다.", "geometry_iou": "실루엣 겹침 · IoU", "geometry_points": "기준점 평균 편차", "geometry_height": "실루엣 높이 대비", "geometry_iou_delta": "기준 모델 대비 IoU 변화", "geometry_points_delta": "기준 모델 대비 편차 변화", "geometry_evidence": "실루엣 겹침 보기", "geometry_data": "측정 JSON 다운로드"},
+}
+for _locale, _labels in GEOMETRY_COPY.items():
+    COPY[_locale].update(_labels)
+
+GEOMETRY_ALT = {
+    "en": "Official reference and model silhouette overlays for the front, side, and back views",
+    "zh": "馆方设定稿与 GLB 模型正面、侧面、背面轮廓叠图",
+    "es": "Superposición de las siluetas de referencia oficial y del modelo: frente, perfil y espalda",
+    "pt": "Sobreposição das silhuetas da referência oficial e do modelo: frente, perfil e costas",
+    "fr": "Superposition des silhouettes de référence officielle et du modèle : face, profil et dos",
+    "ja": "公式資料とモデルのシルエット比較：正面、側面、背面",
+    "ko": "공식 자료와 모델의 실루엣 비교: 정면, 측면, 후면",
+}
+for _locale, _alt in GEOMETRY_ALT.items():
+    COPY[_locale]["geometry_alt"] = _alt
+
+GEOMETRY_REPORT = Path(__file__).resolve().parent / "static/models/signal-moth-geometry.json"
+MODEL_EVIDENCE_COPY = {
+    "en": {
+        "title": "3D modeling evidence",
+        "image": "One source image with a recorded checksum",
+        "image_unchecked": "One source image is recorded; its checksum is not verified",
+        "image_missing": "No checked source image is recorded",
+        "views": "No complete approved front, side and back set ({count}/3)",
+        "views_ready": "Approved front, side and back references",
+        "rights": "No adaptation permission is recorded",
+        "rights_granted": "Adaptation permission is recorded",
+        "template_reason": "This entry documents a flat meme template, not a 3D character. The source does not provide a character turnaround or adaptation permission.",
+        "character_reason": "The record has one character artwork image. It does not establish the missing angles, and no adaptation permission is recorded, so a 3D reconstruction cannot be justified.",
+        "source": "Recorded source page",
+    },
+    "zh": {
+        "title": "3D 建模依据",
+        "image": "已登记一张来源图并记录校验值",
+        "image_unchecked": "已登记一张来源图，但尚未核验校验值",
+        "image_missing": "没有已核验的来源图记录",
+        "views": "没有已批准的完整正、侧、背三视图（{count}/3）",
+        "views_ready": "已有已批准的正、侧、背参考图",
+        "rights": "尚无改编许可记录",
+        "rights_granted": "已登记改编许可",
+        "template_reason": "这份档案记录的是平面迷因模板，不是角色模型。现有来源未提供角色三视图，也未登记改编许可。",
+        "character_reason": "档案目前登记一张角色美术图；单张图无法证明其他角度，且尚无改编许可，不能据此发布 3D 重建。",
+        "source": "来源页面",
+    },
+    "es": {
+        "title": "Evidencia para modelado 3D",
+        "image": "Una imagen fuente con checksum registrado",
+        "image_unchecked": "Hay una imagen fuente; su checksum no está verificado",
+        "image_missing": "No hay una imagen fuente verificada",
+        "views": "No hay un conjunto completo aprobado de vistas frontal, lateral y trasera ({count}/3)",
+        "views_ready": "Referencias frontal, lateral y trasera aprobadas",
+        "rights": "No consta permiso de adaptación",
+        "rights_granted": "Consta permiso de adaptación",
+        "template_reason": "Esta ficha documenta una plantilla plana, no un personaje 3D. La fuente no aporta vistas del personaje ni permiso de adaptación.",
+        "character_reason": "El registro contiene una imagen del personaje. No define los ángulos restantes y no consta permiso de adaptación, así que no justifica una reconstrucción 3D.",
+        "source": "Página de la fuente",
+    },
+    "pt": {
+        "title": "Evidência para modelagem 3D",
+        "image": "Uma imagem de origem com checksum registrado",
+        "image_unchecked": "Há uma imagem de origem, mas o checksum não foi verificado",
+        "image_missing": "Não há imagem de origem verificada",
+        "views": "Sem conjunto completo aprovado de frente, lado e costas ({count}/3)",
+        "views_ready": "Referências aprovadas de frente, lado e costas",
+        "rights": "Não há permissão de adaptação registrada",
+        "rights_granted": "Há permissão de adaptação registrada",
+        "template_reason": "Esta ficha documenta um modelo de meme plano, não um personagem 3D. A fonte não fornece vistas do personagem nem permissão de adaptação.",
+        "character_reason": "O registro contém uma imagem do personagem. Ela não define os outros ângulos, e não há permissão de adaptação registrada para justificar uma reconstrução 3D.",
+        "source": "Página da fonte",
+    },
+    "fr": {
+        "title": "Éléments pour une modélisation 3D",
+        "image": "Une image source avec empreinte enregistrée",
+        "image_unchecked": "Une image source est enregistrée, mais son empreinte n’est pas vérifiée",
+        "image_missing": "Aucune image source vérifiée",
+        "views": "Pas de vues complètes face, profil et dos approuvées ({count}/3)",
+        "views_ready": "Références face, profil et dos approuvées",
+        "rights": "Aucune autorisation d’adaptation n’est enregistrée",
+        "rights_granted": "Une autorisation d’adaptation est enregistrée",
+        "template_reason": "Cette fiche décrit un modèle de mème en 2D, pas un personnage 3D. La source ne fournit ni vues du personnage ni autorisation d’adaptation.",
+        "character_reason": "La fiche contient une illustration du personnage. Elle ne montre pas les autres angles et aucune autorisation d’adaptation n’est enregistrée pour justifier une reconstruction 3D.",
+        "source": "Page source",
+    },
+    "ja": {
+        "title": "3Dモデルの根拠資料",
+        "image": "チェックサムを記録した元画像が1点",
+        "image_unchecked": "元画像は1点登録されていますが、チェックサムは未確認です",
+        "image_missing": "確認済みの元画像は未登録",
+        "views": "承認済みの正面・側面・背面図が未完了（{count}/3）",
+        "views_ready": "承認済みの正面・側面・背面資料",
+        "rights": "改変許可は未登録",
+        "rights_granted": "改変許可を登録済み",
+        "template_reason": "この記録は平面のミームテンプレートであり、3Dキャラクターではありません。元資料にキャラクターの三面図と改変許可はありません。",
+        "character_reason": "記録されているのはキャラクターのイラスト1点です。他の角度を確認できず、改変許可も未登録のため、3D再構成の根拠がありません。",
+        "source": "出典ページ",
+    },
+    "ko": {
+        "title": "3D 모델링 근거",
+        "image": "체크섬이 기록된 원본 이미지 1개",
+        "image_unchecked": "원본 이미지가 등록되어 있지만 체크섬은 확인되지 않았습니다",
+        "image_missing": "검증된 원본 이미지가 등록되지 않았습니다",
+        "views": "승인된 정면·측면·후면 자료 미완료 ({count}/3)",
+        "views_ready": "승인된 정면·측면·후면 참고 자료",
+        "rights": "리믹스 허가가 기록되지 않았습니다",
+        "rights_granted": "리믹스 허가가 기록되어 있습니다",
+        "template_reason": "이 항목은 평면 밈 템플릿이며 3D 캐릭터가 아닙니다. 출처에 캐릭터 삼면도와 리믹스 허가가 없습니다.",
+        "character_reason": "기록된 자료는 캐릭터 일러스트 한 장뿐입니다. 나머지 각도를 확인할 수 없고 리믹스 허가도 기록되지 않아 3D 재구성을 뒷받침하지 못합니다.",
+        "source": "출처 페이지",
+    },
+}
+for _locale, _labels in {
+    "en": {"source_image": "Source image", "turnaround": "Turnaround views", "permission": "Adaptation rights", "not_ready": "Not ready for 3D"},
+    "zh": {"source_image": "来源图", "turnaround": "三视图", "permission": "改编许可", "not_ready": "暂不具备 3D 建模条件"},
+    "es": {"source_image": "Imagen fuente", "turnaround": "Vistas de referencia", "permission": "Permiso de adaptación", "not_ready": "Sin base para modelado 3D"},
+    "pt": {"source_image": "Imagem de origem", "turnaround": "Vistas de referência", "permission": "Permissão de adaptação", "not_ready": "Sem base para modelagem 3D"},
+    "fr": {"source_image": "Image source", "turnaround": "Vues de référence", "permission": "Autorisation d’adaptation", "not_ready": "Éléments insuffisants pour la 3D"},
+    "ja": {"source_image": "参照画像", "turnaround": "三面図", "permission": "改変許可", "not_ready": "3Dモデル制作の根拠不足"},
+    "ko": {"source_image": "참고 이미지", "turnaround": "삼면도", "permission": "리믹스 허가", "not_ready": "3D 모델링 근거 부족"},
+}.items():
+    MODEL_EVIDENCE_COPY[_locale].update(_labels)
+
+
+def _load_signal_moth_geometry():
+    """只读取含三视角且明确标为馆内指标的定量复核报告。"""
+    try:
+        report = json.loads(GEOMETRY_REPORT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if (report.get("status") != "interpretive_reconstruction"
+            or report.get("official_accuracy_claim") is not False
+            or set(report.get("views", {})) != set(ANGLES)):
+        return None
+    return report
+
+
+def model_evidence_status(item, lang="en"):
+    """为带 Scout 来源图的条目生成不猜测角度的模型证据状态。"""
+    if not item:
+        return None
+    details = item.details if isinstance(item.details, dict) else {}
+    hero = details.get("catalog_hero") if isinstance(details.get("catalog_hero"), dict) else {}
+    source_type = hero.get("origin")
+    if (not isinstance(details.get("scout_id"), str) or not details["scout_id"]
+            or not isinstance(hero.get("src"), str) or not hero["src"]
+            or not isinstance(hero.get("url"), str) or not hero["url"].startswith("https://")
+            or (item.kind, source_type) not in {("template", "template"), ("character", "publisher")}):
+        return None
+    localized = MODEL_EVIDENCE_COPY.get(lang, MODEL_EVIDENCE_COPY["en"])
+    checksum = hero.get("reviewed_media_sha256")
+    has_checked_image = bool(hero.get("src") and isinstance(checksum, str) and len(checksum) == 64
+                             and all(character in "0123456789abcdefABCDEF" for character in checksum))
+    model = details.get("approved_model") if isinstance(details.get("approved_model"), dict) else {}
+    views = model.get("views") if isinstance(model.get("views"), list) else []
+    approved_angles = {view.get("angle") for view in views if isinstance(view, dict)}
+    approved_views = [view for view in views if isinstance(view, dict) and view.get("angle") in ANGLES
+                      and view.get("sha256") and view.get("source") and view.get("credit") and view.get("rights")]
+    approved_count = len({view["angle"] for view in approved_views}) if model.get("state") == "approved" else 0
+    has_turnaround = (model.get("state") == "approved" and len(views) == len(ANGLES)
+                      and approved_angles == set(ANGLES) and approved_count == len(ANGLES)
+                      and all(isinstance(view, dict) and view.get("sha256") and view.get("source")
+                              and view.get("credit") and view.get("rights") for view in views))
+    allow_remix = details.get("allow_remix")
+    return {
+        "slug": item.slug,
+        "kind": item.kind,
+        "title": localized["title"],
+        "short_status": localized["not_ready"],
+        "source_image_label": localized["source_image"],
+        "turnaround_label": localized["turnaround"],
+        "permission_label": localized["permission"],
+        "source_label": localized["source"],
+        "image_status": (localized["image"] if has_checked_image else
+                         localized["image_unchecked"] if hero.get("src") else localized["image_missing"]),
+        "turnaround_status": localized["views_ready"] if has_turnaround else localized["views"].format(count=approved_count),
+        "rights_status": localized["rights_granted"] if allow_remix is True else localized["rights"],
+        "source_url": hero.get("url") if isinstance(hero.get("url"), str) and hero.get("url", "").startswith("https://") else None,
+        "reason": localized["template_reason"] if source_type == "template" else localized["character_reason"],
+        "can_model": bool(item.kind == "character" and has_turnaround and allow_remix is True),
+    }
+
 
 def _approved_views(entry):
     """只接收已发布、非真人档案中完整且已经批准的三视图。"""
@@ -85,6 +276,7 @@ def install(app):
     if app.extensions.get("museum_dimension_installed"):
         return
     app.add_template_global(has_model, name="has_model")
+    app.add_template_global(model_evidence_status, name="model_evidence_status")
     app.extensions["museum_dimension_installed"] = True
 
 
@@ -110,9 +302,13 @@ def model_room(lang, slug):
     canonical = f"{origin}/memes/{lang}/wiki/{slug}/model/"
     title = localized["title"] if interactive else f"{(entry.names or {}).get(lang) or (entry.names or {}).get('en') or slug} · {localized['evidence']}"
     social_image = f"{origin}/memes/static/exhibits/signal-moth-lost-frequency.png" if interactive else None
+    geometry = _load_signal_moth_geometry() if interactive else None
     return render_template("dimension/model.html", lang=lang, entry=entry, details=details, copy=localized,
                            interactive=interactive, views=views, sheet_url=SIGNAL_MOTH_SHEET,
                            model_url=url_for("static", filename="models/signal-moth-studio.glb"),
+                           geometry=geometry,
+                           geometry_image_url=url_for("static", filename="models/signal-moth-geometry.png"),
+                           geometry_data_url=url_for("static", filename="models/signal-moth-geometry.json"),
                            fallback_label=localized["fallback"],
                            title=title, description=localized["intro"] if interactive else localized["community"],
                            canonical=canonical, alternates={code: f"{origin}/memes/{code}/wiki/{slug}/model/" for code in LOCALES},

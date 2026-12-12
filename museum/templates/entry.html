@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
-{% block head %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css">{% endif %}{% endblock %}
+{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14a">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
 <header class="collection-hero{% if hero.origin %} verified-portrait{% endif %}">
@@ -18,6 +18,10 @@
   </figure>
   <div><h1>{{title}}</h1>
     {% if hero.version %}<p class="intro">{{local(hero.version,lang)}}</p>{% if hero.origin=="publisher" and description %}<p>{{description}}</p>{% endif %}{% else %}<p class="intro">{{description}}</p>{% endif %}
+    {% if detail.scout_id %}
+    {% set signal=detail.discovery %}
+    <p class="source-reading"><a href="{{signal.url}}" rel="noreferrer">{{signal.title}} · {% if signal.rank %}#{{signal.rank}}{% else %}{{'{:,}'.format(signal.views)}} {{L('views','次阅读','visitas','visitas','vues','閲覧','조회')}}{% endif %} ↗</a><br>{% if signal.start %}{{signal.start}} – {% endif %}{{signal.date}} UTC</p>
+    {% endif %}
     {% if example %}
     <section class="meme-reference"><h2>{{local(example.title,lang)}}</h2>
     <p>{{local(example.text,lang)}}</p>
@@ -30,6 +34,7 @@
 {% if portrait %}<figure><img class="exhibit" src="{{portrait.src}}" alt="{{local(portrait.alt,lang)}}" style="max-height:55vh;object-fit:contain"><figcaption><a href="{{portrait.source_url}}">{{portrait.credit}}</a> · <a rel="license" href="{{portrait.license_url}}">{{portrait.license}}</a></figcaption></figure>{% endif %}
 {% if owner %}<p><a href="/memes/{{lang}}/creators/{{owner.handle}}/">{{owner.handle}}</a>{% if detail.get('license') %} · {{detail.license}}{% endif %}</p>{% endif %}
 {% if item.status=='basic' %}<p class="meta">{{L('Basic record · Full exhibit pending editorial review','基础档案 · 完整展页待复审','Ficha básica · Revisión pendiente','Ficha básica · Revisão pendente','Notice de base · Révision en attente','基礎記録 · 詳細は審査中','기본 기록 · 상세 자료 검토 중')}}</p>{% endif %}
+{% if detail.scout_id %}{% include 'dimension/evidence.html' %}{% endif %}
 {% if interest %}{% include 'weekly_interest.html' %}{% endif %}
 {% if item.status=='published' %}
 {% if detail.media_path and not hero %}<img class="exhibit" src="{{detail.media_path}}" alt="{{title}}">{% endif %}

@@ -16,6 +16,7 @@ from .frog import work_text, PIXEL_WORK, PIXEL_ROOT
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file
 from werkzeug.security import generate_password_hash
 from .models import Entry as MuseumEntry, Work as MuseumWork
+from .assist import AI_DEMO_NAMES, AI_DEMO_SLUG, ASSIST_UI, seed_ai_assist_exhibit
 
 bp = Blueprint("studio", __name__, template_folder="templates", static_folder="static")
 
@@ -57,6 +58,16 @@ COPY["pt"]["ai"] = "Usar IA para criar este remix"
 COPY["fr"]["ai"] = "Utiliser l’IA pour créer ce remix"
 COPY["ja"]["ai"] = "AIを使ってリミックスを作成"
 COPY["ko"]["ai"] = "AI로 이 리믹스 만들기"
+for language, message in {
+    "en": "Image generation is not configured. Local AI caption and layout assistance is available for separately licensed works.",
+    "zh": "图像生成模型尚未配置。获单独授权的作品仍可使用本地 AI 配字与排版。",
+    "es": "La generación de imágenes no está configurada. Hay asistencia local de texto y composición para obras con permiso independiente.",
+    "pt": "A geração de imagens não está configurada. Há assistência local de texto e composição para obras com permissão separada.",
+    "fr": "La génération d’images n’est pas configurée. L’assistance locale au texte et à la composition reste disponible pour les œuvres autorisées séparément.",
+    "ja": "画像生成は設定されていません。個別に許可された作品では、ローカル AI の文字とレイアウト支援を利用できます。",
+    "ko": "이미지 생성은 설정되지 않았습니다. 별도 허가된 작품에서는 로컬 AI 문구와 레이아웃 지원을 이용할 수 있습니다.",
+}.items():
+    COPY[language]["not_configured"] = message
 
 _COPY_FALLBACK = COPY["en"]
 AUX = {
@@ -103,12 +114,14 @@ def studio(lang: str):
         if not _eligible_source(work):
             continue
         spec=WORKS.get(work.slug,{})
-        title=spec.get("title") if spec.get("entry_slug")==work.entry_slug else None
+        entry = MuseumEntry.query.filter_by(slug=work.entry_slug, status="published").first()
+        title=spec.get("title") if spec.get("entry_slug")==work.entry_slug else (AI_DEMO_NAMES if work.slug == AI_DEMO_SLUG else None)
         works[work.slug] = {"title": title or {lang: work_text(work,"title",lang), "en": work_text(work,"title","en")},
                             "art":spec.get("art"), "image_url": work.media_path, "entry_slug": work.entry_slug,
                             "license": work.license, "allow_remix": work.allow_remix,
                             "allow_ai": work.allow_ai and _entry_permission(work.entry_slug, "allow_ai"),
-                            "allow_story": work.allow_story and _entry_permission(work.entry_slug,"allow_story")}
+                            "allow_story": work.allow_story and _entry_permission(work.entry_slug,"allow_story"),
+                            "ai_notice": (entry.details or {}).get("ai_assistance_notice", {}) if entry and work.allow_ai else {}}
     if selected not in works:
         if "work" in request.args or not works:
             abort(404)
@@ -133,7 +146,7 @@ def studio(lang: str):
         if selected_source["image_url"].startswith("/memes/static/exhibits/"):
             meta["social_image"]=origin+selected_source["image_url"].removesuffix(".svg")+".png"
             meta["schema"]["image"]=meta["social_image"]
-    return render_template("studio/index.html", lang=lang, copy=copy, **meta, aux=AUX.get(lang, AUX["en"]), ui=STUDIO_UI.get(lang, STUDIO_UI["en"]), works=works, selected=selected, source=selected_source, languages=LANGS, ai_configured=ai_configured, ai_allowed=ai_allowed)
+    return render_template("studio/index.html", lang=lang, copy=copy, **meta, aux=AUX.get(lang, AUX["en"]), ui=STUDIO_UI.get(lang, STUDIO_UI["en"]), assist_ui=ASSIST_UI.get(lang, ASSIST_UI["en"]), works=works, selected=selected, source=selected_source, languages=LANGS, ai_configured=ai_configured, ai_allowed=ai_allowed, assist_demo_available=AI_DEMO_SLUG in works and bool(works[AI_DEMO_SLUG].get("allow_ai")))
 
 
 def _entry_permission(entry_slug: str, permission: str) -> bool:
@@ -149,6 +162,23 @@ def _eligible_source(work) -> bool:
     entry = MuseumEntry.query.filter_by(slug=work.entry_slug, status="published").first()
     return bool(entry and not depicts_real_people(entry) and entry.kind in {"character", "template"} and isinstance(entry.details, dict)
                 and entry.details.get("allow_remix") is True)
+
+
+@bp.post("/api/studio/assist-authorize")
+def authorize_ai_assist():
+    """实时核验本地 AI 辅助所选作品的独立授权与用户同意。"""
+    payload = request.get_json(silent=True) or {}
+    if payload.get("source_permission") is not True or payload.get("allow_ai") is not True or payload.get("consent") is not True:
+        return jsonify(error="Source permission, AI permission, and explicit consent are required."), 403
+    source_slug = payload.get("source_slug")
+    source_work = MuseumWork.query.filter_by(slug=source_slug, status="published", allow_remix=True, allow_ai=True).first() if isinstance(source_slug, str) else None
+    if not _eligible_source(source_work) or not _entry_permission(source_work.entry_slug, "allow_ai"):
+        return jsonify(error="Choose a published work with a separate AI-assistance grant."), 403
+    entry = MuseumEntry.query.filter_by(slug=source_work.entry_slug, status="published").first()
+    details = entry.details if entry and isinstance(entry.details, dict) else {}
+    if details.get("ai_assistance_license") != "Museum Atelier Local AI Assistance Grant v1":
+        return jsonify(error="The current source has no recognized local AI-assistance grant."), 403
+    return jsonify(allowed=True, engine="browser-local-tfidf-v1", image_generation=False)
 
 
 @bp.post("/api/studio/gif")

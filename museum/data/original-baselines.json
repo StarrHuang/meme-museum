@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "da-wan-ji",
+    "src": "/memes/static/gba/dongguan-duo.webp",
+    "sha": "17b19ece69b8295b49d1aaa40b34d516af8e944e91443bcbce46fbd8a19f154b",
+    "reference": "https://commons.wikimedia.org/wiki/File:The_15th_National_Games_Mascot_near_Dongguan_Central_Square.jpg"
+  },
+  {
+    "slug": "lerongrong-games-mascot",
+    "src": "/memes/static/gba/lerongrong.webp",
+    "sha": "afc7d771427f03705cadb819338f6346f142a8a9e1c24a1c6b8cbf8208af9427",
+    "reference": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83%E5%85%A8%E8%BF%90%E4%BC%9A%E5%90%89%E7%A5%A5%E7%89%A9_2.jpg"
+  },
+  {
+    "slug": "paddi",
+    "src": "/memes/static/identifiers/paddi.webp",
+    "sha": "aa448ba9bfd5ef3394fddcc8d355cc66042851eceeec9eae787f2d47ac463436",
+    "reference": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md"
+  },
+  {
+    "slug": "party-parrot",
+    "src": "/memes/static/party-parrot/parrot.png",
+    "sha": "c833cfb647f2bed91df9aa3daf0b5267d915d63f6c820a34a2424ed7c8ddab5f",
+    "reference": "https://github.com/jmhobbs/cultofthepartyparrot.com/blob/9dd863d2a8862c125e2b982a83e6a6913a5fc649/src/parrot.svg"
+  },
+  {
+    "slug": "pingtouge",
+    "src": "/memes/static/identifiers/pingtouge.webp",
+    "sha": "0add09743dd454184664d3683ba43c0be987261c4102961c46f99f5cc76b66a4",
+    "reference": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md"
+  },
+  {
+    "slug": "pleasant-goat",
+    "src": "/memes/static/identifiers/pleasant-goat.webp",
+    "sha": "0610e703d9cf9f6f528e10165ee0270bffa9155939f1f807740067b3bbd2233e",
+    "reference": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md"
+  },
+  {
+    "slug": "tibbie",
+    "src": "/memes/static/identifiers/tibbie.webp",
+    "sha": "18f5cd0be43bbdd32393cde82da3ed11e89b23906ead85998ab5a994b91bf596",
+    "reference": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md"
+  },
+  {
+    "slug": "wolffy",
+    "src": "/memes/static/identifiers/wolffy.webp",
+    "sha": "b2a8ee3bff1337b682c448e7ad662da1e9dffb4aafbce375a21420943232db85",
+    "reference": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md"
+  },
+  {
+    "slug": "xiyangyang-games-mascot",
+    "src": "/memes/static/gba/xiyangyang.webp",
+    "sha": "5dec362ba90d0803cf0bffead8c8d00a4c5e41033dbf39520d964da30e42a17c",
+    "reference": "https://commons.wikimedia.org/wiki/File:The_15th_National_Games_Mascot_near_Dongguan_Central_Square.jpg"
+  }
+]
