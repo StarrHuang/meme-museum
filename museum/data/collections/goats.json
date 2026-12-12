@@ -1,0 +1,617 @@
+[
+  {
+    "slug": "pleasant-goat",
+    "kind": "character",
+    "names": {
+      "zh": "喜羊羊",
+      "en": "Weslie (Pleasant Goat)",
+      "es": "Weslie (Pleasant Goat)",
+      "pt": "Weslie (Pleasant Goat)",
+      "fr": "Weslie (Pleasant Goat)",
+      "ja": "喜羊羊（ウェスリー）",
+      "ko": "시양양 (Weslie)"
+    },
+    "aliases": [
+      "喜羊羊",
+      "喜羊羊與灰太狼",
+      "喜羊羊与灰太狼",
+      "Pleasant Goat",
+      "Weslie",
+      "Xi Yangyang",
+      "Xiyangyang"
+    ],
+    "intro": {
+      "zh": "蓝带上的金铃铛是喜羊羊的标志。他在青青草原和灰太狼斗智，后来还与这位老对手一起打篮球。",
+      "en": "Weslie wears a gold bell on a blue band. He matches wits with Wolffy on the grassland and eventually shares a basketball court with his old rival.",
+      "es": "Weslie lleva un cascabel dorado en una cinta azul. Se enfrenta a Wolffy con ingenio en la pradera y acaba jugando al baloncesto con su antiguo rival.",
+      "pt": "Weslie usa um guizo dourado numa fita azul. Na pradaria, enfrenta Wolffy com astúcia e depois joga basquete ao lado do antigo rival.",
+      "fr": "Weslie porte un grelot doré sur un ruban bleu. Il défie Wolffy par la ruse dans la prairie, puis joue au basket avec son ancien rival.",
+      "ja": "青い首輪の金の鈴が喜羊羊の目印。草原で灰太狼と知恵比べを繰り広げ、やがてかつての宿敵と一緒にバスケをする。",
+      "ko": "파란 목띠의 금빛 방울이 시양양의 상징이다. 초원에서 후이타이랑과 꾀를 겨루다가 훗날 옛 라이벌과 함께 농구를 한다."
+    },
+    "hero": {
+      "src": "/memes/static/identifiers/pleasant-goat.webp",
+      "width": 1080,
+      "height": 720,
+      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
+      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt": {
+        "zh": "蓝带上悬着一只金铃铛，旁边放着黑白足球。",
+        "en": "A gold jingle bell on a blue ribbon beside a black-and-white football.",
+        "es": "Un cascabel dorado en una cinta azul junto a un balón de fútbol blanco y negro.",
+        "pt": "Um guizo dourado em uma fita azul ao lado de uma bola de futebol preta e branca.",
+        "fr": "Un grelot doré sur un ruban bleu à côté d’un ballon de football noir et blanc.",
+        "ja": "青いリボンに下げた金色の鈴と白黒のサッカーボール。",
+        "ko": "파란 리본에 매달린 금빛 방울과 흑백 축구공."
+      },
+      "original_url": "https://www.sina.cn/news/detail/5336601349853693.html",
+      "original_position": 1
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "铃铛跟着他跑",
+          "en": "A bell for a runner",
+          "es": "Un cascabel a la carrera",
+          "pt": "O guizo do corredor",
+          "fr": "Un grelot pour la course",
+          "ja": "走ると揺れる鈴",
+          "ko": "달릴 때 흔들리는 방울"
+        },
+        "text": {
+          "zh": "乐视的早期角色专题把跑步、足球和恶作剧列为喜羊羊的爱好。认他的金铃铛还得看颈带，蓝色才是这身经典造型的配色。",
+          "en": "LeTV’s early character guide lists running, football and playing tricks among his hobbies. Look at what holds his bell: the blue band is part of the classic design.",
+          "es": "La guía de LeTV le atribuye afición por correr, jugar al fútbol y gastar bromas. La cinta azul que sostiene el cascabel completa su aspecto clásico.",
+          "pt": "O guia da LeTV cita corrida, futebol e travessuras entre seus passatempos. A fita azul que segura o guizo faz parte do visual clássico.",
+          "fr": "Le guide de LeTV lui prête trois passions : la course, le foot et les farces. Le ruban bleu qui retient le grelot fait partie de sa tenue classique.",
+          "ja": "楽視のキャラクター紹介では、趣味はかけっこ、サッカー、いたずら。鈴を留める青い帯までが定番の装いだ。",
+          "ko": "러스의 캐릭터 소개에는 달리기, 축구, 장난이 취미로 나온다. 방울을 매단 파란 띠까지가 초기 디자인의 특징이다."
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "title": {
+          "zh": "为什么篮球版长高了",
+          "en": "Why he grew taller for basketball",
+          "es": "Por qué creció para el baloncesto",
+          "pt": "Por que cresceu para jogar basquete",
+          "fr": "Pourquoi il a grandi pour le basket",
+          "ja": "バスケで背が伸びた理由",
+          "ko": "농구 편에서 키가 커진 까닭"
+        },
+        "text": {
+          "zh": "导演黄伟明在《新京报》采访中说，原先短短的手脚不便运球和扣篮。制作篮球故事时，团队调整了喜羊羊的身高与角色的头身比例。",
+          "en": "Director Huang Weiming told The Beijing News that short limbs made dribbling and dunking difficult to draw. The team changed Weslie’s height and the characters’ proportions for the basketball story.",
+          "es": "El director Huang Weiming explicó a The Beijing News que con extremidades tan cortas costaba dibujar regates y mates. El equipo ajustó la altura de Weslie y las proporciones de los personajes.",
+          "pt": "O diretor Huang Weiming contou ao The Beijing News que pernas e braços curtos dificultavam desenhar dribles e enterradas. A equipe ajustou a altura de Weslie e as proporções dos personagens.",
+          "fr": "Le réalisateur Huang Weiming a expliqué au Beijing News que des membres aussi courts compliquaient le dessin des dribbles et des dunks. L’équipe a revu la taille de Weslie et les proportions des personnages.",
+          "ja": "黄偉明監督は『新京報』で、手足が短いとドリブルやダンクを描きにくいと語った。バスケ編では喜羊羊の身長やキャラクターの頭身を調整した。",
+          "ko": "황웨이밍 감독은 짧은 팔다리로 드리블이나 덩크를 그리기 어려웠다고 신경보 인터뷰에서 밝혔다. 제작진은 농구 이야기에 맞춰 시양양의 키와 캐릭터들의 비율을 조정했다."
+        },
+        "source": "《新京报》专访导演黄伟明 · 2022-02-05",
+        "url": "https://m.bjnews.com.cn/detail/164378306614148.html"
+      },
+      {
+        "title": {
+          "zh": "官方表情里的篮球",
+          "en": "The basketball sticker",
+          "es": "El sticker del balón",
+          "pt": "A figurinha da bola",
+          "fr": "Le sticker au ballon",
+          "ja": "バスケットボールのスタンプ",
+          "ko": "농구공을 든 스티커"
+        },
+        "text": {
+          "zh": "官方微博在这组九宫格的第一张画了坐着抱篮球的喜羊羊。旁边几位伙伴各有自己的道具，把第一张单独发给球友，也能留下这个角色的运动线索。",
+          "en": "In the first of nine official reaction images, Weslie sits holding a basketball. Each friend has a different prop. Sent on its own to a basketball buddy, his panel keeps the sporting reference intact.",
+          "es": "En la primera de nueve reacciones oficiales, Weslie está sentado con un balón de baloncesto. Cada amigo tiene un objeto distinto. Enviada sola a un compañero de cancha, la imagen conserva el guiño deportivo.",
+          "pt": "Na primeira de nove reações oficiais, Weslie está sentado com uma bola de basquete. Cada amigo segura um objeto diferente. Enviada a alguém da quadra, a imagem ainda carrega a referência ao esporte.",
+          "fr": "Sur la première des neuf images officielles, Weslie tient un ballon de basket, assis. Chaque ami a son accessoire. Même isolée pour un message à un partenaire de basket, l’image garde son clin d’œil sportif.",
+          "ja": "公式微博の全9枚のうち1枚目では、喜羊羊が座ってバスケットボールを抱えている。仲間はそれぞれ別の小物を持ち、1枚目だけをバスケ仲間に送っても競技との縁が伝わる。",
+          "ko": "공식 웨이보 반응 이미지 아홉 장 가운데 첫 장은 농구공을 안고 앉은 시양양이다. 친구마다 소품이 달라서, 농구 친구에게 이 한 장만 보내도 농구를 떠올릴 수 있다."
+        },
+        "source": "《喜羊羊与灰太狼》官方微博 · 2026-08-27",
+        "url": "https://www.sina.cn/news/detail/5336601349853693.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "wolffy",
+        "label": {
+          "zh": "从对手到篮球队友",
+          "en": "From rivals to basketball teammates",
+          "es": "De rivales a compañeros de equipo",
+          "pt": "De rivais a colegas de equipe",
+          "fr": "D’adversaires à coéquipiers au basket",
+          "ja": "宿敵からバスケのチームメートへ",
+          "ko": "라이벌에서 농구 팀 동료로"
+        },
+        "source": "动画官方频道 ·《我要打篮球》",
+        "url": "https://www.youtube.com/watch?v=8GmG7hUJkUA"
+      },
+      {
+        "target": "tibbie",
+        "label": {
+          "zh": "羊村伙伴",
+          "en": "Friend from Goat Village",
+          "es": "Amistad de la Aldea de las Cabras",
+          "pt": "Amizade da Aldeia das Cabras",
+          "fr": "Amitié au village des chèvres",
+          "ja": "羊村の仲間",
+          "ko": "양 마을 친구"
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "target": "paddi",
+        "label": {
+          "zh": "羊村伙伴",
+          "en": "Friend from Goat Village",
+          "es": "Amistad de la Aldea de las Cabras",
+          "pt": "Amizade da Aldeia das Cabras",
+          "fr": "Amitié au village des chèvres",
+          "ja": "羊村の仲間",
+          "ko": "양 마을 친구"
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      }
+    ]
+  },
+  {
+    "slug": "tibbie",
+    "kind": "character",
+    "names": {
+      "zh": "美羊羊",
+      "en": "Tibbie",
+      "es": "Tibbie",
+      "pt": "Tibbie",
+      "fr": "Tibbie",
+      "ja": "美羊羊（ティビー）",
+      "ko": "메이양양 (Tibbie)"
+    },
+    "aliases": [
+      "美羊羊",
+      "美羊羊与灰太狼",
+      "Tibbie",
+      "Pretty Goat",
+      "Mei Yangyang",
+      "Meiyangyang"
+    ],
+    "intro": {
+      "zh": "美羊羊头上系着蝴蝶结，喜欢种花。在《筐出胜利》里，她要为自己争取一个控球后卫的位置。",
+      "en": "Tibbie wears bows and grows flowers. In Dunk for Victories she tries to earn a place on the court as a point guard.",
+      "es": "Tibbie lleva lazos y cultiva flores. En Dunk for Victories se esfuerza por conseguir un puesto de base en el equipo.",
+      "pt": "Tibbie usa laços e cultiva flores. Em Dunk for Victories, luta por uma vaga de armadora no time.",
+      "fr": "Tibbie porte des nœuds et cultive des fleurs. Dans Dunk for Victories, elle cherche à gagner sa place de meneuse sur le terrain.",
+      "ja": "リボンが目印で花を育てるのが好きな美羊羊。『筐出勝利』ではポイントガードの座に挑む。",
+      "ko": "리본을 단 메이양양은 꽃을 기른다. 농구 편에서는 포인트 가드 자리를 얻으려 연습한다."
+    },
+    "hero": {
+      "src": "/memes/static/identifiers/tibbie.webp",
+      "width": 1080,
+      "height": 720,
+      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
+      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt": {
+        "zh": "一枚粉色蝴蝶结，旁边是一束白色和淡桃色的花。",
+        "en": "A pink ribbon bow and a bouquet of white and peach flowers.",
+        "es": "Un lazo rosa y un ramo de flores blancas y color melocotón.",
+        "pt": "Um laço rosa e um buquê de flores brancas e cor de pêssego.",
+        "fr": "Un nœud rose et un bouquet de fleurs blanches et pêche.",
+        "ja": "ピンクのリボン結びと、白や淡い桃色の花束。",
+        "ko": "분홍색 리본 장식과 흰색·살구색 꽃다발."
+      },
+      "original_url": "https://www.sina.cn/news/detail/5336601349853693.html",
+      "original_position": 3
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "从蝴蝶结认出美羊羊",
+          "en": "Recognising the bows",
+          "es": "Cómo reconocer sus lazos",
+          "pt": "Como reconhecer seus laços",
+          "fr": "Reconnaître ses nœuds",
+          "ja": "リボンが目印",
+          "ko": "리본으로 알아보는 메이양양"
+        },
+        "text": {
+          "zh": "乐视角色专题把蝴蝶结与粉红围巾并列为美羊羊的标志，也写下她喜欢种花。看同一场景里的几只白羊时，可以先找头上的成对蝴蝶结。",
+          "en": "LeTV’s character guide pairs her bows with a pink scarf and lists gardening as a hobby. In a scene full of white sheep, the pair of bows on her head is an easy detail to spot.",
+          "es": "La guía de LeTV asocia sus lazos al pañuelo rosa y menciona la jardinería entre sus aficiones. Entre varias ovejas blancas, busca el par de lazos que lleva en la cabeza.",
+          "pt": "O guia da LeTV destaca os laços, o lenço rosa e o gosto por jardinagem. Em uma cena cheia de ovelhas brancas, procure os dois laços na cabeça.",
+          "fr": "Le guide de LeTV mentionne ses nœuds, son foulard rose et son goût pour le jardinage. Parmi les brebis blanches, repérez les deux nœuds sur sa tête.",
+          "ja": "楽視の紹介では、リボンとピンクのスカーフが目印で、趣味は園芸。白い羊が並ぶ場面では、頭の左右にあるリボンを探すと見つけやすい。",
+          "ko": "러스의 캐릭터 소개에는 리본과 분홍 목도리가 특징, 꽃 가꾸기가 취미로 실려 있다. 흰 양들이 모여 있을 때는 머리 양쪽의 리본이 눈에 띈다."
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "title": {
+          "zh": "她是怎样的控卫",
+          "en": "How she earns her place on court",
+          "es": "Cómo se gana su puesto de base",
+          "pt": "Como ela conquista a vaga de armadora",
+          "fr": "Comment elle devient meneuse",
+          "ja": "ポイントガードへの挑戦",
+          "ko": "포인트 가드에 도전하다"
+        },
+        "text": {
+          "zh": "《筐出胜利》第八集《偶像的力量》讲她主动要求入队。第一次考核没有过关，她想起崇拜的球员，练习后再次挑战。这一集给出了美羊羊篮球形象的剧情出处。",
+          "en": "In episode eight of Dunk for Victories, Tibbie volunteers for the team but fails her first tryout. Thinking of the player she admires, she practises and tries again. The episode gives her basketball look a story.",
+          "es": "En el octavo episodio de Dunk for Victories, Tibbie pide entrar en el equipo. Falla la primera prueba, recuerda a la jugadora que admira, entrena y vuelve a intentarlo.",
+          "pt": "No oitavo episódio de Dunk for Victories, Tibbie se candidata ao time. Depois de falhar no primeiro teste, lembra da jogadora que admira, treina e tenta outra vez.",
+          "fr": "Dans le huitième épisode de Dunk for Victories, Tibbie se présente pour intégrer l’équipe. Elle échoue au premier essai, pense à la joueuse qu’elle admire, s’entraîne et retente sa chance.",
+          "ja": "『筐出勝利』第8話で、美羊羊は自ら入部を申し出る。最初のテストには落ちるが、憧れの選手を思い出し、練習を重ねて再び挑む。",
+          "ko": "농구 편 8화에서 메이양양은 먼저 팀에 지원했다가 첫 시험에서 떨어진다. 동경하던 선수를 떠올리고 다시 연습한 뒤 한 번 더 도전한다."
+        },
+        "source": "动画官方频道 ·《偶像的力量》",
+        "url": "https://www.youtube.com/watch?v=9YlBhbv5pek"
+      },
+      {
+        "title": {
+          "zh": "捧花的那一张",
+          "en": "The bouquet sticker",
+          "es": "El sticker del ramo",
+          "pt": "A figurinha do buquê",
+          "fr": "Le sticker au bouquet",
+          "ja": "花束を持つ一枚",
+          "ko": "꽃다발을 든 한 장"
+        },
+        "text": {
+          "zh": "同组官方表情的第三张是美羊羊。她把一束花抱在胸前，背景是粉色棋盘格。想给朋友送上一束不用打字的花，就能从这张找到原图。",
+          "en": "Tibbie is in the third panel of the official sticker set. She cradles a bouquet against a pink checkerboard. It makes a wordless bunch of flowers for a friend.",
+          "es": "Tibbie aparece en la tercera imagen oficial. Abraza un ramo sobre un fondo rosa a cuadros: una manera de mandar flores a alguien sin escribir una palabra.",
+          "pt": "Tibbie aparece na terceira imagem oficial, abraçando um buquê sobre um fundo xadrez rosa. É uma forma de mandar flores a alguém sem escrever uma palavra.",
+          "fr": "Tibbie apparaît sur la troisième image officielle. Elle serre un bouquet contre elle sur fond de damier rose, de quoi offrir des fleurs à un ami sans écrire un mot.",
+          "ja": "公式スタンプの3枚目は美羊羊。ピンクの市松模様を背に花束を抱えている。友達に言葉を添えず花を届けたいときに使える一枚だ。",
+          "ko": "공식 스티커의 세 번째 그림에는 분홍 격자 배경 앞에서 꽃다발을 품은 메이양양이 있다. 말없이 친구에게 꽃을 건넬 때 어울린다."
+        },
+        "source": "《喜羊羊与灰太狼》官方微博 · 2026-08-27",
+        "url": "https://www.sina.cn/news/detail/5336601349853693.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "pleasant-goat",
+        "label": {
+          "zh": "羊村伙伴",
+          "en": "Friend from Goat Village",
+          "es": "Amistad de la Aldea de las Cabras",
+          "pt": "Amizade da Aldeia das Cabras",
+          "fr": "Amitié au village des chèvres",
+          "ja": "羊村の仲間",
+          "ko": "양 마을 친구"
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "target": "paddi",
+        "label": {
+          "zh": "羊村伙伴",
+          "en": "Friend from Goat Village",
+          "es": "Amistad de la Aldea de las Cabras",
+          "pt": "Amizade da Aldeia das Cabras",
+          "fr": "Amitié au village des chèvres",
+          "ja": "羊村の仲間",
+          "ko": "양 마을 친구"
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      }
+    ]
+  },
+  {
+    "slug": "paddi",
+    "kind": "character",
+    "names": {
+      "zh": "懒羊羊",
+      "en": "Paddi",
+      "es": "Paddi",
+      "pt": "Paddi",
+      "fr": "Paddi",
+      "ja": "懶羊羊（パディ）",
+      "ko": "란양양 (Paddi)"
+    },
+    "aliases": [
+      "懒羊羊",
+      "懶羊羊",
+      "Paddi",
+      "Lazy Goat",
+      "Lan Yangyang",
+      "Lanyangyang"
+    ],
+    "intro": {
+      "zh": "一撮卷毛、一条围嘴，就能认出懒羊羊。正剧里的他贪睡又爱吃，后来还当上了美食外传的主角。",
+      "en": "A curled tuft and a bib identify Paddi. The sleepy snack lover from Goat Village went on to lead his own cooking series.",
+      "es": "Un mechón rizado y un babero distinguen a Paddi. El dormilón aficionado a los tentempiés acabó protagonizando una serie de cocina.",
+      "pt": "Um topete enrolado e um babador identificam Paddi. O dorminhoco que adora petiscos virou protagonista de uma série de culinária.",
+      "fr": "Une mèche enroulée et un bavoir distinguent Paddi. Ce gourmand qui aime la sieste a fini par décrocher sa propre série culinaire.",
+      "ja": "頭の巻き毛とよだれかけが懶羊羊の目印。昼寝とおやつが好きで、やがて料理を題材にした番外編の主役になった。",
+      "ko": "돌돌 말린 머리와 턱받이가 란양양의 특징이다. 낮잠과 간식을 좋아하는 이 양은 요리 외전에서 주인공이 된다."
+    },
+    "hero": {
+      "src": "/memes/static/identifiers/paddi.webp",
+      "width": 1080,
+      "height": 720,
+      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
+      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt": {
+        "zh": "一条柔软的浅黄色围嘴，旁边的小盘子里放着一枚蛋挞。",
+        "en": "A pale yellow bib beside a custard tart on a small plate.",
+        "es": "Un babero amarillo pálido junto a una tartaleta de huevo en un platito.",
+        "pt": "Um babador amarelo-claro ao lado de uma tortinha de creme de ovos em um prato.",
+        "fr": "Un bavoir jaune pâle à côté d’une petite tarte aux œufs sur une assiette.",
+        "ja": "淡い黄色のよだれかけと、小皿に載せたエッグタルト。",
+        "ko": "연노란 턱받이와 작은 접시에 담긴 에그타르트."
+      },
+      "original_url": "https://www.sina.cn/news/detail/5336601349853693.html",
+      "original_position": 6
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "卷毛和围嘴",
+          "en": "The curl and the bib",
+          "es": "El rizo y el babero",
+          "pt": "O topete e o babador",
+          "fr": "La mèche et le bavoir",
+          "ja": "巻き毛とよだれかけ",
+          "ko": "돌돌 만 머리와 턱받이"
+        },
+        "text": {
+          "zh": "羊村的小羊身上都有白毛，懒羊羊头顶的毛却向上拧成一撮。乐视角色专题还列出他的围嘴，以及睡觉、吃零食和唱歌三个爱好。",
+          "en": "Goat Village has plenty of white fleece; Paddi’s rises into a single twist on his head. LeTV’s guide also identifies his bib and lists sleeping, snacking and singing as his hobbies.",
+          "es": "La lana blanca abunda en la aldea, pero a Paddi le forma un mechón enrollado en lo alto de la cabeza. LeTV también destaca su babero y tres aficiones: dormir, picar y cantar.",
+          "pt": "Há muita lã branca na aldeia, mas a de Paddi forma um caracol no alto da cabeça. A LeTV também destaca o babador e três passatempos: dormir, beliscar e cantar.",
+          "fr": "Les toisons blanches abondent au village. Celle de Paddi forme une boucle au sommet du crâne. LeTV mentionne aussi son bavoir et trois passe-temps : dormir, grignoter et chanter.",
+          "ja": "羊村には白い毛の羊が大勢いる。懶羊羊はてっぺんの毛がひと巻きになっている。楽視の紹介では、よだれかけに加えて、昼寝、おやつ、歌が特徴に挙がる。",
+          "ko": "마을에는 흰 양털이 흔하지만 란양양의 머리털은 위로 한 번 돌돌 말린다. 러스 소개에는 턱받이와 함께 잠자기, 간식 먹기, 노래 부르기가 나온다."
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "title": {
+          "zh": "爱吃的羊当主厨",
+          "en": "When the snacker becomes the chef",
+          "es": "Cuando el goloso se convierte en chef",
+          "pt": "Quando o comilão vira chef",
+          "fr": "Quand le gourmand passe aux fourneaux",
+          "ja": "食いしん坊が料理長に",
+          "ko": "먹보가 요리사가 되다"
+        },
+        "text": {
+          "zh": "《懒羊羊当大厨》直接用他的名字为外传命名。官方频道收录的第43集叫《羊羊蛋挞》，英文系列名 Paddi: The Amazing Chef 也能用来查找这部作品。",
+          "en": "Paddi lends his name to the spin-off Paddi: The Amazing Chef. Episode 43 on the official channel is named for egg tarts, a handy starting point for his cooking adventures.",
+          "es": "Paddi da nombre al derivado Paddi: The Amazing Chef. El episodio 43 del canal oficial lleva por título un pastelito de crema de huevo y sirve para entrar en sus aventuras culinarias.",
+          "pt": "Paddi dá nome à série derivada Paddi: The Amazing Chef. O episódio 43 do canal oficial tem no título as tortinhas de ovo e é uma porta de entrada para suas aventuras culinárias.",
+          "fr": "Paddi donne son nom à la série dérivée Paddi: The Amazing Chef. Sur la chaîne officielle, le titre de l’épisode 43 évoque les tartelettes aux œufs, une entrée dans ses aventures culinaires.",
+          "ja": "料理外伝『懶羊羊当大厨』は懶羊羊の名を冠する作品。公式チャンネルの第43話はエッグタルトの回で、英語名 Paddi: The Amazing Chef でも探せる。",
+          "ko": "요리 외전은 란양양의 이름을 딴 시리즈다. 공식 채널 43화의 제목은 에그타르트에서 따왔다. 영어 제목 Paddi: The Amazing Chef로도 찾을 수 있다."
+        },
+        "source": "动画官方频道 ·《羊羊蛋挞》",
+        "url": "https://www.youtube.com/watch?v=YWWHuoudmys"
+      },
+      {
+        "title": {
+          "zh": "捧着吃食眯起眼睛",
+          "en": "A snack and a smile",
+          "es": "Un bocado y una sonrisa",
+          "pt": "Um petisco e um sorriso",
+          "fr": "Une bouchée et un sourire",
+          "ja": "おやつに目を細める",
+          "ko": "간식에 절로 감기는 눈"
+        },
+        "text": {
+          "zh": "官方表情九宫格的第六张，懒羊羊捧着吃食，眯着眼睛笑。聊天里想表达「这一口就满足了」，可以从这个动作读出语气，不必给他添一句剧中台词。",
+          "en": "In the sixth official sticker, Paddi holds his food and smiles with his eyes shut. The pose can say “one bite and I’m happy” in a chat. That is a reading of the image, rather than a line from the show.",
+          "es": "En el sexto sticker oficial, Paddi sonríe con los ojos cerrados y la comida en las manos. El gesto puede expresar «con un bocado soy feliz» en un chat. Es una lectura de la imagen.",
+          "pt": "Na sexta figurinha oficial, Paddi sorri de olhos fechados com a comida nas mãos. O gesto pode dizer «uma mordida e estou feliz» numa conversa. Essa é uma leitura da imagem.",
+          "fr": "Sur le sixième sticker officiel, Paddi sourit les yeux fermés, son en-cas dans les mains. Son geste peut signifier « une bouchée et je suis heureux » dans une discussion. C’est une lecture de l’image.",
+          "ja": "公式の6枚目で、懶羊羊は食べ物を手に、目を細めて笑う。チャットなら「このひと口で幸せ」という気分が伝わる。これは絵から読み取れる使い方だ。",
+          "ko": "공식 스티커 여섯 번째 장에서 란양양은 먹을 것을 들고 눈을 감은 채 웃는다. 채팅에선 ‘이 한 입이면 행복해’라는 기분을 그림만으로 전할 수 있다."
+        },
+        "source": "《喜羊羊与灰太狼》官方微博 · 2026-08-27",
+        "url": "https://www.sina.cn/news/detail/5336601349853693.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "pleasant-goat",
+        "label": {
+          "zh": "羊村伙伴",
+          "en": "Friend from Goat Village",
+          "es": "Amistad de la Aldea de las Cabras",
+          "pt": "Amizade da Aldeia das Cabras",
+          "fr": "Amitié au village des chèvres",
+          "ja": "羊村の仲間",
+          "ko": "양 마을 친구"
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "target": "tibbie",
+        "label": {
+          "zh": "羊村伙伴",
+          "en": "Friend from Goat Village",
+          "es": "Amistad de la Aldea de las Cabras",
+          "pt": "Amizade da Aldeia das Cabras",
+          "fr": "Amitié au village des chèvres",
+          "ja": "羊村の仲間",
+          "ko": "양 마을 친구"
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      }
+    ]
+  },
+  {
+    "slug": "wolffy",
+    "kind": "character",
+    "names": {
+      "zh": "灰太狼",
+      "en": "Wolffy (Big Big Wolf)",
+      "es": "Wolffy (Big Big Wolf)",
+      "pt": "Wolffy (Big Big Wolf)",
+      "fr": "Wolffy (Big Big Wolf)",
+      "ja": "灰太狼（ウルフィー）",
+      "ko": "후이타이랑 (Wolffy)"
+    },
+    "aliases": [
+      "灰太狼",
+      "灰太狼大王",
+      "Big Big Wolf",
+      "Wolffy",
+      "Hui Tailang",
+      "Huitailang"
+    ],
+    "intro": {
+      "zh": "灰太狼戴帽子、系方巾，发明一件件抓羊工具，又一次次回到青青草原。他那句「我一定会回来的」让每次退场都像在预告下一集。",
+      "en": "Wolffy is the wolf in a cap and neckerchief who invents contraptions to catch goats. His promise to return makes each exit sound like an announcement of the next episode.",
+      "es": "Wolffy, con gorra y pañuelo, inventa artefactos para atrapar cabras. Su promesa de regresar convierte cada salida en un anticipo del siguiente episodio.",
+      "pt": "De boné e lenço, Wolffy inventa engenhocas para capturar cabras. Sua promessa de voltar transforma cada saída numa prévia do episódio seguinte.",
+      "fr": "Coiffé d’une casquette et d’un foulard, Wolffy invente des engins pour attraper les chèvres. Sa promesse de revenir fait de chaque sortie l’annonce de l’épisode suivant.",
+      "ja": "帽子とスカーフが特徴の灰太狼は、羊を捕まえる道具を次々に発明する。「必ず戻ってくるぞ」というお決まりの宣言が次の登場を予感させる。",
+      "ko": "모자와 목수건을 착용한 후이타이랑은 양을 잡으려고 온갖 장치를 발명한다. 꼭 돌아오겠다는 퇴장 인사가 다음 화를 예고하는 듯하다."
+    },
+    "hero": {
+      "src": "/memes/static/identifiers/wolffy.webp",
+      "width": 1080,
+      "height": 720,
+      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
+      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt": {
+        "zh": "一顶棕褐色的软帽和一条折成三角形的金黄色方巾。",
+        "en": "A warm brown flat cap and a golden neckerchief folded into a triangle.",
+        "es": "Una gorra plana marrón y un pañuelo dorado doblado en triángulo.",
+        "pt": "Um boné castanho de aba curta e um lenço dourado dobrado em triângulo.",
+        "fr": "Une casquette plate brune et un foulard doré plié en triangle.",
+        "ja": "茶色のハンチング帽と、三角に折った金色のネッカチーフ。",
+        "ko": "갈색 납작 모자와 삼각으로 접은 금빛 목수건."
+      },
+      "original_url": "https://www.sina.cn/news/detail/5336601349853693.html",
+      "original_position": 7
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "发明家的帽子和方巾",
+          "en": "The inventor’s cap and neckerchief",
+          "es": "La gorra y el pañuelo del inventor",
+          "pt": "O boné e o lenço do inventor",
+          "fr": "La casquette et le foulard de l’inventeur",
+          "ja": "発明家の帽子とスカーフ",
+          "ko": "발명가의 모자와 목수건"
+        },
+        "text": {
+          "zh": "早期故事让灰太狼一家住在羊村对岸的森林里。乐视角色专题列出帽子、方巾两件标志，也把抓羊和搞发明并列为他的爱好。",
+          "en": "In the early stories, Wolffy and his family live in the forest across from Goat Village. LeTV’s guide singles out the cap and neckerchief, and pairs his fondness for inventions with his pursuit of goats.",
+          "es": "En las primeras historias, Wolffy vive con su familia en el bosque frente a la aldea. LeTV destaca la gorra y el pañuelo, y reúne entre sus aficiones inventar y atrapar cabras.",
+          "pt": "Nas primeiras histórias, Wolffy e a família moram na floresta em frente à aldeia. A LeTV destaca o boné e o lenço e lista entre seus interesses inventar e capturar cabras.",
+          "fr": "Dans les premiers récits, Wolffy vit avec sa famille dans la forêt en face du village. LeTV retient la casquette et le foulard, mais aussi son goût pour les inventions et la chasse aux chèvres.",
+          "ja": "初期の物語で灰太狼の家族は羊村の対岸の森に住む。楽視の紹介には帽子とスカーフが目印、羊を捕まえることと発明が趣味とある。",
+          "ko": "초기 이야기에서 후이타이랑 가족은 양 마을 건너편 숲에 산다. 러스는 모자와 목수건을 외형의 특징으로, 양 잡기와 발명을 취미로 꼽는다."
+        },
+        "source": "乐视动漫 ·《喜羊羊与灰太狼》角色专题",
+        "url": "https://comic.le.com/zt/xiyy/index.shtml"
+      },
+      {
+        "title": {
+          "zh": "「我一定会回来的」",
+          "en": "“I’ll be back”",
+          "es": "«Volveré»",
+          "pt": "«Eu vou voltar»",
+          "fr": "« Je reviendrai »",
+          "ja": "「必ず戻ってくるぞ」",
+          "ko": "“꼭 돌아올 거야”"
+        },
+        "text": {
+          "zh": "《新京报》问起大电影为何停拍数年时，导演黄伟明说，找到篮球这个题材后，团队觉得可以像灰太狼一样说出这句台词。原本是角色退场时的宣言，在这次采访里成了重返大银幕的信号。",
+          "en": "When The Beijing News asked why the films had paused for years, director Huang Weiming recalled finding the basketball story and feeling ready to borrow Wolffy’s familiar line. A character’s exit line became a way to announce a return to the big screen.",
+          "es": "Cuando The Beijing News le preguntó por qué habían dejado de hacer películas durante varios años, el director Huang Weiming recordó que, al encontrar la historia sobre baloncesto, el equipo quiso hacer suya la despedida de Wolffy. La frase del personaje anunciaba ahora el regreso al cine.",
+          "pt": "Quando o The Beijing News perguntou por que a produção dos filmes havia parado por vários anos, o diretor Huang Weiming contou que, ao encontrar a história sobre basquete, a equipe sentiu que podia dizer a célebre frase de Wolffy. A despedida do personagem passou a anunciar a volta aos cinemas.",
+          "fr": "Interrogé par le Beijing News sur les années de pause entre les films, le réalisateur Huang Weiming raconte qu’en trouvant l’histoire autour du basket, l’équipe a eu envie de reprendre la réplique de Wolffy. Les mots que le loup prononce en quittant la scène annonçaient cette fois le retour au cinéma.",
+          "ja": "映画の製作が数年間途絶えた理由を『新京報』に聞かれ、黄偉明監督は、バスケの物語に出会ったとき、灰太狼の決め台詞を口にしたくなったと振り返った。劇中の退場の一言が、ここではスクリーンへの復帰を告げる言葉になった。",
+          "ko": "신경보가 극장판 제작을 몇 년간 멈춘 이유를 묻자 황웨이밍 감독은 농구 이야기를 찾고 나서야 후이타이랑의 대사를 빌리고 싶어졌다고 회상했다. 캐릭터의 퇴장 인사가 이번에는 스크린 복귀를 알리는 말이 된 셈이다."
+        },
+        "source": "《新京报》专访导演黄伟明 · 2022-02-05",
+        "url": "https://m.bjnews.com.cn/detail/164378306614148.html"
+      },
+      {
+        "title": {
+          "zh": "端盘子的灰太狼",
+          "en": "The sticker with a plate",
+          "es": "El sticker del plato",
+          "pt": "A figurinha do prato",
+          "fr": "Le sticker à l’assiette",
+          "ja": "皿を持つスタンプ",
+          "ko": "접시를 든 스티커"
+        },
+        "text": {
+          "zh": "官方九宫格的第七张里，灰太狼坐在紫色棋盘格前，咧嘴笑着端起一盘食物。聊天里把它当作「开饭了」来用，和那句不服输的退场宣言是两种不同的语气。",
+          "en": "The seventh official sticker seats a grinning Wolffy before a purple checkerboard, holding up a plate of food. As a “dinner’s ready” reaction, it strikes a different note from his defiant exit line.",
+          "es": "En el séptimo sticker oficial, Wolffy sonríe con un plato de comida ante un fondo morado a cuadros. En un chat puede anunciar que ya está la cena, con otro tono que el de su desafiante despedida.",
+          "pt": "Na sétima figurinha oficial, Wolffy sorri segurando um prato de comida diante de um fundo xadrez roxo. Ela pode anunciar que a janta está pronta, com outro tom que sua despedida desafiadora.",
+          "fr": "Sur le septième sticker officiel, Wolffy sourit en présentant une assiette devant un damier violet. Dans un message, il peut annoncer « à table ! », sur un autre ton que son défi habituel.",
+          "ja": "公式の7枚目では、紫の市松模様を背に灰太狼がにっこりと料理の皿を差し出す。負けず嫌いな退場台詞とは違い、チャットでは「ごはんだよ」と声をかけるのに似合う。",
+          "ko": "공식 스티커 일곱 번째 장에서 후이타이랑은 보라색 격자 배경 앞에서 웃으며 음식 접시를 내민다. 채팅에서는 퇴장할 때의 호언장담과 또 다른 분위기로 ‘밥 먹자’를 전할 수 있다."
+        },
+        "source": "《喜羊羊与灰太狼》官方微博 · 2026-08-27",
+        "url": "https://www.sina.cn/news/detail/5336601349853693.html"
+      },
+      {
+        "title": {
+          "zh": "跳到图书馆外墙上",
+          "en": "A high jump on a library wall",
+          "es": "Un salto en la fachada de una biblioteca",
+          "pt": "Um salto no mural da biblioteca",
+          "fr": "Un saut sur le mur d’une bibliothèque",
+          "ja": "図書館の壁で背面跳び",
+          "ko": "도서관 벽에서 높이뛰기"
+        },
+        "text": {
+          "zh": "2015年1月26日，摄影者 Doraemon.tvb 在澳门黑沙环公园的黄营均儿童图书馆拍下这面体育主题外墙。帽子紧贴头顶、仰身越杆的灰太狼就在左侧墙面。",
+          "en": "On 26 January 2015, Doraemon.tvb photographed the sports mural at the Wong Ieng Kuan Children’s Library in Macao’s Areia Preta Park. On the left-hand wall, Wolffy clears the bar backwards with his cap still on.",
+          "es": "El 26 de enero de 2015, Doraemon.tvb fotografió este mural deportivo en la biblioteca infantil Wong Ieng Kuan del parque Areia Preta, en Macao. En el muro de la izquierda, Wolffy supera el listón de espaldas sin perder la gorra.",
+          "pt": "Em 26 de janeiro de 2015, Doraemon.tvb fotografou o mural esportivo na Biblioteca Infantil Wong Ieng Kuan do Jardim da Areia Preta, em Macau. À esquerda, Wolffy salta a barra de costas sem perder o boné.",
+          "fr": "Le 26 janvier 2015, Doraemon.tvb photographie une fresque sportive à la bibliothèque pour enfants Wong Ieng Kuan du parc Areia Preta, à Macao. Sur le mur de gauche, Wolffy franchit la barre sur le dos, casquette en place.",
+          "ja": "2015年1月26日、Doraemon.tvb がマカオの黒沙環公園にある黄営均児童図書館のスポーツ壁画を撮影した。左の壁では、帽子をかぶった灰太狼が背面跳びでバーを越えている。",
+          "ko": "2015년 1월 26일 Doraemon.tvb가 마카오 아레이아 프레타 공원의 웡잉콴 어린이도서관 스포츠 벽화를 촬영했다. 왼쪽 벽에는 모자를 쓴 채 등을 젖혀 바를 넘는 후이타이랑이 보인다."
+        },
+        "source": "Doraemon.tvb · Wikimedia Commons · 2015-01-26",
+        "url": "https://commons.wikimedia.org/wiki/File:WYK_Children%27s_Library_in_Areia_Preta_Park.jpg"
+      }
+    ],
+    "relations": [
+      {
+        "target": "pleasant-goat",
+        "label": {
+          "zh": "从对手到篮球队友",
+          "en": "From rivals to basketball teammates",
+          "es": "De rivales a compañeros de equipo",
+          "pt": "De rivais a colegas de equipe",
+          "fr": "D’adversaires à coéquipiers au basket",
+          "ja": "宿敵からバスケのチームメートへ",
+          "ko": "라이벌에서 농구 팀 동료로"
+        },
+        "source": "动画官方频道 ·《我要打篮球》",
+        "url": "https://www.youtube.com/watch?v=8GmG7hUJkUA"
+      }
+    ]
+  }
+]

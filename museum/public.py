@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
 from sqlalchemy import func, or_, case
 from . import LOCALES, translate as L
+from .collections import FEATURED, alias_matches
 from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
 from .studio import _eligible_source
@@ -90,7 +91,11 @@ def chart(lang,edition="all",week=None):
     image = cover_for(entries[rows[0]["slug"]]) if rows else None
     if not image and frog:
         image = cover_for(frog)
-    return page("chart.html",title,desc,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
+    highlights = []
+    if not week and edition == "all":
+        highlights = [entries[key] for key in FEATURED
+                      if key in entries and (entries[key].details or {}).get("catalog_hero")]
+    return page("chart.html",title,desc,highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
 
 @bp.get("/<lang>/")
@@ -132,7 +137,7 @@ def directory(lang,number=1):
         query=public_entries().order_by(case((Entry.status=="published",0),else_=1),case((Entry.slug=="milky-frog",0),else_=1),Entry.slug)
         if q:
             columns=[Entry.slug]+[field[code].as_string() for field in (Entry.names,Entry.summaries) for code in LOCALES]
-            query=query.filter(or_(*(column.icontains(q,autoescape=True) for column in columns)))
+            query=query.filter(or_(Entry.slug.in_(alias_matches(q)), *(column.icontains(q,autoescape=True) for column in columns)))
         title=L("Character index","角色与模板图鉴","Índice de personajes","Índice de personagens","Index des personnages","キャラクター名鑑","캐릭터 도감")
         desc=L("Explore characters and named meme templates by their names in seven languages.","用七种语言的名字查找角色和有固定用法的表情模板。","Busca personajes y plantillas por sus nombres en siete idiomas.","Pesquise personagens e modelos por seus nomes em sete idiomas.","Retrouvez personnages et modèles par leurs noms dans sept langues.","7言語の名前からキャラクターやテンプレートを探せます。","일곱 언어의 이름으로 캐릭터와 밈 템플릿을 찾아보세요.")
     else:
@@ -183,7 +188,8 @@ def entry(lang,slug):
     image=cover_for(e)
     exhibit["social_image"]=image
     metadata={"image":current_app.config["PUBLIC_ORIGIN"]+image} if image else {}
-    return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":list(set(e.names.values()))},"citation":references})
+    aliases = sorted(set(e.names.values()) | set(detail.get("aliases", [])))
+    return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":aliases},"citation":references})
 
 @bp.get("/<lang>/works/<slug>/")
 def work(lang,slug):
@@ -221,7 +227,8 @@ def method(lang):
 def credits(lang):
     """给跨页面缩略图保留可直接访问的作者与原许可。"""
     label=L("Image credits","图片署名","Créditos de imágenes","Créditos das imagens","Crédits images","画像クレジット","이미지 출처")
-    return page("credits.html",label,label,photos=portraits(),frog=gallery())
+    collection = [e for e in public_entries().order_by(Entry.slug) if (e.details or {}).get("catalog_hero")]
+    return page("credits.html",label,label,photos=portraits(),frog=gallery(),collection=collection)
 
 
 def _sitemap_paths():

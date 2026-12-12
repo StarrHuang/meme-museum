@@ -33,6 +33,8 @@ def cover_for(entry):
         return gallery()["hero"]["src"]
     if entry.slug in portraits() and entry.status in {"basic","published"}:
         return portraits()[entry.slug]["src"]
+    if entry.status in {"basic", "published"} and detail.get("catalog_hero"):
+        return detail["catalog_hero"]["src"]
     if entry.status == "published":
         return detail.get("media_path") or detail.get("model_sheet")
     return None

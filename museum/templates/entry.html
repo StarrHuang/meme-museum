@@ -1,9 +1,20 @@
-{% extends 'base.html' %}{% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article><h1>{{title}}</h1><p class="intro">{{description}}</p>
+{% extends 'base.html' %}{% set hero=detail.catalog_hero %}
+{% block head %}{% if hero %}<link rel="stylesheet" href="/memes/static/collection.css">{% endif %}{% endblock %}
+{% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
+{% if hero %}
+<header class="collection-hero">
+  <figure><img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">
+    <figcaption><a href="{{hero.url}}">{{local(hero.credit,lang)}}</a>{% if hero.license_url %} · <a href="{{hero.license_url}}" rel="license">{{hero.license or L('License','许可','Licencia','Licença','Licence','ライセンス','라이선스')}}</a>{% endif %}</figcaption>
+  </figure>
+  <div><h1>{{title}}</h1><p class="intro">{{description}}</p>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}">{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</div>
+</header>
+{% if item.status=='published' and detail.catalog_sections %}<div class="collection-essays">{% for section in detail.catalog_sections %}<section><h2>{{local(section.title,lang)}}</h2><p>{{local(section.text,lang)}}</p><a class="essay-source" href="{{section.url}}">{{local(section.source,lang)}} ↗</a></section>{% endfor %}</div>{% endif %}
+{% else %}<h1>{{title}}</h1><p class="intro">{{description}}</p>{% endif %}
 {% if portrait %}<figure><img class="exhibit" src="{{portrait.src}}" alt="{{local(portrait.alt,lang)}}" style="max-height:55vh;object-fit:contain"><figcaption><a href="{{portrait.source_url}}">{{portrait.credit}}</a> · <a rel="license" href="{{portrait.license_url}}">{{portrait.license}}</a></figcaption></figure>{% endif %}
 {% if owner %}<p><a href="/memes/{{lang}}/creators/{{owner.handle}}/">{{owner.handle}}</a>{% if detail.get('license') %} · {{detail.license}}{% endif %}</p>{% endif %}
 {% if item.status=='basic' %}<p class="meta">{{L('Basic record · Full exhibit pending editorial review','基础档案 · 完整展页待复审','Ficha básica · Revisión pendiente','Ficha básica · Revisão pendente','Notice de base · Révision en attente','基礎記録 · 詳細は審査中','기본 기록 · 상세 자료 검토 중')}}</p>{% endif %}
 {% if item.status=='published' %}
-{% if detail.media_path %}<img class="exhibit" src="{{detail.media_path}}" alt="{{title}}">{% endif %}
+{% if detail.media_path and not hero %}<img class="exhibit" src="{{detail.media_path}}" alt="{{title}}">{% endif %}
 {% for proof in detail.get('proof_media',[]) %}<img class="exhibit" loading="lazy" src="{{proof}}" alt="{{title}} · {{loop.index}}">{% endfor %}
 {% if detail.get('model_sheet') %}<section class="sheet"><h2>{{L('Model sheet','三视图','Hoja de modelo','Folha de modelo','Planche de modèle','設定三面図','삼면도')}}</h2><img src="{{detail.model_sheet}}" alt="{{title}} · {{L('front, side, back','正面、侧面、背面','frente, perfil, espalda','frente, perfil, costas','face, profil, dos','正面・側面・背面','정면, 측면, 후면')}}"></section>{% endif %}
 {% if detail.get(lang) is string %}<p class="prose">{{detail[lang]}}</p>{% endif %}{% endif %}
@@ -11,5 +22,5 @@
 {% if related %}<section class="section"><h2>{{L('Related records','相关角色与模板','Fichas relacionadas','Fichas relacionadas','Notices associées','関連項目','관련 기록')}}</h2><div class="graph"><strong>{{title}}</strong> → {% for other,label,evidence in related %}<a class="tag" href="/memes/{{lang}}/wiki/{{other.slug}}/">{{display_name(other)}}{% if label %} · {{label}}{% endif %} ↗</a>{% for src in evidence %}<small><a href="{{src}}">[{{loop.index}}]</a></small>{% endfor %}{% endfor %}</div></section>{% endif %}
 {% if works %}<section class="section"><h2>{{L('Works','代表作品','Obras','Obras','Œuvres','作品','작품')}}</h2><div class="cards">{% for w in works %}<a class="entrycard" href="/memes/{{lang}}/works/{{w.slug}}/">{% if w.media_path %}<img src="{{w.media_path}}" alt="{{w.title}}" loading="lazy">{% endif %}<h3>{{w.title}}</h3></a>{% endfor %}</div></section>{% endif %}
 {% if observations %}<section class="section"><h2>{{L('Chart history','上榜记录','Historial en listas','Histórico na parada','Historique du classement','ランキング掲載歴','차트 기록')}}</h2><div class="tags">{% for obs in observations %}<a class="tag" href="/memes/{{lang}}/charts/{{obs.locale}}/{{obs.week_start.isoformat()}}/">{{obs.week_start}} · {{obs.locale|upper}} · {{obs.views}}</a>{% endfor %}</div></section>{% endif %}
-<section class="section"><h2>{{L('Sources','来源','Fuentes','Fontes','Sources','出典','출처')}}</h2><ul class="refs">{% for src in item.sources %}<li><a href="{{src.url}}">{{src.title or src.label or src.url}}</a></li>{% endfor %}</ul></section>
+<section class="section"><h2>{{L('Sources','来源','Fuentes','Fontes','Sources','出典','출처')}}</h2><ul class="refs">{% for src in item.sources %}<li><a href="{{src.url}}">{{local(src.title or src.label or src.url,lang)}}</a></li>{% endfor %}</ul></section>
 <a href="/memes/{{lang}}/revisions/{{item.slug}}/">{{L('Propose an edit','提交修订','Proponer un cambio','Propor alteração','Proposer une modification','修正を提案','수정 제안')}}</a> · <a href="/memes/{{lang}}/revision-history/{{item.slug}}/">{{L('Revision history','修订历史','Historial','Histórico','Historique','改訂履歴','수정 내역')}}</a></article>{% endblock %}

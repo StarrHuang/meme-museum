@@ -1,0 +1,62 @@
+{
+  "capylulu": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "966251c58250aa80d01c4b7fbadef479d6918b63fe281a4fa05ef36fdf817b55",
+    "reason": "橘子与木浴桶为馆方 CC BY 4.0 静物图，无角色肖像。授权展角色原图单独链接，已逐页核验版权登记附件。"
+  },
+  "da-wan-ji": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "90f4e2d89c9fc9ca0d04cb67b8136af5cdc8409f7bddd1effee795650d6df576",
+    "reason": "东莞公开展陈的两只吉祥物装置，未见可识别真人。摄影者及 CC BY 4.0 可核对，组委会与体育总局资料支持角色身份和民间昵称。"
+  },
+  "lerongrong-games-mascot": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "e1eb137071c456e156c5a8f6a7ae816cd01730f6dea3a635b58893afe6b4edb2",
+    "reason": "深圳展陈实拍按 CC BY-SA 4.0 署名并注明裁切。近景为粉色吉祥物，背景无可识别真人。配色寓意及表演由香港统筹办公室和新华社资料支持。"
+  },
+  "paddi": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "63ae874b102c19f71e863294a81b0181754aa70124760e5ad654aec33372da24",
+    "reason": "围嘴与蛋挞为馆方 CC BY 4.0 静物图，无角色肖像。官方频道可核外传第 43 集，人物形象另链官方九宫格第 6 张。"
+  },
+  "party-parrot": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "0e967e0822037ec6d384344ee05891963c1e859bd51f7c1d5261bf6148a95864",
+    "reason": "蓝色鹦鹉封面为 John Hobbs 原始 SVG 的 PNG 渲染，上游明确适用 CC BY-SA 4.0。创作项目与 Unicode 提案支持文字说明，未见内容安全风险。"
+  },
+  "pingtouge": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "ca6516cda89ea519e159b799c5b2bee19e8034130f663b5b1772518787d28752",
+    "reason": "黄背心与绿短裤为馆方 CC BY 4.0 静物图，无角色肖像。联动档案、官方参考图和短片发布账号及标题可核。"
+  },
+  "pleasant-goat": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "8d5a7ebe4df5a24d3f02db7c7d081c7652db8a2fba4e7fb97a0506df376a8ccf",
+    "reason": "铃铛与足球为馆方 CC BY 4.0 静物图，无角色肖像。官方九宫格第 1 张由原帖引导，采访日期与报道相符。"
+  },
+  "tibbie": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "ef5e7e3c36f3b4cbbb9695c03ba8cc9cabf470589484251c9fd7325613ae6ca5",
+    "reason": "粉色蝴蝶结与鲜花为馆方 CC BY 4.0 静物图，无角色肖像。官方频道可核第 8 集，人物形象另链官方九宫格第 3 张。"
+  },
+  "wolffy": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "c5ca9a1f201493f40ee0471acf5f7b814986d136e313f8b1205d184fd37d451c",
+    "reason": "帽子与方巾为馆方 CC BY 4.0 静物图，无角色肖像。官方九宫格第 7 张与壁画照片各自链接，采访日期和出处已核对。"
+  },
+  "xiyangyang-games-mascot": {
+    "cover_cleared": true,
+    "decision": "passed",
+    "digest": "8e43928178c111f2a55f15fa8d4f8f1e2a5f9bb9c74d97b261a8da2c2c86ff65",
+    "reason": "东莞实拍的白色吉祥物局部，注明 CC BY 4.0 和裁切。画面无可识别真人，正式名称、色彩和同音角色区分有各自来源。"
+  }
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "party-parrot",
+    "kind": "template",
+    "names": {
+      "zh": "派对鹦鹉",
+      "en": "Party Parrot",
+      "es": "Party Parrot",
+      "pt": "Party Parrot",
+      "fr": "Party Parrot",
+      "ja": "パーティーパロット",
+      "ko": "파티 패럿"
+    },
+    "aliases": [
+      "Party Parrot",
+      ":partyparrot:",
+      "派對鸚鵡",
+      "蹦迪鹦鹉",
+      "パーティパロット",
+      "파티 앵무새"
+    ],
+    "hero": {
+      "src": "/memes/static/party-parrot/parrot.png",
+      "credit": "John Hobbs, 2016 · PNG",
+      "url": "https://github.com/jmhobbs/cultofthepartyparrot.com/blob/9dd863d2a8862c125e2b982a83e6a6913a5fc649/src/parrot.svg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt": {
+        "zh": "派对鹦鹉的蓝色侧身像，黑线勾出长喙",
+        "en": "Blue Party Parrot in profile with a black outline and curved beak",
+        "es": "Party Parrot azul de perfil, con el pico curvo",
+        "pt": "Party Parrot azul de perfil, com o bico curvo",
+        "fr": "Party Parrot bleu de profil au bec recourbé",
+        "ja": "曲がったくちばしを持つ青いパーティーパロットの横顔",
+        "ko": "굽은 부리가 있는 파란 파티 패럿의 옆모습"
+      }
+    },
+    "intro": {
+      "zh": "群聊里有人分享好消息，一只摇头晃脑的鹦鹉就能替大家欢呼。这个自定义表情的原型是新西兰的鸮鹦鹉 Sirocco。",
+      "en": "A bobbing parrot celebrates good news in group chats. The custom emoji was inspired by Sirocco, a kākāpō from New Zealand.",
+      "es": "Un loro que baila celebra las buenas noticias en los chats. Este emoji se inspiró en Sirocco, un kākāpō de Nueva Zelanda.",
+      "pt": "Um papagaio que dança comemora boas notícias nos chats. O emoji foi inspirado em Sirocco, um kākāpō da Nova Zelândia.",
+      "fr": "Un perroquet qui se dandine célèbre les bonnes nouvelles dans les discussions. Cet émoji s’inspire de Sirocco, un kakapo de Nouvelle-Zélande.",
+      "ja": "首を振るオウムがチャットで朗報を祝う。モデルはニュージーランドのカカポ、シロッコ。",
+      "ko": "단체 채팅에 기쁜 소식이 올라오면 몸을 흔드는 앵무새가 축하를 보낸다. 뉴질랜드의 카카포 시로코에서 영감을 얻은 이모지다."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "聊天里的欢呼声",
+          "en": "A cheer in chat",
+          "es": "Un aplauso en el chat",
+          "pt": "Uma comemoração no chat",
+          "fr": "Des vivats dans le chat",
+          "ja": "チャットで送る祝福",
+          "ko": "채팅에서 보내는 환호"
+        },
+        "text": {
+          "zh": "2016 年，一份提交给 Unicode 的提案记录了 Party Parrot 在 Slack 和 HipChat 的用法：用它回应令人兴奋的消息，或庆祝有人完成一件事。",
+          "en": "A 2016 proposal submitted to Unicode records its use on Slack and HipChat as a reaction to excitement or an achievement.",
+          "es": "Una propuesta presentada a Unicode en 2016 documenta su uso en Slack y HipChat para expresar entusiasmo o celebrar un logro.",
+          "pt": "Uma proposta enviada ao Unicode em 2016 registra seu uso no Slack e no HipChat para demonstrar entusiasmo ou festejar uma conquista.",
+          "fr": "Une proposition adressée à Unicode en 2016 relève son emploi sur Slack et HipChat pour exprimer son enthousiasme ou saluer une réussite.",
+          "ja": "2016年にUnicodeへ提出された提案には、SlackやHipChatで、うれしい知らせや誰かの達成を祝うときに使われた記録がある。",
+          "ko": "2016년 유니코드에 제출된 제안서는 슬랙과 힙챗에서 신나는 소식이나 성취를 축하할 때 이 이모지를 썼다고 기록한다."
+        },
+        "source": "Katie McLaughlin · Proposal for TROPICAL BIRD emoji",
+        "url": "https://www.unicode.org/L2/L2017/17280-tropical-bird-emoji.pdf"
+      },
+      {
+        "title": {
+          "zh": "反转、慢动作与康加舞队",
+          "en": "Reversals, slow motion and conga lines",
+          "es": "Al revés, a cámara lenta o en fila",
+          "pt": "De trás para frente, em câmera lenta ou em fila",
+          "fr": "À l’envers, au ralenti ou à la queue leu leu",
+          "ja": "逆再生、スローモーション、コンガの列",
+          "ko": "역재생, 슬로 모션, 콩가 댄스"
+        },
+        "text": {
+          "zh": "在 Cult of the Party Parrot 的动图库里可以点开 Reverse Parrot、Slow Parrot 和 Conga Line Parrot。把三个放在一起看，同一只鸟靠转向、节拍和队形就有了不同的表演。",
+          "en": "Open Reverse Parrot, Slow Parrot and Conga Line Parrot in the community gallery to see how direction, timing and formation change the same bird’s dance.",
+          "es": "Abre Reverse Parrot, Slow Parrot y Conga Line Parrot en la galería para comparar la dirección, el ritmo y la formación del baile.",
+          "pt": "Abra Reverse Parrot, Slow Parrot e Conga Line Parrot na galeria para comparar a direção, o ritmo e a formação da dança.",
+          "fr": "Ouvrez Reverse Parrot, Slow Parrot et Conga Line Parrot dans la galerie pour comparer le sens, le rythme et la formation de la danse.",
+          "ja": "コミュニティのギャラリーでReverse Parrot、Slow Parrot、Conga Line Parrotを再生すると、向き、テンポ、隊列による踊りの違いが分かる。",
+          "ko": "커뮤니티 갤러리에서 Reverse Parrot, Slow Parrot, Conga Line Parrot을 재생하면 방향과 속도, 대열에 따라 춤이 어떻게 달라지는지 볼 수 있다."
+        },
+        "source": "Cult of the Party Parrot",
+        "url": "https://cultofthepartyparrot.com/"
+      }
+    ],
+    "relations": []
+  }
+]

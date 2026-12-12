@@ -1,0 +1,286 @@
+[
+  {
+    "slug": "capylulu",
+    "kind": "character",
+    "names": {
+      "zh": "水豚噜噜",
+      "en": "Capylulu",
+      "es": "Capylulu",
+      "pt": "Capylulu",
+      "fr": "Capylulu",
+      "ja": "Capylulu",
+      "ko": "Capylulu"
+    },
+    "aliases": [
+      "Capylulu",
+      "水豚嚕嚕",
+      "噜噜",
+      "嚕嚕"
+    ],
+    "intro": {
+      "zh": "水豚噜噜头上总顶着一颗橘子。铁罐动画把它设定成一个爱泡澡、盼放假的慢性子。这个性格也进了聊天框：上了一天班，噜噜就来替你道一声辛苦。",
+      "en": "Capylulu balances a mandarin on its head. Tieguan’s capybara loves a bath and a day off. The same character turns up in chat to greet someone coming home tired from work.",
+      "es": "Capylulu lleva una mandarina en la cabeza. A este capibara de Tieguan le encantan los baños y los días libres. También aparece en el chat para saludar a quien vuelve del trabajo con cansancio.",
+      "pt": "Capylulu leva uma tangerina na cabeça. Esta capivara da Tieguan adora banho e dia de folga. Nas mensagens, aparece para acolher quem chega do trabalho depois de um dia longo.",
+      "fr": "Capylulu porte une mandarine sur la tête. Ce capybara de Tieguan aime les bains et les jours de congé. On le retrouve aussi dans les messages pour saluer quelqu’un qui rentre d’une longue journée de travail.",
+      "ja": "頭にミカンをのせたカピバラ、Capylulu。鉄罐アニメの設定では、お風呂と休日が大好きだ。その性格は、仕事帰りの相手をねぎらう投稿にも表れている。",
+      "ko": "머리에 귤을 얹은 카피바라 Capylulu. 톄관 애니메이션이 만든 이 캐릭터는 목욕과 쉬는 날을 좋아한다. 공식 계정에서는 긴 하루를 보낸 사람에게 수고했다는 인사도 건넨다."
+    },
+    "hero": {
+      "src": "/memes/static/identifiers/capylulu.webp",
+      "width": 1080,
+      "height": 720,
+      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
+      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt": {
+        "zh": "一颗带叶的橘子，在冒着蒸汽的木浴桶里漂浮。",
+        "en": "A mandarin with a leaf floats in a steaming wooden bath.",
+        "es": "Una mandarina con hoja flota en una tina de madera humeante.",
+        "pt": "Uma tangerina com folha flutua numa tina de madeira fumegante.",
+        "fr": "Une mandarine avec sa feuille flotte dans un bain de bois fumant.",
+        "ja": "湯気の立つ木の湯船に、葉のついたミカンが浮かぶ。",
+        "ko": "김이 오르는 나무 욕조에 잎 달린 귤 하나가 떠 있다."
+      },
+      "original_url": "https://img.tjpa-china.org/uploads/product/20250827/ca8cd840a3ea00a37c8e65898b483d39.png"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "头上为什么有颗橘子？",
+          "en": "The mandarin on its head",
+          "es": "La mandarina en la cabeza",
+          "pt": "A tangerina na cabeça",
+          "fr": "La mandarine sur la tête",
+          "ja": "頭の上のミカン",
+          "ko": "머리 위에 얹은 귤"
+        },
+        "text": {
+          "zh": "在中国授权展的角色介绍里，铁罐把头顶橘子写进了噜噜的设定，还给了它一个愿望：吃到好吃的冰淇淋。展商提供的形象图中，橘子落在两只小耳朵正中。",
+          "en": "Tieguan names the mandarin in its China Licensing Expo character profile and gives Lulu a wish of its own: to taste delicious ice cream. In the exhibitor’s image the fruit sits between two small ears.",
+          "es": "En la ficha de China Licensing Expo, Tieguan menciona la mandarina y cuenta que Lulu sueña con probar un buen helado. En la imagen del expositor, la fruta queda entre las dos orejas.",
+          "pt": "No perfil da China Licensing Expo, a Tieguan menciona a tangerina e diz que Lulu sonha em provar um sorvete delicioso. Na imagem do expositor, a fruta fica entre as orelhinhas.",
+          "fr": "Dans sa fiche pour China Licensing Expo, Tieguan décrit la mandarine et prête à Lulu un rêve : déguster une bonne glace. Sur le visuel de l’exposant, le fruit repose entre ses petites oreilles.",
+          "ja": "中国ライセンシングエキスポの出展者紹介では、鉄罐が頭のミカンを特徴として挙げ、おいしいアイスを食べるのが夢だと記している。出展画像では、小さな両耳の間に実がのっている。",
+          "ko": "중국 라이선싱 엑스포에서 톄관은 머리 위 귤과 맛있는 아이스크림을 먹고 싶다는 루루의 꿈을 소개했다. 출품 이미지에서는 귤이 작은 두 귀 사이에 놓여 있다."
+        },
+        "source": "铁罐动画 · CLE 中国授权展 / Tieguan at China Licensing Expo",
+        "url": "https://www.chinalicensingexpo.com/cn/product/Cartoon-Animation-1849"
+      },
+      {
+        "title": {
+          "zh": "建模时的正面与斜侧面",
+          "en": "Front and three-quarter model views",
+          "es": "El modelo de frente y en tres cuartos",
+          "pt": "O modelo de frente e em três quartos",
+          "fr": "Le modèle de face et de trois quarts",
+          "ja": "正面と斜めから見たモデル",
+          "ko": "정면과 비스듬한 각도에서 본 모델"
+        },
+        "text": {
+          "zh": "《水豚噜噜原创3D美术设计图》由铁罐（北京）文化传媒有限公司登记，登记号为甘作登字-2025-F-00030850。打开登记附件，第 2、3 页是同一角色的正面和斜侧面网格模型，后面三页是上色后的形象。",
+          "en": "Tieguan registered its original 3D artwork under 甘作登字-2025-F-00030850. Pages 2 and 3 of the filing show the mesh over the model, first from the front and then at an angle. The three remaining sheets show the rendered character.",
+          "es": "Tieguan registró el diseño 3D con el número 甘作登字-2025-F-00030850. Las páginas 2 y 3 muestran la malla del modelo de frente y en tres cuartos. Las tres láminas siguientes muestran el personaje renderizado.",
+          "pt": "A Tieguan registrou a arte 3D sob o número 甘作登字-2025-F-00030850. As páginas 2 e 3 mostram a malha do modelo de frente e em três quartos. As três pranchas seguintes trazem o personagem renderizado.",
+          "fr": "Tieguan a enregistré le dessin 3D sous le numéro 甘作登字-2025-F-00030850. Les pages 2 et 3 montrent le maillage du modèle de face puis de trois quarts. Les trois planches suivantes présentent le personnage en rendu final.",
+          "ja": "鉄罐は3Dデザインを「甘作登字-2025-F-00030850」で作品登録した。資料の2、3ページで、メッシュを重ねたモデルを正面と斜めから見られる。続く3枚にはレンダリング後の姿が載っている。",
+          "ko": "톄관은 3D 디자인을 甘作登字-2025-F-00030850 번호로 등록했다. 자료 2쪽과 3쪽에는 메시가 겹쳐진 모델의 정면과 비스듬한 모습이 나오고, 이어지는 세 장에는 렌더링을 거친 캐릭터가 실려 있다."
+        },
+        "source": "甘肃省版权局 · 作品登记与电子样本 / Gansu copyright filing",
+        "url": "https://file.bqj.cn/file/039912c6c00b370bed0d6ca0d0daef17.pdf#page=2"
+      },
+      {
+        "title": {
+          "zh": "《水豚噜噜2》表情包",
+          "en": "The second Lulu sticker pack",
+          "es": "El segundo paquete de stickers",
+          "pt": "O segundo pacote de figurinhas",
+          "fr": "La deuxième série de stickers",
+          "ja": "スタンプ第2弾",
+          "ko": "두 번째 스티커 묶음"
+        },
+        "text": {
+          "zh": "2026 年 4 月 17 日，水豚噜噜的认证微博发布了第二套日常表情。原帖把九张配图排在一起，可以逐张查看角色的动作和表情。",
+          "en": "On 17 April 2026, Capylulu’s verified Weibo account announced its second everyday sticker set. The original post has nine images to open and compare.",
+          "es": "El 17 de abril de 2026, la cuenta verificada de Capylulu en Weibo anunció su segunda colección de stickers cotidianos. La publicación reúne nueve imágenes que se pueden abrir por separado.",
+          "pt": "Em 17 de abril de 2026, o perfil verificado de Capylulu no Weibo anunciou a segunda série de figurinhas do cotidiano. A publicação reúne nove imagens que podem ser abertas individualmente.",
+          "fr": "Le 17 avril 2026, le compte Weibo certifié de Capylulu a présenté sa deuxième série de stickers du quotidien. Les neuf images du billet s’ouvrent séparément.",
+          "ja": "2026年4月17日、公式Weiboが日常スタンプの第2弾を発表した。元の投稿では9枚の画像を個別に開いて、しぐさや表情を見比べられる。",
+          "ko": "2026년 4월 17일, 루루의 인증 웨이보 계정이 두 번째 일상 스티커 묶음을 공개했다. 게시물에 실린 아홉 장의 이미지를 하나씩 열어 볼 수 있다."
+        },
+        "source": "水豚噜噜官方微博 / Capylulu on Weibo",
+        "url": "https://www.sina.cn/news/detail/5288738588201796.html"
+      },
+      {
+        "title": {
+          "zh": "下班、放学时的问候",
+          "en": "A greeting after work or school",
+          "es": "Un saludo al salir del trabajo o de clase",
+          "pt": "Um carinho depois do trabalho ou da aula",
+          "fr": "Un message après le travail ou les cours",
+          "ja": "仕事や学校のあとに",
+          "ko": "일이나 수업이 끝났을 때"
+        },
+        "text": {
+          "zh": "2026 年 11 月 24 日的官方帖子把一段十秒钟的噜噜动画送给刚下班、放学的人。这条表情的用法很具体：朋友发来「终于结束了」，就让噜噜替自己接住这句话。",
+          "en": "In a post dated 24 November 2026, the official account dedicated a ten-second Lulu animation to people finishing work or school. A friend’s “finally done for the day” is one occasion to send it.",
+          "es": "El 24 de noviembre de 2026, la cuenta oficial dedicó una animación de diez segundos a quienes acababan su jornada de trabajo o de clase. Sirve, por ejemplo, para responder a un «por fin terminé».",
+          "pt": "Em 24 de novembro de 2026, o perfil oficial dedicou uma animação de dez segundos a quem saía da aula ou do trabalho. Cabe como resposta quando alguém escreve “finalmente terminei”.",
+          "fr": "Le 24 novembre 2026, le compte officiel a dédié dix secondes d’animation aux personnes sortant du travail ou des cours. On pourrait les envoyer en réponse à « enfin fini pour aujourd’hui ».",
+          "ja": "2026年11月24日の公式投稿は、仕事や学校が終わった人へ、10秒のアニメでねぎらいを届けた。友達から「やっと終わった」と連絡が来た時の返信に合う。",
+          "ko": "2026년 11월 24일 공식 계정은 일과 수업을 마친 사람에게 10초짜리 애니메이션으로 인사를 건넸다. 친구가 “오늘 드디어 끝났다”라고 할 때 답장으로 어울린다."
+        },
+        "source": "水豚噜噜官方微博 / Capylulu on Weibo",
+        "url": "https://www.sina.cn/news/detail/5368864160617165.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "pingtouge",
+        "label": {
+          "zh": "在《西普大陆》联动中，噜噜为平头哥出主意",
+          "en": "The friend who turns to Lulu for advice",
+          "es": "El amigo que cuenta con el ingenio de Lulu",
+          "pt": "O amigo que conta com os conselhos de Lulu",
+          "fr": "L’ami que Lulu conseille",
+          "ja": "ルルが知恵を貸す友達",
+          "ko": "루루가 꾀를 보태 주는 친구"
+        },
+        "source": "《西普大陆》· 精灵百科特别篇 / Crossover character guide",
+        "url": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16"
+      }
+    ]
+  },
+  {
+    "slug": "pingtouge",
+    "kind": "character",
+    "names": {
+      "zh": "平头哥",
+      "en": "Pingtouge",
+      "es": "Pingtouge",
+      "pt": "Pingtouge",
+      "fr": "Pingtouge",
+      "ja": "平頭哥（Pingtouge）",
+      "ko": "핑터우거 (Pingtouge)"
+    },
+    "aliases": [
+      "平頭哥",
+      "Pingtouge",
+      "Ping Tou Ge",
+      "平头哥·猛兽狂欢"
+    ],
+    "intro": {
+      "zh": "铁罐动画《平头哥》里的蜜獾爱替朋友出头。和二哈喇子在一起，它是日常闹剧的主角；轮到大家想办法时，身边还有个慢悠悠的水豚噜噜。",
+      "en": "Pingtouge is the honey badger in Tieguan’s animated shorts. Everyday life with his friend Erha Lazi makes for comedy. When the group needs a plan, the unhurried Capylulu is there to help.",
+      "es": "Pingtouge es el tejón de la miel de los cortos de Tieguan. Su vida diaria con su amigo Erha Lazi da pie a la comedia. Cuando el grupo necesita un plan, cuenta con la calma de Capylulu.",
+      "pt": "Pingtouge é o ratel dos curtas da Tieguan. O convívio com o amigo Erha Lazi rende comédias do dia a dia. Quando a turma precisa de um plano, conta com a calma de Capylulu.",
+      "fr": "Pingtouge est le ratel des courts métrages de Tieguan. Son quotidien avec son ami Erha Lazi donne matière à comédie. Quand la bande a besoin d’une idée, le calme Capylulu est là.",
+      "ja": "鉄罐アニメの短編に登場するラーテルの平頭哥。友達の二哈喇子との暮らしは騒がしい喜劇になり、作戦が必要な時には、のんびりしたカピバラのルルが知恵を貸す。",
+      "ko": "핑터우거는 톄관의 단편 애니메이션에 나오는 벌꿀오소리다. 친구 얼하라쯔와 보내는 일상은 소동의 연속이다. 동료들에게 묘안이 필요할 때면 느긋한 카피바라 루루가 도와준다."
+    },
+    "hero": {
+      "src": "/memes/static/identifiers/pingtouge.webp",
+      "width": 1080,
+      "height": 720,
+      "credit": "Meme Museum · 原创物件图解 / original object study · CC BY 4.0",
+      "url": "https://trends-world.com/memes/static/identifiers/ATTRIBUTION.md",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "alt": {
+        "zh": "木衣架上挂着黄色背心，旁边是一条带抽绳的绿色短裤。",
+        "en": "A yellow tank top on a wooden hanger and green drawstring shorts.",
+        "es": "Una camiseta amarilla sin mangas en una percha de madera y unos pantalones cortos verdes con cordón.",
+        "pt": "Uma regata amarela em um cabide de madeira e um short verde com cordão.",
+        "fr": "Un débardeur jaune sur un cintre en bois et un short vert à cordon.",
+        "ja": "木製ハンガーに掛けた黄色のタンクトップと、ひも付きの緑の短パン。",
+        "ko": "나무 옷걸이에 걸린 노란 민소매와 허리끈이 달린 초록색 반바지."
+      },
+      "original_url": "https://pic.kts.g.mi.com/2ce522e96009c33aca515ac02de9775a7894664577792730170.jpg"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "在角色合照里找到平头哥",
+          "en": "Spot Pingtouge in the group portrait",
+          "es": "Encuentra a Pingtouge en el retrato",
+          "pt": "Encontre Pingtouge no retrato",
+          "fr": "Reconnaître Pingtouge sur le portrait",
+          "ja": "集合画像で平頭哥を探す",
+          "ko": "단체 이미지에서 핑터우거 찾기"
+        },
+        "text": {
+          "zh": "铁罐动画在中国授权展的展商页面列出了《平头哥》和《水豚噜噜》。在《平头哥》的角色合照里，朝左边看：站在老虎前面、穿黄背心的灰色蜜獾就是主角。",
+          "en": "Tieguan lists both Pingtouge and Capylulu in its China Licensing Expo catalogue. Look toward the left of the Pingtouge group portrait. The grey honey badger in a yellow vest, standing in front of the tiger, is the lead character.",
+          "es": "Tieguan incluye a Pingtouge y Capylulu en su catálogo de China Licensing Expo. Mira a la izquierda del retrato de grupo de Pingtouge: el tejón de la miel gris, con camiseta amarilla y delante del tigre, es el protagonista.",
+          "pt": "A Tieguan apresenta Pingtouge e Capylulu em seu catálogo da China Licensing Expo. À esquerda do retrato de grupo de Pingtouge, em frente ao tigre, o ratel cinza de regata amarela é o protagonista.",
+          "fr": "Tieguan présente Pingtouge et Capylulu dans son catalogue pour China Licensing Expo. Sur le portrait de groupe de Pingtouge, regardez à gauche : le ratel gris en débardeur jaune devant le tigre est le héros.",
+          "ja": "中国ライセンシングエキスポの出展者ページには、鉄罐の『平頭哥』と『水豚嚕嚕』が並ぶ。『平頭哥』の集合画像で左寄りに注目。トラの手前に立つ、黄色のタンクトップを着た灰色のラーテルが主人公だ。",
+          "ko": "톄관은 중국 라이선싱 엑스포 출품 페이지에 핑터우거와 루루를 함께 올렸다. 핑터우거의 단체 이미지 왼쪽을 보면 호랑이 앞에 노란 민소매를 입은 회색 벌꿀오소리가 서 있다. 그가 주인공이다."
+        },
+        "source": "铁罐动画 · CLE 中国授权展 / Tieguan at China Licensing Expo",
+        "url": "https://www.chinalicensingexpo.com/cn/exhibitor/Tieguan-Beijing-Culture-Media-Co-Ltd--8382"
+      },
+      {
+        "title": {
+          "zh": "一句台词当标题",
+          "en": "A line of dialogue as the title",
+          "es": "Un diálogo como título",
+          "pt": "Uma fala como título",
+          "fr": "Une réplique en guise de titre",
+          "ja": "せりふがそのまま題名に",
+          "ko": "대사 한 줄이 제목이 될 때"
+        },
+        "text": {
+          "zh": "创作账号把一集《猛兽狂欢》起名为《你俩也太让人绝望了！》。光看这句话，就能想象一个人目睹两个朋友同时出糗的场面。点开原片，可以看这句吐槽在动画里的上下文。",
+          "en": "The creators titled one short “You two really are hopeless!” Even before viewing, the line suggests someone watching two friends make a mess of things. The original short gives the remark its context.",
+          "es": "Los creadores titularon un corto «¡Ustedes dos no tienen remedio!». La frase ya evoca a alguien que ve a dos amigos meterse en un lío. El corto original muestra su contexto.",
+          "pt": "Um dos curtas recebeu dos criadores o título “Vocês dois não têm jeito!”. A fala já sugere alguém vendo dois amigos fazerem uma trapalhada. O curta original mostra o contexto.",
+          "fr": "Les créateurs ont intitulé un épisode « Vous deux, vous êtes vraiment désespérants ! ». La réplique évoque quelqu’un qui voit deux amis s’empêtrer. Le court métrage donne le contexte.",
+          "ja": "制作アカウントは短編の一本に「君たち二人には本当に参った！」という意味の題名をつけた。この一言だけでも、友達二人の失敗を目の当たりにした場面が浮かぶ。元の短編で前後の流れを見られる。",
+          "ko": "제작 계정은 한 단편에 “너희 둘은 정말 답이 없다!”라는 뜻의 제목을 붙였다. 이 말만으로도 친구 둘이 사고 치는 걸 지켜보는 모습이 떠오른다. 원작 단편에서 맥락을 볼 수 있다."
+        },
+        "source": "平头哥_猛兽狂欢 · 哔哩哔哩 / Original short on Bilibili",
+        "url": "https://www.bilibili.com/video/BV1Uw4m1k7gP/"
+      },
+      {
+        "title": {
+          "zh": "进入《西普大陆》",
+          "en": "The game crossover",
+          "es": "El cruce con el videojuego",
+          "pt": "A participação no jogo",
+          "fr": "L’apparition dans le jeu",
+          "ja": "ゲームとのコラボ",
+          "ko": "게임 속 등장"
+        },
+        "text": {
+          "zh": "2025 年 4 月，《西普大陆》为联动角色发布了精灵档案。平头哥在游戏里是穿黄背心的蜜獾；它和二哈喇子、水豚噜噜都在这批登场角色中。",
+          "en": "An April 2025 character guide for the game 西普大陆 introduced its crossover cast. Pingtouge appears as a honey badger in a yellow vest alongside Erha Lazi and Capylulu.",
+          "es": "Una guía de abril de 2025 del juego 西普大陆 presentó el reparto de la colaboración. Pingtouge aparece como un tejón de la miel de camiseta amarilla junto a Erha Lazi y Capylulu.",
+          "pt": "Em abril de 2025, o jogo 西普大陆 apresentou o elenco da colaboração. Pingtouge aparece como um ratel de regata amarela, ao lado de Erha Lazi e Capylulu.",
+          "fr": "En avril 2025, le jeu 西普大陆 a publié les fiches des invités de sa collaboration. Pingtouge y apparaît en ratel vêtu d’un débardeur jaune, aux côtés d’Erha Lazi et de Capylulu.",
+          "ja": "2025年4月、ゲーム『西普大陸』がコラボキャラクターを図鑑で紹介した。平頭哥は黄色いタンクトップのラーテルとして、二哈喇子やルルとともに登場した。",
+          "ko": "2025년 4월 게임 《西普大陆》가 협업 캐릭터 도감을 공개했다. 핑터우거는 노란 민소매를 입은 벌꿀오소리로, 얼하라쯔와 루루와 함께 등장했다."
+        },
+        "source": "《西普大陆》· 精灵百科特别篇 / Crossover character guide",
+        "url": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16"
+      }
+    ],
+    "relations": [
+      {
+        "target": "capylulu",
+        "label": {
+          "zh": "联动故事里为平头哥出主意的水豚",
+          "en": "The capybara who advises Pingtouge in the crossover",
+          "es": "El capibara que aconseja a Pingtouge en el juego",
+          "pt": "A capivara que orienta Pingtouge no jogo",
+          "fr": "Le capybara qui conseille Pingtouge dans le jeu",
+          "ja": "コラボで平頭哥に知恵を貸すカピバラ",
+          "ko": "게임에서 핑터우거에게 묘안을 주는 카피바라"
+        },
+        "source": "《西普大陆》· 精灵百科特别篇 / Crossover character guide",
+        "url": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16"
+      }
+    ]
+  }
+]

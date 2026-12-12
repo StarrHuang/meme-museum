@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css"><link rel="stylesheet" href="/memes/static/collection.css">{% endblock %}
 {% block content %}
 <div class="discovery">
 <header class="discovery-heading">
@@ -44,6 +44,12 @@
   </aside>
   {% endif %}
 </div>
+{% if highlights %}
+<section class="new-acquisitions">
+  <div class="sectionhead"><h2>{{ L('New in the museum','新入馆','Nuevas incorporaciones','Novidades no museu','Nouvelles acquisitions','新着の収蔵品','신규 소장품') }}</h2><a href="/memes/{{lang}}/wiki/">Wiki ↗</a></div>
+  <div class="acquisition-grid">{% for obj in highlights %}<a class="catalog-item" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><div class="catalog-image"><img src="{{cover_for(obj)}}" loading="lazy" alt=""></div><h3>{{display_name(obj)}}</h3></a>{% endfor %}</div>
+</section>
+{% endif %}
 <section class="chart-archive">
   <div><h2>{{ L('Regional search trends','地区搜索趋势','Tendencias regionales','Tendências regionais','Tendances régionales','地域の検索動向','지역 검색 동향') }}</h2><nav class="tags">{% for code,name in countries.items() %}<a class="tag" href="/memes/{{lang}}/regions/{{code|lower}}/">{{ name }}</a>{% endfor %}</nav></div>
   {% if weeks %}<div><h2>{{ L('Chart archive','历史榜单','Archivo','Arquivo','Archives','過去のランキング','차트 기록') }}</h2><nav class="tags">{% for d in weeks %}<a class="tag" href="/memes/{{lang}}/charts/{{edition}}/{{d}}/">{{ d }}</a>{% endfor %}</nav></div>{% endif %}

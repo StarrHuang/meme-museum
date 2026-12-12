@@ -745,7 +745,13 @@ def review_revision(lang, revision_id):
         changes = dict(row.changes or {})
         claims = changes.get("claims", {})
         relations = changes.get("relations", [])
-        if row.record_mode == "canon":
+        if row.record_mode == "exhibit":
+            curator = db.session.get(User, row.author_id)
+            if row.revision_type != "museum-editorial" or not curator or curator.role != "archive":
+                abort(403)
+            entry.details = {**entry.details, "catalog_sections": changes["sections"]}
+            entry.status = "published"
+        elif row.record_mode == "canon":
             if entry.owner_id != row.author_id:
                 abort(403)
             if "name" in claims:

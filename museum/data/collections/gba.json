@@ -1,0 +1,451 @@
+[
+  {
+    "slug": "da-wan-ji",
+    "kind": "character",
+    "names": {
+      "zh": "大湾鸡",
+      "en": "Greater Bay Chickens",
+      "es": "Pollos de la Gran Bahía",
+      "pt": "Galinhas da Grande Baía",
+      "fr": "Les poulets de la Grande Baie",
+      "ja": "大湾鶏（大湾鸡）",
+      "ko": "다완지(大湾鸡)"
+    },
+    "aliases": [
+      "大灣雞",
+      "大湾区鸡",
+      "大湾区吉祥物",
+      "Da Wan Ji",
+      "Dawanji",
+      "Greater Bay Chicken",
+      "Greater Bay Area chickens"
+    ],
+    "intro": {
+      "zh": "两只海豚，怎么成了两道广东菜？2025年十五运会上，网友给白色的喜洋洋和粉色的乐融融起了个合称「大湾鸡」。",
+      "en": "How did two dolphins end up on a Cantonese menu? At China’s 2025 National Games, fans gave the white Xiyangyang and the pink Lerongrong a shared nickname: the Greater Bay Chickens.",
+      "es": "¿Cómo acabaron dos delfines en un menú cantonés? En los Juegos Nacionales de China de 2025, los aficionados apodaron al dúo formado por el blanco Xiyangyang y el rosa Lerongrong los «pollos de la Gran Bahía».",
+      "pt": "Como dois golfinhos foram parar no cardápio cantonês? Nos Jogos Nacionais da China de 2025, o público apelidou Xiyangyang, branco, e Lerongrong, rosa, de “galinhas da Grande Baía”.",
+      "fr": "Comment deux dauphins se sont-ils retrouvés au menu cantonais ? Aux Jeux nationaux chinois de 2025, le public a surnommé Xiyangyang, blanc, et Lerongrong, rose, les « poulets de la Grande Baie ».",
+      "ja": "二頭のイルカが、どうして広東料理に？ 2025年の中国全国運動会で、白い喜洋洋とピンクの楽融融に、ファンが「大湾鸡」という愛称をつけた。",
+      "ko": "돌고래 두 마리가 어떻게 광둥 요리 이름을 얻었을까? 2025년 중국 전국운동회에서 팬들은 흰 시양양과 분홍 러룽룽을 묶어 ‘다완지(대만구의 닭)’라고 불렀다."
+    },
+    "hero": {
+      "src": "/memes/static/gba/dongguan-duo.webp",
+      "credit": "X-SHLIED · CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:The_15th_National_Games_Mascot_near_Dongguan_Central_Square.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 1200,
+      "height": 900,
+      "alt": {
+        "zh": "东莞中心广场附近，粉色的乐融融举起杠铃，白色的喜洋洋扶着篮球。",
+        "en": "At Dongguan Central Square, pink Lerongrong lifts a barbell beside white Xiyangyang with a basketball.",
+        "es": "Cerca de la plaza central de Dongguan, Lerongrong levanta una barra y Xiyangyang sostiene un balón de baloncesto.",
+        "pt": "Na praça central de Dongguan, Lerongrong ergue uma barra e Xiyangyang segura uma bola de basquete.",
+        "fr": "Près de la place centrale de Dongguan, Lerongrong soulève une barre et Xiyangyang tient un ballon de basket.",
+        "ja": "東莞中心広場のそばでバーベルを上げる楽融融と、バスケットボールに手を添える喜洋洋。",
+        "ko": "둥관 중앙광장 근처에서 역기를 든 러룽룽과 농구공에 손을 얹은 시양양."
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "两只海豚的亮相",
+          "en": "The dolphins’ debut",
+          "es": "El debut de los delfines",
+          "pt": "A estreia dos golfinhos",
+          "fr": "Les débuts des deux dauphins",
+          "ja": "二頭のお披露目",
+          "ko": "두 돌고래의 첫 공개"
+        },
+        "text": {
+          "zh": "2024年11月9日，粤港澳在十五运会倒计时一周年活动上发布了喜洋洋和乐融融。它们取形于中华白海豚，也共同担任残运会和特奥会吉祥物。组委会的发布稿保留了两只并排的原始造型。",
+          "en": "The pair debuted on 9 November 2024, one year before the Games opened. Based on Chinese white dolphins, they also represented the National Games for Persons with Disabilities and the National Special Olympic Games. The organisers’ release shows the original pair side by side.",
+          "es": "Se presentaron el 9 de noviembre de 2024, un año antes de los Juegos. Inspirados en el delfín blanco chino, también representaron los Juegos Nacionales para Personas con Discapacidad y los Juegos Olímpicos Especiales nacionales. El comunicado reproduce el diseño original de ambos.",
+          "pt": "A dupla estreou em 9 de novembro de 2024, um ano antes da abertura. Inspirada no golfinho-branco-chinês, também representou os Jogos Nacionais para Pessoas com Deficiência e as Olimpíadas Especiais nacionais. O comunicado exibe os desenhos originais lado a lado.",
+          "fr": "Le duo a été dévoilé le 9 novembre 2024, un an avant les Jeux. Inspirées du dauphin blanc de Chine, les mascottes représentaient également les Jeux nationaux des personnes handicapées et les Jeux olympiques spéciaux nationaux. Le communiqué montre les deux dessins originaux côte à côte.",
+          "ja": "2024年11月9日、開幕までちょうど一年の記念行事で登場。中華白海豚をモチーフにした二頭は全国障害者運動会と全国スペシャルオリンピックスのマスコットも務めた。組織委員会の発表には二頭を並べた原画がある。",
+          "ko": "개막 1년 전인 2024년 11월 9일에 처음 공개됐다. 중국흰돌고래에서 온 두 캐릭터는 전국장애인운동회와 전국스페셜올림픽의 마스코트도 맡았다. 조직위 발표문에서 나란히 선 원안을 볼 수 있다."
+        },
+        "source": "十五运会组委会 · Organizing Committee",
+        "url": "https://kyodonewsprwire.jp/release/202411150050"
+      },
+      {
+        "title": {
+          "zh": "白切鸡和豉油鸡",
+          "en": "Two dishes, two dolphins",
+          "es": "Un plato para cada delfín",
+          "pt": "Um prato para cada golfinho",
+          "fr": "Deux dauphins au menu",
+          "ja": "広東料理から来た愛称",
+          "ko": "광둥 음식에서 온 별명"
+        },
+        "text": {
+          "zh": "网友把白色的喜洋洋叫作「白切鸡」，把粉色的乐融融叫作「豉油鸡」。设计团队接受了这个从餐桌上借来的玩笑。两个名字合在一起，「大湾鸡」就指这对搭档。",
+          "en": "Fans matched white Xiyangyang to Cantonese white-cut chicken and pink Lerongrong to soy-sauce chicken. The design team welcomed the joke. “Greater Bay Chickens” became a way to refer to the two together.",
+          "es": "El público asoció al blanco Xiyangyang con el pollo cantonés escalfado y al rosa Lerongrong con el pollo a la salsa de soja. Los diseñadores acogieron la broma y el apodo se extendió al dúo.",
+          "pt": "O público associou o branco Xiyangyang ao frango cantonês escalfado e o rosa Lerongrong ao frango ao molho de soja. A equipe de design gostou da brincadeira e o apelido passou a designar a dupla.",
+          "fr": "Le public a associé Xiyangyang au poulet poché cantonais et Lerongrong au poulet à la sauce soja. Les créateurs ont accueilli la plaisanterie avec plaisir et le surnom a servi à désigner le duo.",
+          "ja": "白い喜洋洋は広東のゆで鶏「白切鸡」、ピンクの楽融融はしょうゆ煮の「豉油鸡」。デザインチームもこの冗談を歓迎し、「大湾鸡」は二頭をまとめた呼び名になった。",
+          "ko": "팬들은 흰 시양양을 광둥식 삶은 닭 ‘바이체지’, 분홍 러룽룽을 간장 닭요리 ‘츠유지’에 빗댔다. 디자인팀도 이 농담을 반겼고 ‘다완지’는 두 마리를 함께 부르는 말이 됐다."
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      },
+      {
+        "title": {
+          "zh": "聊天框里的「鸡」",
+          "en": "The joke in the chat window",
+          "es": "La broma en el chat",
+          "pt": "A piada no bate-papo",
+          "fr": "La blague dans les messageries",
+          "ja": "チャットに登場した「鶏」",
+          "ko": "채팅창 속의 ‘닭’"
+        },
+        "text": {
+          "zh": "开幕前两天，新华社就记录了官方和民间制作的表情包。看图时留意头顶的水花：设计里那是海豚喷出的水，到了网友眼里，却像个鸡冠。报道里可以看到当时流传的图。",
+          "en": "Two days before the opening, Xinhua documented both official and fan-made stickers. Look at the splash above each dolphin’s head: what the artists drew as water reads as a chicken’s comb in the joke. The report shows examples from that week.",
+          "es": "Dos días antes de la apertura, Xinhua ya mostraba pegatinas oficiales y de aficionados. El chorro sobre la cabeza de cada delfín se convierte, a ojos de los fans, en una cresta. El reportaje recoge imágenes de esa semana.",
+          "pt": "Dois dias antes da abertura, a Xinhua já mostrava figurinhas oficiais e feitas por fãs. O jato d’água acima da cabeça de cada golfinho parecia uma crista aos olhos do público. A reportagem reúne exemplos daquela semana.",
+          "fr": "Deux jours avant l’ouverture, Xinhua montrait déjà des autocollants officiels et d’autres créés par des fans. Au-dessus de la tête, le jet d’eau du dauphin prenait des airs de crête de poulet. Le reportage conserve des exemples de la semaine.",
+          "ja": "開幕の二日前、新華社は公式とファン制作のスタンプを紹介した。頭上の水しぶきが、見る人には鶏のとさかにも見える。当時の画像はその記事で見られる。",
+          "ko": "개막 이틀 전 신화사는 공식 스티커와 팬 제작 스티커를 함께 소개했다. 돌고래 머리 위로 솟는 물줄기가 팬들 눈에는 닭 볏처럼 보였다. 기사에서 그 주에 돌던 이미지를 볼 수 있다."
+        },
+        "source": "新华社 · 追光丨是海豚还是鸡？",
+        "url": "https://www.news.cn/20251107/c0a74256adec49c4b25bc2e9be066020/c.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "xiyangyang-games-mascot",
+        "label": {
+          "zh": "白色搭档",
+          "en": "The white mascot",
+          "es": "La mascota blanca",
+          "pt": "A mascote branca",
+          "fr": "La mascotte blanche",
+          "ja": "白い相棒",
+          "ko": "흰색 마스코트"
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      },
+      {
+        "target": "lerongrong-games-mascot",
+        "label": {
+          "zh": "粉色搭档",
+          "en": "The pink mascot",
+          "es": "La mascota rosa",
+          "pt": "A mascote rosa",
+          "fr": "La mascotte rose",
+          "ja": "ピンクの相棒",
+          "ko": "분홍색 마스코트"
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      }
+    ]
+  },
+  {
+    "slug": "xiyangyang-games-mascot",
+    "kind": "character",
+    "names": {
+      "zh": "喜洋洋（全运会吉祥物）",
+      "en": "Xiyangyang (Games mascot)",
+      "es": "Xiyangyang (mascota de los Juegos)",
+      "pt": "Xiyangyang (mascote dos Jogos)",
+      "fr": "Xiyangyang (mascotte des Jeux)",
+      "ja": "喜洋洋（全国運動会マスコット）",
+      "ko": "시양양(전국운동회 마스코트)"
+    },
+    "aliases": [
+      "喜洋洋",
+      "Xiyangyang",
+      "Xi Yang Yang",
+      "白切鸡",
+      "白切雞",
+      "全运会喜洋洋"
+    ],
+    "intro": {
+      "zh": "举着篮球也好，翻跟头也好，认喜洋洋只要看颜色。它是十五运会吉祥物中白色的那一只，与粉色的乐融融搭档。",
+      "en": "With a basketball or mid-somersault, Xiyangyang is the one in white. The Chinese white dolphin shared mascot duties at the 15th National Games with pink Lerongrong.",
+      "es": "Con un balón o en plena voltereta, Xiyangyang se reconoce por su color blanco. Este delfín compartió con el rosa Lerongrong el papel de mascota en los XV Juegos Nacionales de China.",
+      "pt": "Com uma bola ou no meio de uma cambalhota, Xiyangyang se reconhece pela cor branca. O golfinho dividiu com o rosa Lerongrong o papel de mascote dos 15º Jogos Nacionais da China.",
+      "fr": "Un ballon à la main ou en pleine pirouette, Xiyangyang se reconnaît à sa couleur blanche. Ce dauphin a partagé le rôle de mascotte des 15es Jeux nationaux chinois avec Lerongrong, tout rose.",
+      "ja": "ボールを手にしていても、宙返りをしていても、白いほうが喜洋洋。第15回中国全国運動会でピンクの楽融融とコンビを組んだイルカだ。",
+      "ko": "농구공을 들든 공중제비를 돌든, 흰색이면 시양양이다. 이 돌고래는 제15회 중국 전국운동회에서 분홍색 러룽룽과 마스코트로 짝을 이뤘다."
+    },
+    "hero": {
+      "src": "/memes/static/gba/xiyangyang.webp",
+      "credit": "X-SHLIED · CC BY 4.0 · 裁切 / crop",
+      "url": "https://commons.wikimedia.org/wiki/File:The_15th_National_Games_Mascot_near_Dongguan_Central_Square.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 886,
+      "height": 1000,
+      "alt": {
+        "zh": "东莞中心广场的白色喜洋洋装置，头顶是水花，右侧有篮球。",
+        "en": "Detail of the white Xiyangyang installation in Dongguan, with a splash on its head and a basketball to the right.",
+        "es": "Detalle de la figura blanca de Xiyangyang en Dongguan, con un chorro en la cabeza y un balón a la derecha.",
+        "pt": "Detalhe do Xiyangyang branco em Dongguan, com jato d’água na cabeça e bola de basquete à direita.",
+        "fr": "Détail de Xiyangyang à Dongguan, blanc, coiffé d’un jet d’eau, avec un ballon de basket à droite.",
+        "ja": "東莞で展示された白い喜洋洋。頭上に水しぶき、右側にバスケットボールが見える。",
+        "ko": "둥관의 흰 시양양 조형물. 머리 위에 물줄기, 오른쪽에 농구공이 보인다."
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "海豚停下来时的白色",
+          "en": "The colour of a dolphin at rest",
+          "es": "El color de un delfín en reposo",
+          "pt": "A cor de um golfinho em repouso",
+          "fr": "Le blanc du dauphin au repos",
+          "ja": "イルカが休むときの白",
+          "ko": "쉬고 있는 돌고래의 빛깔"
+        },
+        "text": {
+          "zh": "广州美术学院刘平云团队从珠江口一带的中华白海豚取材。按团队对配色的解释，喜洋洋的白色来自海豚静息时的样子，乐融融的粉色则对应运动后的状态。",
+          "en": "Liu Pingyun’s team at the Guangzhou Academy of Fine Arts looked to dolphins in the Pearl River Estuary. In their account of the design, Xiyangyang’s white evokes a dolphin at rest, while Lerongrong’s pink suggests activity.",
+          "es": "El equipo de Liu Pingyun, de la Academia de Bellas Artes de Guangzhou, se fijó en los delfines del estuario del río de las Perlas. En su diseño, el blanco evoca al animal en reposo y el rosa de Lerongrong, en movimiento.",
+          "pt": "A equipe de Liu Pingyun, da Academia de Belas-Artes de Guangzhou, estudou os golfinhos do estuário do Rio das Pérolas. Segundo os criadores, o branco evoca o animal em repouso e o rosa de Lerongrong, em atividade.",
+          "fr": "L’équipe de Liu Pingyun, à l’Académie des beaux-arts de Guangzhou, s’est inspirée des dauphins de l’estuaire de la rivière des Perles. Pour les créateurs, le blanc évoque le dauphin au repos et le rose de Lerongrong, le dauphin en mouvement.",
+          "ja": "広州美術学院の劉平雲チームが着目したのは珠江河口にすむイルカ。デザイン上、喜洋洋の白は休息時、楽融融のピンクは運動時の姿を表すという。",
+          "ko": "광저우미술학원 류핑윈 팀은 주강 하구에 사는 돌고래에서 영감을 받았다. 제작진은 시양양의 흰색을 쉬는 돌고래에, 러룽룽의 분홍색을 움직이는 돌고래에 비유했다."
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      },
+      {
+        "title": {
+          "zh": "花样游泳池边的倒立",
+          "en": "A handstand by the pool",
+          "es": "Una vertical junto a la piscina",
+          "pt": "Uma parada de mãos à beira da piscina",
+          "fr": "Un équilibre au bord du bassin",
+          "ja": "プールサイドの逆立ち",
+          "ko": "수영장 옆 물구나무"
+        },
+        "text": {
+          "zh": "2025年11月13日，在江门花样游泳赛场，两只吉祥物轮番做出倒立、仰卧起坐和转圈等动作。新华社的现场视频保留了这段暖场表演，也能看到人偶转身时头上的水花怎样晃动。",
+          "en": "On 13 November 2025, the pair entertained the artistic swimming audience in Jiangmen with handstands, sit-ups and spins. Xinhua’s poolside video captures the warm-up, right down to the splashes bobbing on their heads.",
+          "es": "El 13 de noviembre de 2025, en la competición de natación artística de Jiangmen, el dúo hizo verticales, abdominales y giros. El vídeo de Xinhua permite ver hasta el balanceo de los chorros de sus cabezas.",
+          "pt": "Em 13 de novembro de 2025, na natação artística em Jiangmen, a dupla fez paradas de mãos, abdominais e giros. No vídeo da Xinhua, dá para ver até os jatos sobre a cabeça balançarem.",
+          "fr": "Le 13 novembre 2025, à Jiangmen, le duo a enchaîné équilibres sur les mains, abdos et pirouettes devant le public de natation artistique. La vidéo de Xinhua saisit même les jets d’eau qui oscillent sur leurs têtes.",
+          "ja": "2025年11月13日、江門のアーティスティックスイミング会場で二頭が逆立ち、腹筋、回転などを披露。新華社の現場映像では、身をひるがえすたびに揺れる頭の水しぶきまで見える。",
+          "ko": "2025년 11월 13일 장먼 아티스틱스위밍 경기장. 두 마스코트가 물구나무와 윗몸일으키기, 제자리 돌기로 관중을 웃겼다. 신화사 영상에는 머리 위 물줄기가 흔들리는 모습까지 담겼다."
+        },
+        "source": "新华社 · 江门花样游泳赛场",
+        "url": "https://www.news.cn/20251113/c352a5c68ee842b7a8e05c6fca8ca065/c.html"
+      },
+      {
+        "title": {
+          "zh": "「洋」和「羊」",
+          "en": "Two names that sound alike",
+          "es": "Dos nombres que suenan igual",
+          "pt": "Dois nomes com o mesmo som",
+          "fr": "Deux noms qui se prononcent pareil",
+          "ja": "「洋」と「羊」",
+          "ko": "‘洋’과 ‘羊’"
+        },
+        "text": {
+          "zh": "普通话里，喜洋洋和喜羊羊同音。全运会的海豚用海洋的「洋」；动画《喜羊羊与灰太狼》的小羊用绵羊的「羊」。找带铃铛的小羊，请看喜羊羊的动画档案。",
+          "en": "In Mandarin, 喜洋洋 and 喜羊羊 sound alike. The Games dolphin uses 洋, as in “ocean”. The cartoon goat in Pleasant Goat and Big Big Wolf uses 羊, meaning “sheep” or “goat”. The goat has its own archive entry.",
+          "es": "En mandarín, 喜洋洋 y 喜羊羊 suenan igual. El delfín lleva el carácter 洋, de «océano»; la cabra animada de Pleasant Goat and Big Big Wolf lleva 羊, «oveja» o «cabra», y tiene su propia ficha.",
+          "pt": "Em mandarim, 喜洋洋 e 喜羊羊 têm o mesmo som. O golfinho usa 洋, de “oceano”. A cabrinha de Pleasant Goat and Big Big Wolf usa 羊, “ovelha” ou “cabra”, e tem uma ficha própria.",
+          "fr": "En mandarin, 喜洋洋 et 喜羊羊 se prononcent de la même façon. Le dauphin s’écrit avec 洋, « océan ». Le chevreau du dessin animé Pleasant Goat and Big Big Wolf s’écrit avec 羊, « mouton » ou « chèvre », et a sa propre fiche.",
+          "ja": "中国語の標準語では「喜洋洋」と「喜羊羊」は同じ発音。大会のイルカは海洋の「洋」、アニメ『喜羊羊と灰太狼』の子ヤギは「羊」を使う。鈴を付けた子ヤギには別のページがある。",
+          "ko": "표준 중국어에서 喜洋洋과 喜羊羊은 발음이 같다. 대회 돌고래는 바다를 뜻하는 洋을 쓰고, 애니메이션 《시양양과 후이타이랑》의 염소는 羊을 쓴다. 목에 방울을 단 염소는 별도 항목에 있다."
+        },
+        "source": "奥飞娱乐 · Alpha Group",
+        "url": "https://www.gdalpha.com/Star/star_details.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "lerongrong-games-mascot",
+        "label": {
+          "zh": "同届吉祥物搭档",
+          "en": "Fellow Games mascot",
+          "es": "Compañero de los Juegos",
+          "pt": "Parceiro nos Jogos",
+          "fr": "Autre mascotte des Jeux",
+          "ja": "同大会の相棒",
+          "ko": "같은 대회의 짝꿍"
+        },
+        "source": "十五运会组委会 · Organizing Committee",
+        "url": "https://kyodonewsprwire.jp/release/202411150050"
+      },
+      {
+        "target": "da-wan-ji",
+        "label": {
+          "zh": "民间合称",
+          "en": "The pair’s nickname",
+          "es": "Apodo del dúo",
+          "pt": "Apelido da dupla",
+          "fr": "Surnom du duo",
+          "ja": "二人の愛称",
+          "ko": "둘의 별명"
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      },
+      {
+        "target": "pleasant-goat",
+        "label": {
+          "zh": "同音辨名 · 动画小羊",
+          "en": "Similar name · the cartoon goat",
+          "es": "Nombre homófono · la cabra animada",
+          "pt": "Nome homófono · a cabrinha animada",
+          "fr": "Homonyme · le chevreau animé",
+          "ja": "同音の名を持つアニメの子ヤギ",
+          "ko": "같은 발음의 애니메이션 염소"
+        },
+        "source": "奥飞娱乐 · Alpha Group",
+        "url": "https://www.gdalpha.com/Star/star_details.html"
+      }
+    ]
+  },
+  {
+    "slug": "lerongrong-games-mascot",
+    "kind": "character",
+    "names": {
+      "zh": "乐融融",
+      "en": "Lerongrong",
+      "es": "Lerongrong",
+      "pt": "Lerongrong",
+      "fr": "Lerongrong",
+      "ja": "楽融融（乐融融）",
+      "ko": "러룽룽"
+    },
+    "aliases": [
+      "樂融融",
+      "Le Rong Rong",
+      "豉油鸡",
+      "豉油雞",
+      "全运会乐融融"
+    ],
+    "intro": {
+      "zh": "乐融融是十五运会吉祥物里粉色的中华白海豚。它和喜洋洋分别有名字，网友叫「大湾鸡」时，往往是在喊这一对。",
+      "en": "Lerongrong is the pink Chinese white dolphin of the 15th National Games. It and its white partner Xiyangyang have separate names, but fans often hail the pair as the Greater Bay Chickens.",
+      "es": "Lerongrong es el delfín blanco chino de color rosa de los XV Juegos Nacionales de China. Tiene nombre propio, igual que su compañero blanco Xiyangyang, aunque los aficionados suelen llamar al dúo los «pollos de la Gran Bahía».",
+      "pt": "Lerongrong é o golfinho-branco-chinês de cor rosa dos 15º Jogos Nacionais da China. Assim como o parceiro branco Xiyangyang, tem nome próprio, mas o público costuma chamar a dupla de “galinhas da Grande Baía”.",
+      "fr": "Lerongrong est le dauphin blanc de Chine tout rose des 15es Jeux nationaux chinois. Comme son partenaire blanc Xiyangyang, il a son propre nom, mais le public désigne volontiers le duo comme les « poulets de la Grande Baie ».",
+      "ja": "楽融融は第15回中国全国運動会のピンクの中華白海豚。白い相棒の喜洋洋とは別々の名前を持つが、ファンは二頭一緒に「大湾鸡」と呼ぶ。",
+      "ko": "러룽룽은 제15회 중국 전국운동회에 등장한 분홍빛 중국흰돌고래다. 흰 짝꿍 시양양과 각각 이름이 있지만 팬들은 둘을 합쳐 ‘다완지’라고 부른다."
+    },
+    "hero": {
+      "src": "/memes/static/gba/lerongrong.webp",
+      "credit": "Lhzss8 · CC BY-SA 4.0 · 裁切 / crop",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83%E5%85%A8%E8%BF%90%E4%BC%9A%E5%90%89%E7%A5%A5%E7%89%A9_2.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 991,
+      "height": 1000,
+      "alt": {
+        "zh": "深圳市体育中心夜间装置局部：粉色的乐融融面朝前方，双手张开。",
+        "en": "Detail from a night-time installation at Shenzhen Sports Center: pink Lerongrong faces the camera with outstretched arms.",
+        "es": "Detalle nocturno del centro deportivo de Shenzhen: Lerongrong, de color rosa, abre los brazos frente a la cámara.",
+        "pt": "Detalhe noturno do centro esportivo de Shenzhen: Lerongrong, de cor rosa, abre os braços diante da câmera.",
+        "fr": "De nuit au centre sportif de Shenzhen, Lerongrong, tout rose, ouvre les bras face à l’objectif.",
+        "ja": "深圳市体育中心の夜間展示。ピンクの楽融融が正面を向き、両手を広げる。",
+        "ko": "선전시 체육센터의 야간 전시. 분홍 러룽룽이 양팔을 벌리고 앞을 바라본다."
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "为什么选粉色",
+          "en": "Why pink?",
+          "es": "¿Por qué rosa?",
+          "pt": "Por que rosa?",
+          "fr": "Pourquoi le rose ?",
+          "ja": "なぜピンク色？",
+          "ko": "왜 분홍색일까"
+        },
+        "text": {
+          "zh": "设计团队用粉色表现运动时的海豚。等到人偶站上赛场，网友顺着喜洋洋的「白切鸡」给乐融融配了一道粤菜，叫它「豉油鸡」。",
+          "en": "The designers chose pink for a dolphin in motion. Fans followed the same menu that had turned Xiyangyang into “white-cut chicken” and nicknamed Lerongrong after another Cantonese dish: soy-sauce chicken.",
+          "es": "Los diseñadores eligieron el rosa para representar al delfín en movimiento. Ya que Xiyangyang era el «pollo escalfado», el público apodó a Lerongrong con otro plato cantonés: pollo a la salsa de soja.",
+          "pt": "O rosa representa o golfinho em movimento no desenho da equipe. Se Xiyangyang era o frango escalfado, o público achou outro prato cantonês para Lerongrong: frango ao molho de soja.",
+          "fr": "Les créateurs ont choisi le rose pour évoquer un dauphin en mouvement. Puisque Xiyangyang était le « poulet poché », le public a donné à Lerongrong le nom d’un autre plat cantonais, le poulet à la sauce soja.",
+          "ja": "デザイナーがピンク色に託したのは泳ぎ回るイルカの姿。喜洋洋をゆで鶏「白切鸡」に見立てたファンは、楽融融にも広東料理のしょうゆ煮「豉油鸡」の名をつけた。",
+          "ko": "디자인팀은 움직이는 돌고래를 표현하려고 분홍색을 골랐다. 시양양을 광둥식 삶은 닭에 빗댄 팬들은 러룽룽에게는 간장 닭요리 ‘츠유지’라는 별명을 붙였다."
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      },
+      {
+        "title": {
+          "zh": "三滴水里的三地",
+          "en": "Three drops for three places",
+          "es": "Tres gotas, tres lugares",
+          "pt": "Três gotas, três lugares",
+          "fr": "Trois gouttes, trois territoires",
+          "ja": "三つのしずくと三つの地域",
+          "ko": "세 물방울과 세 지역"
+        },
+        "text": {
+          "zh": "乐融融和喜洋洋的头顶都有三滴水。香港赛区用三种花色解释这处设计：广州木棉的红、香港洋紫荆的紫、澳门莲花的绿。统筹办公室的春节公告附有实物照片。",
+          "en": "Three drops sit on both mascots’ heads. Hong Kong’s Games office linked their colours to Guangzhou’s red kapok, Hong Kong’s purple bauhinia and Macao’s green lotus. Its Lunar New Year announcement includes photos of the installations.",
+          "es": "Ambas mascotas lucen tres gotas. La oficina de los Juegos en Hong Kong relaciona sus colores con la ceiba roja de Guangzhou, la bauhinia púrpura de Hong Kong y el loto verde de Macao. El comunicado del Año Nuevo lunar incluye fotos.",
+          "pt": "Ambas as mascotes têm três gotas na cabeça. A organização em Hong Kong associou as cores à flor vermelha da paineira de Guangzhou, à bauínia roxa de Hong Kong e ao lótus verde de Macau. O comunicado do Ano-Novo Lunar inclui fotos.",
+          "fr": "Les deux mascottes portent trois gouttes sur la tête. Le bureau des Jeux de Hong Kong relie leurs couleurs au kapokier rouge de Guangzhou, au bauhinia violet de Hong Kong et au lotus vert de Macao. Son communiqué du Nouvel An lunaire contient des photos.",
+          "ja": "二頭の頭には三つのしずくがある。香港の大会統括事務局は、広州のキワタの赤、香港のバウヒニアの紫、マカオのハスの緑を表すと説明した。春節の発表には展示写真もある。",
+          "ko": "두 마스코트 머리 위에는 물방울이 세 개씩 있다. 홍콩 대회 조직 당국은 광저우의 붉은 목면꽃, 홍콩의 보라색 바우히니아, 마카오의 초록빛 연꽃을 상징한다고 설명했다. 춘절 보도자료에 전시 사진도 실렸다."
+        },
+        "source": "全运会统筹办公室（香港） · Games Coordination Office",
+        "url": "https://www.info.gov.hk/gia/general/202501/28/P2025012800504.htm"
+      },
+      {
+        "title": {
+          "zh": "一起跑了场百米",
+          "en": "A 100-metre race",
+          "es": "Una carrera de cien metros",
+          "pt": "Uma corrida de cem metros",
+          "fr": "Un cent mètres",
+          "ja": "ロボットと走った100メートル",
+          "ko": "로봇과 함께 뛴 100미터"
+        },
+        "text": {
+          "zh": "2025年11月17日，正式田径比赛开始前，乐融融和喜洋洋站上跑道，与人形机器人 Walker 同场跑了一次百米。新华社的现场报道保留了起跑到冲线的画面。",
+          "en": "Before the athletics programme on 17 November 2025, Lerongrong and Xiyangyang took the track for a 100-metre exhibition race with the humanoid robot Walker. Xinhua covered the run.",
+          "es": "El 17 de noviembre de 2025, antes de las pruebas de atletismo, Lerongrong y Xiyangyang corrieron cien metros de exhibición junto al robot humanoide Walker. Xinhua documentó la carrera.",
+          "pt": "Em 17 de novembro de 2025, antes das provas de atletismo, Lerongrong e Xiyangyang correram cem metros numa exibição com o robô humanoide Walker. A Xinhua registrou a corrida.",
+          "fr": "Le 17 novembre 2025, avant les épreuves d’athlétisme, Lerongrong et Xiyangyang ont couru un cent mètres de démonstration avec le robot humanoïde Walker. Xinhua a couvert la course.",
+          "ja": "2025年11月17日、陸上競技が始まる前に楽融融と喜洋洋がトラックへ。ヒト型ロボットのWalkerと一緒に100メートルを走るエキシビションを新華社が伝えている。",
+          "ko": "2025년 11월 17일 육상 경기 시작 전, 러룽룽과 시양양은 휴머노이드 로봇 워커와 함께 100미터 시범 경주에 나섰다. 신화사가 현장 장면을 전했다."
+        },
+        "source": "新华社 · 百米表演赛",
+        "url": "https://www.news.cn/sports/20251118/478652ee20dc4db3a78606b64d9cc99a/c.html"
+      }
+    ],
+    "relations": [
+      {
+        "target": "xiyangyang-games-mascot",
+        "label": {
+          "zh": "同届吉祥物搭档",
+          "en": "Fellow Games mascot",
+          "es": "Compañero de los Juegos",
+          "pt": "Parceiro nos Jogos",
+          "fr": "Autre mascotte des Jeux",
+          "ja": "同大会の相棒",
+          "ko": "같은 대회의 짝꿍"
+        },
+        "source": "十五运会组委会 · Organizing Committee",
+        "url": "https://kyodonewsprwire.jp/release/202411150050"
+      },
+      {
+        "target": "da-wan-ji",
+        "label": {
+          "zh": "民间合称",
+          "en": "The pair’s nickname",
+          "es": "Apodo del dúo",
+          "pt": "Apelido da dupla",
+          "fr": "Surnom du duo",
+          "ja": "二人の愛称",
+          "ko": "둘의 별명"
+        },
+        "source": "国家体育总局 · 全运燃情大湾区",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/c29232432/content.html"
+      }
+    ]
+  }
+]
