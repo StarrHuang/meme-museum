@@ -104,3 +104,8 @@
   .feature-arrow {width:24px; height:24px}
   .ranking-row {gap:6px}
 }
+
+.catalog-image img:is(.shot-square,.shot-tall,.shot-wide,.shot-landscape),.rank-portrait:is(.shot-square,.shot-tall,.shot-wide,.shot-landscape){object-fit:cover;object-position:50% 22%}
+.catalog-image img.shot-wide,.rank-portrait.shot-wide{object-position:40% 38%}
+.catalog-image img.shot-tall,.rank-portrait.shot-tall{object-position:50% 8%}
+.catalog-image img.shot-cutout{background:#ecedd1}

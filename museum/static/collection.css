@@ -21,3 +21,23 @@
 .collection-player {border:0;border-radius:4px;background:#111}
 .film-action {position:absolute;left:12px;bottom:12px;background:#151712eb;color:white;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem}
 .collection-film:hover .film-action,.collection-film:focus-visible .film-action {background:#383b31}
+
+.verified-portrait{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,4vw,60px)}
+.portrait-open{display:block}
+.verified-portrait .portrait-open img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:550px;background:#f1efdf}
+.verified-portrait .portrait-open .portrait-tall{background:#231c1b}
+.verified-portrait .portrait-open .portrait-cutout{background:#ecedd1}
+.meme-reference{border-top:1px solid var(--ink);margin-top:clamp(18px,2.3vw,36px);padding-top:18px}
+.meme-reference h2{font-size:clamp(23px,2.4vw,36px);letter-spacing:-.02em;margin-bottom:10px}
+.meme-reference p{max-width:46ch;line-height:1.65;margin:0 0 8px}
+.acquisition-grid.with-arrivals{grid-template-columns:repeat(4,minmax(0,1fr))}
+.with-arrivals .catalog-image{aspect-ratio:1.28}
+@media(max-width:760px){
+ .verified-portrait{grid-template-columns:minmax(0,1fr);gap:18px;margin:8px 0 18px}
+ .verified-portrait .portrait-open img{max-height:48svh}
+ .verified-portrait .portrait-open .portrait-wide{aspect-ratio:1.52;object-fit:cover;object-position:41% center}
+ .verified-portrait h1{margin-bottom:6px}
+ .verified-portrait .intro{font-size:1rem;line-height:1.4}
+ .verified-portrait figcaption{font-size:.76rem}
+ .acquisition-grid.with-arrivals{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

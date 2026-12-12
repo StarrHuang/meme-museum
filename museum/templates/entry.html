@@ -2,20 +2,31 @@
 {% block head %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
-<header class="collection-hero">
+<header class="collection-hero{% if hero.origin %} verified-portrait{% endif %}">
   <figure>{% if hero.video_id %}
     {% set watch = L('Watch original video','看原片','Ver el vídeo original','Ver o vídeo original','Voir la vidéo originale','元の動画を見る','원본 영상 보기') %}
     <a class="collection-film" href="{{hero.url}}" data-video-id="{{hero.video_id}}">
       <img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">
       <span class="film-action"><span aria-hidden="true">▶</span> {{watch}}</span>
     </a>
+    {% elif hero.origin %}
+    <a class="portrait-open" href="{{hero.original_url or hero.src}}" rel="noreferrer">
+      <img class="portrait-{{hero.framing}}" src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" width="{{hero.width}}" height="{{hero.height}}" referrerpolicy="no-referrer" fetchpriority="high">
+    </a>
     {% else %}<img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">{% endif %}
     <figcaption><span>{{caption(hero)}}</span>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}">{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</figcaption>
   </figure>
-  <div><h1>{{title}}</h1><p class="intro">{{description}}</p></div>
+  <div><h1>{{title}}</h1>
+    {% if hero.version %}<p class="intro">{{local(hero.version,lang)}}</p>{% else %}<p class="intro">{{description}}</p>{% endif %}
+    {% if example %}
+    <section class="meme-reference"><h2>{{local(example.title,lang)}}</h2>
+    <p>{{local(example.text,lang)}}</p>
+    <a class="essay-source" href="{{example.url}}" rel="noreferrer">{{example.source}} ↗</a></section>
+    {% endif %}
+  </div>
 </header>
 {% else %}<h1>{{title}}</h1><p class="intro">{{description}}</p>{% endif %}
-{% if item.status=='published' and detail.catalog_sections %}<div class="collection-essays">{% for section in detail.catalog_sections %}<section><h2>{{local(section.title,lang)}}</h2><p>{{local(section.text,lang)}}</p><a class="essay-source" href="{{section.url}}">{{local(section.source,lang)}} ↗</a></section>{% endfor %}</div>{% endif %}
+{% if item.status=='published' and detail.catalog_sections %}<div class="collection-essays">{% for section in detail.catalog_sections if not (example and section.property == 'meme' and section.url == example.url) %}<section><h2>{{local(section.title,lang)}}</h2><p>{{local(section.text,lang)}}</p><a class="essay-source" href="{{section.url}}">{{local(section.source,lang)}} ↗</a></section>{% endfor %}</div>{% endif %}
 {% if portrait %}<figure><img class="exhibit" src="{{portrait.src}}" alt="{{local(portrait.alt,lang)}}" style="max-height:55vh;object-fit:contain"><figcaption><a href="{{portrait.source_url}}">{{portrait.credit}}</a> · <a rel="license" href="{{portrait.license_url}}">{{portrait.license}}</a></figcaption></figure>{% endif %}
 {% if owner %}<p><a href="/memes/{{lang}}/creators/{{owner.handle}}/">{{owner.handle}}</a>{% if detail.get('license') %} · {{detail.license}}{% endif %}</p>{% endif %}
 {% if item.status=='basic' %}<p class="meta">{{L('Basic record · Full exhibit pending editorial review','基础档案 · 完整展页待复审','Ficha básica · Revisión pendiente','Ficha básica · Revisão pendente','Notice de base · Révision en attente','基礎記録 · 詳細は審査中','기본 기록 · 상세 자료 검토 중')}}</p>{% endif %}

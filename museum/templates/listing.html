@@ -19,7 +19,7 @@
     {% set cover=cover_for(obj) %}
     <article class="catalog-card{% if not cover %} text-record{% endif %}">
       <a href="/memes/{{lang}}/wiki/{{obj.slug}}/" class="catalog-item">
-        {% if cover %}<div class="catalog-image portrait"><img src="{{cover}}" alt="" {% if loop.index > 2 %}loading="lazy"{% endif %}></div>{% endif %}
+        {% if cover %}<div class="catalog-image portrait"><img src="{{cover}}" class="shot-{{obj.details.get('catalog_hero',{}).get('framing','default')}}" referrerpolicy="no-referrer" alt="{{display_name(obj)}}" {% if loop.index > 2 %}loading="lazy"{% endif %}></div>{% endif %}
         <div class="catalog-caption">
           <h2>{{ display_name(obj) }}</h2>
           {% if metric %}<small>{{ metric }}</small>{% else %}<p>{{ local(obj.summaries,lang) }}</p>{% endif %}

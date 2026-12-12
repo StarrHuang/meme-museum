@@ -1,0 +1,319 @@
+{
+  "Q430178": {
+    "record": {
+      "qid": "Q430178",
+      "kind": "character",
+      "names": {
+        "en": "Doctor Doom",
+        "es": "Doctor Doom",
+        "fr": "Docteur Fatalis",
+        "ja": "ドクター・ドゥーム",
+        "pt": "Doutor Destino",
+        "ko": "닥터 둠",
+        "zh": "末日博士"
+      },
+      "titles": {
+        "en": "Doctor Doom",
+        "zh": "末日博士",
+        "es": "Doctor Doom",
+        "pt": "Doutor Destino",
+        "fr": "Docteur Fatalis",
+        "ja": "ドクター・ドゥーム",
+        "ko": "닥터 둠"
+      },
+      "claims": {
+        "P31": [
+          "Q15632617",
+          "Q1114461",
+          "Q15773347",
+          "Q1569167",
+          "Q15711870",
+          "Q17624054"
+        ]
+      },
+      "signal": {
+        "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/pt.wikipedia/all-access/2026/12/04",
+        "rank": 156,
+        "views": 766,
+        "date": "2026-12-04",
+        "lang": "pt",
+        "title": "Wikimedia · pt · #156"
+      }
+    },
+    "aliases": [
+      "毁灭博士",
+      "杜姆博士"
+    ],
+    "hero": {
+      "credit": "Marvel · Kabam",
+      "src": "https://playcontestofchampions.com/wp-content/uploads/2023/04/champion-doctor-doom.webp",
+      "url": "https://playcontestofchampions.com/news/champion-spotlight-doctor-doom/",
+      "original_url": "https://playcontestofchampions.com/wp-content/uploads/2023/04/champion-doctor-doom.webp",
+      "reviewed_media_sha256": "7d459e8e28701c61641e61512cfef64b1de622996cd26c8b27ecd9af11dc1d97",
+      "width": 960,
+      "height": 960,
+      "framing": "square",
+      "origin": "publisher",
+      "version": {
+        "en": "Marvel Contest of Champions",
+        "zh": "《漫威超级争霸战》游戏角色图",
+        "es": "Marvel Batalla de Superhéroes",
+        "pt": "Marvel Torneio de Campeões",
+        "fr": "Marvel Tournoi des Champions",
+        "ja": "マーベル オールスターバトル",
+        "ko": "마블 올스타 배틀"
+      }
+    }
+  },
+  "Q2281": {
+    "record": {
+      "qid": "Q2281",
+      "kind": "character",
+      "names": {
+        "en": "Sauron",
+        "fr": "Sauron",
+        "es": "Sauron",
+        "ja": "サウロン",
+        "ko": "사우론",
+        "pt": "Sauron",
+        "zh": "索倫"
+      },
+      "titles": {
+        "en": "Sauron",
+        "zh": "索倫 (魔戒)",
+        "es": "Sauron",
+        "pt": "Sauron",
+        "fr": "Sauron",
+        "ja": "サウロン",
+        "ko": "사우론"
+      },
+      "claims": {
+        "P31": [
+          "Q719506",
+          "Q15773347"
+        ]
+      },
+      "signal": {
+        "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/fr.wikipedia/all-access/2026/12/01",
+        "rank": 211,
+        "views": 2353,
+        "date": "2026-12-01",
+        "lang": "fr",
+        "title": "Wikimedia · fr · #211"
+      }
+    },
+    "aliases": [
+      "索伦",
+      "魔君索伦"
+    ],
+    "hero": {
+      "credit": "Kieran Yanner · Wizards of the Coast",
+      "src": "https://media.wizards.com/2023/ltr/en_6a22794e7e.png",
+      "url": "https://magic.wizards.com/en/news/card-image-gallery/the-lord-of-the-rings-tales-of-middle-earth-art-cards",
+      "original_url": "https://media.wizards.com/2023/ltr/en_6a22794e7e.png",
+      "reviewed_media_sha256": "160faa71a0e34c3ec47218b1def88ff0bae5ef12647683d58404929e15a708bc",
+      "width": 646,
+      "height": 902,
+      "framing": "tall",
+      "origin": "publisher",
+      "version": {
+        "en": "Sauron, the Dark Lord · Art Card 21/81",
+        "zh": "《万智牌》指环王系列 · 原画卡 21/81",
+        "es": "Sauron, el Señor Oscuro · Carta de arte 21/81",
+        "pt": "Sauron, o Senhor do Escuro · Carta de arte 21/81",
+        "fr": "Sauron, le Seigneur des ténèbres · Carte d’illustration 21/81",
+        "ja": "指輪物語：中つ国の伝承 · アート・カード 21/81",
+        "ko": "반지의 제왕 · 아트 카드 21/81"
+      }
+    }
+  },
+  "Q1750634": {
+    "record": {
+      "qid": "Q1750634",
+      "kind": "character",
+      "names": {
+        "pt": "Quasimodo",
+        "fr": "Quasimodo",
+        "en": "Quasimodo",
+        "es": "Quasimodo",
+        "ko": "콰지모도",
+        "ja": "カジモド",
+        "zh": "卡西莫多"
+      },
+      "titles": {
+        "en": "Quasimodo",
+        "zh": "卡西莫多",
+        "es": "Quasimodo",
+        "pt": "Quasimodo",
+        "fr": "Quasimodo (personnage)",
+        "ko": "콰지모도"
+      },
+      "claims": {
+        "P31": [
+          "Q15632617",
+          "Q3658341"
+        ]
+      },
+      "signal": {
+        "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/es.wikipedia/all-access/2026/12/05",
+        "rank": 86,
+        "views": 2973,
+        "date": "2026-12-05",
+        "lang": "es",
+        "title": "Wikimedia · es · #86"
+      }
+    },
+    "aliases": [
+      "钟楼怪人",
+      "卡西莫多"
+    ],
+    "hero": {
+      "credit": "Walt Disney Animation Studios",
+      "src": "https://lumiere-a.akamaihd.net/v1/images/pp_thehunchbackofnotredame_herobanner_19900_2e1f8efe.jpeg?region=0,0,2048,878&width=1536",
+      "url": "https://movies.disney.com/the-hunchback-of-notre-dame",
+      "original_url": "https://lumiere-a.akamaihd.net/v1/images/pp_thehunchbackofnotredame_herobanner_19900_2e1f8efe.jpeg?region=0,0,2048,878&width=1536",
+      "reviewed_media_sha256": "396aaddb140458d3d8f99792550ea669e85447c4134e3db7383f68b051f5097e",
+      "width": 1536,
+      "height": 659,
+      "framing": "wide",
+      "origin": "publisher",
+      "version": {
+        "en": "The Hunchback of Notre Dame · 1996",
+        "zh": "《钟楼怪人》动画电影 · 1996",
+        "es": "El jorobado de Notre Dame · 1996",
+        "pt": "O Corcunda de Notre Dame · 1996",
+        "fr": "Le Bossu de Notre-Dame · 1996",
+        "ja": "ノートルダムの鐘 · 1996",
+        "ko": "노틀담의 꼽추 · 1996"
+      }
+    }
+  },
+  "Q429403": {
+    "record": {
+      "qid": "Q429403",
+      "kind": "character",
+      "names": {
+        "en": "Sailor Mercury",
+        "es": "Ami Mizuno",
+        "fr": "Amy Mizuno",
+        "ja": "水野亜美",
+        "ko": "미즈노 아미",
+        "pt": "Ami Mizuno",
+        "zh": "水野亞美"
+      },
+      "titles": {
+        "en": "Sailor Mercury",
+        "zh": "水野亞美",
+        "es": "Ami Mizuno",
+        "pt": "Ami Mizuno",
+        "fr": "Sailor Mercury",
+        "ja": "水野亜美",
+        "ko": "미즈노 아미"
+      },
+      "claims": {
+        "P31": [
+          "Q15632617",
+          "Q87576284",
+          "Q80447738",
+          "Q20649759"
+        ]
+      },
+      "signal": {
+        "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ja.wikipedia/all-access/2026/12/04",
+        "rank": 107,
+        "views": 5707,
+        "date": "2026-12-04",
+        "lang": "ja",
+        "title": "Wikimedia · ja · #107"
+      }
+    },
+    "aliases": [
+      "水野亚美",
+      "水手水星",
+      "Sailor Mercury"
+    ],
+    "hero": {
+      "credit": "東映アニメーション · Toei Animation",
+      "src": "https://lineup.toei-anim.co.jp/upload/save_image/episode/9531/story_img_1.jpg",
+      "url": "https://lineup.toei-anim.co.jp/ja/tv/sailor_moon/episode/8/",
+      "original_url": "https://lineup.toei-anim.co.jp/upload/save_image/episode/9531/story_img_1.jpg",
+      "reviewed_media_sha256": "38ab476119680d5f0cdd979bf3ade9885db063c6a11246feb12b791987fcfaae",
+      "width": 650,
+      "height": 487,
+      "framing": "landscape",
+      "origin": "publisher",
+      "version": {
+        "en": "Sailor Moon · Episode 8, 1992",
+        "zh": "《美少女战士》电视动画第 8 话 · 1992",
+        "es": "Sailor Moon · Episodio 8, 1992",
+        "pt": "Sailor Moon · Episódio 8, 1992",
+        "fr": "Sailor Moon · Épisode 8, 1992",
+        "ja": "美少女戦士セーラームーン · 第8話、1992年",
+        "ko": "달의 요정 세일러문 · 제8화, 1992"
+      }
+    }
+  },
+  "Q719748": {
+    "record": {
+      "qid": "Q719748",
+      "kind": "character",
+      "names": {
+        "en": "Grinch",
+        "es": "El Grinch",
+        "fr": "Grinch",
+        "ja": "グリンチ",
+        "zh": "鬼靈精",
+        "ko": "그린치"
+      },
+      "titles": {
+        "en": "Grinch",
+        "es": "El Grinch (personaje)",
+        "ja": "グリンチ",
+        "ko": "그린치"
+      },
+      "claims": {
+        "P31": [
+          "Q28020127",
+          "Q3658341",
+          "Q15773347",
+          "Q115518362",
+          "Q15773317"
+        ]
+      },
+      "signal": {
+        "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/es.wikipedia/all-access/2026/12/05",
+        "rank": 890,
+        "views": 819,
+        "date": "2026-12-05",
+        "lang": "es",
+        "title": "Wikimedia · es · #890"
+      }
+    },
+    "aliases": [
+      "格林奇",
+      "绿毛怪格林奇",
+      "鬼灵精",
+      "The Grinch"
+    ],
+    "hero": {
+      "credit": "Illumination · Universal Pictures",
+      "src": "https://www.illumination.com/wp-content/uploads/2019/10/grinch-1.png",
+      "url": "https://www.illumination.com/movie/dr-seuss-the-grinch/",
+      "original_url": "https://www.illumination.com/wp-content/uploads/2019/10/grinch-1.png",
+      "reviewed_media_sha256": "922aad3caa0537e07c81e6b603abc21b9d2cb6133c0e7a367554f1ccb1ff7c85",
+      "width": 570,
+      "height": 680,
+      "framing": "cutout",
+      "origin": "publisher",
+      "version": {
+        "en": "Dr. Seuss’ The Grinch · 2018",
+        "zh": "《绿毛怪格林奇》动画电影 · 2018",
+        "es": "El Grinch · 2018",
+        "pt": "O Grinch · 2018",
+        "fr": "Le Grinch · 2018",
+        "ja": "グリンチ · 2018",
+        "ko": "그린치 · 2018"
+      }
+    }
+  }
+}

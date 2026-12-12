@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
 from sqlalchemy import func, or_, case
 from . import LOCALES, translate as L
+from .covers import cover_aliases, examples, editions
 from .collections import FEATURED, alias_matches, youtube_cover_id
 from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
@@ -35,7 +36,7 @@ def public_works():
 
 def absolute_image(src):
     """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
-    if youtube_cover_id(src):
+    if youtube_cover_id(src) or (src and any(v["hero"]["src"] == src for v in editions().values())):
         return src
     if src and src.startswith("/memes/"):
         return current_app.config["PUBLIC_ORIGIN"] + src
@@ -103,7 +104,10 @@ def chart(lang,edition="all",week=None):
         image = cover_for(frog)
     highlights = []
     if not week and edition == "all":
-        highlights = [entries[key] for key in FEATURED
+        newcomers = [item for item in entries.values() if (item.details or {}).get("discovery")
+                     and (item.details or {}).get("catalog_hero") and item.slug not in FEATURED]
+        highlights = sorted(newcomers, key=lambda e: e.created_at, reverse=True)[:5]
+        highlights += [entries[key] for key in FEATURED
                       if key in entries and (entries[key].details or {}).get("catalog_hero")]
     return page("chart.html",title,desc,highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
@@ -147,7 +151,7 @@ def directory(lang,number=1):
         query=public_entries().order_by(case((Entry.status=="published",0),else_=1),case((Entry.slug=="milky-frog",0),else_=1),Entry.slug)
         if q:
             columns=[Entry.slug]+[field[code].as_string() for field in (Entry.names,Entry.summaries) for code in LOCALES]
-            query=query.filter(or_(Entry.slug.in_(alias_matches(q)), *(column.icontains(q,autoescape=True) for column in columns)))
+            query=query.filter(or_(Entry.slug.in_([*alias_matches(q), *cover_aliases(q)]), *(column.icontains(q,autoescape=True) for column in columns)))
         title=L("Character index","角色与模板图鉴","Índice de personajes","Índice de personagens","Index des personnages","キャラクター名鑑","캐릭터 도감")
         desc=L("Explore characters and named meme templates by their names in seven languages.","用七种语言的名字查找角色和有固定用法的表情模板。","Busca personajes y plantillas por sus nombres en siete idiomas.","Pesquise personagens e modelos por seus nomes em sete idiomas.","Retrouvez personnages et modèles par leurs noms dans sept langues.","7言語の名前からキャラクターやテンプレートを探せます。","일곱 언어의 이름으로 캐릭터와 밈 템플릿을 찾아보세요.")
     else:
@@ -220,6 +224,11 @@ def entry(lang,slug):
     image=cover_for(e)
     exhibit["social_image"]=image
     metadata={"image":absolute_image(image)} if image else {}
+    if detail.get("discovery") and e.kind == "character" and e.slug == str(detail.get("qid")).lower():
+        example = examples().get(detail["qid"])
+        if example:
+            exhibit["example"] = example
+            references.append(example["url"])
     exhibit["interest"] = _interest(e, observations)
     if exhibit["interest"]:
         references.extend(row.source_url for row in exhibit["interest"]["editions"])
