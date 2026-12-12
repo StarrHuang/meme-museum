@@ -2,7 +2,7 @@
 .collection-hero figure {margin:0;min-width:0}
 .collection-hero img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f1eee1;border:1px solid var(--line);border-radius:4px}
 .collection-hero figcaption,.essay-source {font-size:.83rem;color:var(--muted);line-height:1.5}
-.collection-hero figcaption {margin-top:6px}
+.collection-hero figcaption {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .collection-hero h1 {font-size:clamp(2.7rem,5.7vw,5.3rem);overflow-wrap:anywhere}
 .collection-hero .intro {font-size:clamp(1.05rem,1.65vw,1.4rem);line-height:1.55;max-width:50ch}
 .collection-essays {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(20px,3vw,38px)}
@@ -14,4 +14,4 @@
 .acquisition-grid h3 {margin:8px 0 0;font-size:clamp(1rem,2vw,1.5rem)}
 @media(max-width:680px){.collection-hero{grid-template-columns:1fr;gap:12px}.collection-hero h1{margin-bottom:8px}.collection-essays{grid-template-columns:1fr;gap:4px}.acquisition-grid .catalog-image{aspect-ratio:1.1}}
 
-.original-art {display:inline-block;margin-top:6px;border-bottom:1px solid var(--ink);padding:5px 0;font-weight:650;text-decoration:none}
+.original-art {display:inline-block;color:var(--ink);padding:4px 0;font-weight:650;white-space:nowrap}

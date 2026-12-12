@@ -1,12 +1,12 @@
-{% extends 'base.html' %}{% set hero=detail.catalog_hero %}
+{% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
 {% block head %}{% if hero %}<link rel="stylesheet" href="/memes/static/collection.css">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
 <header class="collection-hero">
   <figure><img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">
-    <figcaption><a href="{{hero.url}}">{{local(hero.credit,lang)}}</a>{% if hero.license_url %} · <a href="{{hero.license_url}}" rel="license">{{hero.license or L('License','许可','Licencia','Licença','Licence','ライセンス','라이선스')}}</a>{% endif %}</figcaption>
+    <figcaption><span>{{caption(hero)}}</span>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}">{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</figcaption>
   </figure>
-  <div><h1>{{title}}</h1><p class="intro">{{description}}</p>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}">{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</div>
+  <div><h1>{{title}}</h1><p class="intro">{{description}}</p></div>
 </header>
 {% if item.status=='published' and detail.catalog_sections %}<div class="collection-essays">{% for section in detail.catalog_sections %}<section><h2>{{local(section.title,lang)}}</h2><p>{{local(section.text,lang)}}</p><a class="essay-source" href="{{section.url}}">{{local(section.source,lang)}} ↗</a></section>{% endfor %}</div>{% endif %}
 {% else %}<h1>{{title}}</h1><p class="intro">{{description}}</p>{% endif %}

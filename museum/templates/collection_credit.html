@@ -1,0 +1,8 @@
+{% macro caption(hero) -%}
+{% if hero.src.startswith('/memes/static/identifiers/') -%}
+<a href="{{hero.url}}">Meme Museum · {{ L('Object study','物件图解','Estudio de objetos','Estudo de objetos','Étude d’objets','モチーフ図解','소품 도해') }}</a>
+{%- else -%}
+<a href="{{hero.url}}">{{hero.credit|replace(' · CC BY-SA 4.0','')|replace(' · CC BY 4.0','')}}</a>
+{%- endif %}
+{% if hero.license_url %} · <a href="{{hero.license_url}}" rel="license">{{hero.license or {'https://creativecommons.org/licenses/by-sa/4.0/':'CC BY-SA 4.0','https://creativecommons.org/licenses/by/4.0/':'CC BY 4.0'}.get(hero.license_url,L('License','许可','Licencia','Licença','Licence','ライセンス','라이선스'))}}</a>{% endif %}
+{%- endmacro %}

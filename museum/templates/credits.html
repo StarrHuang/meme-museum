@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% from 'collection_credit.html' import caption with context %}
 {% block content %}
 <article><h1>{{title}}</h1>
 <h2>Milk Frog Wiki</h2>
 <p><a href="{{frog.hero.source_url}}">{{frog.hero.credit}}</a> · <a rel="license" href="{{frog.hero.permission_url}}">{{ L('Reposted with attribution','署名转载','Reproducción con atribución','Reprodução com atribuição','Reproduction avec attribution','出典を明記して転載','출처 표시 재게시') }}</a></p>
 <h2>奶蛙 Codex Pet</h2><p><a href="https://github.com/Maple498/nai-wa-codex-pet">Maple498</a> · <a href="/memes/static/pixel-frog/license.md">CC BY 4.0</a> · GIF / PNG</p>
 {% for slug,p in photos.items() %}<section><h2><a href="/memes/{{lang}}/wiki/{{slug}}/">{{local(p.alt,lang)}}</a></h2><p><a href="{{p.source_url}}">{{p.credit}}</a> · <a rel="license" href="{{p.license_url}}">{{p.license}}</a> · {{p.changes}}</p></section>{% endfor %}
-{% for e in collection %}{% set hero=e.details.catalog_hero %}<section><h2><a href="/memes/{{lang}}/wiki/{{e.slug}}/">{{display_name(e)}}</a></h2><p><a href="{{hero.url}}">{{local(hero.credit,lang)}}</a>{% if hero.license_url %} · <a href="{{hero.license_url}}" rel="license">{{hero.license or 'License'}}</a>{% endif %}</p></section>{% endfor %}
+{% for e in collection %}{% set hero=e.details.catalog_hero %}<section><h2><a href="/memes/{{lang}}/wiki/{{e.slug}}/">{{display_name(e)}}</a></h2><p>{{caption(hero)}}</p></section>{% endfor %}
 <h2>Signal Moth</h2><p>Museum Atelier · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></article>
 {% endblock %}
