@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block head %}<link rel="stylesheet" href="/memes/static/frog-gallery.css">{% endblock %}
+{% block head %}<link rel="preload" as="image" href="{{ gallery.turnaround.src }}"><link rel="stylesheet" href="/memes/static/frog-gallery.css">{% endblock %}
 {% block content %}
 {% set name = L('Milky Frog','奶蛙','Milky Frog','Milky Frog','Milky Frog','ミルキーフロッグ','밀키 프로그') %}
 {% set memes_label = L('Memes','热门表情','Memes','Memes','Mèmes','人気ミーム','인기 밈') %}
@@ -69,7 +69,7 @@
     <div class="frog-sectionhead"><h2>{{ design_label }}</h2><a href="https://milkyfrog.com/en/design">Milky Frog Design ↗</a></div>
     <div class="frog-design">
       <figure class="frog-sheet">
-        <a href="{{ gallery.turnaround.src }}"><img src="{{ gallery.turnaround.src }}" width="{{gallery.turnaround.width}}" height="{{gallery.turnaround.height}}" alt="{{ local(gallery.turnaround.alt,lang) }}" loading="lazy"></a>
+        <a href="{{ gallery.turnaround.src }}"><img src="{{ gallery.turnaround.src }}" width="{{gallery.turnaround.width}}" height="{{gallery.turnaround.height}}" alt="{{ local(gallery.turnaround.alt,lang) }}" loading="eager"></a>
         <figcaption><strong>{{ L('Three-view model sheet','角色三视图','Vista de tres ángulos','Folha de três vistas','Planche en trois vues','キャラクター三面図','캐릭터 삼면도') }}</strong><a href="{{ gallery.turnaround.source_url }}">{{ local(gallery.turnaround.credit,lang) or image_source }} ↗</a></figcaption>
         <p class="frog-view-key">{{ L('Shown left to right: profile, front, back.','画面从左到右依次为侧面、正面、背面。','De izquierda a derecha: perfil, frente y espalda.','Da esquerda para a direita: perfil, frente e costas.','De gauche à droite : profil, face, dos.','画面の左から側面、正面、背面。','왼쪽부터 옆모습, 앞모습, 뒷모습.') }}</p>
       </figure>
