@@ -2,8 +2,10 @@
 from datetime import date, datetime, timedelta, timezone
 from xml.etree import ElementTree as ET
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
-from sqlalchemy import func, or_
+from sqlalchemy import func, or_, case
 from . import LOCALES, translate as L
+from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
+from .studio import _eligible_source
 from .models import Entry, Work, User, db
 from .regions import RegionDay, REGIONS
 from .trends import Trend, weekly_rankings, available_weeks
@@ -46,7 +48,12 @@ def page(template,title,description,typ="CollectionPage",index=True,**values):
     image=values.get("social_image") or ""
     if image.startswith("/memes/static/exhibits/") and image.endswith(".svg"):
         values["social_image"]=image[:-4]+".png"
-    return render_template(template,title=title,description=description,canonical=canonical,alternates=alternates,indexable=index,schema=structured,local=local,display_name=display_name,**values)
+    def feature_frog():
+        """只有公开展馆才提供首页入口。"""
+        frog = public_entries().filter_by(slug="milky-frog",status="published").first()
+        return cover_for(frog) if frog else None
+    return render_template(template, cover_for=cover_for,feature_frog=feature_frog,
+                           can_remix=_eligible_source,work_title=lambda w: work_text(w,"title",lang),title=title,description=description,canonical=canonical,alternates=alternates,indexable=index,schema=structured,local=local,display_name=display_name,**values)
 
 @bp.get("/")
 def entrance():
@@ -78,10 +85,11 @@ def chart(lang,edition="all",week=None):
     desc=L("Follow fictional characters and meme templates through weekly public signals.","从每周公开数据追踪虚拟角色和表情模板。","Sigue personajes y plantillas con datos públicos semanales.","Acompanhe personagens e memes com sinais públicos semanais.","Suivez les personnages et les mèmes à partir de données publiques hebdomadaires.","公開データで架空のキャラクターとミームの週間動向を追跡。","공개 데이터로 캐릭터와 밈의 주간 동향을 확인하세요.")
     if week or edition!="all":
         title+=" · "+(LOCALES.get(edition) or L("All editions","全部语言版","Todas","Todas","Toutes","全言語版","모든 언어판"))+(" · "+week if week else "")
-    art=public_works().filter_by(slug="signal-moth-lost-frequency").first()
-    if not art:
-        art=public_works().order_by(Work.slug).first()
-    return page("chart.html",title,desc,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,art=art,social_image=art.media_path if art else None,
+    frog = entries.get("milky-frog")
+    image = cover_for(entries[rows[0]["slug"]]) if rows else None
+    if not image and frog:
+        image = cover_for(frog)
+    return page("chart.html",title,desc,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
 
 @bp.get("/<lang>/")
@@ -101,7 +109,7 @@ def history(lang,edition,week=None):
 def creative_chart(lang):
     """过去七天按不同作者数和公开作品数计算馆内热度。"""
     since=datetime.now(timezone.utc)-timedelta(days=7)
-    counts=public_works().filter(Work.created_at>=since).with_entities(Work.entry_slug,func.count(func.distinct(Work.author_id)),func.count(Work.slug)).group_by(Work.entry_slug).order_by(func.count(func.distinct(Work.author_id)).desc(),func.count(Work.slug).desc(),Work.entry_slug).all()
+    counts=public_works().join(User,Work.author_id==User.id).filter(Work.created_at>=since,User.role!="archive").with_entities(Work.entry_slug,func.count(func.distinct(Work.author_id)),func.count(Work.slug)).group_by(Work.entry_slug).order_by(func.count(func.distinct(Work.author_id)).desc(),func.count(Work.slug).desc(),Work.entry_slug).all()
     title=L("Creation charts","创作热度榜","Creación popular","Criações em alta","Palmarès des créations","創作ランキング","창작 차트")
     desc=L("Last seven days, ordered by distinct contributing creators, then published works.","近七日按参与创作者人数排序，人数相同时按公开作品数排序。","Últimos siete días, por autores distintos y luego por obras.","Últimos sete dias, por autores distintos e depois obras.","Sept derniers jours, par nombre de créateurs puis d’œuvres.","過去7日間の作者数、次に作品数で集計。","최근 7일간 창작자 수와 공개 작품 수 순입니다.")
     return page("listing.html",title,desc,items=[(db.session.get(Entry,s),f"{a} × {w}") for s,a,w in counts],mode="heat")
@@ -120,7 +128,7 @@ def directory(lang,number=1):
         return redirect(directory_url,301)
     q=request.args.get("q","").strip().casefold()[:120]
     if is_wiki:
-        query=public_entries().order_by(Entry.slug)
+        query=public_entries().order_by(case((Entry.status=="published",0),else_=1),case((Entry.slug=="milky-frog",0),else_=1),Entry.slug)
         if q:
             columns=[Entry.slug]+[field[code].as_string() for field in (Entry.names,Entry.summaries) for code in LOCALES]
             query=query.filter(or_(*(column.icontains(q,autoescape=True) for column in columns)))
@@ -154,7 +162,17 @@ def entry(lang,slug):
             related.append((other,local(rel.get("label",rel.get("relation","")),lang) if isinstance(rel,dict) else "",rel.get("source_urls",[]) or [s["url"] for s in rel.get("sources",[]) if s.get("url")] if isinstance(rel,dict) else []))
     observations=Trend.query.filter_by(slug=slug).order_by(Trend.week_start.desc(),Trend.locale).limit(50).all()
     owner=db.session.get(User,e.owner_id) if e.owner_id else None
-    return page("entry.html",display_name(e),local(e.summaries,lang),"WebPage",index=bool(local(e.summaries,lang)),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,structured={"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":list(set(e.names.values()))},"citation":[s["url"] for s in e.sources if s.get("url")]})
+    template="entry.html"
+    exhibit={"portrait": portraits().get(slug)}
+    if slug=="milky-frog" and e.status=="published":
+        template="frog.html"
+        relation_slugs=[row["slug"] for row in gallery()["relations"]]
+        visible={row.slug for row in public_entries().filter(Entry.slug.in_(relation_slugs))}
+        exhibit=dict(visible_relation_slugs=visible,gallery=gallery(),remix_work=public_works().filter(Work.slug==PIXEL_WORK).first())
+    image=cover_for(e)
+    exhibit["social_image"]=image
+    metadata={"image":current_app.config["PUBLIC_ORIGIN"]+image} if image else {}
+    return page(template,display_name(e),local(e.summaries,lang),"WebPage",index=bool(local(e.summaries,lang)),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":list(set(e.names.values()))},"citation":[s["url"] for s in e.sources if s.get("url")]})
 
 @bp.get("/<lang>/works/<slug>/")
 def work(lang,slug):
@@ -164,7 +182,16 @@ def work(lang,slug):
     u=db.session.get(User,w.author_id)
     parent=public_works().filter(Work.slug==w.parent_slug).first() if w.parent_slug else None
     children=public_works().filter(Work.parent_slug==slug).all()
-    return page("work.html",w.title,w.body or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,social_image=w.media_path,structured={"creator":{"@type":"Organization" if u.role=="museum" else "Person","name":u.handle,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/creators/{u.handle}/"},"datePublished":w.created_at.date().isoformat()})
+    credit=work_credit(w,lang)
+    metadata={"datePublished":w.created_at.date().isoformat(),"creator":{"@type":"Organization" if u.role=="museum" else "Person","name":u.handle,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/creators/{u.handle}/"}}
+    if credit:
+        metadata={"creditText":credit["credit"],"isBasedOn":credit["url"]}
+        if credit.get("license_url"):
+            metadata["license"]=credit["license_url"]
+    if w.media_path:
+        metadata["image"]=current_app.config["PUBLIC_ORIGIN"]+w.media_path
+    return page("work.html",work_text(w,"title",lang),work_text(w,"alt",lang) or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,work_source=credit,social_image=w.media_path,structured=metadata)
+
 
 @bp.get("/<lang>/creators/<handle>/")
 def creator(lang,handle):
@@ -179,9 +206,16 @@ def method(lang):
     title=L("Chart methodology","榜单与馆藏规则","Metodología","Metodologia","Méthodologie","集計と収録の方針","집계 및 수록 기준")
     return page("method.html",title,L("Sources, coverage and editorial policy.","数据来源、覆盖与编辑政策。","Fuentes, cobertura y política editorial.","Fontes, cobertura e política editorial.","Sources, couverture et politique éditoriale.","出典、カバレッジ、編集方針。","출처, 범위 및 편집 정책."),"AboutPage")
 
+@bp.get("/<lang>/credits/")
+def credits(lang):
+    """给跨页面缩略图保留可直接访问的作者与原许可。"""
+    label=L("Image credits","图片署名","Créditos de imágenes","Créditos das imagens","Crédits images","画像クレジット","이미지 출처")
+    return page("credits.html",label,label,photos=portraits(),frog=gallery())
+
+
 def _sitemap_paths():
     """根据真实公开对象生成 XML，不枚举草稿、搜索或管理页面。"""
-    tails=["","wiki/","works/","studio/","method/","charts/creations/"]
+    tails=["","credits/","wiki/","works/","studio/","method/","charts/creations/"]
     tails += [f"wiki/{e.slug}/" for e in public_entries() if any((e.summaries or {}).values())]
     tails += [f"works/{w.slug}/" for w in public_works()]
     tails += [f"creators/{u.handle}/" for u in User.query.join(Work,User.id==Work.author_id).join(Entry,Work.entry_slug==Entry.slug).filter(Work.status=="published",Entry.status.in_(PUBLIC)).distinct()]

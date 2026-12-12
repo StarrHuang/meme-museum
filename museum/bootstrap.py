@@ -1,4 +1,5 @@
 """建立可复现的基础档案与真实趋势快照。"""
+from .frog import seed_frog
 from .models import db, Entry, Work, User
 from .trends import seed_portable_data
 from .studio import seed_exhibit
@@ -10,3 +11,4 @@ def initialize_database():
     seed_portable_data()
     import_regions()
     seed_exhibit(db, Entry, Work, User)
+    seed_frog()

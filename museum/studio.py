@@ -11,6 +11,7 @@ import secrets
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from .frog import work_text, PIXEL_WORK, PIXEL_ROOT
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file
 from werkzeug.security import generate_password_hash
 from .models import Entry as MuseumEntry, Work as MuseumWork
@@ -95,9 +96,11 @@ def studio(lang: str):
             continue
         if not _eligible_source(work):
             continue
-        works[work.slug] = {"title": {lang: work.title, "en": work.title}, "art": None, "image_url": work.media_path,
+        works[work.slug] = {"title": {lang: work_text(work,"title",lang), "en": work_text(work,"title","en")}, "art": None, "image_url": work.media_path,
                             "entry_slug": work.entry_slug, "license": work.license, "allow_remix": work.allow_remix,
                             "allow_ai": work.allow_ai and _entry_permission(work.entry_slug, "allow_ai"), "allow_story": work.allow_story}
+    if PIXEL_WORK in works:
+        works[PIXEL_WORK].update(export_credit="Maple498 · Naiwa Codex Pet · CC BY 4.0 · Remix", frames=[f"{PIXEL_ROOT}frame-{i}.png" for i in range(5)])
     http_ai_ready = bool((current_app.config.get("STUDIO_AI_URL") or os.getenv("STUDIO_AI_URL")) and (current_app.config.get("STUDIO_AI_TOKEN") or os.getenv("STUDIO_AI_TOKEN")))
     provider_ready = callable(current_app.config.get("STUDIO_AI_CREATOR")) or http_ai_ready
     reviewer_ready = callable(current_app.config.get("STUDIO_AI_PREFLIGHT")) or http_ai_ready

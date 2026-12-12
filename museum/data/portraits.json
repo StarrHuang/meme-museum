@@ -1,0 +1,34 @@
+{
+  "darth-vader": {
+    "src": "/memes/static/portraits/darth-vader.webp",
+    "credit": "Wikimedia Foundation",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Q125-Darth_Vader_Helmet_-_August_2024_%280032%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "zh": "达斯·维达头盔，摄于 2024 年 8 月。",
+      "en": "Darth Vader helmet, photographed in August 2024."
+    },
+    "width": 665,
+    "height": 900,
+    "changes": "Resized and converted to WebP; full frame retained.",
+    "allow_remix": false,
+    "allow_ai": false
+  },
+  "yoda": {
+    "src": "/memes/static/portraits/yoda.webp",
+    "credit": "Star Wars / Lawrence Noble / Scott Ruether",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yoda_Sculpt.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "zh": "劳伦斯·诺布尔的尤达雕塑原型。",
+      "en": "Lawrence Noble’s original Yoda sculpture."
+    },
+    "width": 800,
+    "height": 533,
+    "changes": "Resized and converted to WebP; full frame retained.",
+    "allow_remix": false,
+    "allow_ai": false
+  }
+}

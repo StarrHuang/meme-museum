@@ -1,0 +1,121 @@
+.frog-room {
+  --frog-ink: #233426;
+  --frog-leaf: #334c32;
+  --frog-rule: #c8c9b5;
+  --frog-muted: #4d5749;
+  color: var(--frog-ink);
+}
+.frog-room a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .23em; }
+.frog-room a:hover { color: #825124; }
+.frog-room figure, .frog-room h3 { margin: 0; }
+.frog-room h1, .frog-room h2 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; }
+.frog-crumb { display: flex; align-items: baseline; gap: .7em; color: var(--frog-muted); font-size: .82rem; margin-bottom: 1.1rem; }
+.frog-crumb a { text-decoration: none; }
+.frog-cover {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  background: #f0ecce;
+  border-block: 1px solid var(--frog-ink);
+}
+.frog-intro { padding: clamp(1.6rem, 4.5vw, 4.5rem); }
+.frog-alias { font: italic 1.32rem Georgia, serif; color: #52674b; margin: 0 0 .45rem; }
+.frog-intro h1 { font-size: clamp(3.8rem, 6.8vw, 6.6rem); font-weight: 650; line-height: 1.05; margin: 0 0 1.05rem; }
+.frog-dek { font-size: clamp(1rem, 1.55vw, 1.25rem); line-height: 1.65; max-width: 32ch; }
+.frog-jumps { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; margin-top: 1.65rem; }
+.frog-jumps a { font-size: .88rem; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+.frog-room .frog-primary, .frog-room .frog-remix {
+  background: var(--frog-ink);
+  color: #fffced;
+  text-decoration: none;
+  border-radius: 22px;
+  padding: .55rem 1.08rem;
+  gap: .55rem;
+}
+.frog-room .frog-primary:hover, .frog-room .frog-remix:hover { background: #466743; color: white; }
+.frog-portrait { min-width: 0; position: relative; }
+.frog-plate { display: grid; place-items: center; height: clamp(21rem, 35vw, 32rem); padding: 1.3rem; }
+.frog-plate img { display: block; width: 100%; height: 100%; max-height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
+.frog-portrait figcaption { display: flex; justify-content: flex-end; align-items: center; padding: 0 1rem .5rem; text-align: end; font-size: .75rem; }
+.frog-portrait figcaption a, .frog-sheet figcaption a, .frog-byline a { color: var(--frog-muted); }
+.frog-section { margin-top: clamp(2.35rem, 5vw, 4.8rem); scroll-margin-block-start: 1rem; }
+.frog-sectionhead { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--frog-ink); padding-bottom: .6rem; margin: 0 0 1rem; }
+.frog-section h2 { font-size: clamp(1.9rem,3.5vw,3.45rem); font-weight: 600; line-height: 1.2; letter-spacing: -.04em; margin: 0; }
+.frog-sectionhead > a, .frog-evidence { font-size: .87rem; }
+.frog-note { color: var(--frog-muted); font-size: .85rem; }
+.frog-memes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.frog-meme { min-width: 0; }
+.frog-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.2;
+  border: 1px solid #d5d6c6;
+  background: #edeedc;
+  position: relative;
+  overflow: hidden;
+}
+.frog-meme:nth-child(3n + 2) .frog-tile { background: #f4e9d4; }
+.frog-meme:nth-child(3n) .frog-tile { background: #e1e9e4; }
+.frog-tile img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.frog-position { position: absolute; top: .45rem; left: .45rem; background: #fffbed; border: 1px solid #bcbdac; border-radius: 16px; padding: .1rem .5rem; font: 600 .8rem/1.45 ui-monospace, monospace; }
+.frog-meme h3 { margin: .55rem 0 .22rem; font-size: clamp(.97rem, 1.5vw, 1.25rem); line-height: 1.35; }
+.frog-meme h3 a { text-decoration: none; }
+.frog-byline { font-size: .78rem; color: var(--frog-muted); }
+.frog-moreworks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px),1fr)); gap: .85rem; margin-top: 1.3rem; }
+.frog-moreworks > div { display: flex; gap: 1rem; align-items: center; justify-content: space-between; border-block-start: 1px solid var(--frog-rule); padding-block-start: .8rem; }
+.frog-work { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .93rem; }
+.frog-work img { width: 68px; aspect-ratio: 1; object-fit: contain; background: #edecd9; }
+.frog-remix { font-size: .85rem; flex-shrink: 0; }
+.frog-design { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); gap: clamp(1rem, 3.8vw, 4rem); align-items: center; }
+.frog-sheet { min-width: 0; }
+.frog-sheet > a { display: block; background: #fffefa; }
+.frog-sheet img { width: 100%; height: auto; display: block; }
+.frog-sheet figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; align-items: baseline; border-block: 1px solid var(--frog-rule); padding: .55rem 0; }
+.frog-sheet figcaption a { font-size: .75rem; }
+.frog-design-notes h3, .frog-relative h3 { font-weight: 600; font-size: 1.3rem; margin-bottom: .5rem; }
+.frog-design-notes p, .frog-history > p { line-height: 1.75; }
+.frog-palette { list-style: none; margin: 1rem 0 0; padding: 0; }
+.frog-palette li { display: flex; align-items: center; gap: .7rem; font-size: .9rem; padding: .35rem 0; }
+.frog-palette i { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid #0002; }
+.frog-yellow { background: #f8d060; }
+.frog-green { background: #83cc73; }
+.frog-black { background: #000; }
+.frog-palette code { color: var(--frog-muted); font-size: .76rem; margin-inline-start: auto; }
+.frog-history { max-width: 78ch; }
+.frog-relative { display: flex; align-items: center; gap: 1rem; border-inline-start: 3px solid #97b76a; padding: .8rem 1rem; margin: 1rem 0; background: #edf0e0; }
+.frog-relative img { width: min(22%, 85px); aspect-ratio: 1; object-fit: contain; }
+.frog-relative p { margin-bottom: .35rem; }
+.frog-catalogue { display: flex; align-items: baseline; gap: .8rem 1.4rem; flex-wrap: wrap; border-top: 1px solid var(--frog-ink); padding-top: 1rem; margin-top: 2.5rem; font-size: .88rem; }
+.frog-catalogue summary { cursor: pointer; font-weight: 600; }
+.frog-catalogue details[open] { width: 100%; }
+@media (max-width: 760px) {
+  .frog-cover { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); padding: .6rem 0 1rem; }
+  .frog-intro { display: contents; }
+  .frog-alias { grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 .24rem 1rem; font-size: 1rem; }
+  .frog-intro h1 { grid-column: 1; grid-row: 2; align-self: start; font-size: clamp(2.8rem, 11vw, 4rem); margin: 0 0 0 1rem; overflow-wrap: anywhere; }
+  .frog-portrait { grid-column: 2; grid-row: 1 / 3; }
+  .frog-plate { height: clamp(12rem, 58vw, 20rem); padding: 0; overflow: hidden; }
+  .frog-plate img { transform: scale(1.22); }
+  .frog-portrait figcaption { font-size: .63rem; padding: .2rem .65rem 0 .1rem; }
+  .frog-dek { grid-column: 1 / -1; margin: .8rem 1.05rem 0; max-width: 35ch; font-size: .99rem; line-height: 1.6; }
+  .frog-jumps { grid-column: 1 / -1; margin: .5rem 1rem 0; gap: .35rem .85rem; }
+  .frog-jumps a { font-size: .82rem; }
+  .frog-jumps .frog-primary { min-height: 38px; }
+  .frog-sectionhead { gap: .6rem; margin-bottom: .75rem; }
+  .frog-sectionhead > a { text-align: end; }
+  .frog-memes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem .7rem; }
+  .frog-design { grid-template-columns: 1fr; }
+  .frog-design-notes { margin-top: .25rem; }
+}
+.frog-studio-invite {
+  display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem);
+  background: #e4ead6; border-block: 1px solid #bec8ae;
+  margin-top: 1.6rem; padding: 1rem clamp(.85rem, 3vw, 2rem);
+}
+.frog-studio-poster { display: block; }
+.frog-studio-poster img { display: block; width: clamp(82px, 15vw, 155px); aspect-ratio: 1; object-fit: contain; image-rendering: pixelated; }
+.frog-studio-invite h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+.frog-studio-invite h3 a { text-decoration: none; }
+.frog-studio-invite p { font-size: .78rem; margin: .25rem 0 .6rem; color: var(--frog-muted); }
+.frog-studio-invite .frog-remix { display: inline-flex; align-items: center; min-height: 40px; }
+.frog-view-key { margin: .35rem 0; font-size: .82rem; color: var(--frog-muted); }

@@ -1,0 +1,300 @@
+{
+  "hero": {
+    "src": "/memes/static/frog/laugh.webp",
+    "width": 1080,
+    "height": 1609,
+    "alt": {
+      "zh": "奶蛙仰头张嘴大笑，双手捧住肚子。",
+      "en": "The Milk Frog throws its head back, laughing with both hands on its belly.",
+      "es": "La rana echa la cabeza atrás y se agarra la barriga de la risa.",
+      "pt": "A rã joga a cabeça para trás e segura a barriga de tanto rir.",
+      "fr": "La grenouille rit, tête en arrière et mains sur le ventre.",
+      "ja": "おなかを両手で押さえてのけぞり、大笑いするミルクフロッグ。",
+      "ko": "밀크 프로그가 양손으로 배를 잡고 고개를 젖혀 웃는다。"
+    },
+    "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+    "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#define",
+    "original_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/expression-laugh-open.webp",
+    "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+    "license": "Credit on repost · Neta Milk Frog Wiki",
+    "allow_remix": false,
+    "allow_ai": false,
+    "sha256": "d1789a8d3924954e65353115b463a785fee2fc6c6ece8478e2f52e0d2ce722cd"
+  },
+  "turnaround": {
+    "src": "/memes/static/frog/turnaround.webp",
+    "width": 1100,
+    "height": 818,
+    "alt": {
+      "zh": "奶蛙成熟体态，画面从左到右为侧身、正面与背面。",
+      "en": "The mature Milk Frog, shown in profile, from the front and from the back.",
+      "es": "La rana adulta, de perfil, de frente y de espaldas.",
+      "pt": "A rã adulta de perfil, de frente e de costas.",
+      "fr": "La grenouille adulte de profil, de face et de dos.",
+      "ja": "成熟したミルクフロッグの横、正面、背面。",
+      "ko": "성체 밀크 프로그의 옆면, 앞면, 뒷면."
+    },
+    "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+    "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#look",
+    "original_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-supplemental-turnaround.webp",
+    "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+    "license": "Credit on repost · Neta Milk Frog Wiki",
+    "allow_remix": false,
+    "allow_ai": false,
+    "sha256": "2d36d82dab07ebc572b5b86faa7a92d8256b50f95488d8741e68c4c6f90dc8db"
+  },
+  "works": [
+    {
+      "src": "/memes/static/frog/open-palm.webp",
+      "width": 1080,
+      "height": 1000,
+      "alt": {
+        "zh": "一手握拳、一手举掌，奶蛙蹲成马步。",
+        "en": "The Milk Frog takes a wide stance with one fist and one open palm.",
+        "es": "La rana separa las piernas con un puño y una palma levantada.",
+        "pt": "A rã abre as pernas, com um punho fechado e a outra mão aberta.",
+        "fr": "La grenouille écarte les jambes, un poing fermé et une paume ouverte.",
+        "ja": "腰を落とし、片手を握ってもう片方を突き出す。",
+        "ko": "밀크 프로그가 한 손은 주먹을 쥐고 다른 손바닥을 펴며 자세를 잡는다."
+      },
+      "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+      "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#look",
+      "original_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-02.webp",
+      "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "license": "Credit on repost · Neta Milk Frog Wiki",
+      "allow_remix": false,
+      "allow_ai": false,
+      "sha256": "098251fb15b0451b45ce7a73871b875bf65088871feefefde7eeea2ce726f3f6",
+      "slug": "milk-frog-open-palm",
+      "title": {
+        "zh": "上拳下掌",
+        "en": "The open-palm stance",
+        "es": "La postura de la palma abierta",
+        "pt": "A postura da palma aberta",
+        "fr": "La paume tendue",
+        "ja": "拳と手のひら",
+        "ko": "주먹과 손바닥"
+      },
+      "rank": 1,
+      "count": 760,
+      "ranking_item_url": "https://naiwahub.com/zh/memes/dot-naiwa-0204",
+      "external_remix_url": "https://naiwahub.com/zh/create?meme=dot-naiwa-0204"
+    },
+    {
+      "src": "/memes/static/frog/side-eye.webp",
+      "width": 978,
+      "height": 1361,
+      "alt": {
+        "zh": "奶蛙侧身站着，双手放在肚子上，向旁边瞥了一眼。",
+        "en": "Milk Frog stands side-on, hands on its belly, casting a sideways glance.",
+        "es": "La rana mira de reojo con las manos en la barriga.",
+        "pt": "A rã olha de lado com as mãos na barriga.",
+        "fr": "La grenouille lance un regard en coin, mains sur le ventre.",
+        "ja": "おなかに手を置いて横目で見るミルクフロッグ。",
+        "ko": "배에 손을 대고 곁눈질하는 밀크 프로그."
+      },
+      "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+      "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#look",
+      "original_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-01.webp",
+      "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "license": "Credit on repost · Neta Milk Frog Wiki",
+      "allow_remix": false,
+      "allow_ai": false,
+      "sha256": "4247d355fae1df84de902fe55ddd8b9fe25d5c6415b93de320b75b965e3dc5a4",
+      "slug": "milk-frog-side-eye",
+      "title": {
+        "zh": "侧眼看你",
+        "en": "The side-eye",
+        "es": "La mirada de reojo",
+        "pt": "O olhar de lado",
+        "fr": "Le regard en coin",
+        "ja": "横目でちらり",
+        "ko": "곁눈질"
+      },
+      "rank": 3,
+      "count": 636,
+      "ranking_item_url": "https://naiwahub.com/zh/memes/dot-naiwa-0005",
+      "external_remix_url": "https://naiwahub.com/zh/create?meme=dot-naiwa-0005"
+    },
+    {
+      "src": "/memes/static/frog/laugh.webp",
+      "width": 1080,
+      "height": 1609,
+      "alt": {
+        "zh": "奶蛙仰头张嘴大笑，双手捧住肚子。",
+        "en": "The Milk Frog throws its head back, laughing with both hands on its belly.",
+        "es": "La rana echa la cabeza atrás y se agarra la barriga de la risa.",
+        "pt": "A rã joga a cabeça para trás e segura a barriga de tanto rir.",
+        "fr": "La grenouille rit, tête en arrière et mains sur le ventre.",
+        "ja": "おなかを両手で押さえてのけぞり、大笑いするミルクフロッグ。",
+        "ko": "밀크 프로그가 양손으로 배를 잡고 고개를 젖혀 웃는다。"
+      },
+      "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+      "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#define",
+      "original_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/expression-laugh-open.webp",
+      "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "license": "Credit on repost · Neta Milk Frog Wiki",
+      "allow_remix": false,
+      "allow_ai": false,
+      "sha256": "d1789a8d3924954e65353115b463a785fee2fc6c6ece8478e2f52e0d2ce722cd",
+      "slug": "milk-frog-belly-laugh",
+      "title": {
+        "zh": "仰头捧腹大笑",
+        "en": "The belly laugh",
+        "es": "La carcajada",
+        "pt": "A gargalhada",
+        "fr": "Le fou rire",
+        "ja": "おなかを抱えて大笑い",
+        "ko": "배꼽 잡고 웃기"
+      },
+      "rank": 15,
+      "count": 103,
+      "ranking_item_url": "https://naiwahub.com/zh/memes/dot-naiwa-0056",
+      "external_remix_url": "https://naiwahub.com/zh/create?meme=dot-naiwa-0056"
+    },
+    {
+      "src": "/memes/static/frog/starry-night.jpg",
+      "width": 2400,
+      "height": 1792,
+      "alt": {
+        "zh": "旋转的蓝色星空中，一只黄色奶蛙横躺着。",
+        "en": "A yellow frog floats on its back against a swirling blue night sky.",
+        "es": "Una rana amarilla flota en un cielo nocturno azul arremolinado.",
+        "pt": "Uma rã amarela flutua no céu noturno azul e rodopiante.",
+        "fr": "Une grenouille jaune flotte dans un ciel bleu tourbillonnant.",
+        "ja": "渦巻く青い星空に黄色いカエルが横たわる。",
+        "ko": "소용돌이치는 푸른 밤하늘에 노란 개구리가 누워 있다."
+      },
+      "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+      "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#gallery",
+      "original_url": "https://router-files.neta.art/files/441e3c6c-0790-4f67-af81-81ce3e5288ee/3e95ae62-0fcf-4701-990f-8680f0337980.jpg",
+      "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "license": "Credit on repost · Neta Milk Frog Wiki",
+      "allow_remix": false,
+      "allow_ai": false,
+      "sha256": "29f72ce7adbcd898c21162f4edd1b2a3365aa364e8eecd3177e8efc847bf3955",
+      "slug": "milk-frog-starry-night",
+      "title": {
+        "zh": "星月奶蛙夜",
+        "en": "Milk Frog under a starry sky",
+        "es": "La rana bajo las estrellas",
+        "pt": "A rã sob as estrelas",
+        "fr": "La grenouille sous un ciel étoilé",
+        "ja": "星月夜のミルクフロッグ",
+        "ko": "별이 빛나는 밤의 밀크 프로그"
+      },
+      "rank": 18,
+      "count": 96,
+      "ranking_item_url": "https://naiwahub.com/zh/memes/dot-naiwa-0354",
+      "external_remix_url": "https://naiwahub.com/zh/create?meme=dot-naiwa-0354"
+    }
+  ],
+  "weekly": {
+    "url": "https://naiwahub.com/zh/memes/weekly",
+    "start": "2026-12-06",
+    "end": "2026-12-12",
+    "captured_at": "2026-12-12T02:39:43+00:00",
+    "timezone": "UTC",
+    "unit": {
+      "zh": "复制与保存",
+      "en": "copies and saves",
+      "es": "copias y guardados",
+      "pt": "cópias e downloads",
+      "fr": "copies et enregistrements",
+      "ja": "コピー・保存",
+      "ko": "복사·저장"
+    },
+    "scope": "Naiwa Hub only. Each user’s copy and save of one image count once each per UTC day. Snapshot includes a partial final day. Counts refer to linked Hub editions of these compositions; archive files have different crops or encodings."
+  },
+  "relations": [
+    {
+      "slug": "milk-dragon",
+      "title": {
+        "zh": "奶龙",
+        "en": "Nailong",
+        "es": "Nailong",
+        "pt": "Nailong",
+        "fr": "Nailong",
+        "ja": "ナイロン",
+        "ko": "나이룽"
+      },
+      "description": {
+        "zh": "两家中文媒体将奶蛙的传播追溯到对奶龙形象的 AI 二创。",
+        "en": "Two Chinese outlets trace the meme to AI variations on Nailong.",
+        "es": "Dos medios chinos vinculan el meme con variaciones de Nailong creadas con IA.",
+        "pt": "Dois veículos chineses ligam o meme a variações de Nailong feitas com IA.",
+        "fr": "Deux médias chinois relient le mème à des variations de Nailong créées par IA.",
+        "ja": "中国の二つの報道は、奶龍のAI二次創作に由来するとしている。",
+        "ko": "중국 매체 두 곳은 나이룽의 AI 2차 창작에서 밈의 기원을 찾는다."
+      },
+      "source_url": "https://m.dutenews.com/n/article/60130922",
+      "source_urls": [
+        "https://m.dutenews.com/n/article/60130922",
+        "https://news.southcn.com/node_08203b6b14/5c38574ae9.shtml"
+      ]
+    },
+    {
+      "slug": "milk-egg",
+      "title": {
+        "zh": "奶蛙蛋",
+        "en": "Milk Frog Egg",
+        "es": "Huevo de la rana",
+        "pt": "Ovo da rã",
+        "fr": "Œuf de grenouille",
+        "ja": "ミルクフロッグの卵",
+        "ko": "밀크 프로그 알"
+      },
+      "description": {
+        "zh": "奶蛙百科收录的蛋形变体，保留圆眼与黄色身体。",
+        "en": "An egg-shaped variant in the Milk Frog Wiki, retaining its round eyes and yellow body.",
+        "es": "Variante ovalada del archivo, con ojos redondos y cuerpo amarillo.",
+        "pt": "Variante oval do arquivo, com olhos redondos e corpo amarelo.",
+        "fr": "Une variante ovoïde des archives, au corps jaune et aux yeux ronds.",
+        "ja": "百科に収録された、丸い目と黄色い体を持つ卵形の派生種。",
+        "ko": "둥근 눈과 노란 몸을 지닌 알 모양의 변종으로 위키에 수록됐다."
+      },
+      "src": "/memes/static/frog/milk-egg.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": {
+        "zh": "蛋形奶蛙在水边和花丛中，只剩圆身与双眼。",
+        "en": "Egg-shaped Milk Frogs appear by water and flowers, with round bodies and two eyes.",
+        "es": "Ranas ovaladas con dos ojos junto al agua y las flores.",
+        "pt": "Rãs em forma de ovo junto à água e às flores.",
+        "fr": "Des grenouilles ovoïdes près de l’eau et des fleurs.",
+        "ja": "水辺と花に囲まれた、卵形のミルクフロッグ。",
+        "ko": "물가와 꽃 사이에 있는 알 모양의 밀크 프로그."
+      },
+      "credit": "Neta · Milk Frog Wiki / 奶蛙百科",
+      "source_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html#taxonomy",
+      "original_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/milk-egg-variant.webp",
+      "permission_url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "license": "Credit on repost · Neta Milk Frog Wiki",
+      "allow_remix": false,
+      "allow_ai": false,
+      "sha256": "7f15bf4a2b9c46798cf0c888933ea9d5e4b3f0fa817921c043c3d61564415665"
+    }
+  ],
+  "design": {
+    "source_url": "https://milkyfrog.com/en/design",
+    "palette": [
+      "#F8D060",
+      "#83CC73",
+      "#000000"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Neta · Milk Frog Wiki",
+      "url": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html"
+    },
+    {
+      "title": "Milky Frog · Design",
+      "url": "https://milkyfrog.com/en/design"
+    },
+    {
+      "title": "Naiwa Hub · Weekly",
+      "url": "https://naiwahub.com/zh/memes/weekly"
+    }
+  ]
+}

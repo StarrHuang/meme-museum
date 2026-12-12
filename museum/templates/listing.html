@@ -1,3 +1,42 @@
-{% extends 'base.html' %}{% block content %}<div class="crumb"><a href="/memes/{{lang}}/">Meme Museum</a> / {{title}}</div><h1>{{title}}</h1><p class="intro">{{description}}</p>
-{% if mode in ['wiki','works'] %}<form class="search" method="get" action="{{directory_url}}"><input type="search" name="q" value="{{q}}" aria-label="{{L('Search','搜索','Buscar','Buscar','Rechercher','検索','검색')}}"><button>{{L('Search','搜索','Buscar','Buscar','Rechercher','検索','검색')}}</button></form>{% endif %}
-<div class="cards">{% for obj,metric in items %}{% if mode in ['wiki','heat'] %}<a class="entrycard" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><h3>{{display_name(obj)}}</h3><p>{{local(obj.summaries,lang)}}</p>{% if metric %}<small>{{metric}}</small>{% endif %}</a>{% else %}<a class="entrycard" href="/memes/{{lang}}/works/{{obj.slug}}/">{% if obj.media_path %}<img loading="lazy" src="{{obj.media_path}}" alt="{{obj.title}}">{% endif %}<h3>{{obj.title}}</h3><small>{{obj.license}}</small></a>{% endif %}{% else %}<p class="empty">{{L('No published matches yet.','暂时没有符合条件的公开内容。','No hay resultados publicados.','Nenhum resultado publicado.','Aucun résultat publié.','公開済みの該当項目はありません。','공개된 결과가 없습니다.')}}</p>{% endfor %}</div>{% if batch and batch.pages>1 %}<nav class="tags">{% for n in batch.iter_pages() %}{% if n %}<a class="tag" href="{{directory_url}}{% if n>1 %}page/{{n}}/{% endif %}{% if q %}?q={{q|urlencode}}{% endif %}">{{n}}</a>{% else %} … {% endif %}{% endfor %}</nav>{% endif %}{% endblock %}
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css">{% endblock %}
+{% block content %}
+<div class="discovery directory">
+  <nav class="crumb"><a href="/memes/{{lang}}/">Meme Museum</a> / {{title}}</nav>
+  <header class="discovery-heading">
+    <h1>{{title}}</h1>
+    {% if mode in ['wiki','works'] %}
+    <form class="search collection-search" method="get" action="{{directory_url}}">
+      {% set search_text = L('Search','搜索','Buscar','Buscar','Rechercher','検索','검색') %}
+      <input type="search" name="q" value="{{q}}" placeholder="{{ L('Search the collection','搜索馆藏','Buscar en la colección','Pesquisar na coleção','Rechercher dans la collection','館蔵品を検索','소장품 검색') }}" aria-label="{{ search_text }}">
+      <button>{{ search_text }}</button>
+    </form>
+    {% else %}<p class="intro">{{description}}</p>{% endif %}
+  </header>
+  <div class="collection-grid">
+  {% for obj,metric in items %}
+    {% if mode in ['wiki','heat'] %}
+    {% set cover=cover_for(obj) %}
+    <article class="catalog-card{% if not cover %} text-record{% endif %}">
+      <a href="/memes/{{lang}}/wiki/{{obj.slug}}/" class="catalog-item">
+        {% if cover %}<div class="catalog-image portrait"><img src="{{cover}}" alt="" {% if loop.index > 2 %}loading="lazy"{% endif %}></div>{% endif %}
+        <div class="catalog-caption">
+          <h2>{{ display_name(obj) }}</h2>
+          {% if metric %}<small>{{ metric }}</small>{% else %}<p>{{ local(obj.summaries,lang) }}</p>{% endif %}
+        </div>
+      </a>
+    </article>
+    {% else %}
+    <article class="catalog-card{% if not obj.media_path %} text-record{% endif %}">
+      <a href="/memes/{{lang}}/works/{{obj.slug}}/" class="catalog-item">
+        {% if obj.media_path %}<div class="catalog-image"><img src="{{obj.media_path}}" alt="{{ work_title(obj) }}" {% if loop.index > 2 %}loading="lazy"{% endif %}></div>{% endif %}
+        <div class="catalog-caption"><h2>{{work_title(obj)}}</h2></div>
+      </a>
+      {% if can_remix(obj) %}<a href="/memes/{{lang}}/studio/?work={{ obj.slug }}" class="card-remix">{{L('Remix this','做同款','Hacer un remix','Criar remix','Remixer','リミックス','리믹스')}} ↗</a>{% endif %}
+    </article>
+    {% endif %}
+  {% else %}<p class="empty">{{L('No published matches yet.','暂时没有符合条件的公开内容。','No hay resultados publicados.','Nenhum resultado publicado.','Aucun résultat publié.','公開済みの該当項目はありません。','공개된 결과가 없습니다.')}}</p>{% endfor %}
+  </div>
+  {% if batch and batch.pages>1 %}<nav class="tags">{% for n in batch.iter_pages() %}{% if n %}<a class="tag" {% if n==batch.page %}aria-current="page"{% endif %} href="{{directory_url}}{% if n>1 %}page/{{n}}/{% endif %}{% if q %}?q={{q|urlencode}}{% endif %}">{{n}}</a>{% else %} … {% endif %}{% endfor %}</nav>{% endif %}
+</div>
+{% endblock %}
