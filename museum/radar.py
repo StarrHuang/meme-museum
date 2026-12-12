@@ -448,12 +448,18 @@ def audit_image_job(job):
             "public_state": public_state, "failure": failure, "message": audit.message}
 
 
+def _image_http_used(midnight):
+    """图源巡检按天计数，独立源热榜采集另有周预算。执行与状态使用同一口径。"""
+    return db.session.query(db.func.coalesce(db.func.sum(RadarCall.units), 0)).filter(
+        RadarCall.created_at >= midnight, RadarCall.cost_usd == 0.0,
+        RadarCall.operation != "signal_capture").scalar() or 0
+
+
 def run_due_jobs(*, max_jobs=24, http_budget=None):
     """按每日免费请求上限推进队列，失败项保留结果供人工复核。"""
     day = datetime.now(timezone.utc).date()
     midnight = datetime.combine(day, time.min, tzinfo=timezone.utc)
-    used = db.session.query(db.func.coalesce(db.func.sum(RadarCall.units), 0)).filter(
-        RadarCall.created_at >= midnight, RadarCall.cost_usd == 0.0).scalar() or 0
+    used = _image_http_used(midnight)
     remaining = max(0, min(FREE_HTTP_CALLS_PER_UTC_DAY - int(used),
                            FREE_HTTP_CALLS_PER_UTC_DAY if http_budget is None else int(http_budget)))
     now_utc = datetime.now(timezone.utc)
@@ -1067,9 +1073,7 @@ def _status_payload():
     evidence = dict(db.session.query(RadarEvidence.status, db.func.count()).group_by(RadarEvidence.status).all())
     audits = dict(db.session.query(RadarImageAudit.source_state, db.func.count()).group_by(RadarImageAudit.source_state).all())
     snapshots = RadarRankingSnapshot.query.count()
-    calls = db.session.query(db.func.coalesce(db.func.sum(RadarCall.units), 0)).filter(
-        RadarCall.created_at >= midnight, RadarCall.cost_usd == 0.0,
-        RadarCall.operation != "signal_capture").scalar() or 0
+    calls = _image_http_used(midnight)
     signal_calls = db.session.query(db.func.coalesce(db.func.sum(RadarCall.units), 0)).filter(
         RadarCall.created_at >= week_midnight, RadarCall.cost_usd == 0.0,
         RadarCall.operation == "signal_capture").scalar() or 0

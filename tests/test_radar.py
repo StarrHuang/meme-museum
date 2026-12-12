@@ -208,3 +208,17 @@ def test_image_audit_failure_creates_human_backfill_and_visual_review_identity(a
         assert audit.reviewer_identity == "visual-reviewer"
         assert audit.reviewed_at.tzinfo is not None or audit.reviewed_at is not None
         assert audit.decision == "missing"
+
+
+
+def test_signal_calls_do_not_exhaust_image_queue(app):
+    """同日热榜采集 188 次、核图 40 次后，巡检应能继续用完每日剩余 8 次。"""
+    with app.app_context():
+        db.session.add_all([
+            radar.RadarCall(operation="signal_capture", provider="news", units=188, outcome="ok"),
+            radar.RadarCall(operation="image_hash", provider="test", units=40, outcome="ok"),
+        ])
+        db.session.commit()
+        status = radar._status_payload()
+        assert status["calls_today"] == 40 and status["signal_calls_this_week"] == 188
+        assert status["call_budget_remaining"] == radar.run_due_jobs()["http_budget_remaining"] == 8
