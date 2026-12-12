@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · Meme Museum{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('dimension.static', filename='dimension.css') }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('dimension.static', filename='dimension.css') }}?v=2">{% endblock %}
 {% block content %}
-<main class="dimension" data-lang="{{ lang }}" data-model="{{ 'signal-moth' if interactive else 'evidence-only' }}">
+<div class="dimension" data-lang="{{ lang }}" data-model="{{ 'signal-moth' if interactive else 'evidence-only' }}">
   <header class="dimension-head">
     <div><p class="dimension-kicker">{{ copy.kicker if interactive else copy.evidence }}</p><h1>{{ title }}</h1><p>{{ copy.intro if interactive else copy.community }}</p></div>
     <a class="record-link" href="/memes/{{ lang }}/wiki/{{ entry.slug }}/">{{ copy.back_link }} ↗</a>
@@ -16,19 +16,19 @@
         <div class="view-presets" role="group" aria-label="{{ copy.evidence }}">
           <button type="button" data-view="front">{{ copy.front }}</button><button type="button" data-view="side">{{ copy.side }}</button><button type="button" data-view="back">{{ copy.back }}</button><button type="button" id="reset-view">{{ copy.reset }}</button><button type="button" id="play-pose" data-playing="false" data-play-label="{{ copy.play }}" data-pause-label="{{ copy.pause }}">▶ {{ copy.play }}</button>
         </div>
-        <label class="zoom-control">＋ <input id="zoom-control" type="range" min="75" max="140" value="100" aria-label="Zoom"> −</label>
+        <label class="zoom-control">− <input id="zoom-control" type="range" min="75" max="140" value="100" aria-label="{{t('zoom')}}"> ＋</label>
         <label class="auto-control"><input type="checkbox" id="auto-rotate"> {{ copy.auto }}</label>
       </div>
       <p class="viewer-help">{{ copy.drag }}</p>
     </div>
     <aside class="model-notes">
       <span class="dimension-kicker">02 / PROVENANCE</span><h2>{{ copy.evidence }}</h2>
-      <p class="source-statement">{{ copy.reconstruction }}</p><p class="source-statement model-review-note">{{ copy.model_review_note }}</p>
+      <p class="source-statement">{{ copy.reconstruction }}</p>
       <figure class="source-sheet"><a href="{{ sheet_url }}" target="_blank" rel="noopener"><img src="{{ sheet_url }}" alt="Signal Moth · front, side and back model sheet"></a><figcaption><strong>{{ copy.source }}</strong><br>{{ copy.official }}</figcaption></figure>
       <a class="sheet-download" href="{{ sheet_url }}" download="signal-moth-model-sheet.svg">↓ {{ copy.download_source }}</a>
       <a class="sheet-download" href="{{ model_url }}" download="signal-moth-studio.glb">↓ {{ copy.download_model }}</a>
       <section class="rights-card"><span class="dimension-kicker">03 / {{ copy.rights }}</span><dl>
-        <div><dt>{{ copy.review }}</dt><dd>{{ copy.permitted }} · {{ copy.model_review_note }}</dd></div>
+        <div><dt>{{ copy.review }}</dt><dd>{{ copy.permitted }}</dd></div>
         <div><dt>{{ copy.display }}</dt><dd>{{ copy.permitted }}</dd></div>
         <div><dt>{{ copy.download }}</dt><dd>{{ details.get('license','CC-BY-4.0') }} · {{ copy.model_download_scope }}</dd></div>
         <div><dt>{{ copy.remix }}</dt><dd>{{ copy.permitted if details.get('allow_remix') else copy.restricted }}</dd></div>
@@ -47,5 +47,5 @@
   </section>
   <section class="rights-card evidence-rights"><span class="dimension-kicker">02 / {{ copy.rights }}</span><p>{{ copy.evidence_note }}</p><dl><div><dt>{{ copy.review }}</dt><dd>{{ copy.permitted }}</dd></div><div><dt>{{ copy.display }}</dt><dd>{{ copy.permitted }} · {{ copy.view_display_scope }}</dd></div><div><dt>{{ copy.download }}</dt><dd>{{ copy.display_only }} · {{ copy.view_download_scope }}</dd></div><div><dt>{{ copy.remix }}</dt><dd>{{ copy.permitted if details.get('allow_remix') else copy.restricted }}</dd></div><div><dt>{{ copy.ai }}</dt><dd>{{ copy.permitted if details.get('allow_ai') else copy.restricted }}</dd></div></dl></section>
   {% endif %}
-</main>
+</div>
 {% endblock %}

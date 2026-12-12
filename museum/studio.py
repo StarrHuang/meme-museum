@@ -97,19 +97,22 @@ def studio(lang: str):
     if lang not in LANGS:
         abort(404)
     selected = request.args.get("work", "signal-moth-lost-frequency")
-    chosen = MuseumWork.query.filter_by(slug=selected, status="published", allow_remix=True).first()
-    if selected not in WORKS and not _eligible_source(chosen):
-        abort(404)
     copy = COPY.get(lang, _COPY_FALLBACK)
-    works = {slug: {**spec, "image_url": f"/memes/static/{spec['art']}"} for slug, spec in WORKS.items()}
+    works = {}
     for work in MuseumWork.query.filter_by(status="published", allow_remix=True).filter(MuseumWork.media_path.isnot(None)).order_by(MuseumWork.created_at.desc()).all():
-        if work.slug in WORKS:
-            continue
         if not _eligible_source(work):
             continue
-        works[work.slug] = {"title": {lang: work_text(work,"title",lang), "en": work_text(work,"title","en")}, "art": None, "image_url": work.media_path,
-                            "entry_slug": work.entry_slug, "license": work.license, "allow_remix": work.allow_remix,
-                            "allow_ai": work.allow_ai and _entry_permission(work.entry_slug, "allow_ai"), "allow_story": work.allow_story}
+        spec=WORKS.get(work.slug,{})
+        title=spec.get("title") if spec.get("entry_slug")==work.entry_slug else None
+        works[work.slug] = {"title": title or {lang: work_text(work,"title",lang), "en": work_text(work,"title","en")},
+                            "art":spec.get("art"), "image_url": work.media_path, "entry_slug": work.entry_slug,
+                            "license": work.license, "allow_remix": work.allow_remix,
+                            "allow_ai": work.allow_ai and _entry_permission(work.entry_slug, "allow_ai"),
+                            "allow_story": work.allow_story and _entry_permission(work.entry_slug,"allow_story")}
+    if selected not in works:
+        if "work" in request.args or not works:
+            abort(404)
+        selected=next(iter(works))
     if PIXEL_WORK in works:
         works[PIXEL_WORK].update(export_credit="Maple498 · Naiwa Codex Pet · CC BY 4.0 · Remix", frames=[f"{PIXEL_ROOT}frame-{i}.png" for i in range(5)])
     http_ai_ready = bool((current_app.config.get("STUDIO_AI_URL") or os.getenv("STUDIO_AI_URL")) and (current_app.config.get("STUDIO_AI_TOKEN") or os.getenv("STUDIO_AI_TOKEN")))
@@ -118,7 +121,19 @@ def studio(lang: str):
     ai_configured = provider_ready and reviewer_ready
     selected_source = works[selected]
     ai_allowed = bool(selected_source.get("allow_ai"))
-    return render_template("studio/index.html", lang=lang, copy=copy, aux=AUX.get(lang, AUX["en"]), ui=STUDIO_UI.get(lang, STUDIO_UI["en"]), works=works, selected=selected, source=selected_source, languages=LANGS, ai_configured=ai_configured, ai_allowed=ai_allowed)
+    meta={"title":copy["title"]}
+    if not request.args:
+        origin=current_app.config["PUBLIC_ORIGIN"].rstrip("/")
+        canonical=origin+request.path
+        meta.update(description=copy["dek"],canonical=canonical,indexable=True,
+                    alternates={code:f"{origin}/memes/{code}/studio/" for code in LANGS},
+                    schema={"@context":"https://schema.org","@type":"WebApplication","@id":canonical,
+                            "url":canonical,"name":copy["title"],"description":copy["dek"],"inLanguage":lang,
+                            "applicationCategory":"MultimediaApplication","operatingSystem":"Web"})
+        if selected_source["image_url"].startswith("/memes/static/exhibits/"):
+            meta["social_image"]=origin+selected_source["image_url"].removesuffix(".svg")+".png"
+            meta["schema"]["image"]=meta["social_image"]
+    return render_template("studio/index.html", lang=lang, copy=copy, **meta, aux=AUX.get(lang, AUX["en"]), ui=STUDIO_UI.get(lang, STUDIO_UI["en"]), works=works, selected=selected, source=selected_source, languages=LANGS, ai_configured=ai_configured, ai_allowed=ai_allowed)
 
 
 def _entry_permission(entry_slug: str, permission: str) -> bool:

@@ -49,6 +49,11 @@ def verify(path: Path = ASSET):
     assert len(skin["joints"]) >= 8, "Expected articulated body, wing, antenna, and leg joints"
     assert len(document["materials"]) >= 5, "Expected distinct PBR materials"
     assert len(document["animations"]) >= 1 and len(document["animations"][0]["channels"]) >= 4, "Expected wing and antenna animation channels"
+    material_names = {material.get("name") for material in document["materials"]}
+    assert "Sunlit yellow scarf" in material_names and "Glow mint" in material_names, "Expected scarf and luminous antenna materials"
+    mesh_names = {mesh.get("name") for mesh in document["meshes"]}
+    assert {"Scarf ring", "Scarf piping", "Left wing", "Right wing", "Left signal tip", "Right signal tip"} <= mesh_names, "Expected key character details"
+    assert document["asset"].get("extras", {}).get("source") == "/memes/static/exhibits/signal-moth-model-sheet.svg", "The official design source must remain in the asset record"
     skinned = 0
     for node in document["nodes"]:
         if "mesh" not in node:
@@ -64,6 +69,10 @@ def verify(path: Path = ASSET):
         assert all(max(row) < len(skin["joints"]) for row in joints), "Joint slot is outside the skin"
         assert all(abs(sum(row) - 1.0) < 1e-5 for row in weights), "Skin weights must sum to one"
     assert skinned >= 12, f"Expected separately addressable model parts, got {skinned}"
+    for wing_name in ("Left wing", "Right wing"):
+        mesh = next(item for item in document["meshes"] if item["name"] == wing_name)
+        position_count = document["accessors"][mesh["primitives"][0]["attributes"]["POSITION"]]["count"]
+        assert position_count >= 150, "Wing outlines should retain sampled curves rather than a low-poly polygon"
     print(f"GLB verified: {path.stat().st_size:,} bytes, {skinned} skinned parts, {len(skin['joints'])} joints, {len(document['materials'])} materials, {len(document['animations'][0]['channels'])} animation channels")
 
 

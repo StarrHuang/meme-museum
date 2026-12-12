@@ -102,3 +102,28 @@ def test_audit_bytes_need_reviewed_identity(app):
         assert db.session.get(ImageSample,digest).src==link
         assert not enroll_verified(entry.slug,link,digest,raw)
         db.session.rollback()
+
+
+def test_studio_public_application_and_withdrawn_works(app):
+    """每个工厂首页都有本地化应用元数据，隐藏作品不再出现于工厂或带参数链接。"""
+    import json
+    import re
+    from museum.models import Work
+    c=app.test_client()
+    for lang in LOCALES:
+        path=f"/memes/{lang}/studio/"
+        html=c.get(path).get_data(as_text=True)
+        block=re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+        schema=json.loads(block.group(1))
+        assert schema["@type"]=="WebApplication" and schema["inLanguage"]==lang
+        assert schema["url"].endswith(path) and schema["name"] in html
+        assert html.count("<main ")==1
+        assert b'noindex' in c.get(path+'?work=signal-moth-night-post').data
+    with app.app_context():
+        old=db.session.get(Work,"signal-moth-lost-frequency")
+        old.allow_remix=False
+        db.session.flush()
+        assert c.get("/memes/en/studio/?work="+old.slug).status_code==404
+        page=c.get("/memes/en/studio/")
+        assert page.status_code==200 and b"signal-moth-lost-frequency" not in page.data
+        db.session.rollback()

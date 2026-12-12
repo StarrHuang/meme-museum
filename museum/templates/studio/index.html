@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ copy.title }} · Meme Museum{% endblock %}
 {% block content %}
-<main class="atelier" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}">
+<div class="atelier" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}">
   <header class="atelier-head">
     <div class="atelier-heading">
       <p class="atelier-kicker">{{ copy.eyebrow }}</p>
@@ -84,7 +84,7 @@
   </div>
 
   <section class="gallery"><div class="section-heading"><div><span class="section-kicker">COLLECTION / {{ '%02d'|format(works|length) }}</span><h2>{{ copy.works }}</h2></div></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span><small>{{ work.license }} · Remix {{ '✓' if work.allow_remix else '—' }}</small></a>{% endfor %}</div></section>
-</main>
+</div>
 <link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}">
 <script src="{{ url_for('studio.static', filename='studio.js') }}" defer></script>
 {% endblock %}

@@ -120,13 +120,33 @@ def torus_y(major=0.34, tube=0.12, y=0.08, around=36, cross=12):
     for a in range(around):
         for b in range(cross):
             i = a * (cross + 1) + b
-            indices.extend([i, i + cross + 1, i + cross + 2, i, i + cross + 2, i + 1])
+            # 外向法线要求反转环向与管向的顶点顺序。
+            indices.extend([i, i + cross + 2, i + cross + 1, i, i + 1, i + cross + 2])
     return vertices, normals, indices
 
 
+def quadratic_curve(start, control, end, steps=8):
+    """按二次贝塞尔曲线采样翅膀轮廓和翅脉。"""
+    points = []
+    for index in range(steps):
+        t = index / steps
+        inverse = 1 - t
+        points.append([inverse * inverse * start[0] + 2 * inverse * t * control[0] + t * t * end[0],
+                       inverse * inverse * start[1] + 2 * inverse * t * control[1] + t * t * end[1]])
+    return points
+
+
 def wing(sign):
-    """生成一侧带厚度、前后面的翼片网格。"""
-    outline = [[.22,.48], [.62,.88], [1.20,.91], [1.45,.52], [1.20,.16], [.92,-.05], [1.12,-.54], [.78,-.69], [.38,-.32]]
+    """按设定稿的四段曲线生成一侧有厚度的翼片。"""
+    outline = []
+    start = (.25, .58)
+    curves = [((1.08, 1.48), (1.42, .96)),
+              ((1.49, .46), (.88, .07)),
+              ((1.25, -.37), (1.01, -.98)),
+              ((.67, -1.08), (.33, -.54))]
+    for control, end in curves:
+        outline.extend(quadratic_curve(start, control, end, steps=8))
+        start = end
     ring = [[sign * x, y, -.10] for x, y in outline]
     center = [sign * .72, .09, -.08]
     vertices, normals, indices = [], [], []
@@ -186,6 +206,11 @@ def combine(*geometries):
     return positions, normals, indices
 
 
+def curved_tube(points, radius=.012, sides=7):
+    """沿平滑采样点拼接短圆管，生成弯曲翅脉。"""
+    return combine(*(tube(start, end, radius, sides) for start, end in zip(points, points[1:])))
+
+
 def inverse_translation(position):
     """按 glTF 列主序生成静止姿态的逆绑定矩阵。"""
     x, y, z = position
@@ -199,10 +224,11 @@ def make_glb():
         {"name": "Moonlit wing", "pbrMetallicRoughness": {"baseColorFactor": [0.27,.68,.59,1], "metallicFactor": .08, "roughnessFactor": .55}},
         {"name": "Warm ivory body", "pbrMetallicRoughness": {"baseColorFactor": [.82,.75,.62,1], "metallicFactor": 0, "roughnessFactor": .84}},
         {"name": "Midnight face", "pbrMetallicRoughness": {"baseColorFactor": [.11,.17,.26,1], "metallicFactor": .03, "roughnessFactor": .5}},
-        {"name": "Courier scarf", "pbrMetallicRoughness": {"baseColorFactor": [.92,.39,.19,1], "metallicFactor": .02, "roughnessFactor": .7}},
+        {"name": "Sunlit yellow scarf", "pbrMetallicRoughness": {"baseColorFactor": [.98,.76,.31,1], "metallicFactor": .02, "roughnessFactor": .66}},
         {"name": "Signal gold", "pbrMetallicRoughness": {"baseColorFactor": [.96,.78,.35,1], "metallicFactor": .05, "roughnessFactor": .48}},
-        {"name": "Glow mint", "pbrMetallicRoughness": {"baseColorFactor": [.55,.94,.79,1], "metallicFactor": .01, "roughnessFactor": .3}, "emissiveFactor": [.24,.7,.48]},
+        {"name": "Glow mint", "pbrMetallicRoughness": {"baseColorFactor": [.55,.98,.81,1], "metallicFactor": .01, "roughnessFactor": .3}, "emissiveFactor": [.6,1,.72], "extensions": {"KHR_materials_emissive_strength": {"emissiveStrength": 2.5}}},
         {"name": "Wing vein", "pbrMetallicRoughness": {"baseColorFactor": [.72,.96,.85,1], "metallicFactor": 0, "roughnessFactor": .58}},
+        {"name": "Scarf ember piping", "pbrMetallicRoughness": {"baseColorFactor": [.9,.36,.18,1], "metallicFactor": 0, "roughnessFactor": .72}},
     ]
     nodes = [
         {"name": "RigRoot", "children": [1]},
@@ -227,8 +253,9 @@ def make_glb():
 
     add_part("Soft body", ellipsoid((0,-.06,.06), (.34,.78,.31)), 1, "Torso")
     add_part("Face mask", ellipsoid((0,.47,.33), (.29,.25,.16)), 2, "Head")
-    add_part("Scarf ring", torus_y(), 3, "Torso")
-    add_part("Beacon", ellipsoid((0,-.22,.38), (.12,.12,.09), 10, 16), 4, "Torso")
+    add_part("Scarf ring", torus_y(major=.30, tube=.105, y=.27), 3, "Torso")
+    add_part("Scarf piping", torus_y(major=.30, tube=.025, y=.15), 7, "Torso")
+    add_part("Beacon", ellipsoid((0,-.04,.38), (.12,.12,.09), 10, 16), 4, "Torso")
     add_part("Left eye", ellipsoid((-.105,.48,.475), (.038,.075,.024), 10, 14), 5, "Head")
     add_part("Right eye", ellipsoid((.105,.48,.475), (.038,.075,.024), 10, 14), 5, "Head")
     add_part("Smile", tube((-.055,.31,.475),(.055,.31,.475),.012,8), 4, "Head")
@@ -238,20 +265,19 @@ def make_glb():
         label = "Left" if side < 0 else "Right"
         wing_joint = "WingLeft" if side < 0 else "WingRight"
         add_part(f"{label} wing spot", ellipsoid((side*.98,.44,-.02),(.105,.105,.045),10,14), 4, wing_joint)
-        veins = [
-            tube((side*.28,.25,-.01),(side*.85,.61,-.01),.012,7),
-            tube((side*.28,.02,-.01),(side*.78,-.19,-.01),.012,7),
-            tube((side*.78,-.19,-.01),(side*1.00,-.48,-.01),.01,7),
-        ]
+        upper = quadratic_curve((.30,.43),(.80,.96),(1.23,.80),7)
+        lower = quadratic_curve((.32,.04),(.82,-.08),(1.00,-.52),7)
+        veins = [curved_tube([(side*x,y,-.015) for x,y in upper],.012,7),
+                 curved_tube([(side*x,y,-.015) for x,y in lower],.012,7)]
         add_part(f"{label} wing veins", combine(*veins), 6, wing_joint)
-    left_antenna = combine(tube((-.16,.64,.03),(-.29,.89,.03),.022), tube((-.29,.89,.03),(-.52,1.10,.02),.022), tube((-.52,1.10,.02),(-.75,1.08,.02),.022))
-    right_antenna = combine(tube((.16,.64,.03),(.29,.89,.03),.022), tube((.29,.89,.03),(.52,1.10,.02),.022), tube((.52,1.10,.02),(.75,1.08,.02),.022))
+    left_antenna = combine(curved_tube([(-.16,.64,.03),(-.24,.92,.03),(-.43,1.35,.02),(-.62,1.62,.02),(-.76,1.60,.02)],.024),)
+    right_antenna = combine(curved_tube([(.16,.64,.03),(.24,.92,.03),(.43,1.35,.02),(.62,1.62,.02),(.76,1.60,.02)],.024),)
     add_part("Left antenna", left_antenna, 4, "AntennaLeft")
     add_part("Right antenna", right_antenna, 4, "AntennaRight")
-    add_part("Left signal tip", ellipsoid((-.76,1.08,.02),(.065,.065,.065),9,12), 5, "AntennaLeft")
-    add_part("Right signal tip", ellipsoid((.76,1.08,.02),(.065,.065,.065),9,12), 5, "AntennaRight")
-    add_part("Left foot", combine(tube((-.17,-.73,.03),(-.18,-1.00,.04),.035), tube((-.18,-1.00,.04),(-.31,-1.01,.06),.04)), 3, "LegLeft")
-    add_part("Right foot", combine(tube((.17,-.73,.03),(.18,-1.00,.04),.035), tube((.18,-1.00,.04),(.31,-1.01,.06),.04)), 3, "LegRight")
+    add_part("Left signal tip", ellipsoid((-.77,1.60,.02),(.095,.095,.095),11,16), 5, "AntennaLeft")
+    add_part("Right signal tip", ellipsoid((.77,1.60,.02),(.095,.095,.095),11,16), 5, "AntennaRight")
+    add_part("Left foot", combine(tube((-.17,-.73,.03),(-.18,-1.00,.04),.04), tube((-.18,-1.00,.04),(-.32,-1.01,.06),.05)), 7, "LegLeft")
+    add_part("Right foot", combine(tube((.17,-.73,.03),(.18,-1.00,.04),.04), tube((.18,-1.00,.04),(.32,-1.01,.06),.05)), 7, "LegRight")
 
     # 写入一个 MAT4 访问器，静止时每根骨骼都会抵消自身绑定平移。
     joint_positions = [(0,0,0),(0,0,0),(-.28,.18,0),(-.80,.18,0),(.28,.18,0),(.80,.18,0),(0,.45,0),(-.16,.65,0),(.16,.65,0),(-.17,-.73,0),(.17,-.73,0)]
@@ -268,12 +294,13 @@ def make_glb():
         animations["samplers"].append({"input": times, "output": output, "interpolation": "LINEAR"})
         animations["channels"].append({"sampler": sampler_index, "target": {"node": node, "path": "rotation"}})
     document = {
-        "asset": {"version": "2.0", "generator": "Meme Museum Atelier · original procedural model", "copyright": "Signal Moth character study · CC BY 4.0", "extras": {"provenance": "Museum-made interpretive reconstruction from the official Signal Moth model sheet.", "license": "CC-BY-4.0"}},
+        "asset": {"version": "2.0", "generator": "Meme Museum Atelier · original procedural model", "copyright": "Signal Moth character study · CC BY 4.0", "extras": {"provenance": "Museum-made interpretive reconstruction from the official Signal Moth model sheet.", "source": "/memes/static/exhibits/signal-moth-model-sheet.svg", "license": "CC-BY-4.0"}},
         "scene": 0, "scenes": [{"name": "Signal Moth model room", "nodes": [0, *part_nodes]}], "nodes": nodes,
         "meshes": builder.meshes, "materials": materials,
         "skins": [{"name": "Signal Moth articulated rig", "skeleton": 0, "joints": list(range(0,11)), "inverseBindMatrices": inverse}],
         "animations": [animations], "accessors": builder.accessors, "bufferViews": builder.views,
         "buffers": [{"byteLength": len(builder.binary)}],
+        "extensionsUsed": ["KHR_materials_emissive_strength"],
     }
     json_bytes = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     json_bytes += b" " * ((4 - len(json_bytes) % 4) % 4)

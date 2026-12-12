@@ -82,11 +82,7 @@ def create_app(config=None):
             if "csrf" not in session:
                 session["csrf"]=secrets.token_urlsafe(32)
             return session["csrf"]
-        meta={}
-        if request.endpoint=="studio.studio" and request.method=="GET" and not request.args:
-            origin=app.config["PUBLIC_ORIGIN"]
-            meta={"indexable":True,"canonical":origin+request.path,"alternates":{code:f"{origin}/memes/{code}/studio/" for code in LOCALES},"description":translate("Make captions, collages and animated remixes.","制作配字、拼图和动态表情。","Crea collages, textos y animaciones.","Crie colagens, textos e animações.","Créez des collages, légendes et animations.","文字入り画像、コラージュやアニメを作成。","자막, 콜라주, 애니메이션 만들기.")}
-        return dict(**meta,lang=g.lang,L=translate,locales=LOCALES,csrf_token=token,origin=app.config["PUBLIC_ORIGIN"],viewer=g.user,sponsor=placement(g.lang))
+        return dict(lang=g.lang,L=translate,locales=LOCALES,csrf_token=token,origin=app.config["PUBLIC_ORIGIN"],viewer=g.user,sponsor=placement(g.lang))
     @app.after_request
     def headers(response):
         """隔离私有响应并防止浏览器推断上传文件类型。"""
