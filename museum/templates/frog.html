@@ -26,7 +26,7 @@
       <a class="frog-plate" href="{{ hero.src }}" aria-label="{{ local(hero.alt,lang) }}"><img src="{{ hero.src }}" width="{{hero.width}}" height="{{hero.height}}" alt="{{ local(hero.alt,lang) }}" fetchpriority="high"></a>
       <figcaption><a href="{{ hero.source_url }}">{{ local(hero.credit,lang) or image_source }} ↗</a></figcaption>
     </figure>
-  </header>
+  </header>{% include 'atlas/entry_nav.html' %}
 
   <section id="memes" class="frog-section">
     <div class="frog-sectionhead"><h2>{{ memes_label }}</h2><a href="/memes/{{ lang }}/works/?q=milky-frog">{{ L('Collection','作品库','Colección','Coleção','Collection','作品庫','작품집') }} ↗</a></div>

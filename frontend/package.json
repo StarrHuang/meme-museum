@@ -1,0 +1,1 @@
+{"name":"museum-atlas","private":true,"scripts":{"build":"esbuild atlas.tsx --bundle --minify --legal-comments=external --outfile=../museum/static/atlas.js"},"dependencies":{"react":"19.2.4","react-dom":"19.2.4"},"devDependencies":{"esbuild":"0.25.12"}}

@@ -1,0 +1,20 @@
+{
+  "name": "meme-museum-model-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "model:generate": "python3 generate_model.py",
+    "model:verify": "python3 verify_model.py",
+    "model:validate": "node validate_glb.cjs",
+    "model:loader-check": "node verify_loader.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="crumb" href="/memes/{{lang}}/wiki/{{entry.slug}}/">← {{display_name(entry)}}</a>
+<div class="index-title"><h1>{{title}}</h1></div>
+{% if intro %}<p class="intro">{{intro}}</p>{% endif %}
+<div class="study-set">{% for s in notes %}<article>
+{% if s.src %}<img src="{{s.src}}" alt="{{local(s.alt or s.title,lang)}}" referrerpolicy="no-referrer">{% endif %}
+<h2>{{local(s.title or s.alt,lang)}}</h2>{% if s.text %}<p>{{local(s.text,lang)}}</p>{% endif %}
+<a href="{{s.url or s.source_url}}" rel="noreferrer">{{local(s.source or s.credit,lang)}} ↗</a>
+{% if s.image_url %} · <a href="{{s.image_url}}">{{local(s.credit,lang)}} ↗</a>{% endif %}
+{% if s.license_url %} · <a rel="license" href="{{s.license_url}}">{{s.license}}</a>{% endif %}
+</article>{% endfor %}</div>
+{% endblock %}

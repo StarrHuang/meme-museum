@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from 'atlas/macros.html' import tile, ribbon,look with context %}
+{% block content %}
+{% if entry %}<a class="crumb" href="/memes/{{lang}}/wiki/{{entry.slug}}/">← {{display_name(entry)}}</a>{% endif %}
+<div class="index-title"><h1>{{title}}</h1>{% if not personal %}{{look(q|default(''))}}{% endif %}</div>
+{% if personal %}<p class="meta">{{t('local')}}</p>
+<label class="consent"><input type="checkbox" data-consent> {{L('Contribute anonymous weekly usage counts','参与每周匿名使用统计','Compartir estadísticas anónimas semanales','Compartilhar contagens semanais anônimas','Contribuer aux statistiques anonymes hebdomadaires','週ごとの匿名集計に協力','주간 익명 통계에 참여')}}</label>{% endif %}
+{% if mode and not personal %}<nav class="rail-links">{% for key in ['all','wiki','works','templates','remix','gif'] %}<a {% if mode==key %}aria-current="page"{% endif %} href="/memes/{{lang}}/explore/?type={{key}}{% if q %}&amp;q={{q|urlencode}}{% endif %}">{{'GIF' if key=='gif' else t(key)}}</a>{% endfor %}</nav>{% endif %}
+{% for key,items in sections %}{{ribbon(key,items)}}{% endfor %}
+<section data-results aria-live="polite">
+<div class="shelf loose" {% if personal %}data-personal hidden{% endif %}>
+{% for card in cards %}{{tile(card,loop.index<=5)}}{% endfor %}
+</div>
+{% if personal or not cards %}<p class="empty" data-empty>{{t('empty')}} · <a href="/memes/{{lang}}/explore/">{{t('explore')}} ↗</a></p>{% endif %}
+{% if number and number*60<total and not personal %}<a class="pill" href="?type={{mode}}&amp;q={{q|urlencode}}&amp;page={{number+1}}">{{t('next')}}</a>{% endif %}
+</section>
+{% endblock %}

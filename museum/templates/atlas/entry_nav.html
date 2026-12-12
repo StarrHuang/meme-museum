@@ -1,0 +1,11 @@
+{% from 'atlas/macros.html' import icon,save with context %}
+<nav class="room-links">
+<a href="/memes/{{lang}}/universe/{{item.slug}}/">{{icon("graph")}}{{t('universe')}}</a>
+{% if item.status=='published' and item.slug in ['darth-vader','milky-frog','yoda','distracted-boyfriend'] %}<a href="/memes/{{lang}}/wiki/{{item.slug}}/design/">{{t('design')}}</a>{% endif %}
+{% if works %}<a href="/memes/{{lang}}/wiki/{{item.slug}}/memes/">{{t('works')}}</a>{% endif %}
+{% if has_model(item) %}<a class="model-link" href="/memes/{{lang}}/wiki/{{item.slug}}/model/">{{t('model')}} ↗</a>{% endif %}
+{% if visual_editions(item)|length > 1 %}<a href="/memes/{{lang}}/wiki/{{item.slug}}/versions/">{{t('versions')}}</a>{% endif %}
+<a href="/memes/{{lang}}/entry-history/{{item.slug}}/">{{L('Edits','档案修订','Ediciones','Edições','Révisions','編集履歴','수정 이력')}}</a>
+<a href="/memes/{{lang}}/corrections/entry/{{item.slug}}/">{{L("Suggest a correction","纠错","Proponer corrección","Sugerir correção","Proposer une correction","訂正を提案","수정 제안")}}</a>
+{{save('wiki/'+item.slug)}}<button class="mm-icon-btn" data-share="wiki/{{item.slug}}" aria-label="{{t('share')}}">{{icon('share')}}</button>
+</nav>

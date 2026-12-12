@@ -1,0 +1,154 @@
+[
+  {
+    "slug": "milk-dragon",
+    "edition": "standard-3d",
+    "credit": "第七印象 · Nailoong",
+    "url": "https://www.nailoong.com/business/ipIncubation/",
+    "src": "https://www.nailoong.com/_ipx/q_85/img/business/nl_base_3d.png",
+    "sha": "e7efd32883b7319f1af0f08af4ffc6cba96e5a5955c6524a2649fa8fb5adbb5c",
+    "version": {
+      "en": "Standard 3D",
+      "zh": "基础 3D 形象",
+      "es": "3D original",
+      "pt": "3D original",
+      "fr": "3D classique",
+      "ja": "基本の3D",
+      "ko": "기본 3D"
+    },
+    "width": 445,
+    "height": 600
+  },
+  {
+    "slug": "milk-dragon",
+    "edition": "standard-2d",
+    "credit": "第七印象 · Nailoong",
+    "url": "https://www.nailoong.com/business/ipIncubation/",
+    "src": "https://www.nailoong.com/_ipx/q_85/img/business/nl_base_2d.png",
+    "sha": "487982e83e7b1636c929595447942dd13b8a8a376a3ac8cca82763cc6bd2eb12",
+    "version": {
+      "en": "Standard 2D",
+      "zh": "基础 2D 形象",
+      "es": "2D original",
+      "pt": "2D original",
+      "fr": "2D classique",
+      "ja": "基本の2D",
+      "ko": "기본 2D"
+    },
+    "width": 219,
+    "height": 212
+  },
+  {
+    "slug": "milk-dragon",
+    "edition": "chibi-2d",
+    "credit": "第七印象 · Nailoong",
+    "url": "https://www.nailoong.com/business/ipIncubation/",
+    "src": "https://www.nailoong.com/_ipx/q_85/img/business/nl_cute_2d.png",
+    "sha": "0d4dce6078ddda4239127f663f2b7e23882ea33f1436615c9cbaf77ed4b81332",
+    "version": {
+      "en": "Chibi 2D",
+      "zh": "Q 版 2D 形象",
+      "es": "2D chibi",
+      "pt": "2D chibi",
+      "fr": "Chibi 2D",
+      "ja": "デフォルメ2D",
+      "ko": "SD 2D"
+    },
+    "width": 207,
+    "height": 207
+  },
+  {
+    "slug": "milk-dragon",
+    "edition": "chibi-3d",
+    "credit": "第七印象 · Nailoong",
+    "url": "https://www.nailoong.com/business/ipIncubation/",
+    "src": "https://www.nailoong.com/_ipx/q_85/img/business/nl_cute_3d.png",
+    "sha": "c781e9e6f4ec8c0ef776dfa2fa4dabbfb0a47376c069c9618c732a4c251f5573",
+    "version": {
+      "en": "Chibi 3D",
+      "zh": "Q 版 3D 形象",
+      "es": "3D chibi",
+      "pt": "3D chibi",
+      "fr": "Chibi 3D",
+      "ja": "デフォルメ3D",
+      "ko": "SD 3D"
+    },
+    "width": 212,
+    "height": 212
+  },
+  {
+    "slug": "shrek",
+    "edition": "movie-2001",
+    "credit": "DreamWorks Animation",
+    "url": "https://www.dreamworks.com/movies/shrek",
+    "src": "https://www.dreamworks.com/storage/movies/shrek/shrek-hero-image.jpg",
+    "sha": "0831a62fda76701456b693a37a19eec1259c4134c01b705a3e9023a478445635",
+    "version": {
+      "en": "Shrek · 2001 film",
+      "zh": "《怪物史瑞克》电影主视觉 · 2001",
+      "es": "Shrek · película de 2001",
+      "pt": "Shrek · filme de 2001",
+      "fr": "Shrek · film de 2001",
+      "ja": "シュレック · 2001年劇場版",
+      "ko": "슈렉 · 2001년 영화"
+    },
+    "width": 3200,
+    "height": 1800
+  },
+  {
+    "slug": "grogu",
+    "edition": "star-wars",
+    "credit": "Lucasfilm · StarWars.com",
+    "url": "https://www.starwars.com/databank/grogu",
+    "src": "https://lumiere-a.akamaihd.net/v1/images/grogu-main_25a0f2fe.jpeg?region=0%2C23%2C1919%2C1080",
+    "sha": "2f4958107c4adce96393ace7626ca9b8b98e0ff1ac237e92c0ec1b428e430365",
+    "version": {
+      "en": "Star Wars Databank · Grogu",
+      "zh": "《星球大战》角色资料库 · 格罗古",
+      "es": "Base de datos de Star Wars · Grogu",
+      "pt": "Banco de dados Star Wars · Grogu",
+      "fr": "Encyclopédie Star Wars · Grogu",
+      "ja": "スター・ウォーズ公式資料 · グローグー",
+      "ko": "스타워즈 자료실 · 그로구"
+    },
+    "width": 1919,
+    "height": 1080
+  },
+  {
+    "slug": "pepe-the-frog",
+    "edition": "publisher",
+    "credit": "Matt Furie · Fantagraphics",
+    "url": "https://blog.fantagraphics.com/truthaboutpepe/",
+    "src": "https://i0.wp.com/blog.fantagraphics.com/wp-content/uploads/2016/04/boysclub-cover.png?resize=325%2C404&ssl=1",
+    "sha": "10b4e054978bd6ac08ec01671c4bced308e87d2edd3a02afdd047f44d6d99cf7",
+    "version": {
+      "en": "Boy’s Club cover · lower right",
+      "zh": "《Boy’s Club》封面 · 右下角",
+      "es": "Portada de Boy’s Club · abajo a la derecha",
+      "pt": "Capa de Boy’s Club · embaixo à direita",
+      "fr": "Couverture de Boy’s Club · en bas à droite",
+      "ja": "『Boy’s Club』表紙 · 右下",
+      "ko": "Boy’s Club 표지 · 오른쪽 아래"
+    },
+    "width": 325,
+    "height": 404
+  },
+  {
+    "slug": "spongebob-squarepants",
+    "edition": "publisher",
+    "credit": "Nickelodeon · Paramount+",
+    "url": "https://www.paramountplus.com/sneak-peak/where-to-watch-spongebob/",
+    "src": "https://www.paramountplus.com/sneak-peak/wp-content/uploads/2026/07/image-252-1024x576.jpeg",
+    "sha": "c2572d632204b534e1b549e980ccfc15ead5bef92eb36ab45f1831e09927c62a",
+    "version": {
+      "en": "SpongeBob and Patrick",
+      "zh": "海绵宝宝与派大星",
+      "es": "Bob Esponja y Patricio",
+      "pt": "Bob Esponja e Patrick",
+      "fr": "Bob et Patrick",
+      "ja": "スポンジ・ボブとパトリック",
+      "ko": "스폰지밥과 뚱이"
+    },
+    "width": 1024,
+    "height": 576
+  }
+]

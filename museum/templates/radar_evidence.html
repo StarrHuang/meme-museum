@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="community-form prose">
+  <p class="meta">{{L('Public source supplement','公开来源补录','Fuentes públicas','Fontes públicas','Sources publiques','公開資料の補足','공개 출처 보완')}}</p>
+  <h1>{{title}}</h1>
+  <p>{{description}}</p>
+  <p>{{L('Use a public page outside Wikimedia. A submission is a review lead; it affects rankings only after a moderator checks the original source. No paid API is called.','可补录维基以外的公开页面。提交仅进入人工核查队列，审核员确认原始来源后才可能影响榜单。本流程不调用付费 API。','Puedes enviar una página pública ajena a Wikimedia. Solo influye en la lista tras verificar la fuente original. No se usan API de pago.','Envie uma página pública fora da Wikimedia. Ela só afeta a lista após revisão da fonte original. Nenhuma API paga é chamada.','Soumettez une page publique hors Wikimedia. Elle ne peut influencer le classement qu’après vérification humaine. Aucun service payant n’est appelé.','Wikimedia以外の公開ページを提出できます。原資料を確認した後にのみランキングへ反映されます。有料APIは呼び出しません。','Wikimedia 외 공개 페이지를 제출할 수 있습니다. 원본 확인 후에만 순위에 반영됩니다. 유료 API는 호출하지 않습니다.')}}</p>
+  <form method="post" class="community-form" action="/memes/{{lang}}/rankings/evidence/">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <label>{{L('Archive entry','馆藏档案','Ficha del archivo','Registro do acervo','Fiche d’archive','収蔵項目','아카이브 항목')}}
+      <select name="slug" required><option value="">—</option>{% for entry in entries %}<option value="{{entry.slug}}">{{display_name(entry)}} · {{entry.slug}}</option>{% endfor %}</select></label>
+    <label>{{L('Public source title','公开来源标题','Título de la fuente','Título da fonte','Titre de la source','公開資料のタイトル','공개 출처 제목')}}<input name="source_title" maxlength="240" required></label>
+    <label>{{L('Source URL (HTTPS)','来源链接（HTTPS）','URL de la fuente (HTTPS)','URL da fonte (HTTPS)','URL de la source (HTTPS)','出典URL（HTTPS）','출처 URL (HTTPS)')}}<input type="url" name="source_url" maxlength="2048" placeholder="https://" required></label>
+    <label>{{L('Source type','来源类型','Tipo de fuente','Tipo de fonte','Type de source','資料種別','출처 유형')}}
+      <select name="source_kind" required>{% for kind in metric_kinds %}<option value="{{kind}}">{{metric_kind_labels[kind]}}</option>{% endfor %}</select></label>
+    <label>{{L('Measure name and unit','指标名称及单位','Métrica y unidad','Métrica e unidade','Mesure et unité','指標名と単位','측정 항목과 단위')}}<input name="metric_label" maxlength="120" placeholder="views / rank / search index" required></label>
+    <label>{{L('Scope or market','范围或市场','Alcance o mercado','Escopo ou mercado','Périmètre ou marché','範囲または市場','범위 또는 시장')}}<input name="scope" maxlength="120" value="global" required></label>
+    <label>{{L('Observation date','观测日期','Fecha observada','Data observada','Date observée','観測日','관측 날짜')}}<input type="date" name="observed_on" required></label>
+    <div class="grid2">
+      <label>{{L('Measured value (optional)','实测数值（选填）','Valor medido (opcional)','Valor medido (opcional)','Valeur mesurée (facultatif)','実測値（任意）','측정값 (선택)')}}<input type="number" min="0" step="any" name="metric_value"></label>
+      <label>{{L('Rank position (optional)','排名名次（选填）','Posición (opcional)','Posição (opcional)','Rang (facultatif)','順位（任意）','순위 (선택)')}}<input type="number" min="1" step="1" name="rank_position"></label>
+    </div>
+    <label>{{L('Context for the reviewer','给审核员的说明','Contexto para revisión','Contexto para revisão','Contexte de vérification','確認用メモ','검토 참고사항')}}<textarea name="note" maxlength="500"></textarea></label>
+    <button type="submit">{{L('Submit for review','提交审核','Enviar a revisión','Enviar para revisão','Soumettre','審査に提出','검토 제출')}}</button>
+  </form>
+</section>
+<section class="section prose">
+  <h2>{{L('Approved public observations','已审核公开观测','Observaciones aprobadas','Observações aprovadas','Observations approuvées','承認済みの公開観測','승인된 공개 관측')}}</h2>
+  {% for row in evidence %}<article class="rankrow"><div><b><a href="/memes/{{lang}}/wiki/{{row.slug}}/">{{row.slug}}</a></b><small>{{row.observed_on}} · {{row.metric_label}} · {{row.scope}}</small></div><div><a href="{{row.source_url}}" rel="noopener">{{row.source_title}} ↗</a><small>{{row.source_host}} · {{row.source_kind}}</small></div><div class="rankmetric">{% if row.rank_position %}#{{row.rank_position}}{% endif %}{% if row.metric_value is not none %} {{'%.3g'|format(row.metric_value)}}{% endif %}<small>{{row.reviewed_at.isoformat() if row.reviewed_at else ''}}{% if row.reviewed_by %} · user:{{row.reviewed_by}}{% endif %}</small></div></article>{% else %}<p class="empty">{{L('No approved public observations yet.','暂无已审核公开观测。','Aún no hay observaciones aprobadas.','Ainda não há observações aprovadas.','Aucune observation approuvée pour le moment.','承認済みの公開観測はまだありません。','아직 승인된 공개 관측이 없습니다.')}}</p>{% endfor %}
+</section>
+{% endblock %}

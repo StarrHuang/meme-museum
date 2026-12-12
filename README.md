@@ -1,6 +1,8 @@
 # Meme Museum
 
 七种语言的角色档案馆、文化热榜、meme 仓库与创作工厂。所有公共页面位于 `/memes/`。可在自己的域名运行。
+[探索与开发接口](docs/atlas.md) · [周榜与图源运维](docs/radar-operations.md) · [审核和修订](docs/community-workflows.md) · [3D 展柜](frontend-model/README.md)
+
 
 ## 本地运行
 
@@ -29,6 +31,8 @@ flask --app wsgi run --port 8088
 - 可设置 `OLLAMA_URL` 指向自己的 Ollama，并在该服务上准备 `OLLAMA_MODEL` 指定的视觉模型。另一种部署方式是使用 `AI_MODERATION_URL` 和私有凭据连接自己的审核 API，协议见 `museum/services/moderation.py`。无法完成初审时，作品保留在私有队列。
 - 经营者可在数据卷内的 `sponsors.json` 按语言设置文本广告，例如 `{"en":{"text":"Sponsor name","url":"https://example.org/"}}`。公开页面明确标注广告，链接带 sponsored 属性。排序过程不读取广告配置。
 - 默认上传由应用控制访问。可选 S3 私有桶通过 `MUSEUM_S3_BUCKET` 启用，兼容服务可设置 `MUSEUM_S3_ENDPOINT`。桶应禁止公共读取；使用部署环境的凭据链，应用在授权后交付文件。
+- `init-museum` 创建新增的治理表后，运行 `flask --app wsgi heritage-index` 为现有角色、作品及已明示的策展关系建立首个版本、来源、署名和许可快照。重复运行只补缺项。已有资料没有记录的 AI 使用保持未知。
+- 编辑审核角色与作品投稿审核分开。可用 `flask --app wsgi grant-editor-review <handle>` 将现有账号设为编辑审核员；该角色审核 Wiki、作品修订和带来源纠错，不批准社区角色/作品投稿或图片封面。
 - 榜单、档案、作品、作者及历史期次具有可分享网址。语言路径为 `en zh es pt fr ja ko`。服务器直接输出 HTML、canonical、双向 hreflang 和结构化数据。地图位于 `/memes/sitemap.xml`。公开不等于已被搜索引擎索引或被 AI 引用。
 
 ## 创作工厂的模型服务

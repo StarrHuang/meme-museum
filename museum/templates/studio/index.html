@@ -1,24 +1,90 @@
 {% extends "base.html" %}
 {% block title %}{{ copy.title }} · Meme Museum{% endblock %}
 {% block content %}
-<div class="atelier" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-frames='{{source.get("frames",[])|tojson}}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{source.title.get(lang,source.title.en)}}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}">
-  <header class="atelier-head"><div><a href="/memes/{{lang}}/works/{{selected}}/">{{ source.title.get(lang,source.title.en) }} ↗</a><h1>{{ copy.title }}</h1><p class="atelier-dek">{{ copy.dek }}</p></div>{% if source.entry_slug == 'signal-moth' %}<a class="sheet-link" href="/memes/static/exhibits/signal-moth-model-sheet.svg" target="_blank" rel="noopener">{{ copy.model_sheet }} ↗</a>{% endif %}</header>
+<main class="atelier" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}">
+  <header class="atelier-head">
+    <div class="atelier-heading">
+      <p class="atelier-kicker">{{ copy.eyebrow }}</p>
+      <h1>{{ copy.title }}</h1>
+      <p class="atelier-dek">{{ copy.dek }}</p>
+    </div>
+    <div class="atelier-links">
+      <a class="source-link" href="/memes/{{ lang }}/works/{{ selected }}/">{{ source.title.get(lang,source.title.get('en','')) }} ↗</a>
+      {% if source.entry_slug == 'signal-moth' %}
+      <a class="model-link" href="/memes/{{ lang }}/wiki/signal-moth/model/">{{ ui.model_3d }} ↗</a>
+      <a class="source-link" href="/memes/static/exhibits/signal-moth-model-sheet.svg" target="_blank" rel="noopener">{{ copy.model_sheet }} ↗</a>
+      {% endif %}
+    </div>
+  </header>
+
   <div class="atelier-grid">
     <section class="workbench" aria-label="{{ copy.canvas }}">
+      <div class="canvas-toolbar">
+        <div class="tool-group">
+          <button type="button" id="add-text">＋ {{ copy.add_text }}</button>
+          <label class="button-like">＋ {{ copy.add_image }}<input id="image-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+        <div class="tool-group">
+          <button type="button" id="undo-action" aria-label="{{ ui.undo }}">↶ {{ ui.undo }}</button>
+          <button type="button" id="redo-action" aria-label="{{ ui.redo }}">↷ {{ ui.redo }}</button>
+        </div>
+      </div>
       <div class="canvas-wrap"><canvas id="studio-canvas" width="900" height="900" aria-label="{{ copy.canvas }}"></canvas></div>
-      <div class="workbench-foot"><span id="canvas-status">{{ copy.instructions }}</span><a href="/memes/{{ lang }}/submit/?type=work">{{ copy.submit }} ↗</a></div>
+      <div class="workbench-foot"><span id="canvas-status" role="status">{{ copy.instructions }}</span><a href="/memes/{{ lang }}/submit/?type=work" class="submit-work">{{ copy.submit }} ↗</a></div>
+
+      <section class="timeline-panel" aria-label="{{ ui.timeline }}">
+        <div class="section-heading"><div><span class="section-kicker">02 / MOTION</span><h2>{{ ui.timeline }}</h2></div><button type="button" id="save-pose">＋ {{ ui.keyframe }}</button></div>
+        <div class="timeline-track" id="timeline-track" role="tablist" aria-label="{{ ui.timeline }}"></div>
+        <div class="timeline-footer"><span id="frame-status"></span><button type="button" id="export-gif">◌ {{ copy.gif }}</button></div>
+      </section>
     </section>
-    <aside class="tools-panel">
-      <div class="panel-block"><h2>{{ copy.pick }}</h2><div class="art-picker">
-      {% for slug, work in works.items() %}<a class="art-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span></a>{% endfor %}
-      </div><p class="provenance">{{ copy.provenance }}</p></div>
-      <div class="panel-block"><h2>{{ copy.layers }}</h2><div class="tool-row"><button type="button" id="add-text">＋ {{ copy.add_text }}</button><label class="button-like">＋ {{ copy.add_image }}<input id="image-input" type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="remove-item">− {{ copy.remove }}</button></div><label class="field-label" for="item-text">{{ copy.caption }}</label><textarea id="item-text" rows="2" placeholder="{{ copy.caption_hint }}"></textarea><label class="range-label">{{ aux.size }} <input id="item-size" type="range" min="18" max="100" value="48"></label></div>
-      <div class="panel-block"><label class="field-label" for="work-title">{{ aux.work_title }}</label><input id="work-title" type="text" maxlength="120" placeholder="{{ aux.work_title_hint }}"><label class="field-label" for="caption-input">{{ copy.caption }}</label><input id="caption-input" type="text" maxlength="100" placeholder="{{ copy.caption_hint }}"><div class="tool-row export-row"><button type="button" class="primary" id="download-png">↓ {{ copy.download }}</button><button type="button" id="export-gif">◌ {{ copy.gif }}</button></div><a class="submit-work" href="/memes/{{ lang }}/submit/?type=work">{{ copy.submit }} <span>↗</span></a></div>
-      <div class="panel-block permission-block"><label><input type="checkbox" id="source-ok"> {{ copy.source }}</label><label><input type="checkbox" id="allow-ai" {% if not ai_allowed or not ai_configured %}disabled{% endif %}> {{ copy.ai }}</label><small>{{ aux.ai_restricted if not ai_allowed else copy.ai_note }}</small><label class="field-label" for="ai-prompt">{{ aux.prompt_label }}</label><textarea id="ai-prompt" rows="2" placeholder="{{ aux.prompt_hint }}" {% if not ai_allowed or not ai_configured %}disabled{% endif %}></textarea><button type="button" id="make-ai" hidden>{{ aux.make_ai }}</button><p id="ai-note" class="ai-note" hidden>{{ copy.not_configured }}</p>{% if not ai_configured %}<p class="ai-note">{{ copy.not_configured }}</p>{% endif %}</div>
+
+    <aside class="editor-panel">
+      <section class="panel-block project-block">
+        <div class="section-heading"><div><span class="section-kicker">01 / PROJECT</span><h2>{{ ui.save }}</h2></div><span class="autosave-dot" aria-hidden="true"></span></div>
+        <div class="project-actions">
+          <button type="button" class="primary" id="save-project">{{ ui.save }}</button>
+          <button type="button" id="restore-project">{{ ui.restore }}</button>
+          <button type="button" id="download-project">↓ {{ ui.export_project }}</button>
+          <label class="button-like">↑ {{ ui.import_project }}<input id="project-input" type="file" accept="application/json,.json"></label>
+        </div>
+        <p class="autosave-note" id="save-status" role="status"></p>
+      </section>
+
+      <section class="panel-block">
+        <div class="section-heading"><div><span class="section-kicker">02 / LAYERS</span><h2>{{ ui.layers }}</h2></div><button type="button" id="remove-item">− {{ copy.remove }}</button></div>
+        <ol id="layer-list" class="layer-list" aria-label="{{ ui.layers }}"></ol>
+        <div class="layer-controls"><button type="button" id="move-layer-up" aria-label="{{ ui.move_up }}">↑</button><button type="button" id="move-layer-down" aria-label="{{ ui.move_down }}">↓</button><button type="button" id="toggle-layer" aria-label="{{ ui.toggle_layer }}">◉</button></div>
+        <label class="field-label" for="item-text">{{ copy.caption }}</label>
+        <textarea id="item-text" rows="2" placeholder="{{ copy.caption_hint }}"></textarea>
+        <label class="range-label">{{ aux.size }} <input id="item-size" type="range" min="18" max="100" value="48"></label>
+      </section>
+
+      <section class="panel-block">
+        <span class="section-kicker">03 / EXPORT</span>
+        <label class="field-label" for="work-title">{{ aux.work_title }}</label><input id="work-title" type="text" maxlength="120" placeholder="{{ aux.work_title_hint }}">
+        <label class="field-label" for="caption-input">{{ copy.caption }}</label><input id="caption-input" type="text" maxlength="100" placeholder="{{ copy.caption_hint }}">
+        <div class="export-row"><button type="button" class="primary" id="download-png">↓ {{ copy.download }}</button></div>
+        <a class="submit-link" href="/memes/{{ lang }}/submit/?type=work">{{ copy.submit }} <span>↗</span></a>
+      </section>
+
+      <section class="panel-block rights-block">
+        <span class="section-kicker">04 / RIGHTS & REVIEW</span>
+        <p class="rights-source"><strong>{{ source.license }}</strong><br>{{ source.title.get(lang,source.title.get('en','')) }}</p>
+        <label><input type="checkbox" id="source-ok"> {{ copy.source }}</label>
+        <div class="permission-flags"><span class="flag{% if source.allow_remix %} allowed{% endif %}">{{ ui.right_remix }} {{ '✓' if source.allow_remix else '—' }}</span><span class="flag{% if source.allow_story %} allowed{% endif %}">{{ ui.right_story }} {{ '✓' if source.allow_story else '—' }}</span><span class="flag{% if source.allow_ai %} allowed{% endif %}">{{ ui.right_ai }} {{ '✓' if source.allow_ai else '—' }}</span></div>
+        <label class="ai-consent"><input type="checkbox" id="allow-ai" {% if not ai_allowed or not ai_configured %}disabled{% endif %}> {{ copy.ai }}</label>
+        <small>{{ aux.ai_restricted if not ai_allowed else copy.ai_note }}</small>
+        <label class="field-label" for="ai-prompt">{{ aux.prompt_label }}</label><textarea id="ai-prompt" rows="2" placeholder="{{ aux.prompt_hint }}" {% if not ai_allowed or not ai_configured %}disabled{% endif %}></textarea>
+        <button type="button" class="primary ai-button" id="make-ai" hidden>{{ aux.make_ai }}</button><p id="ai-note" class="ai-note" hidden>{{ copy.not_configured }}</p>
+        {% if not ai_configured %}<p class="ai-note">{{ copy.not_configured }}</p>{% endif %}
+      </section>
+      <p class="provenance">{{ copy.provenance }}</p>
     </aside>
   </div>
-  <section class="gallery"><div class="gallery-title"><h2>{{ copy.works }}</h2></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card" href="?work={{ slug }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span></a>{% endfor %}</div></section>
-</div>
+
+  <section class="gallery"><div class="section-heading"><div><span class="section-kicker">COLLECTION / {{ '%02d'|format(works|length) }}</span><h2>{{ copy.works }}</h2></div></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span><small>{{ work.license }} · Remix {{ '✓' if work.allow_remix else '—' }}</small></a>{% endfor %}</div></section>
+</main>
 <link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}">
 <script src="{{ url_for('studio.static', filename='studio.js') }}" defer></script>
 {% endblock %}

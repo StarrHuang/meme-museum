@@ -24,7 +24,35 @@ def local(value,lang):
 
 def display_name(entry):
     """提供不随展示语言改变的档案链接文字。"""
-    return local(entry.names,g.lang)
+    name=local(entry.names,g.lang)
+    if g.lang=="zh":
+        return {("q719748","鬼靈精"):"格林奇",("q429403","水野亞美"):"水野亚美",
+                ("q2281","索倫"):"索伦",("milky-frog","奶蛙 / Milky Frog"):"奶蛙"}.get((entry.slug,name),name)
+    return name
+
+def public_summary(entry, lang):
+    """去掉旧基础档案中已过时的无图说明。保留原始修订和所有事实。"""
+    value=local(entry.summaries,lang)
+    if entry.slug in ("milk-dragon","shrek","spongebob-squarepants") and (entry.details or {}).get("catalog_hero",{}).get("origin")=="publisher":
+        suffixes=("本档案只使用事实文字，不包含节目素材。",
+                  " This record uses factual text only and does not include show assets.",
+                  " Esta ficha solo contiene texto factual, sin material de la serie.",
+                  " Esta ficha contém apenas texto factual, sem materiais do programa.",
+                  " Cette fiche contient uniquement des faits, sans éléments de la série.",
+                  "この記録は事実情報のみで、番組素材を含みません。",
+                  " 이 기록은 사실 정보만 담고 프로그램 자료는 포함하지 않습니다.",
+                  "本档案不收录角色美术素材。","本档案只作事实介绍，不复制电影美术素材。",
+                  " This record describes the character without reproducing film artwork.",
+                  " No se copia arte del personaje."," Esta ficha no reproduce arte de la película.",
+                  " Esta ficha não copia arte do personagem."," Esta ficha não reproduz arte do filme.",
+                  " Aucune illustration n'est reproduite ici."," Cette fiche ne reproduit pas d'illustration du film.",
+                  "この記録にはキャラクター画像を複製していません。","この記録では映画の美術素材を複製しません。",
+                  " 이 기록에는 캐릭터 이미지가 복제되어 있지 않습니다."," 이 기록은 영화 이미지를 복제하지 않습니다.")
+        for line in suffixes:
+            value=value.removesuffix(line)
+        value=value.replace("; this record contains no copied character art.",".")
+    return value
+
 
 def public_entries():
     """仅查询已允许公开的基础或完整档案。"""
@@ -37,6 +65,9 @@ def public_works():
 def absolute_image(src):
     """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
     if src and src.startswith("https://"):
+        from .editions import catalogue
+        if src in {obj["src"] for obj in catalogue()}:
+            return src
         from .cover_queue import WIKI_CDNS, _publisher_pairs
         from .reference_leads import _safe_url
         from urllib.parse import urlsplit
@@ -71,7 +102,8 @@ def page(template,title,description,typ="CollectionPage",index=True,**values):
         """只有公开展馆才提供首页入口。"""
         frog = public_entries().filter_by(slug="milky-frog",status="published").first()
         return cover_for(frog) if frog else None
-    return render_template(template, cover_for=cover_for,feature_frog=feature_frog,
+    values.setdefault("cover_for",cover_for)
+    return render_template(template,feature_frog=feature_frog,
                            can_remix=_eligible_source,work_title=lambda w: work_text(w,"title",lang),title=title,description=description,canonical=canonical,alternates=alternates,indexable=index,schema=structured,local=local,display_name=display_name,**values)
 
 @bp.get("/")
@@ -115,7 +147,9 @@ def chart(lang,edition="all",week=None):
         highlights = sorted(newcomers, key=lambda e: e.created_at, reverse=True)[:5]
         highlights += [entries[key] for key in FEATURED
                       if key in entries and (entries[key].details or {}).get("catalog_hero")]
-    return page("chart.html",title,desc,highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
+    from .atlas import featured_works, groups
+    front=not week and edition=="all"
+    return page("chart.html",title,desc,front=front,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
 
 @bp.get("/<lang>/")
@@ -217,7 +251,7 @@ def entry(lang,slug):
         relation_slugs=[row["slug"] for row in gallery()["relations"]]
         visible={row.slug for row in public_entries().filter(Entry.slug.in_(relation_slugs))}
         exhibit=dict(visible_relation_slugs=visible,gallery=gallery(),remix_work=public_works().filter(Work.slug==PIXEL_WORK).first())
-    description=local(e.summaries,lang)
+    description=public_summary(e,lang)
     references=[s["url"] for s in e.sources if s.get("url")]
     if slug in EXHIBITS and e.status=="published":
         data=exhibition(slug)
@@ -265,7 +299,7 @@ def creator(lang,handle):
     """通过作者的公开作品发现其创作。"""
     u=User.query.filter_by(handle=handle).first_or_404()
     records=[(w,None) for w in public_works().filter(Work.author_id==u.id).all()]
-    return page("listing.html",u.handle,L("Published works","已发布作品","Obras publicadas","Obras publicadas","Œuvres publiées","公開作品","공개 작품"),"ProfilePage",index=bool(records),mode="creator",items=records)
+    return page("creator.html",u.handle,L("Published works","已发布作品","Obras publicadas","Obras publicadas","Œuvres publiées","公開作品","공개 작품"),"ProfilePage",index=bool(records),mode="creator",items=records,creator=u)
 
 @bp.get("/<lang>/method/")
 def method(lang):
@@ -295,6 +329,10 @@ def _sitemap_paths():
     for row in RegionDay.query:
         if row.items:
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
+    from .atlas import public_tails
+    tails.extend(public_tails())
+    tails.extend(f"wiki/{e.slug}/design/" for e in public_entries().filter(Entry.status=="published",Entry.slug.in_([*EXHIBITS,"milky-frog"])))
+    tails.extend(f"wiki/{slug}/memes/" for slug, in public_works().with_entities(Work.entry_slug).distinct())
     return sorted(set(tails))
 
 def _xml_urls(urls,index=False):

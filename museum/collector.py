@@ -24,6 +24,15 @@ def tick(app, now):
                              result.get("metrics", {}).get("status"), result.get("screens"))
         except Exception:
             logging.exception("Weekly collection failed")
+    with app.app_context():
+        try:
+            from .radar import run_maintenance
+            result = run_maintenance(now.date())
+            logging.info("radar created=%d processed=%d calls=%d pending=%d",
+                         result.get("created", 0), result.get("processed", 0),
+                         result.get("http_calls", 0), result.get("http_budget_remaining", 0))
+        except Exception:
+            logging.exception("Radar maintenance failed")
 
 
 def run():

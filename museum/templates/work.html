@@ -22,6 +22,8 @@
           {% elif not reference_only %}<a class="secondary-action" href="/memes/{{lang}}/studio/">{{L('Browse remixable works','浏览可改编作品','Ver obras remezclables','Ver obras para remix','Voir les œuvres à remixer','リミックスできる作品を見る','리믹스할 작품 보기')}} ↗</a>{% endif %}
           {% if work_source and work_source.remix_url and not can_remix(item) %}<a class="secondary-action" href="{{ work_source.remix_url }}" rel="external">{{L('Visit the source studio','前往原站创作','Ir al taller de origen','Abrir o estúdio de origem','Atelier de la source','公開元のスタジオへ','원본 스튜디오 열기')}} ↗</a>{% endif %}
           {% if item.allow_story and not reference_only %}<a class="secondary-action" href="/memes/{{lang}}/submit/?type=story&amp;entry={{entry.slug}}&amp;parent={{item.slug}}">{{L('Continue the story','续写故事','Continuar la historia','Continuar a história','Continuer le récit','続きを書く','이야기 이어쓰기')}}</a>{% endif %}
+          <a class="secondary-action" href="/memes/{{lang}}/works/{{item.slug}}/history/">{{L('Version and rights history','版本与权利历史','Historial de versiones y derechos','Histórico de versões e direitos','Historique des versions et des droits','版と権利の履歴','버전 및 권리 기록')}}</a>
+          <a class="secondary-action" href="/memes/{{lang}}/corrections/work/{{item.slug}}/">{{L('Suggest a correction','提交纠错','Proponer una corrección','Sugerir correção','Proposer une correction','訂正を提案','수정 제안')}}</a>
         </div>
       </div>
     </div>

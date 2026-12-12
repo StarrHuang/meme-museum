@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}{{ L('My cases','我的申请','Mis solicitudes','Meus casos','Mes demandes','自分の申請','내 신청') }}{% endblock %}
+{% block content %}<section><h1>{{ L('My correction requests and appeals','我的纠错与申诉','Mis correcciones y apelaciones','Minhas correções e recursos','Mes corrections et appels','訂正と異議申し立て','수정 요청 및 이의 제기') }}</h1>
+{% for item in cases %}<article><h2>{{ item.case_type }} · {{ item.target_type }}:{{ item.target_slug }}</h2><p>{{ item.status }} · {{ item.created_at }}</p><p>{{ item.statement }}</p>{% if item.proposed %}<pre>{{ item.proposed|tojson(indent=2) }}</pre>{% endif %}{% if item.source_url %}<p><a href="{{ item.source_url }}">{{ item.source_title or item.source_url }}</a></p>{% endif %}{% if item.review_note %}<p>{{ item.review_note }}</p>{% endif %}</article>{% else %}<p>{{ L('No cases yet.','暂无申请。','Sin solicitudes.','Nenhum caso.','Aucune demande.','申請はまだありません。','신청이 없습니다.') }}</p>{% endfor %}
+</section>{% endblock %}

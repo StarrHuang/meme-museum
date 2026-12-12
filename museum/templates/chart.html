@@ -1,55 +1,60 @@
 {% extends 'base.html' %}
 {% block head %}<link rel="stylesheet" href="/memes/static/discovery.css"><link rel="stylesheet" href="/memes/static/collection.css">{% endblock %}
-{% block content %}
-<div class="discovery">
+{% block content %}{% from 'atlas/macros.html' import tile,ribbon,look,rank_tabs with context %}
+<div class="discovery museum-home">
 <header class="discovery-heading">
   <h1>{{ L('Culture charts','文化趋势榜','Tendencias culturales','Tendências culturais','Tendances culturelles','カルチャーランキング','문화 트렌드 차트') }}</h1>
+  {{look()}}</header>
+{{rank_tabs()}}
+<div class="chart-dates">
   {% if result.week_start %}<p class="chart-period"><time datetime="{{ result.week_start }}">{{ result.week_start }}</time><span aria-hidden="true">—</span><time datetime="{{ result.week_end }}">{{ result.week_end }}</time></p>{% endif %}
-</header>
+  <span>Wikimedia · {{L('Article views','条目阅读量','Visitas a artículos','Visualizações de artigos','Consultations des articles','記事閲覧数','문서 조회수')}}</span>
+</div>
 <div class="chart-layout">
   <section id="chart" class="chart-panel">
-    <div class="chart-label"><h2>{{ L('Weekly chart','每周热榜','Lista semanal','Lista semanal','Classement hebdomadaire','週間チャート','주간 차트') }}</h2><a href="/memes/{{lang}}/charts/creations/">{{ L('Creation chart','创作热度榜','Lista de creación','Criações em alta','Créations en vogue','創作ランキング','창작 차트') }} ↗</a></div>
-    <p class="chart-measure">Wikimedia · {{L('Article views','条目阅读量','Visitas a artículos','Visualizações de artigos','Consultations des articles','記事閲覧数','문서 조회수')}}</p>
-    <nav class="tabs edition-tabs" aria-label="{{ L('Editions','语言版','Ediciones','Edições','Éditions','言語版','언어판') }}">
-      <a {% if edition=='all' %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/{% if week %}charts/all/{{week}}/{% endif %}">{{ L('All editions','全部语言版','Todas','Todas','Toutes','全言語版','모든 언어판') }}</a>
-      {% for code,label in locales.items() if not week or code in editions %}<a {% if code==edition %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/charts/{{code}}/{% if week %}{{week}}/{% endif %}">{{ label }}</a>{% endfor %}
-    </nav>
     <ol class="ranking">
     {% for row in rows %}
       {% set character=entries[row.slug] %}
       {% set cover=cover_for(character) %}
-      <li class="ranking-row">
-        <span class="rank-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
-        <div class="rank-entry">
-          <a class="rank-entry-link" href="/memes/{{lang}}/wiki/{{row.slug}}/">
-            {% if cover %}<img class="rank-portrait shot-{{character.details.get('catalog_hero',{}).get('framing','default')}}" referrerpolicy="no-referrer" src="{{ cover }}" alt="" width="64" height="64">{% endif %}
-            <strong>{{ display_name(character) }}</strong>
-          </a>
-          <div class="rank-sources">{% for obs in row.editions %}<a href="{{ obs.source_url }}">{{ obs.locale|upper }}</a>{% endfor %}</div>
-        </div>
-        <div class="rank-total"><b>{{ '{:,}'.format(row.views) }}</b>{% if row.source_url %}<a href="{{row.source_url}}">{{ L('Source','来源','Fuente','Fonte','Source','出典','출처') }} ↗</a>{% endif %}</div>
+      <li class="podium-item theme-{{theme_for(row.slug)}}{% if not cover %} no-image{% endif %}">
+        <a href="/memes/{{lang}}/wiki/{{row.slug}}/" class="podium-link">
+          <span class="place">{{ '%02d'|format(loop.index) }}</span>
+          {% if cover %}<img src="{{cover}}" alt="{{display_name(character)}}" referrerpolicy="no-referrer" {% if loop.first %}fetchpriority="high"{% elif loop.index>3 %}loading="lazy"{% endif %}>{% endif %}
+          <div class="podium-copy"><strong>{{ display_name(character) }}</strong><span><b>{{ '{:,}'.format(row.views) }}</b>{% if row.change_pct is number %} <small>{{ '↑' if row.change_pct>0 else '↓' if row.change_pct<0 else '–' }}{{row.change_pct|abs|round(1)}}%</small>{% endif %}</span></div>
+        </a>
+        <div class="rank-sources">{% for obs in row.editions %}<a href="{{ obs.source_url }}">{{ obs.locale|upper }}</a>{% endfor %}</div>
       </li>
     {% else %}
       <li class="empty">{{L('No verified observations for this edition and week.','本期暂缺该语言版的可核实观测。','Sin datos verificados para esta edición.','Sem dados verificados para esta edição.','Aucune observation vérifiée pour cette édition.','この期間に検証済みのデータはありません。','이 기간에 검증된 관측치가 없습니다.')}}</li>
     {% endfor %}
     </ol>
+    <nav class="tabs edition-tabs" aria-label="{{ L('Editions','语言版','Ediciones','Edições','Éditions','言語版','언어판') }}">
+      <a {% if edition=='all' %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/{% if week %}charts/all/{{week}}/{% endif %}">{{ L('All editions','全部语言版','Todas','Todas','Toutes','全言語版','모든 언어판') }}</a>
+      {% for code,label in locales.items() if not week or code in editions %}<a {% if code==edition %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/charts/{{code}}/{% if week %}{{week}}/{% endif %}">{{ label }}</a>{% endfor %}
+    </nav>
+
     <p class="coverage">{{ result.coverage.observed }} / {{ result.coverage.tracked }} {{ L('article editions observed','个条目语言版有观测','ediciones observadas','edições observadas','éditions observées','記事言語版を観測','문서 언어판 관측') }} · <a href="/memes/{{lang}}/method/">{{ L('Method','统计口径','Método','Método','Méthode','集計方法','집계 방식') }}</a></p>
   </section>
-  {% if feature_frog() %}
-  <aside class="frog-feature">
-    <a href="/memes/{{lang}}/wiki/milky-frog/">
-      <div class="feature-image"><img src="{{ feature_frog() }}" alt="" fetchpriority="high" width="640" height="500"></div>
-      <div class="feature-caption"><div><small>{{ L('Character gallery','角色特展','Galería de personajes','Galeria de personagens','Galerie de personnages','キャラクター特集','캐릭터 특별전') }}</small><h2>{{ L('Milk Frog','奶蛙','Milk Frog','Milk Frog','Milk Frog','奶蛙','밀키 프로그') }}</h2></div><span class="feature-arrow" aria-hidden="true">↗</span></div>
-    </a>
-  </aside>
-  {% endif %}
 </div>
+{% if front and featured %}
+<section class="now">
+<div class="sectionhead"><h2>{{L('In the collection','今日选图','Selección del día','Seleção do dia','Sélection du jour','今日のセレクト','오늘의 추천')}}</h2><a href="/memes/{{lang}}/explore/">{{t('explore')}} ↗</a></div>
+{{ribbon('situations',scenes)}}
+<div class="shelf highlights">{% for card in featured %}{{tile(card,loop.index<=4)}}{% endfor %}</div>
+</section>
+{% endif %}
 {% if highlights %}
 <section class="new-acquisitions" id="new-arrivals">
   <div class="sectionhead"><h2>{{ L('New in the museum','新入馆','Nuevas incorporaciones','Novidades no museu','Nouvelles acquisitions','新着の収蔵品','신규 소장품') }}</h2><a href="/memes/{{lang}}/wiki/">Wiki ↗</a></div>
   <div class="acquisition-grid{% if highlights|length > 3 %} with-arrivals{% endif %}">{% for obj in highlights %}<a class="catalog-item" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><div class="catalog-image"><img src="{{cover_for(obj)}}" class="shot-{{obj.details.catalog_hero.framing or 'default'}}" loading="lazy" referrerpolicy="no-referrer" alt="{{display_name(obj)}}"></div><h3>{{display_name(obj)}}</h3></a>{% endfor %}</div>
 </section>
 {% endif %}
+{% if front and feature_frog() %}
+<section class="picks">
+<a href="/memes/{{lang}}/wiki/milky-frog/"><img src="{{feature_frog()}}" loading="lazy" alt=""><span>{{ L('Milk Frog','奶蛙','Milk Frog','Milk Frog','Milk Frog','奶蛙','밀키 프로그') }} ↗</span></a>
+<a href="/memes/{{lang}}/collections/"><span>{{t('collections')}} ↗</span></a>
+<a href="/memes/{{lang}}/creators/"><span>{{t('creators')}} ↗</span></a>
+</section>{% endif %}
 <section class="chart-archive">
   <div><h2>{{ L('Regional search trends','地区搜索趋势','Tendencias regionales','Tendências regionais','Tendances régionales','地域の検索動向','지역 검색 동향') }}</h2><nav class="tags">{% for code,name in countries.items() %}<a class="tag" href="/memes/{{lang}}/regions/{{code|lower}}/">{{ name }}</a>{% endfor %}</nav></div>
   {% if weeks %}<div><h2>{{ L('Chart archive','历史榜单','Archivo','Arquivo','Archives','過去のランキング','차트 기록') }}</h2><nav class="tags">{% for d in weeks %}<a class="tag" href="/memes/{{lang}}/charts/{{edition}}/{{d}}/">{{ d }}</a>{% endfor %}</nav></div>{% endif %}

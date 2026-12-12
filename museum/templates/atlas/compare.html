@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/memes/{{lang}}/wiki/{{subject.slug}}/">← {{display_name(subject)}}</a>
+<div class="index-title"><h1>{{title}}</h1></div>
+<div class="study-set pair">
+{% for i in [0,2] %}<figure><select aria-label="{{t('versions')}} {{loop.index}}" data-compare>
+{% for obj in editions %}<option value="{{obj.key}}" {% if loop.index0==i % (editions|length) %}selected{% endif %}>{{local(obj.title,lang)}}</option>{% endfor %}</select>
+{% for obj in editions %}<div data-version="{{obj.key}}" {% if loop.index0!=i % (editions|length) %}hidden{% endif %}><a href="{{obj.evidence.src}}" rel="noreferrer"><img src="{{obj.evidence.src}}" alt="{{local(obj.title,lang)}}" referrerpolicy="no-referrer"></a><figcaption><a href="{{obj.evidence.url}}" rel="noreferrer">{{obj.evidence.credit}} ↗</a></figcaption></div>{% endfor %}
+</figure>{% endfor %}</div>
+{% endblock %}

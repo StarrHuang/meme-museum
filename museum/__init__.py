@@ -52,8 +52,14 @@ def create_app(config=None):
             app.config["SECRET_KEY"]=value
     db.init_app(app)
     from . import public, community, studio, trends, work_edits
-    for module in (public,community,studio,work_edits):
+    from . import atlas, similarity, engagement, dimension, heritage, radar
+    for module in (public,community,studio,work_edits,atlas,dimension,heritage,radar):
         app.register_blueprint(module.bp,url_prefix="/memes")
+    atlas.install(app)
+    similarity.install(app)
+    dimension.install(app)
+    heritage.install(app)
+    radar.install(app)
     @app.before_request
     def protect():
         """保护所有写入并限制语言路径。"""

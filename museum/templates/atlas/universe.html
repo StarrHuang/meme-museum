@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="index-title"><h1>{{title}}</h1><select aria-label="{{t('wiki')}}" data-jump>{% for obj in roots %}<option {% if obj.slug==center.slug %}selected{% endif %} value="/memes/{{lang}}/universe/{{obj.slug}}/">{{display_name(obj)}}</option>{% endfor %}</select></div>
+{% if nodes %}<div id="constellation"></div>
+<script type="application/json" id="graph-data">{{dict(center=center,nodes=nodes,lang=lang,labels=[t('zoom'),t('reset'),t('profile'),t('universe')])|tojson}}</script>
+<section class="relation-list">
+{% for node in nodes %}<article>
+{% if node.src %}<img src="{{node.src}}" referrerpolicy="no-referrer" alt="" loading="lazy">{% endif %}
+<div><a href="{{node.url}}"><b>{{node.title}}</b></a>
+<p>{{node.label}} {% if node.source %} · <a href="{{node.source}}" rel="noreferrer">{{t('sources')}} ↗</a>{% endif %}</p></div>
+{% if node.kind=='wiki' %}<a href="/memes/{{lang}}/universe/{{node.slug}}/">{{t('universe')}} ↗</a>{% endif %}
+</article>{% endfor %}</section>
+{% else %}<a href="{{center.url}}">{{center.title}} ↗</a>{% endif %}
+{% endblock %}
+{% block scripts %}<script defer src="/memes/static/atlas.js"></script>{% endblock %}

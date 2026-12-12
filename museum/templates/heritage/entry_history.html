@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ (entry.names or {}).get(lang, (entry.names or {}).get('en', entry.slug)) }} · {{ L('Archive history','档案历史','Historial del archivo','Histórico do arquivo','Historique des archives','アーカイブ履歴','아카이브 기록') }}{% endblock %}
+{% block content %}<section class="community-form">
+  <p><a href="/memes/{{ lang }}/wiki/{{ entry.slug }}/">{{ (entry.names or {}).get(lang, (entry.names or {}).get('en', entry.slug)) }}</a></p>
+  <h1>{{ L('Archive versions','档案版本','Versiones del archivo','Versões do arquivo','Versions des archives','アーカイブ版','아카이브 버전') }}</h1>
+
+  <h2>{{ L('Contributors','贡献者','Colaboradores','Colaboradores','Contributeurs','貢献者','기여자') }}</h2>
+  <ul>{% for credit in credits %}<li><a href="{{ credit.url }}">{{ credit.handle }}</a> · {{ credit.role }}</li>{% else %}<li>{{ L('No recorded public credits.','暂无公开署名记录。','Sin créditos públicos registrados.','Sem créditos públicos registrados.','Aucun crédit public enregistré.','公開署名はありません。','공개 크레딧이 없습니다.') }}</li>{% endfor %}</ul>
+
+  <h2>{{ L('Sources','来源','Fuentes','Fontes','Sources','出典','출처') }}</h2>
+  <ul>{% for source in sources %}<li><a href="{{ source.url }}" rel="external">{{ source.title }}</a> · {% if source.status == 'approved' %}{{ L('Reviewed','已核对','Revisada','Revisada','Vérifiée','確認済み','검토됨') }}{% elif source.status == 'claimed' %}{{ L('Contributor supplied','投稿者提供','Aportada por colaborador','Informada pelo colaborador','Fournie par le contributeur','投稿者の申告','기여자 제공') }}{% else %}{{ L('Catalogued','馆藏记录','Catalogada','Catalogada','Cataloguée','館蔵資料','목록 등록') }}{% endif %}</li>{% else %}<li>{{ L('No source links recorded.','暂无来源链接。','Sin fuentes registradas.','Nenhuma fonte registrada.','Aucune source enregistrée.','出典リンクはありません。','기록된 출처リンクはありません。') }}</li>{% endfor %}</ul>
+
+  <h2>{{ L('Version history','版本历史','Historial de versiones','Histórico de versões','Historique des versions','バージョン履歴','버전 기록') }}</h2>
+  <ol>{% for version in versions %}<li><h3>{{ L('Version','版本','Versión','Versão','Version','版','버전') }} {{ version.number }} · {{ version.change }} · <time datetime="{{ version.date }}">{{ version.date }}</time></h3>
+    <h4>{{ version.title }}</h4>{% if version.summary %}<p>{{ version.summary }}</p>{% endif %}
+    {% if version.contributor %}<p>{{ L('Contributor','贡献者','Colaborador','Colaborador','Contributeur','貢献者','기여자') }}: <a href="{{ version.contributor.url }}">{{ version.contributor.handle }}</a></p>{% endif %}
+    {% if version.sources %}<ul>{% for source in version.sources %}<li><a href="{{ source.url }}" rel="external">{{ source.title }}</a></li>{% endfor %}</ul>{% endif %}
+  </li>{% else %}<li>{{ L('No indexed versions yet.','尚无版本记录。','Aún no hay versiones registradas.','Ainda não há versões registradas.','Aucune version enregistrée.','版履歴はまだありません。','기록된 버전이 없습니다.') }}</li>{% endfor %}</ol>
+  <a href="/memes/{{ lang }}/corrections/entry/{{ entry.slug }}/">{{ L('Suggest a correction','提交纠错','Proponer una corrección','Sugerir correção','Proposer une correction','訂正を提案','수정 제안') }}</a>
+</section>{% endblock %}

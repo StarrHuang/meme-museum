@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css">{% endblock %}
+{% block content %}
+<div class="discovery">
+  <header class="discovery-heading">
+    <div><p class="meta">Meme Museum · {{ L('Observed public signals','公开实测信号','Señales públicas observadas','Sinais públicos observados','Signaux publics observés','公開データの観測','관측된 공개 신호') }}</p><h1>{{ board_name }}</h1></div>
+    <img class="rank-portrait" src="/memes/static/rankings/board.svg" alt="" width="56" height="56">
+    {% if data.week_start %}<p class="chart-period"><time datetime="{{ data.week_start }}">{{ data.week_start }}</time>{% if data.week_end %}<span aria-hidden="true">—</span><time datetime="{{ data.week_end }}">{{ data.week_end }}</time>{% endif %}<small>{% if data.published %}{{L('Published snapshot','已冻结周榜','Instantánea publicada','Instantâneo publicado','Instantané publié','公開済みスナップショット','게시된 스냅샷')}}{% else %}{{L('Live preview · not yet frozen','实时预览 · 尚未冻结','Vista previa · aún no fijada','Prévia · ainda não congelada','Aperçu · pas encore figé','ライブプレビュー・未確定','실시간 미리보기 · 미확정')}}{% endif %}</small></p>{% endif %}
+  </header>
+
+  <nav class="tabs edition-tabs" aria-label="{{ L('Ranking boards','榜单类型','Tipos de lista','Tipos de lista','Types de classement','ランキング種別','순위 유형') }}">
+    {% for key in ['global','rising','memes','classic'] %}<a {% if board == key and not request.view_args.get('week') %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/rankings/{{key}}/">{{ board_names[key] }}</a>{% endfor %}
+  </nav>
+  {% if data.week_start %}<nav class="tags" aria-label="{{ L('Observed weeks','历史期次','Semanas observadas','Semanas observadas','Semaines observées','観測週','관측 주') }}">{% for period in periods %}<a class="tag" href="/memes/{{lang}}/rankings/{{board}}/{{period.week_start}}/">{{ period.week_start }}</a>{% endfor %}</nav>{% endif %}
+
+  {% if data.fallback %}<aside class="notice" role="note"><strong>{{ L('Current fallback','当前真实回退','Fallback actual','Fallback atual','Repli actuel','現在の代替表示','현재 대체 표시') }}</strong><p>{{ data.fallback_reason }}</p></aside>{% endif %}
+
+  <div class="chart-layout">
+    <section class="chart-panel">
+      <div class="chart-label"><h2>{{ L('Ranked archive entries','馆藏排序','Fichas clasificadas','Registros classificados','Fiches classées','収蔵資料の順位','아카이브 항목 순위') }}</h2><a href="/memes/{{lang}}/rankings/evidence/">{{ L('Add public evidence','补录公开证据','Añadir evidencia pública','Adicionar evidência pública','Ajouter une source publique','公開資料を追加','공개 근거 추가') }} ↗</a></div>
+      {% if board == 'global' %}<p class="chart-measure">{{ L('Composite source percentile · 0–100','多源百分位综合分 · 0–100','Percentiles de fuentes · 0–100','Percentis de fontes · 0–100','Percentiles des sources · 0–100','複数出典の百分位 · 0〜100','출처별 백분위 종합 · 0~100') }}</p>
+      {% elif board == 'rising' %}<p class="chart-measure">{{ L('Change from the prior complete UTC week','较上一完整 UTC 周变化','Cambio frente a la semana UTC anterior','Variação em relação à semana UTC anterior','Variation depuis la semaine UTC précédente','前回の完全なUTC週との比較','이전 완전 UTC 주 대비 변화') }}</p>
+      {% elif board == 'memes' %}<p class="chart-measure">{{ L('Publicly tracked meme templates','公开跟踪的模板','Plantillas públicas monitorizadas','Modelos públicos monitorados','Modèles publics suivis','公開追跡中のミームテンプレート','공개 추적 밈 템플릿') }}</p>
+      {% else %}<p class="chart-measure">{{ L('Cumulative saved weekly observations','已保存周观测累计','Acumulado de semanas conservadas','Acumulado de semanas retidas','Cumul des semaines conservées','保存済み週次観測の累計','보존된 주간 관측 누계') }}</p>{% endif %}
+      <ol class="ranking">
+      {% for row in rows %}{% set entry=entries.get(row.slug) %}{% if entry %}{% set cover=cover_for(entry) %}
+        <li class="ranking-row">
+        <span class="rank-number" aria-hidden="true">{{ '%02d'|format(row.rank or loop.index) }}</span>
+          <div class="rank-entry"><a class="rank-entry-link" href="/memes/{{lang}}/wiki/{{entry.slug}}/">{% if cover %}<img class="rank-portrait shot-{{(entry.details or {}).get('catalog_hero',{}).get('framing','default')}}" src="{{cover}}" alt="" loading="lazy" width="56" height="56">{% else %}<img class="rank-portrait" src="/memes/static/rankings/board.svg" alt="" loading="lazy" width="56" height="56">{% endif %}<strong>{{ display_name(entry) }}</strong></a>
+            <div class="rank-sources">{% for source in row.sources or [] %}<a href="{{source}}" rel="noopener">{% if 'wikipedia.org' in source or 'wikimedia.org' in source %}Wikimedia{% elif 'trends.google.com' in source %}Google Trends{% else %}{{ source.split('/')[2] if source.startswith('https://') else L('Source','来源','Fuente','Fonte','Source','出典','출처') }}{% endif %}</a>{% endfor %}</div>
+            {% if board == 'global' and not data.fallback and row.signals %}<div class="rank-sources">{% for key,signal in row.signals.items() if signal.percentile is not none %}<span>{{dimension_labels[key]}} {{'%.0f'|format(signal.percentile)}}</span>{% endfor %} · {{row.independent_families|length}} {{L('independent sources','类独立来源','fuentes independientes','fontes independentes','sources indépendantes','種類の独立資料','개 독립 출처')}}</div><details><summary>{{L('Reproducible inputs','复算输入','Entradas reproducibles','Entradas reproduzíveis','Données vérifiables','再計算できる入力','재현 가능한 입력')}}</summary><pre>{{row.signals|tojson(indent=2)}}</pre></details>{% endif %}
+          </div>
+          <div class="rank-total"><b>{{row.display_value}}</b>{% if board == 'global' and not data.fallback %}<small>{{ L('index score','综合分','índice','índice','indice','指数','지수') }}</small>{% elif board == 'rising' and not data.fallback %}<small>{{ L('week-over-week','周环比','semanal','semanal','hebdomadaire','前週比','주간 대비') }}</small>{% else %}<small>{{ L('observed views','实测阅读量','visitas observadas','visitas observadas','vues observées','観測閲覧数','관측 조회수') }}</small>{% endif %}</div>
+        </li>
+      {% endif %}{% else %}<li class="empty">{{ L('No verified observations are available for this board and period.','该榜单与期次目前没有可核实观测。','No hay observaciones verificadas para esta lista y período.','Não há observações verificadas nesta lista e período.','Aucune observation vérifiée pour ce classement et cette période.','この榜と期間に検証済み観測はありません。','이 순위와 기간에는 검증된 관측이 없습니다.') }}</li>{% endfor %}
+      </ol>
+      <p class="coverage">{{data.coverage}}</p>
+    </section>
+    <aside class="prose">
+      <h2>{{ L('How this ranking works','榜单口径','Cómo se calcula','Como funciona','Méthode de classement','集計方法','순위 산정 방식') }}</h2>
+      <p>{{data.method}}</p>
+      <p>{{ L('Language editions are not reader locations. Rankings cover only the archive’s tracked pages and observed periods.','语言版不代表读者所在地。榜单只覆盖馆藏跟踪页面和实际观测期。','La edición lingüística no indica la ubicación del lector. Solo se cubren páginas y períodos observados.','A edição linguística não identifica o local do leitor. Só entram páginas e períodos observados.','La langue d’une édition ne révèle pas le lieu du lecteur. Seules les pages et périodes observées sont incluses.','言語版は読者の所在地を示しません。対象は追跡ページと実測期間に限られます。','언어판은 독자의 위치가 아닙니다. 추적 페이지와 관측 기간만 포함합니다.') }}</p>
+      <p><a href="/memes/{{lang}}/">{{ L('Existing weekly chart','现有周榜','Lista semanal existente','Lista semanal existente','Classement hebdomadaire existant','既存の週間ランキング','기존 주간 순위') }} ↗</a></p>
+      {% if viewer and viewer.role in ['admin','moderator'] %}<p><a href="/memes/{{lang}}/rankings/ops/">{{ L('Read-only operations status','只读运营状态','Estado de solo lectura','Status somente leitura','Statut en lecture seule','運用状況（読み取り専用）','읽기 전용 운영 상태') }} ↗</a> · <a href="/memes/{{lang}}/review/radar-evidence/">{{ L('Review public evidence','审核公开证据','Revisar evidencia','Revisar evidência','Vérifier les sources','公開資料を審査','공개 근거 검토') }} ↗</a></p>{% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}<div class="index-title"><h1>{{title}}</h1><a href="/memes/{{lang}}/submit/">{{L('Contribute','发布作品','Publicar','Publicar','Publier','投稿','게시')}} ↗</a></div>
+<div class="exhibit-set">{% for u in authors %}
+<a class="show" href="/memes/{{lang}}/creators/{{u.handle}}/">
+<div>{% for c in u['items'] %}<img src="{{c.src}}" alt="{{c.title}}" referrerpolicy="no-referrer" loading="lazy">{% endfor %}</div>
+<h2>@{{u.handle}} <span>{{u.count}}</span></h2></a>{% endfor %}</div>{% endblock %}

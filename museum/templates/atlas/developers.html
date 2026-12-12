@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}<div class="index-title"><h1>{{title}}</h1></div>
+<h2>JSON API</h2><p>{{L('Read-only public records. Assets retain their own licenses.','只读公开资料。图片及作品保留各自授权。','Datos públicos de solo lectura. Cada obra conserva su licencia.','Dados públicos de leitura. Cada obra mantém sua licença.','Informations publiques en lecture seule. Chaque œuvre garde sa licence.','公開資料の読み取り専用です。作品ごとのライセンスに従ってください。','공개 자료 읽기 전용. 작품별 라이선스를 확인하세요.')}}</p>
+{% for path in ["search?q=milky","search?type=templates","records/milky-frog"] %}<p><a href="/memes/{{lang}}/api/v1/{{path}}"><code>GET /memes/{{lang}}/api/v1/{{path}}</code></a></p>{% endfor %}
+<h2>MCP</h2><p><a href="https://github.com/StarrHuang/meme-museum/blob/main/docs/atlas.md">museum_search · museum_record ↗</a></p>
+{% endblock %}

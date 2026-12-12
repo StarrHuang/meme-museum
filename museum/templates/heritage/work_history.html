@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.title }} · {{ L('Version history','版本历史','Historial de versiones','Histórico de versões','Historique des versions','バージョン履歴','버전 기록') }}{% endblock %}
+{% block content %}
+<section class="community-form">
+  <p><a href="/memes/{{ lang }}/works/{{ item.slug }}/">{{ item.title }}</a></p>
+  <h1>{{ L('Work versions and rights','作品版本与权利记录','Versiones y derechos','Versões e direitos','Versions et droits','作品の版と権利','작품 버전 및 권리') }}</h1>
+
+  <h2>{{ L('Contributors','贡献者','Colaboradores','Colaboradores','Contributeurs','貢献者','기여자') }}</h2>
+  <ul>{% for credit in credits %}<li><a href="{{ credit.url }}">{{ credit.handle }}</a> · {{ credit.role }}</li>{% else %}<li>{{ L('No recorded public credits.','暂无公开署名记录。','Sin créditos públicos registrados.','Sem créditos públicos registrados.','Aucun crédit public enregistré.','公開署名はありません。','공개 크레딧이 없습니다.') }}</li>{% endfor %}</ul>
+
+  <h2>{{ L('Public upstream sources','公开上游来源','Fuentes originales públicas','Fontes originais públicas','Sources amont publiques','公開されている上流資料','공개 상위 출처') }}</h2>
+  <ul>{% for source in upstreams %}<li>{{ source.relation }}: <a href="{{ source.href }}">{{ source.title }}</a> · {{ L('License','许可','Licencia','Licença','Licence','ライセンス','라이선스') }}: {{ source.license or '—' }}<ul>
+    <li>{{ L('Remix permission','改编许可','Permiso de adaptación','Permissão de remix','Autorisation de remix','改変の許可','리믹스 허용') }}: {{ L('Yes','是','Sí','Sim','Oui','はい','예') if source.permissions.allow_remix else L('No','否','No','Não','Non','いいえ','아니요') }}</li>
+    <li>{{ L('AI adaptation','AI 改编','Adaptación con IA','Adaptação com IA','Adaptation par IA','AI による改変','AI 각색') }}: {{ L('Yes','是','Sí','Sim','Oui','はい','예') if source.permissions.allow_ai else L('No','否','No','Não','Non','いいえ','아니요') }}</li>
+    <li>{{ L('Story use','故事使用','Uso en historias','Uso em histórias','Usage dans un récit','物語での使用','이야기 사용') }}: {{ L('Yes','是','Sí','Sim','Oui','はい','예') if source.permissions.allow_story else L('No','否','No','Não','Non','いいえ','아니요') }}</li>
+  </ul></li>{% else %}<li>{{ L('No public upstream sources are recorded.','没有记录可公开展示的上游来源。','No hay fuentes públicas registradas.','Nenhuma fonte pública registrada.','Aucune source amont publique enregistrée.','公開できる上流資料は記録されていません。','공개 상위 출처가 기록되지 않았습니다.') }}</li>{% endfor %}</ul>
+
+  <h2>{{ L('Asset evidence','素材证据','Pruebas de recursos','Evidências dos recursos','Preuves des fichiers','素材の根拠','자료 근거') }}</h2>
+  <ul>{% for asset in assets %}<li><code>{{ asset.sha256 }}</code> · {{ asset.credit or L('Credit not recorded','未记录署名','Crédito no registrado','Crédito não registrado','Crédit non enregistré','署名未記録','크레딧 미기록') }} · {{ asset.rights or L('Rights basis not recorded','未记录权利依据','Derechos no registrados','Direitos não registrados','Droits non enregistrés','権利根拠未記録','권리 근거 미기록') }} · {% if asset.ai_known %}{{ L('AI used','使用了 AI','Se usó IA','IA usada','IA utilisée','AI 使用あり','AI 사용') if asset.ai_used else L('AI not used','未使用 AI','No se usó IA','IA não usada','IA non utilisée','AI 使用なし','AI 미사용') }}{% else %}{{ L('AI use unknown','AI 使用未知','Uso de IA desconocido','Uso de IA desconhecido','Usage IA inconnu','AI 利用は不明','AI 사용은 알 수 없음') }}{% endif %}{% if asset.ai_tool %} · {{ asset.ai_tool }}{% endif %}{% if asset.source_url %} · <a href="{{ asset.source_url }}" rel="external">{{ L('Asset source','素材来源','Fuente del recurso','Fonte do recurso','Source du fichier','素材の出典','자료 출처') }}</a>{% endif %}</li>{% else %}<li>{{ L('No asset evidence recorded.','暂无素材证据记录。','Sin evidencia de recursos.','Sem evidências de recursos.','Aucune preuve de fichier.','素材の根拠は記録されていません。','자료 근거가 기록되지 않았습니다.') }}</li>{% endfor %}</ul>
+
+  <h2>{{ L('Sources','来源','Fuentes','Fontes','Sources','出典','출처') }}</h2>
+  <ul>{% for source in sources %}<li><a href="{{ source.url }}" rel="external">{{ source.title }}</a> · {% if source.status == 'approved' %}{{ L('Reviewed','已核对','Revisada','Revisada','Vérifiée','確認済み','검토됨') }}{% elif source.status == 'claimed' %}{{ L('Contributor supplied','投稿者提供','Aportada por colaborador','Informada pelo colaborador','Fournie par le contributeur','投稿者の申告','기여자 제공') }}{% else %}{{ L('Catalogued','馆藏记录','Catalogada','Catalogada','Cataloguée','館蔵資料','목록 등록') }}{% endif %}</li>{% else %}<li>{{ L('No source links recorded.','暂无来源链接。','Sin fuentes registradas.','Nenhuma fonte registrada.','Aucune source enregistrée.','出典リンクはありません。','기록된 출처 링크가 없습니다.') }}</li>{% endfor %}</ul>
+
+  <h2>{{ L('Version history','版本历史','Historial de versiones','Histórico de versões','Historique des versions','バージョン履歴','버전 기록') }}</h2>
+  <ol>{% for version in versions %}<li><h3>{{ L('Version','版本','Versión','Versão','Version','版','버전') }} {{ version.number }} · {{ version.change }} · <time datetime="{{ version.date }}">{{ version.date }}</time></h3>
+    <h4>{{ version.title }}</h4>{% if version.summary %}<p>{{ version.summary }}</p>{% endif %}
+    <p>{{ L('License','许可','Licencia','Licença','Licence','ライセンス','라이선스') }}: {{ version.license or L('Not recorded','未记录','No registrada','Não registrada','Non enregistrée','未記録','기록되지 않음') }}</p>
+    <ul><li>{{ L('Remix permission','改编许可','Permiso de adaptación','Permissão de remix','Autorisation de remix','改変の許可','리믹스 허용') }}: {{ L('Yes','是','Sí','Sim','Oui','はい','예') if version.permissions.allow_remix else L('No','否','No','Não','Non','いいえ','아니요') }}</li>
+      <li>{{ L('AI adaptation','AI 改编','Adaptación con IA','Adaptação com IA','Adaptation par IA','AI による改変','AI 각색') }}: {{ L('Yes','是','Sí','Sim','Oui','はい','예') if version.permissions.allow_ai else L('No','否','No','Não','Non','いいえ','아니요') }}</li>
+      <li>{{ L('Story use','故事使用','Uso en historias','Uso em histórias','Usage dans un récit','物語での使用','이야기 사용') }}: {{ L('Yes','是','Sí','Sim','Oui','はい','예') if version.permissions.allow_story else L('No','否','No','Não','Non','いいえ','아니요') }}</li></ul>
+    <p>{{ L('AI use','AI 使用','Uso de IA','Uso de IA','Usage de l’IA','AI 利用','AI 사용') }}: {% if not version.ai_known %}{{ L('Unknown','未知','Desconocido','Desconhecido','Inconnu','不明','알 수 없음') }}{% elif version.ai_used %}{{ L('Yes','是','Sí','Sim','Oui','はい','예') }}{% else %}{{ L('No','否','No','Não','Non','いいえ','아니요') }}{% endif %}{% if version.ai_tool %} · {{ version.ai_tool }}{% endif %}</p>
+    {% if version.contributor %}<p>{{ L('Contributor','贡献者','Colaborador','Colaborador','Contributeur','貢献者','기여자') }}: <a href="{{ version.contributor.url }}">{{ version.contributor.handle }}</a></p>{% endif %}
+    {% if version.sources %}<ul>{% for source in version.sources %}<li><a href="{{ source.url }}" rel="external">{{ source.title }}</a></li>{% endfor %}</ul>{% endif %}
+  </li>{% else %}<li>{{ L('No indexed versions yet.','尚无版本记录。','Aún no hay versiones registradas.','Ainda não há versões registradas.','Aucune version enregistrée.','版履歴はまだありません。','기록된 버전이 없습니다.') }}</li>{% endfor %}</ol>
+  <a href="/memes/{{ lang }}/corrections/work/{{ item.slug }}/">{{ L('Suggest a correction','提交纠错','Proponer una corrección','Sugerir correção','Proposer une correction','訂正を提案','수정 제안') }}</a>
+</section>
+{% endblock %}

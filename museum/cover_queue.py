@@ -3,6 +3,7 @@ from hashlib import sha256
 from html import unescape
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -137,6 +138,7 @@ def _apply(row, entry, decision):
     mode = decision.get("decision")
     if mode in ("missing", "rejected", "uncertain"):
         row.state = "rejected" if mode == "rejected" else "deferred"
+        _stamp_visual_decision(row, decision, mode)
         return
     if (decision.get("subject") != "character" or decision.get("real_person") is not False
             or decision.get("viewed") is not True or decision.get("safe") is not True):
@@ -161,11 +163,31 @@ def _apply(row, entry, decision):
         pair = (urlsplit(src["url"]).hostname, urlsplit(src["image"]).hostname)
         if pair not in _publisher_pairs():
             row.candidate, row.state = src, "unregistered"
+            _stamp_visual_decision(row, decision, mode)
             return
         install_cover(entry, src)
         row.candidate, row.state = src, "approved"
     else:
         raise ValueError("未知的核图结论")
+    _stamp_visual_decision(row, decision, mode)
+
+
+def _stamp_visual_decision(row, decision, mode):
+    """将视觉复核者和 UTC 时间写入该候选的不可变历史。"""
+    from datetime import datetime, timezone
+
+    reviewer = decision.get("reviewer")
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        reviewer = os.getenv("MUSEUM_REVIEWER") or f"local-cli:{os.getenv('USER', 'operator')}"
+    reviewer = " ".join(reviewer.split())[:160]
+    audit = {"reviewer": reviewer, "reviewed_at": datetime.now(timezone.utc).isoformat(),
+             "decision": str(mode)[:24], "note": row.note or ""}
+    candidate = dict(row.candidate or {})
+    history = candidate.get("visual_review_history")
+    history = list(history) if isinstance(history, list) else []
+    history.append(audit)
+    candidate["visual_review_history"] = history[-20:]
+    row.candidate = candidate
 
 
 def _inbox(limit):

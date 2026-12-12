@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Meme Museum board mark">
+  <rect width="160" height="160" rx="18" fill="#f2efdc"/>
+  <rect x="16" y="16" width="128" height="128" rx="12" fill="#222a22"/>
+  <path d="M38 112V48h20l22 30 22-30h20v64h-20V78L80 107 58 78v34z" fill="#deff6a"/>
+  <circle cx="124" cy="37" r="8" fill="#eec648"/>
+</svg>

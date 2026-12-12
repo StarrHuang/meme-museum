@@ -16,7 +16,7 @@
   </div>
   <figure><a href="{{data.hero.url}}" rel="external"><img src="{{data.hero.src}}" alt="{{local(data.hero.alt,lang)}}" fetchpriority="high"></a>
   <figcaption><a href="{{data.hero.url}}">{{data.hero.credit}} ↗</a>{% if data.hero.license_url %} · <a href="{{data.hero.license_url}}" rel="license">{{data.hero.license or 'License'}}</a>{% endif %}</figcaption></figure>
-</header>
+</header>{% include 'atlas/entry_nav.html' %}
 <p class="case-intro">{{description}}</p>
 {% if photo %}<p class="case-policy">{{L('The stock photograph is available from its original catalogue. The museum documents the template and does not offer remixes of the people depicted.','可在原图库查看摄影原作。本馆收录模板史与用法，真人影像不开放二创。','La foto se consulta en su catálogo original. Documentamos la plantilla sin ofrecer remezclas de las personas retratadas.','A fotografia está no catálogo original. O museu documenta o modelo e não permite remixar as pessoas retratadas.','La photographie figure au catalogue d’origine. Le musée documente le modèle sans proposer de remix des personnes représentées.','原写真は所蔵元で閲覧できます。当館は資料として紹介し、実在人物の二次創作は扱いません。','원본 사진은 원래 카탈로그에서 확인할 수 있습니다. 이곳은 템플릿을 기록하며 실존 인물의 2차 창작을 제공하지 않습니다.')}} <a href="{{data.hero.url}}">{{L('View original','查看原图','Ver original','Ver original','Voir l’original','原写真を見る','원본 보기')}} ↗</a></p>{% endif %}
 <section id="design"><h2>{{design}}</h2>

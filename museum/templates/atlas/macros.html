@@ -1,0 +1,44 @@
+{% macro icon(name) -%}
+<svg class="mm-icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+{% if name=='search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+{% elif name=='save' %}<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/>
+{% elif name=='share' %}<path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/>
+{% elif name=='camera' %}<path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>
+{% elif name=='arrow' %}<path d="M4 12h16m-6-6 6 6-6 6"/>
+{% elif name=='plus' %}<path d="M12 4v16M4 12h16"/>
+{% elif name=='graph' %}<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/>
+{% else %}<path d="M5 19 19 5M6 5h13v13"/>{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro save(id) -%}
+<button type="button" data-save="{{id}}" aria-pressed="false" class="mm-icon-btn" title="{{t('saved')}}" aria-label="{{t('saved')}}">{{icon('save')}}</button>
+{%- endmacro %}
+
+{% macro tile(card, eager=false) %}
+<article class="specimen theme-{{card.theme}}" data-item="{{card.id}}">
+<a class="specimen-link" href="{{card.url}}">
+{% if card.src %}<div class="frame"><img src="{{card.src}}" alt="{{card.title}}" referrerpolicy="no-referrer" {% if not eager %}loading="lazy"{% endif %} decoding="async"></div>{% endif %}
+<strong>{{card.title}}</strong>
+</a>
+{{ save(card.id) }}
+{% if card.remix %}<a class="make" href="/memes/{{lang}}/studio/?work={{card.slug}}">{{icon('plus')}}{{t('remix')}}</a>{% endif %}
+</article>
+{% endmacro %}
+
+{% macro ribbon(section,items) -%}
+{% if items %}<nav class="ribbon" aria-label="{{t(section)}}"><b>{{t(section)}}</b>
+{% for row in items %}{% set link='/memes/'+lang+'/'+section+'/'+row.key+'/' %}<a {% if request.path==link %}aria-current="page"{% endif %} href="{{link}}">{{row.title}}</a>{% endfor %}</nav>{% endif %}
+{%- endmacro %}
+
+{% macro look(q='') -%}
+<form action="/memes/{{lang}}/explore/" class="find-box">
+<button aria-label="{{t('explore')}}">{{icon('search')}}</button><input name="q" maxlength="120" type="search" placeholder="{{t('search')}}" aria-label="{{t('search')}}" value="{{q}}">
+<label class="camera-pick" title="{{t('image')}}">{{icon('camera')}}<span>{{t('image')}}</span><input data-picture type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{t('image')}}"></label></form>
+{%- endmacro %}
+
+{% macro rank_tabs() %}
+<nav class="rail-links" aria-label="{{L('Charts','榜单','Listas','Paradas','Classements','ランキング','차트')}}">
+{% for path,label in [('',L('Weekly','周榜','Semanal','Semanal','Hebdo','週間','주간')),('rankings/global/',L('Global','综合','Global','Global','Global','世界','종합')),('rankings/rising/',L('Rising','爆发','En alza','Em alta','En hausse','急上昇','급상승')),('rankings/memes/','Meme'),('charts/creations/',L('Creation','创作','Creación','Criação','Création','創作','창작')),('rankings/classic/',L('Classics','经典','Clásicos','Clássicos','Classiques','定番','클래식'))] %}{% set href='/memes/'+lang+'/'+path %}<a {% if request.path==href %}aria-current="page"{% endif %} href="{{href}}">{{label}}</a>{% endfor %}
+</nav>
+{% endmacro %}

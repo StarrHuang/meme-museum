@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ L('Suggest a correction','提交纠错','Proponer una corrección','Sugerir correção','Proposer une correction','訂正を提案','수정 제안') }}{% endblock %}
+{% block content %}<section class="community-form">
+  <h1>{{ L('Suggest a sourced correction','提交带来源的纠错','Proponer una corrección con fuentes','Sugerir uma correção com fonte','Proposer une correction sourcée','出典付きの訂正を提案','출처가 있는 수정 제안') }}</h1>
+  <p>{{ target.slug }} · {{ target_type }}</p>
+  {% for category, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>{{ L('Field','字段','Campo','Campo','Champ','項目','항목') }}<select name="field" required>{% if target_type == 'entry' %}<option value="name">{{ L('Name','名称','Nombre','Nome','Nom','名前','이름') }}</option><option value="summary">{{ L('Summary','简介','Resumen','Resumo','Résumé','概要','요약') }}</option>{% else %}<option value="title">{{ L('Title','标题','Título','Título','Titre','タイトル','제목') }}</option><option value="body">{{ L('Body','正文','Texto','Texto','Texte','本文','본문') }}</option>{% endif %}</select></label>
+    <label>{{ L('Proposed value','建议内容','Valor propuesto','Valor proposto','Valeur proposée','提案内容','제안 내용') }}<textarea name="value" maxlength="12000" required></textarea></label>
+    <label>{{ L('Why this correction is needed','纠错理由','Motivo de la corrección','Motivo da correção','Motif de la correction','訂正理由','수정 이유') }}<textarea name="statement" maxlength="4000" required></textarea></label>
+    <label>{{ L('Source title','来源标题','Título de la fuente','Título da fonte','Titre de la source','出典タイトル','출처 제목') }}<input name="source_title" maxlength="250" required></label>
+    <label>{{ L('Source URL (HTTPS)','来源链接（HTTPS）','URL de la fuente (HTTPS)','URL da fonte (HTTPS)','URL de la source (HTTPS)','出典 URL（HTTPS）','출처 URL (HTTPS)') }}<input type="url" name="source_url" required></label>
+    <button>{{ L('Submit for independent review','提交独立审核','Enviar a revisión independiente','Enviar para revisão independente','Soumettre à une revue indépendante','独立審査へ提出','독립 검토 제출') }}</button>
+  </form><p><a href="{{ url_for('heritage.my_cases', lang=lang) }}">{{ L('My cases','我的申请','Mis solicitudes','Meus casos','Mes demandes','自分の申請','내 신청') }}</a></p>
+</section>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}<div class="index-title"><h1>{{title}}</h1><a href="/memes/{{lang}}/universe/">{{t('universe')}} ↗</a></div>
+<div class="exhibit-set">{% for row in shows %}
+<a class="show theme-{{row.cards[0].theme}}" href="/memes/{{lang}}/collections/{{row.key}}/">
+<div>{% for c in row.cards if c.src %}{% if loop.index<=3 %}<img src="{{c.src}}" alt="{{c.title}}" referrerpolicy="no-referrer" loading="lazy">{% endif %}{% endfor %}</div>
+<h2>{{row.title}} <span>↗</span></h2></a>{% endfor %}</div>
+{% endblock %}

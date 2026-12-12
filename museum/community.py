@@ -99,6 +99,22 @@ def _moderator():
     return user
 
 
+def _editorial_reviewer():
+    """允许独立编辑审核员与管理员处理档案提案和作品修订。"""
+    user = _user()
+    if not user or user.role not in {"admin", "moderator", "editor"}:
+        abort(403)
+    return user
+
+
+def _blocked_previous_reviewer(target_type: str, target_id: int, reviewer_id: int) -> bool:
+    """申诉重开后排除初审裁决者与受理申诉的审核者。"""
+    from .models import HeritageReviewEvent
+    return HeritageReviewEvent.query.filter_by(target_type=target_type, target_id=str(target_id),
+                                                reviewer_id=reviewer_id).filter(
+        HeritageReviewEvent.action.in_(("reject", "appeal-reopened"))).first() is not None
+
+
 def _ai_moderate(payload: dict, image_path: str | list[str] | None) -> tuple[str, str]:
     """调用多模态初审适配器；缺配置、错误或不确定结果均 fail-closed。"""
     adapter = current_app.config.get("AI_MODERATION_ADAPTER")
@@ -258,6 +274,33 @@ def _publish_work(row: CommunitySubmission, slug: str | None = None) -> Work:
             raise ValueError("Upstream AI creation permission was withdrawn")
         if p["allow_story"] and not permissions.get("allow_story"):
             raise ValueError("Upstream story permission was withdrawn")
+    upstreams = []
+    for item in p.get("upstream_permissions", []):
+        upstream_type, upstream_slug = item.get("type"), item.get("slug")
+        if upstream_type == "entry":
+            upstream = db.session.get(Entry, upstream_slug)
+            upstream_permissions = (upstream.details or {}) if upstream else {}
+            source_entry = upstream
+        elif upstream_type == "work":
+            upstream = db.session.get(Work, upstream_slug)
+            upstream_permissions = ({"license": upstream.license, "allow_remix": upstream.allow_remix,
+                                    "allow_ai": upstream.allow_ai, "allow_story": upstream.allow_story}
+                                   if upstream else {})
+            source_entry = db.session.get(Entry, upstream.entry_slug) if upstream else None
+        else:
+            raise ValueError("Unknown upstream type")
+        if not upstream or upstream.status != "published" or not source_entry or depicts_real_people(source_entry):
+            raise ValueError("An upstream source is no longer publicly reusable")
+        if (upstream_permissions.get("license") != p["license"] or
+                not upstream_permissions.get("allow_remix") or
+                (p.get("created_with_ai") and not upstream_permissions.get("allow_ai")) or
+                (p.get("kind") == "story" and not upstream_permissions.get("allow_story"))):
+            raise ValueError("An additional upstream no longer grants the required use")
+        upstreams.append({"type": upstream_type, "slug": upstream_slug,
+                          "relation_type": item.get("relation_type", "derived_from"),
+                          "license": upstream_permissions.get("license", "unknown"),
+                          "permissions": {key: bool(upstream_permissions.get(key))
+                                          for key in ("allow_remix", "allow_ai", "allow_story")}})
     work_slug = slug or p.get("work_slug") or _slug(p["title"], f"work-{row.id}")
     if Work.query.filter_by(slug=work_slug).first():
         raise ValueError("That work slug already exists")
@@ -271,6 +314,46 @@ def _publish_work(row: CommunitySubmission, slug: str | None = None) -> Work:
     for asset in CommunityAsset.query.filter_by(submission_id=row.id).all():
         asset.approved = True
     row.status = "approved"
+    from .heritage import capture_work_version, record_asset_evidence, record_contribution, record_work_upstreams
+    from .models import RelationEdge
+    primary_upstreams = [{"type": "entry", "slug": entry.slug, "relation_type": "depicts",
+                          "license": (entry.details or {}).get("license", "unknown"),
+                          "permissions": {key: bool((entry.details or {}).get(key))
+                                          for key in ("allow_remix", "allow_ai", "allow_story")}}]
+    if p.get("parent_slug"):
+        parent_work = db.session.get(Work, p["parent_slug"])
+        if parent_work:
+            primary_upstreams.append({"type": "work", "slug": parent_work.slug,
+                                      "relation_type": "derived_from", "license": parent_work.license,
+                                      "permissions": {"allow_remix": parent_work.allow_remix,
+                                                      "allow_ai": parent_work.allow_ai,
+                                                      "allow_story": parent_work.allow_story}})
+    all_upstreams = []
+    seen_upstreams = set()
+    for upstream in primary_upstreams + upstreams:
+        identity = (upstream["type"], upstream["slug"])
+        if identity not in seen_upstreams:
+            seen_upstreams.add(identity)
+            all_upstreams.append(upstream)
+    record_work_upstreams(work, all_upstreams)
+    for upstream in all_upstreams:
+        db.session.add(RelationEdge(subject_type="work", subject_slug=work.slug,
+                                    relation_type=upstream.get("relation_type", "derived_from"),
+                                    object_type=upstream["type"], object_slug=upstream["slug"],
+                                    created_by=row.submitter_id, status="approved"))
+    capture_work_version(work, contributor_id=row.submitter_id, change_type="publication",
+                         ai_used=bool(p.get("created_with_ai")), ai_known=bool(p.get("ai_known")),
+                         ai_tool=p.get("ai_tool"), ai_method=p.get("ai_method"),
+                         license_snapshot={"license": p["license"], "allow_remix": p["allow_remix"],
+                                           "allow_ai": p["allow_ai"], "allow_story": p["allow_story"],
+                                           "upstreams": all_upstreams})
+    record_contribution("work", work.slug, row.submitter_id)
+    for asset in CommunityAsset.query.filter_by(submission_id=row.id).all():
+        asset_path = str(_hydrate_asset(asset))
+        record_asset_evidence("work", work.slug, asset.id, asset_path, row.submitter_id,
+                              p.get("asset_evidence"), bool(p.get("created_with_ai")),
+                              public_path=f"/memes/{p['language']}/media/{asset.id}/",
+                              ai_known=bool(p.get("ai_known")))
     return work
 
 
@@ -303,6 +386,19 @@ def _publish_character(row: CommunitySubmission, slug: str | None = None) -> Ent
                 raise ValueError(f"The parent character does not authorize {field[6:]} use")
         if p.get("created_with_ai") and not details.get("allow_ai"):
             raise ValueError("The parent character does not authorize AI creation")
+    for item in p.get("upstream_permissions", []):
+        if ((item.get("type") == "entry" and item.get("slug") == (parent_entry.slug if parent_entry else None)) or
+                (item.get("type") == "work" and item.get("slug") == p.get("parent_slug"))):
+            continue
+        upstream = db.session.get(Work if item.get("type") == "work" else Entry, item.get("slug"))
+        upstream_entry = db.session.get(Entry, upstream.entry_slug) if item.get("type") == "work" and upstream else upstream
+        permissions = ({"license": upstream.license, "allow_remix": upstream.allow_remix,
+                        "allow_ai": upstream.allow_ai, "allow_story": upstream.allow_story}
+                       if item.get("type") == "work" and upstream else (upstream.details or {}) if upstream else {})
+        if (not upstream or upstream.status != "published" or not upstream_entry or depicts_real_people(upstream_entry)
+                or permissions.get("license") != p["license"] or not permissions.get("allow_remix")
+                or (p.get("created_with_ai") and not permissions.get("allow_ai"))):
+            raise ValueError("An additional upstream no longer authorizes this character derivative")
     entry_slug = slug or _slug(p["title"], f"character-{row.id}")
     if Entry.query.filter_by(slug=entry_slug).first():
         raise ValueError("That character slug already exists")
@@ -318,12 +414,28 @@ def _publish_character(row: CommunitySubmission, slug: str | None = None) -> Ent
     for asset in CommunityAsset.query.filter_by(submission_id=row.id).all():
         asset.approved = True
     row.status = "approved"
+    from .heritage import capture_entry_version, record_asset_evidence, record_contribution
+    capture_entry_version(entry, contributor_id=row.submitter_id, change_type="publication")
+    record_contribution("entry", entry.slug, row.submitter_id)
+    from .models import RelationEdge
+    for upstream in p.get("upstream_permissions", []):
+        db.session.add(RelationEdge(subject_type="entry", subject_slug=entry.slug,
+                                    relation_type=upstream.get("relation_type", "derived_from"),
+                                    object_type=upstream["type"], object_slug=upstream["slug"],
+                                    created_by=row.submitter_id, status="approved"))
+    for asset in CommunityAsset.query.filter_by(submission_id=row.id).all():
+        asset_path = str(_hydrate_asset(asset))
+        record_asset_evidence("entry", entry.slug, asset.id, asset_path, row.submitter_id,
+                              p.get("asset_evidence"), bool(p.get("created_with_ai")),
+                              public_path=f"/memes/{p['language']}/media/{asset.id}/",
+                              ai_known=bool(p.get("ai_known")))
     return entry
 
 
 def _requires_human(row: CommunitySubmission) -> bool:
     """识别动态图等 AI 未能完整判断的媒介，强制进入人工队列。"""
-    return any(asset.requires_human for asset in CommunityAsset.query.filter_by(submission_id=row.id).all())
+    return (row.submission_type == "story" or (row.payload or {}).get("kind") == "story" or
+            any(asset.requires_human for asset in CommunityAsset.query.filter_by(submission_id=row.id).all()))
 
 
 @bp.route("/<lang>/join/", methods=["GET", "POST"])
@@ -399,7 +511,7 @@ def retry_screening(lang, item_id):
     row.ai_status, row.ai_reason = ai_state, reason
     if ai_state in {"passed", "flagged"}:
         row.status = "pending"
-        if row.submission_type in {"work", "story"} and ai_state == "passed" and not _requires_human(row):
+        if row.submission_type == "work" and (row.payload or {}).get("kind") == "work" and ai_state == "passed" and not _requires_human(row):
             try:
                 _publish_work(row)
                 flash("Your low-risk work is now published.", "success")
@@ -466,21 +578,37 @@ def submit(lang):
         allow_remix = request.form.get("allow_remix") == "yes"
         allow_ai = request.form.get("allow_ai") == "yes"
         allow_story = request.form.get("allow_story") == "yes"
+        ai_declaration = request.form.get("ai_used", "")
+        created_with_ai = ai_declaration == "yes" or request.form.get("created_with_ai") == "yes"
+        ai_known = ai_declaration in {"yes", "no"} or request.form.get("created_with_ai") == "yes"
         if allow_ai and not allow_remix:
             flash("AI adaptations require remix permission.", "error")
             return render_template("community/submit.html", lang=lang)
         if license_name == "All-Rights-Reserved" and (allow_remix or allow_ai or allow_story):
             flash("All Rights Reserved cannot be combined with reuse permissions.", "error")
             return render_template("community/submit.html", lang=lang)
+        asset_source_url = request.form.get("asset_source_url", "").strip()
+        if asset_source_url and not asset_source_url.startswith("https://"):
+            flash("Asset source URLs must use HTTPS.", "error")
+            return render_template("community/submit.html", lang=lang)
         payload = {"title": title, "body": body, "language": lang, "license": license_name,
                    "allow_remix": allow_remix, "allow_ai": allow_ai, "allow_story": allow_story,
                    "kind": kind,
-                   "created_with_ai": request.form.get("created_with_ai") == "yes",
+                   "created_with_ai": created_with_ai, "ai_known": ai_known,
+                   "ai_tool": request.form.get("ai_tool", "").strip()[:160],
+                   "ai_method": request.form.get("ai_method", "").strip()[:250],
+                   "asset_evidence": {"source_url": asset_source_url[:1000],
+                                      "source_title": request.form.get("asset_source_title", "").strip()[:250],
+                                      "credit": request.form.get("asset_credit", "").strip()[:250],
+                                      "rights": request.form.get("asset_rights", "").strip()[:250],
+                                      "ai_tool": request.form.get("ai_tool", "").strip()[:160]},
                    "parent_slug": request.form.get("parent_slug", "").strip() or None,
                    "character_slug": (request.form.get("character_slug", "").strip() or None) if kind in {"work", "story"} else None,
                    "parent_character_slug": request.form.get("parent_character_slug", "").strip() or None,
                    "source_permission_confirm": request.form.get("source_permission_confirm") == "yes"}
-        if any(payload.get(key) for key in ("parent_slug", "character_slug", "parent_character_slug")) and not payload["source_permission_confirm"]:
+        upstream_permissions = []
+        if (any(payload.get(key) for key in ("parent_slug", "character_slug", "parent_character_slug")) or
+                request.form.get("additional_upstreams", "").strip()) and not payload["source_permission_confirm"]:
             flash("Confirm that you have permission to use the selected source.", "error")
             return render_template("community/submit.html", lang=lang)
         if kind in {"work", "story"} and not payload.get("character_slug"):
@@ -540,6 +668,50 @@ def submit(lang):
                 if kind == "story" and not permissions.get("allow_story", False):
                     flash("The character or parent work does not allow story use.", "error")
                     return render_template("community/submit.html", lang=lang)
+                upstream_type = "work" if is_work else "entry"
+                if not any(item["type"] == upstream_type and item["slug"] == parent.slug
+                           for item in upstream_permissions):
+                    upstream_permissions.append({"type": upstream_type, "slug": parent.slug,
+                                                  "relation_type": "derived_from" if is_work else "depicts",
+                                                  "license": inherited_license,
+                                                  "permissions": {key: bool(permissions.get(key))
+                                                                  for key in ("allow_remix", "allow_ai", "allow_story")}})
+        for upstream_line in request.form.get("additional_upstreams", "").splitlines():
+            upstream_line = upstream_line.strip()
+            if not upstream_line:
+                continue
+            if ":" not in upstream_line:
+                flash("Additional sources must use entry:slug or work:slug.", "error")
+                return render_template("community/submit.html", lang=lang)
+            upstream_type, upstream_slug = upstream_line.split(":", 1)
+            upstream_type, upstream_slug = upstream_type.strip(), upstream_slug.strip()
+            if upstream_type not in {"entry", "work"} or not upstream_slug or len(upstream_slug) > 160:
+                flash("Additional sources must use entry:slug or work:slug.", "error")
+                return render_template("community/submit.html", lang=lang)
+            if any(item["type"] == upstream_type and item["slug"] == upstream_slug for item in upstream_permissions):
+                continue
+            upstream = db.session.get(Work if upstream_type == "work" else Entry, upstream_slug)
+            upstream_entry = db.session.get(Entry, upstream.entry_slug) if upstream_type == "work" and upstream else upstream
+            if not upstream or upstream.status != "published" or not upstream_entry or depicts_real_people(upstream_entry):
+                flash("Every additional source must be publicly approved and reusable.", "error")
+                return render_template("community/submit.html", lang=lang)
+            permissions = ({"license": upstream.license, "allow_remix": upstream.allow_remix,
+                            "allow_ai": upstream.allow_ai, "allow_story": upstream.allow_story}
+                           if upstream_type == "work" else (upstream.details or {}))
+            if permissions.get("license") != license_name or not permissions.get("allow_remix"):
+                flash("Each additional source must allow remixing under the same license.", "error")
+                return render_template("community/submit.html", lang=lang)
+            if payload["created_with_ai"] and not permissions.get("allow_ai"):
+                flash("Each additional source must permit AI-created derivatives.", "error")
+                return render_template("community/submit.html", lang=lang)
+            if kind == "story" and not permissions.get("allow_story"):
+                flash("Each additional source must permit story use.", "error")
+                return render_template("community/submit.html", lang=lang)
+            upstream_permissions.append({"type": upstream_type, "slug": upstream_slug,
+                                         "relation_type": "derived_from", "license": permissions.get("license"),
+                                         "permissions": {key: bool(permissions.get(key))
+                                                         for key in ("allow_remix", "allow_ai", "allow_story")}})
+        payload["upstream_permissions"] = upstream_permissions
         recent = CommunitySubmission.query.filter(
             CommunitySubmission.submitter_id == _user().id,
             CommunitySubmission.created_at >= datetime.now(timezone.utc) - timedelta(hours=1),
@@ -578,7 +750,7 @@ def submit(lang):
             flash("AI screening is unavailable. Your submission stays private and can be retried from its status page.", "error")
         elif row.status == "ai_rejected":
             flash("AI screening identified a prohibited real-person likeness. The submission was not published.", "error")
-        elif kind in {"work", "story"} and ai_state == "passed" and not _requires_human(row):
+        elif kind == "work" and ai_state == "passed" and not _requires_human(row):
             try:
                 _publish_work(row)
                 flash("Your low-risk work is published.", "success")
@@ -678,16 +850,20 @@ def revision_history(lang, slug):
 @bp.get("/<lang>/review/")
 def review_queue(lang):
     _lang(lang)
-    moderator = _moderator()
-    submissions = CommunitySubmission.query.filter_by(status="pending").filter(
+    moderator = _editorial_reviewer()
+    submissions = [] if moderator.role == "editor" else CommunitySubmission.query.filter_by(status="pending").filter(
         CommunitySubmission.submitter_id != moderator.id).order_by(CommunitySubmission.created_at.asc()).all()
     revisions = WikiRevision.query.filter(
         (WikiRevision.status == "pending") | ((WikiRevision.record_mode == "weekly") &
                                               (WikiRevision.status == "ai_blocked")),
         WikiRevision.author_id != moderator.id).order_by(WikiRevision.created_at.asc()).all()
     assets = {item.id: CommunityAsset.query.filter_by(submission_id=item.id).all() for item in submissions}
-    from .cover_queue import CoverReview
-    covers = CoverReview.query.filter(CoverReview.state.in_(("pending", "unregistered", "inspect", "missing", "deferred"))).all()
+    if moderator.role == "editor":
+        revisions = [row for row in revisions if row.record_mode not in {"weekly", "exhibit"}]
+        covers = []
+    else:
+        from .cover_queue import CoverReview
+        covers = CoverReview.query.filter(CoverReview.state.in_(("pending", "unregistered", "inspect", "missing", "deferred"))).all()
     return render_template("community/review.html", lang=lang, submissions=submissions,
                            revisions=revisions, assets=assets, covers=covers)
 
@@ -699,6 +875,8 @@ def review_submission(lang, item_id):
     row = db.session.get(CommunitySubmission, item_id)
     if not row or row.status != "pending" or row.submitter_id == moderator.id or row.ai_status not in {"passed", "flagged"}:
         abort(404)
+    if _blocked_previous_reviewer("community-submission", row.id, moderator.id):
+        abort(403)
     action = request.form.get("action")
     if action not in {"approve", "reject"}:
         abort(400)
@@ -722,6 +900,8 @@ def review_submission(lang, item_id):
         row.status = "rejected"
     row.reviewed_by, row.reviewed_at = moderator.id, datetime.now(timezone.utc)
     row.review_note = request.form.get("note", "")[:1000]
+    from .heritage import _review_event
+    _review_event("community-submission", row.id, moderator.id, action, row.review_note)
     db.session.commit()
     return redirect(url_for("community.review_queue", lang=lang))
 
@@ -729,10 +909,14 @@ def review_submission(lang, item_id):
 @bp.post("/<lang>/review/revisions/<int:revision_id>/")
 def review_revision(lang, revision_id):
     _lang(lang)
-    moderator = _moderator()
+    moderator = _editorial_reviewer()
     row = WikiRevision.query.filter_by(id=revision_id).with_for_update().first()
     if not row or row.status != "pending" or row.author_id == moderator.id or row.ai_status not in {"passed", "flagged"}:
         abort(404)
+    if moderator.role == "editor" and row.record_mode in {"weekly", "exhibit"}:
+        abort(403)
+    if _blocked_previous_reviewer("wiki-revision", row.id, moderator.id):
+        abort(403)
     if request.form.get("action") not in {"approve", "reject"}:
         abort(400)
     if request.form["action"] == "approve":
@@ -798,6 +982,32 @@ def review_revision(lang, revision_id):
         row.status = "rejected"
     row.reviewed_by, row.reviewed_at = moderator.id, datetime.now(timezone.utc)
     row.review_note = request.form.get("note", "")[:1000]
+    from .heritage import capture_entry_version, _review_event
+    if row.status == "approved" and row.sources:
+        from .models import HeritageFact, RelationEdge, SourceEvidence
+        evidence_rows = []
+        for source in row.sources:
+            evidence = SourceEvidence(target_type="entry", target_slug=row.entry_slug,
+                                      field_name=row.record_mode, title=source["title"], url=source["url"],
+                                      created_by=row.author_id, status="approved")
+            db.session.add(evidence)
+            evidence_rows.append(evidence)
+        db.session.flush()
+        for claim_key, claim_value in claims.items():
+            db.session.add(HeritageFact(target_type="entry", target_slug=row.entry_slug,
+                                        key=claim_key, language=row.language, value=str(claim_value),
+                                        version=row.version, evidence_id=evidence_rows[0].id,
+                                        created_by=row.author_id, reviewed_by=moderator.id, status="approved"))
+        for relation in relations:
+            db.session.add(RelationEdge(subject_type="entry", subject_slug=row.entry_slug,
+                                        relation_type="sourced_relation", object_type="entry",
+                                        object_slug=relation["entry_slug"], evidence_id=evidence_rows[0].id,
+                                        created_by=row.author_id, status="approved"))
+    if row.status == "approved":
+        capture_entry_version(entry, contributor_id=row.author_id, reviewer_id=moderator.id,
+                              revision_id=row.id, change_type=row.record_mode)
+    _review_event("wiki-revision", row.id, moderator.id,
+                  "approve" if row.status == "approved" else "reject", row.review_note)
     db.session.commit()
     return redirect(url_for("community.review_queue", lang=lang))
 

@@ -13,6 +13,8 @@
     </form>
     {% else %}<p class="intro">{{description}}</p>{% endif %}
   </header>
+  {% if mode=='heat' %}{% from 'atlas/macros.html' import rank_tabs with context %}{{rank_tabs()}}{% endif %}
+  {% if mode in ['wiki','works'] %}<nav class="ribbon">{% for path in ['explore','templates','collections','creators'] %}<a href="/memes/{{lang}}/{{path}}/">{{t(path)}}</a>{% endfor %}</nav>{% endif %}
   <div class="collection-grid">
   {% for obj,metric in items %}
     {% if mode in ['wiki','heat'] %}
@@ -22,7 +24,7 @@
         {% if cover %}<div class="catalog-image portrait"><img src="{{cover}}" class="shot-{{obj.details.get('catalog_hero',{}).get('framing','default')}}" referrerpolicy="no-referrer" alt="{{display_name(obj)}}" {% if loop.index > 2 %}loading="lazy"{% endif %}></div>{% endif %}
         <div class="catalog-caption">
           <h2>{{ display_name(obj) }}</h2>
-          {% if metric %}<small>{{ metric }}</small>{% else %}<p>{{ local(obj.summaries,lang) }}</p>{% endif %}
+          {% if metric %}<small>{{ metric }}</small>{% else %}<p>{{ public_summary(obj,lang) }}</p>{% endif %}
         </div>
       </a>
     </article>
