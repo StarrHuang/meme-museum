@@ -10,7 +10,7 @@
     </div>
     <div class="atelier-links">
       <a class="source-link" href="/memes/{{ lang }}/works/{{ selected }}/">{{ source.title.get(lang,source.title.get('en','')) }} ↗</a>
-      {% if assist_demo_available %}<a class="source-link ai-demo-link" href="/memes/{{ lang }}/studio/?work=orbit-wisp-local-ai#ai-assist">{{ assist_ui.title }} ↗</a>{% endif %}
+      {% if assist_demo_available %}<a class="source-link ai-demo-link" href="/memes/{{ lang }}/studio/?work=orbit-wisp-local-ai#assist-rights">{{ assist_ui.title }} ↗</a>{% endif %}
       {% if source.entry_slug == 'signal-moth' %}
       <a class="model-link" href="/memes/{{ lang }}/wiki/signal-moth/model/">{{ ui.model_3d }} ↗</a>
       <a class="source-link" href="/memes/static/exhibits/signal-moth-model-sheet.svg" target="_blank" rel="noopener">{{ copy.model_sheet }} ↗</a>
@@ -69,7 +69,7 @@
         <a class="submit-link" href="/memes/{{ lang }}/submit/?type=work">{{ copy.submit }} <span>↗</span></a>
       </section>
 
-      <section class="panel-block rights-block">
+      <section class="panel-block rights-block" id="assist-rights">
         <span class="section-kicker">04 / RIGHTS & REVIEW</span>
         <p class="rights-source"><strong>{{ source.license }}</strong><br>{{ source.title.get(lang,source.title.get('en','')) }}</p>
         <label><input type="checkbox" id="source-ok"> {{ copy.source }}</label>
@@ -77,20 +77,20 @@
         <label class="ai-consent"><input type="checkbox" id="allow-ai" {% if not ai_allowed %}disabled{% endif %}> {{ copy.ai }}</label>
         <small>{% if ai_allowed %}{{ source.ai_notice.get(lang,source.ai_notice.get('en',copy.ai_note)) }}{% else %}{{ assist_ui.denied }}{% endif %}</small>
         {% if ai_allowed %}<p class="assist-scope">{{ assist_ui.caption_only }}</p>{% endif %}
+        <div{% if not ai_allowed or not ai_configured %} hidden{% endif %}>
         <label class="field-label" for="ai-prompt">{{ aux.prompt_label }}</label><textarea id="ai-prompt" rows="2" placeholder="{{ aux.prompt_hint }}" {% if not ai_allowed or not ai_configured %}disabled{% endif %}></textarea>
         <button type="button" class="primary ai-button" id="make-ai" hidden>{{ aux.make_ai }}</button><p id="ai-note" class="ai-note" hidden>{{ copy.not_configured }}</p>
-        {% if not ai_configured %}<p class="ai-note">{{ copy.not_configured }}</p>{% endif %}
+        </div>
       </section>
       <section class="panel-block local-assist" id="ai-assist" hidden>
-        <div class="section-heading"><div><span class="section-kicker">LOCAL MODEL / 01</span><h2>{{ assist_ui.title }}</h2></div></div>
-        <p class="assist-dek">{{ assist_ui.dek }}</p>
+        <h2>{{ assist_ui.title }}</h2>
         <label class="field-label" for="assist-prompt">{{ assist_ui.prompt }}</label>
         <textarea id="assist-prompt" rows="3" maxlength="180" placeholder="{{ assist_ui.prompt_hint }}"></textarea>
         <div class="assist-controls"><button type="button" class="primary" id="assist-run">{{ assist_ui.run }}</button><span id="assist-status" role="status">{{ assist_ui.ready }}</span></div>
         <div id="assist-results" class="assist-results" hidden>
           <p class="assist-meta"><span>{{ assist_ui.confidence }}: <strong id="assist-confidence"></strong></span><span>{{ assist_ui.layout }}: <strong id="assist-layout-name"></strong></span></p>
           <fieldset><legend>{{ assist_ui.pick }}</legend><div id="assist-options" class="assist-options"></div></fieldset>
-          <div class="assist-controls"><button type="button" class="primary" id="assist-apply">{{ assist_ui.apply }}</button><button type="button" id="assist-clear">{{ assist_ui.clear }}</button></div>
+          <div class="assist-controls"><button type="button" class="primary" id="assist-apply">{{ assist_ui.apply }}</button><button type="button" id="assist-clear">{{ assist_ui['clear'] }}</button></div>
         </div>
       </section>
       <p class="provenance">{{ copy.provenance }}</p>

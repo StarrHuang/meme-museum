@@ -66,3 +66,5 @@
 }
 
 .portrait-open img[src*=".letvimg.com/"] {height:clamp(195px,30vh,285px);object-fit:contain;background:transparent}
+.verified-portrait .portrait-open img[src^="https://the-one-piece.net/img/chara/"] {background:#e2eced}
+.verified-portrait .portrait-open img[src*=".letvimg.com/"] {background:#f7f4e5}

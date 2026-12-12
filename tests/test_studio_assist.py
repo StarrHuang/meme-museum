@@ -60,6 +60,12 @@ def test_ai_demo_is_local_explicitly_licensed_and_seven_language(app):
     assert 'data-assist-model-url="/memes/static/atelier-ai/model.json"' in page
     assert "馆方另行明确授权" in page
     assert 'id="ai-assist"' in page
+    assert 'id="assist-clear">清空</button>' in page
+    for lang in ("en", "zh", "es", "pt", "fr", "ko", "ja"):
+        localized = client.get(f"/memes/{lang}/studio/?work=orbit-wisp-local-ai")
+        assert localized.status_code == 200
+        assert b"built-in method" not in localized.data
+        assert b'id="assist-rights"' in localized.data
     assert client.get("/memes/static/atelier-ai/model.json").status_code == 200
 
     signal_page = client.get("/memes/zh/studio/?work=signal-moth-lost-frequency").get_data(as_text=True)

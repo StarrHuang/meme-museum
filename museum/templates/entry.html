@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
-{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14a">{% endif %}{% endblock %}
+{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14b">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
 <header class="collection-hero{% if hero.origin %} verified-portrait{% endif %}">

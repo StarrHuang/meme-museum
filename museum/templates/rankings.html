@@ -16,7 +16,7 @@
   {% if board == 'live' and not data.window_start %}<p class="chart-period">{{ L('No external sample has been collected yet.','尚无外部来源采集记录。','Aún no se ha capturado una muestra externa.','Nenhuma amostra externa foi coletada.','Aucun échantillon externe n’a encore été collecté.','外部データはまだ取得されていません。','외부 샘플이 아직 수집되지 않았습니다.') }}</p>{% endif %}
 
   <nav class="tabs edition-tabs" aria-label="{{ L('Ranking boards','榜单类型','Tipos de lista','Tipos de lista','Types de classement','ランキング種別','순위 유형') }}">
-    {% for key in ['global','rising','memes','classic','live'] %}<a {% if board == key and not request.view_args.get('week') %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/rankings/{{key}}/">{{ board_names[key] }}</a>{% endfor %}
+    {% for key in ['live','global','rising','memes','classic'] %}<a {% if board == key and not request.view_args.get('week') %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/rankings/{{key}}/">{{ board_names[key] }}</a>{% endfor %}
   </nav>
   {% if data.week_start %}<nav class="tags" aria-label="{{ L('Observed weeks','历史期次','Semanas observadas','Semanas observadas','Semaines observées','観測週','관측 주') }}">{% for period in periods %}<a class="tag" href="/memes/{{lang}}/rankings/{{board}}/{{period.week_start}}/">{{ period.week_start }}</a>{% endfor %}</nav>{% endif %}
 
