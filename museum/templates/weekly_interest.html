@@ -1,0 +1,10 @@
+<section class="week-interest">
+<div><h2>{{L('Wikipedia views','维基百科阅读量','Visitas en Wikipedia','Visualizações na Wikipédia','Vues sur Wikipédia','Wikipedia 閲覧数','위키백과 조회수')}}</h2>
+<strong>{{ "{:,}".format(interest.total) }}</strong>
+<div class="meta">{{interest.start}} – {{interest.end}} UTC</div>
+<div class="week-editions">{% for item in interest.editions %}<a href="{{item.source_url}}" title="{{item.page_title}}">{{item.locale|upper}} {{ "{:,}".format(item.views) }} ↗</a>{% endfor %}</div>
+</div>
+<ol>{% for day, count in interest.days %}
+<li><span>{{ "{:,}".format(count) }}</span><i style="height:{{(100 * count / interest.peak)|round(2)}}%" aria-hidden="true"></i><time datetime="{{day}}">{{day.month}}/{{day.day}}</time></li>
+{% endfor %}</ol>
+</section>

@@ -1,0 +1,17 @@
+{% set draft = item.changes %}
+<h3><a href="/memes/{{lang}}/wiki/{{item.entry_slug}}/">{{ draft.names.get(lang) or draft.names.get('en') or draft.qid }}</a></h3>
+{% for part in draft.sections %}
+<p><a href="{{part.url}}">{{part.title[lang]}}</a> · {{part.text[lang]}}</p>
+{% endfor %}
+{% for link in draft.relations %}<p>{{link.label[lang]}} · <a href="/memes/{{lang}}/wiki/{{link.entry_slug}}/">{{link.entry_slug}}</a></p>{% endfor %}
+{% if draft.leads %}
+<h4>{{L('Sources to check','待核原始资料','Fuentes por verificar','Fontes a verificar','Sources à vérifier','要確認の資料','확인할 자료')}}</h4>
+<ul>{% for lead in draft.leads %}<li>{{lead.role}} · <a href="{{lead.url}}" rel="noreferrer">{{lead.title}}</a></li>{% endfor %}</ul>
+{% endif %}
+{% if draft.model %}
+<p>{{L('Model sheet','三视图','Hoja de modelo','Folha de modelo','Planche de modèle','設定三面図','삼면도')}} · {{draft.model.version or draft.model.state}}
+{% if draft.model.missing %} · {{L('Missing','缺少','Falta','Em falta','Manque','不足','누락')}} {{draft.model.missing|join(' / ')}}{% endif %}</p>
+{% for issue in draft.model.issues %}<p>{{issue}}</p>{% endfor %}
+{% for view in draft.model.views %}<figure><img loading="lazy" style="max-width:100%" src="{{url_for('community.weekly_plate',lang=lang,slug=item.entry_slug,angle=view.angle,digest=view.sha256,revision=item.id)}}" alt="{{view.angle}}">
+<figcaption>{{view.angle}} · <a href="{{view.source}}">{{view.credit}}</a> · <a href="{{view.permission_url}}">{{view.rights}}</a></figcaption></figure>{% endfor %}
+{% endif %}

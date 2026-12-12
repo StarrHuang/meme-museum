@@ -1,24 +1,39 @@
-"""定时追踪最近一个完整自然周，并保留历史。"""
-from datetime import datetime, timedelta, timezone
+"""在同一后台服务内分别推进每日地区采样和自然周任务。"""
+from datetime import datetime, timezone
 import logging
 import time
+
 from . import create_app
 from .regions import collect_regions
-from .trends import ingest_weekly
+from .weekly import last_week, run_week
+
+
+def tick(app, now):
+    """地区源故障不阻断周榜，失败的地区只补缺失观测。"""
+    with app.app_context():
+        try:
+            collect_regions()
+        except Exception:
+            logging.exception("Region sampling failed")
+    with app.app_context():
+        try:
+            result = run_week(last_week(now), scheduled=True, now=now)
+            if not result.get("reused") and "week" in result:
+                logging.info("week=%s discovery=%s candidates=%d metrics=%s screens=%s", result["week"],
+                             result.get("coverage", {}).get("observed_days"), len(result.get("candidates", [])),
+                             result.get("metrics", {}).get("status"), result.get("screens"))
+        except Exception:
+            logging.exception("Weekly collection failed")
+
 
 def run():
-    """每天重新尝试缺失观测，已有周记录由唯一约束保护。"""
-    app=create_app()
+    """启动即检查，之后按 UTC 整点唤醒。已完成周期只查本地状态。"""
+    logging.basicConfig(level=logging.INFO)
+    app = create_app()
     while True:
-        today=datetime.now(timezone.utc).date()
-        last_sunday=today-timedelta(days=today.weekday()+1)
-        try:
-            with app.app_context():
-                collect_regions()
-                ingest_weekly(last_sunday-timedelta(days=6),last_sunday)
-        except Exception:
-            logging.exception("Weekly collection did not complete")
-        time.sleep(86400)
+        tick(app, datetime.now(timezone.utc))
+        time.sleep(3600 - time.time() % 3600)
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     run()

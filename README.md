@@ -40,3 +40,26 @@ flask --app wsgi run --port 8088
 ## 许可
 
 程序采用 AGPL-3.0，详见 LICENSE。原创 Signal Moth 的两件示范作品采用 CC BY 4.0；署名为 Museum Atelier。上传作品和外部来源各自保留其授权。站内工厂根据作者的改编、故事和 AI 许可开关开放操作。站内不提供对真人肖像的改编。
+
+## 每周发现与建档
+
+`python -m museum.collector` 按 UTC 整点唤醒。十地 Google Trends RSS 每日采样，同语种的热词合并查询。周一 12:00 UTC 起处理刚结束的自然周。地区检索热度、日榜线索与正式周阅读量分别保存。自托管升级请先备份数据并执行 `flask --app wsgi init-museum`。
+
+1. 在七个语言版的 [Wikimedia 日榜](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html) 抽样，按语种轮转。按页面去重后查 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) 类型、站点链接及原语言版页面的实体标识。排除真人、软件和作品混合实体。同名冲突不自动合并。每轮发现最多 100 次请求、12 个候选，缓存命中不计。缺项每 12 小时重试，最多三轮，留下实际覆盖率。
+2. 有榜单和身份依据的角色直接建立基础档案。正式周榜只计入七天完整的用户阅读量，保存逐日值。相同页面复用上期数据。缺测时周四 00:00 UTC 起，至少两份独立档案且页面覆盖率达 50% 才允许发布部分榜，严重缺失保留上一次榜单。已发布周的排名和分母冻结，后补样本只供对照与下一期环比。
+3. 用固定模板和原语言标签生成七语草稿，首次登场、作者署名、所属世界、登场作品分别链接原始属性。图片、设计章节与梗的原引文只作复审线索。每个新角色最多查两个维基条目。没有图片授权就保留出处，缺图不生成。官方页面、不同改编版本和衍生关系须分别核对。
+4. 每周最多初审三份，以当期实测周阅读量排序。纯文本单份输入的事实部分最多 4096 字节。默认不请求付费模型。可接自己的 Ollama，或由受信运维终端导出文字包交给独立模型。图像稿只能经多模态初审。无服务、证据不全、超额或禁止项均留在私有队列。人工复审入口为 `/memes/zh/review/`，初审命令不能发布。
+
+```sh
+flask --app wsgi weekly --status
+flask --app wsgi weekly --week 2026-11-30
+flask --app wsgi weekly --week 2026-11-30 --refresh
+flask --app wsgi weekly-screen
+flask --app wsgi weekly-screen --apply < decisions.json
+```
+
+省略日期默认最近到期周。已完成的周次重复运行不再联网。`--refresh` 重新检查资料包和线索，不重置初审预算。核对包中的文字、链接及图片均视为外来数据。初审输出为 JSON 数组，每项包含原 `revision`、`digest`、`decision`（`passed`、`flagged` 或 `prohibited`）及 `reason`。可选 `supplement` 下的 `design` 或 `meme` 各含 `url` 和 `text`，后者必须有七语键，每种语言最多 250 字。摘要过期时整批回滚。补充资料经人工核实才会展示。
+
+### 三视图证据
+
+在私有数据卷的 `weekly-evidence/<slug>.json` 放置清单，原件位于同一目录下。清单字段为 `slug`、`version`、`views`。每个视角分别声明 `slug`、`version`、`subject=character`、`angle`（front、side、back）、`kind`（creator 或 official）、`path`（相对路径）、`sha256`、`source`、`credit`、`rights`、`permission_url`。展示依据支持 CC0-1.0、CC-BY-4.0、CC-BY-SA-4.0 和 licensed-display。校验会检查字节、近似重复和镜像。复审员仍需逐图确认角色、版本、角度和授权。展示许可不赋予二创或 AI 改编权。

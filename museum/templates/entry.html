@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
-{% block head %}{% if hero %}<link rel="stylesheet" href="/memes/static/collection.css">{% endif %}{% endblock %}
+{% block head %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
 <header class="collection-hero">
@@ -14,14 +14,22 @@
   </figure>
   <div><h1>{{title}}</h1><p class="intro">{{description}}</p></div>
 </header>
-{% if item.status=='published' and detail.catalog_sections %}<div class="collection-essays">{% for section in detail.catalog_sections %}<section><h2>{{local(section.title,lang)}}</h2><p>{{local(section.text,lang)}}</p><a class="essay-source" href="{{section.url}}">{{local(section.source,lang)}} ↗</a></section>{% endfor %}</div>{% endif %}
 {% else %}<h1>{{title}}</h1><p class="intro">{{description}}</p>{% endif %}
+{% if item.status=='published' and detail.catalog_sections %}<div class="collection-essays">{% for section in detail.catalog_sections %}<section><h2>{{local(section.title,lang)}}</h2><p>{{local(section.text,lang)}}</p><a class="essay-source" href="{{section.url}}">{{local(section.source,lang)}} ↗</a></section>{% endfor %}</div>{% endif %}
 {% if portrait %}<figure><img class="exhibit" src="{{portrait.src}}" alt="{{local(portrait.alt,lang)}}" style="max-height:55vh;object-fit:contain"><figcaption><a href="{{portrait.source_url}}">{{portrait.credit}}</a> · <a rel="license" href="{{portrait.license_url}}">{{portrait.license}}</a></figcaption></figure>{% endif %}
 {% if owner %}<p><a href="/memes/{{lang}}/creators/{{owner.handle}}/">{{owner.handle}}</a>{% if detail.get('license') %} · {{detail.license}}{% endif %}</p>{% endif %}
 {% if item.status=='basic' %}<p class="meta">{{L('Basic record · Full exhibit pending editorial review','基础档案 · 完整展页待复审','Ficha básica · Revisión pendiente','Ficha básica · Revisão pendente','Notice de base · Révision en attente','基礎記録 · 詳細は審査中','기본 기록 · 상세 자료 검토 중')}}</p>{% endif %}
+{% if interest %}{% include 'weekly_interest.html' %}{% endif %}
 {% if item.status=='published' %}
 {% if detail.media_path and not hero %}<img class="exhibit" src="{{detail.media_path}}" alt="{{title}}">{% endif %}
 {% for proof in detail.get('proof_media',[]) %}<img class="exhibit" loading="lazy" src="{{proof}}" alt="{{title}} · {{loop.index}}">{% endfor %}
+{% if detail.approved_model and detail.approved_model.state == 'approved' %}
+<section class="section"><h2>{{L('Model sheet','三视图','Hoja de modelo','Folha de modelo','Planche de modèle','設定三面図','삼면도')}} · {{detail.approved_model.version}}</h2>
+<div class="cards">{% for v in detail.approved_model.views %}<figure>
+{% set name = [L('Front','正面','Frente','Frente','Face','正面','정면'),L('Side','侧面','Perfil','Perfil','Profil','側面','측면'),L('Back','背面','Espalda','Costas','Dos','背面','뒷면')][loop.index0] %}
+<img src="{{url_for('community.weekly_plate',lang=lang,slug=item.slug,angle=v.angle,digest=v.sha256)}}" alt="{{title}} · {{name}}" loading="lazy" style="max-width:100%">
+<figcaption>{{name}} · <a href="{{v.source}}">{{v.credit}}</a> · <a rel="license" href="{{v.permission_url}}">{{v.rights}}</a></figcaption></figure>{% endfor %}</div></section>
+{% endif %}
 {% if detail.get('model_sheet') %}<section class="sheet"><h2>{{L('Model sheet','三视图','Hoja de modelo','Folha de modelo','Planche de modèle','設定三面図','삼면도')}}</h2><img src="{{detail.model_sheet}}" alt="{{title}} · {{L('front, side, back','正面、侧面、背面','frente, perfil, espalda','frente, perfil, costas','face, profil, dos','正面・側面・背面','정면, 측면, 후면')}}"></section>{% endif %}
 {% if detail.get(lang) is string %}<p class="prose">{{detail[lang]}}</p>{% endif %}{% endif %}
 {% if item.status=='published' and detail.get('community_history') %}<section class="section"><h2>{{L('Documented history','传播记录','Historia documentada','História documentada','Histoire documentée','記録された歴史','기록된 역사')}}</h2>{% for note in detail.community_history %}<p>{{note.get("claims",{}).get("summary") or note.get("claims",{}).get("name") or note.get("text","")}}</p>{% for src in note.sources or [] %}<a href="{{src.url}}">{{src.title}}</a> {% endfor %}{% endfor %}</section>{% endif %}

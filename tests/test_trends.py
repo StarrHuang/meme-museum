@@ -2,12 +2,14 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from datetime import date, datetime, timezone
 from unittest.mock import patch
 
 from museum import create_app
 from museum.models import Entry, db
-from museum.trends import Trend, _fetch_views, _store_records, available_weeks, ingest_weekly, seed_portable_data, weekly_rankings
+from museum.trends import (Trend, _fetch_views, _request_json, _store_records, available_weeks,
+                           ingest_weekly, seed_portable_data, weekly_rankings)
 
 
 class TrendTests(unittest.TestCase):
@@ -75,8 +77,42 @@ class TrendTests(unittest.TestCase):
         self.assertEqual(_store_records([base], db.session), 1)
         changed = {**base, "views": 900, "observed_at": datetime.now(timezone.utc).isoformat()}
         self.assertEqual(_store_records([changed], db.session), 0)
+        self.assertEqual(_store_records([{**base, "slug": "yoda"}], db.session), 0)
         stored = db.session.query(Trend).filter_by(slug="shrek", week_start=date(2026, 12, 7)).one()
         self.assertEqual(stored.views, 100)
+
+    def test_legacy_coverage_and_readings_survive_new_mappings(self):
+        """历史观测及语言版分母不随新条目变化，也不为重跑发请求。"""
+        seed_portable_data()
+        db.session.add(Entry(slug="new", status="basic", details={"article_titles": {"zh": "新角色"}}))
+        db.session.commit()
+        with patch("museum.trends._fetch_daily") as fetch:
+            result = ingest_weekly(date(2026, 11, 30), date(2026, 12, 6))
+        fetch.assert_not_called()
+        self.assertEqual((result["status"], result["observed"], result["tracked"]), ("published", 10, 37))
+        self.assertEqual(weekly_rankings(locale="zh", week_start="2026-11-30")["coverage"]["tracked"], 5)
+        self.assertEqual(weekly_rankings()["coverage"]["tracked"], 37)
+
+    def test_collector_rejects_wrong_article_project_and_invalid_readings(self):
+        """校验来源口径及日值，不能混入另一实体、爬虫、零填充或小数。"""
+        rows = [{"timestamp": f"202601{day:02d}00", "views": 0} for day in range(5, 12)]
+        for invalid in ({"article": "Wrong"}, {"project": "fr.wikipedia"}, {"agent": "spider"},
+                        {"views": True}, {"views": 1.2}, {"views": -1}, {"views": None}, {"timestamp": "2026010518"}):
+            with self.subTest(invalid=invalid), patch("museum.trends._request_json",
+                                                    return_value={"items": [{**rows[0], **invalid}, *rows[1:]]}):
+                self.assertIsNone(_fetch_views("en", "Yoda", date(2026, 1, 5), date(2026, 1, 11))[0])
+
+    def test_api_throttle_defers_other_requests(self):
+        """限流期间不向服务重复发请求。"""
+        url = "https://example.test/pageviews"
+        error = urllib.error.HTTPError(url, 429, "Busy", {"Retry-After": "900"}, None)
+        with patch("museum.trends._paused_until", 0), patch("museum.trends._next_request", 0), \
+                patch("museum.trends.urllib.request.urlopen", side_effect=error) as request:
+            with patch("museum.trends.time.time", return_value=100):
+                self.assertEqual(_request_json(url, 1), {})
+            with patch("museum.trends.time.time", return_value=800):
+                self.assertEqual(_request_json(url, 1), {})
+            request.assert_called_once()
 
 
 if __name__ == "__main__":

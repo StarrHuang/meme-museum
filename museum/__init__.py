@@ -91,6 +91,9 @@ def create_app(config=None):
             response.headers["Cache-Control"]="private, no-store"
         return response
     from .ops import grant_review
+    from .weekly import weekly_command, screen_command
+    app.cli.add_command(screen_command)
+    app.cli.add_command(weekly_command)
     app.cli.add_command(grant_review)
     @app.cli.command("init-museum")
     def initialize():

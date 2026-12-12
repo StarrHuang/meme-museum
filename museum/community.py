@@ -681,7 +681,9 @@ def review_queue(lang):
     moderator = _moderator()
     submissions = CommunitySubmission.query.filter_by(status="pending").filter(
         CommunitySubmission.submitter_id != moderator.id).order_by(CommunitySubmission.created_at.asc()).all()
-    revisions = WikiRevision.query.filter_by(status="pending").filter(
+    revisions = WikiRevision.query.filter(
+        (WikiRevision.status == "pending") | ((WikiRevision.record_mode == "weekly") &
+                                              (WikiRevision.status == "ai_blocked")),
         WikiRevision.author_id != moderator.id).order_by(WikiRevision.created_at.asc()).all()
     assets = {item.id: CommunityAsset.query.filter_by(submission_id=item.id).all() for item in submissions}
     return render_template("community/review.html", lang=lang, submissions=submissions, revisions=revisions, assets=assets)
@@ -725,7 +727,7 @@ def review_submission(lang, item_id):
 def review_revision(lang, revision_id):
     _lang(lang)
     moderator = _moderator()
-    row = db.session.get(WikiRevision, revision_id)
+    row = WikiRevision.query.filter_by(id=revision_id).with_for_update().first()
     if not row or row.status != "pending" or row.author_id == moderator.id or row.ai_status not in {"passed", "flagged"}:
         abort(404)
     if request.form.get("action") not in {"approve", "reject"}:
@@ -745,7 +747,10 @@ def review_revision(lang, revision_id):
         changes = dict(row.changes or {})
         claims = changes.get("claims", {})
         relations = changes.get("relations", [])
-        if row.record_mode == "exhibit":
+        if row.record_mode == "weekly":
+            from .weekly_drafts import approve_weekly
+            approve_weekly(entry, row)
+        elif row.record_mode == "exhibit":
             curator = db.session.get(User, row.author_id)
             if row.revision_type != "museum-editorial" or not curator or curator.role != "archive":
                 abort(403)
@@ -772,7 +777,7 @@ def review_revision(lang, revision_id):
                             "author_id": row.author_id})
             details["community_history"] = history
             entry.details = details
-            if entry.status == "basic" and row.sources:
+            if entry.status == "basic" and row.sources and not details.get("discovery"):
                 entry.status = "published"
         if relations:
             details = dict(entry.details or {})
@@ -813,3 +818,39 @@ def approved_media(lang, asset_id):
         abort(404)
     path = _hydrate_asset(asset)
     return send_from_directory(path.parent, path.name, mimetype=asset.mime_type, max_age=3600)
+
+
+@bp.get("/<lang>/plates/<slug>/<angle>/<digest>/")
+def weekly_plate(lang, slug, angle, digest):
+    """私有预览核对权限，公开展图逐次核对已批准的原件指纹。"""
+    from hashlib import sha256
+    from io import BytesIO
+    from flask import send_file
+    from .weekly_drafts import view_path
+    _lang(lang)
+    entry = db.session.get(Entry, slug)
+    if not entry or entry.kind != "character" or depicts_real_people(entry):
+        abort(404)
+    if "revision" in request.args:
+        _moderator()
+        row = db.session.get(WikiRevision, request.args.get("revision", type=int)) if request.args.get("revision", type=int) else None
+        if (not row or row.entry_slug != slug or row.record_mode != "weekly"
+                or row.status not in ("ai_blocked", "pending")):
+            abort(404)
+        model = row.changes.get("model")
+    else:
+        model = entry.details.get("approved_model")
+        if entry.status != "published" or not model or model["state"] != "approved":
+            abort(404)
+    for view in (model or {}).get("views", []):
+        if view["angle"] == angle and view["sha256"] == digest:
+            path = view_path(view)
+            try:
+                with path.open("rb") as src:
+                    raw = src.read(12 * 1024 * 1024 + 1)
+            except OSError:
+                abort(404)
+            if sha256(raw).hexdigest() != digest:
+                abort(404)
+            return send_file(BytesIO(raw), download_name=angle + path.suffix)
+    abort(404)

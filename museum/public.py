@@ -10,7 +10,7 @@ from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_t
 from .studio import _eligible_source
 from .models import Entry, Work, User, db
 from .regions import RegionDay, REGIONS
-from .trends import Trend, weekly_rankings, available_weeks
+from .trends import Trend, WeeklyBaseline, weekly_rankings, available_weeks
 
 bp=Blueprint("public",__name__)
 PUBLIC=("basic","published")
@@ -164,6 +164,28 @@ def directory(lang,number=1):
         title+=f" · {number}"
     return page("listing.html",title,desc,index=not bool(q),items=[(obj,None) for obj in batch.items],batch=batch,directory_url=directory_url,mode="wiki" if is_wiki else "works",q=request.args.get("q",""))
 
+def _interest(entry, observations):
+    """逐日汇总同一周、同一组已核对的语言页面。独立补样不产生榜单名次。"""
+    if not entry.details.get("discovery"):
+        return None
+    if observations:
+        rows = [r for r in observations if r.week_start == observations[0].week_start]
+    else:
+        rows = WeeklyBaseline.query.filter_by(slug=entry.slug).order_by(WeeklyBaseline.week_start.desc()).all()
+        rows = [r for r in rows if r.week_start == rows[0].week_start]
+    if not rows:
+        return None
+    start = rows[0].week_start
+    days = [start + timedelta(days=i) for i in range(7)]
+    dates = [day.strftime("%Y%m%d") for day in days]
+    if any([d["date"] for d in (r.daily_views or [])] != dates or
+           sum(d["views"] for d in r.daily_views) != r.views for r in rows):
+        return None
+    values = [sum(r.daily_views[i]["views"] for r in rows) for i in range(7)]
+    return dict(start=start, end=days[-1], total=sum(values), peak=max(values) or 1,
+                days=list(zip(days, values)), editions=sorted(rows, key=lambda r: -r.views))
+
+
 @bp.get("/<lang>/wiki/<slug>/")
 def entry(lang,slug):
     """展示来源、版本与可追溯的作品关联。"""
@@ -198,8 +220,11 @@ def entry(lang,slug):
     image=cover_for(e)
     exhibit["social_image"]=image
     metadata={"image":absolute_image(image)} if image else {}
+    exhibit["interest"] = _interest(e, observations)
+    if exhibit["interest"]:
+        references.extend(row.source_url for row in exhibit["interest"]["editions"])
     aliases = sorted(set(e.names.values()) | set(detail.get("aliases", [])))
-    return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":aliases},"citation":references})
+    return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":aliases,**({"sameAs":"https://www.wikidata.org/wiki/"+detail["qid"]} if detail.get("qid") else {})},"citation":references})
 
 @bp.get("/<lang>/works/<slug>/")
 def work(lang,slug):
