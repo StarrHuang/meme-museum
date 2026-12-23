@@ -99,7 +99,7 @@ def test_hn_algolia_filters_story_time_and_rechecks_phrase(monkeypatch):
 
 def _fake_news(alias, locale, country, feed_language, start, end, exclusions=()):
     """返回固定量级的多语言 RSS 信号。"""
-    value = {"Alpha Creature": 20, "Beta Creature": 10, "Gamma Creature": 0}[alias[0]]
+    value = {"Alpha Creature": 20, "Beta Creature": 10, "Gamma Creature": 0}[alias[0].removesuffix(" 中文")]
     return {"state": "observed" if value else "empty", "metric_value": value,
         "metric_label": "RSS sample count", "source_url": f"https://news.google.com/rss/search?q={alias[0]}",
         "aliases": alias, "detail": {"rss_items_returned": value}}
@@ -146,6 +146,8 @@ def test_capture_and_rank_uses_two_active_families_and_preserves_zero_state(app,
         assert data["coverage_stats"]["fresh"] == 2
         assert data["coverage_stats"]["empty"] == 1
 
+        utc = signals._utc
+        monkeypatch.setattr(signals, "_utc", lambda value: utc(AS_OF if value is None else value))
         page = app.test_client().get("/memes/zh/rankings/live/")
         assert page.status_code == 200
         assert "全网热榜" in page.text
@@ -213,3 +215,16 @@ def test_limited_sampling_rotates_entries(app, monkeypatch):
     for week in range(3):
         signals.capture_external_signals(as_of=AS_OF + timedelta(weeks=week), max_entries=1)
     assert {s.slug for s in RadarSignalSnapshot.query.all()} == {"alpha", "beta", "gamma"}
+
+
+def test_retry_is_same_window_and_only_missing_cells(app,monkeypatch):
+    '''失败后重试沿用原始时窗，不能重复消耗已成功来源的额度。'''
+    monkeypatch.setattr(signals, "fetch_google_news", _fake_news)
+    monkeypatch.setattr(signals, "fetch_hacker_news", _fake_hn)
+    monkeypatch.setattr(signals, "fetch_wikimedia_en", lambda *args:dict(state='error',metric_value=None,metric_label='error',source_url='https://example.org'))
+    first=signals.capture_external_signals(as_of=AS_OF)
+    monkeypatch.setattr(signals, "fetch_wikimedia_en", _fake_wiki)
+    result=signals.capture_external_signals(as_of=AS_OF+timedelta(hours=9))
+    assert first["window_start"]==result["window_start"]
+    assert result["http_calls"]==3
+    assert RadarSignalSnapshot.query.count()==36

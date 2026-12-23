@@ -156,10 +156,12 @@ def chart(lang,edition="all",week=None):
     from .atlas import featured_works, groups
     front=not week and edition=="all"
     from .signals import live_entry_cards
+    from .social import current
+    social=current(entries.values()) if front else None
     live = live_entry_cards(limit=5) if front else None
     if live and live.get("window_end"):
         live["through"] = (date.fromisoformat(live["window_end"][:10])-timedelta(days=1)).isoformat()
-    return page("chart.html",title,desc,front=front,live=live,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
+    return page("chart.html",title,desc,front=front,live=live,social=social,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
 
 @bp.get("/<lang>/")
@@ -342,6 +344,9 @@ def _sitemap_paths():
     from .atlas import public_tails
     tails.extend(public_tails())
     from .signals import live_ranking
+    from .social import current as social_chart
+    if social_chart(public_entries().all())["rows"]:
+        tails.append("rankings/china/")
     current = live_ranking()
     if current.get("indexable"):
         tails.append("rankings/live/")
@@ -397,3 +402,18 @@ def region_chart(lang,region,day=None):
         obs=query.order_by(RegionDay.day.desc()).first()
     dates=[d.isoformat() for (d,) in query.with_entities(RegionDay.day).order_by(RegionDay.day.desc()).limit(30)]
     return page("region.html",REGIONS[region]+" · Google Trends"+(" · "+day if day else ""),L("Exact character and template matches in regional trending searches.","地区热搜中精确匹配的角色与模板。","Personajes y plantillas identificados en búsquedas regionales.","Personagens e modelos nas buscas regionais.","Personnages et modèles identifiés dans les recherches régionales.","地域の急上昇検索に一致するキャラクターとテンプレート。","지역 인기 검색어에서 확인된 캐릭터와 템플릿."),index=bool(obs and obs.items),region=region,obs=obs,dates=dates,countries=REGIONS,source=feed(region))
+
+@bp.get("/<lang>/rankings/china/")
+def china_chart(lang):
+    """单列中文平台热榜，按公开原始记录提供分数明细。"""
+    from .social import current
+    entries={e.slug:e for e in public_entries().all()}
+    social=current(entries.values())
+    title=L("China social charts","中文社交热榜","Tendencias en China","Tendências na China","Tendances en Chine","中国SNSランキング","중국 소셜 순위")
+    description=L("Seven days of public charts in China","按七天公开日榜追踪角色与表情包，逐条查看出处、原始名次和热度。","Siete días de listas públicas en China","Sete dias de listas públicas na China","Sept jours de classements publics en Chine","中国の公開ランキング7日間","중국 공개 순위 7일")
+    rows=social["rows"]
+    return page("china.html", title, description, social=social, entries=entries, index=bool(rows),
+        social_image=cover_for(entries[rows[0]["slug"]]) if rows else None,
+        structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":row["rank"],
+                    "url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{row['slug']}/",
+                    "name":display_name(entries[row["slug"]])} for row in rows]}})

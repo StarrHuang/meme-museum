@@ -105,7 +105,7 @@ def _clean_aliases(values):
         if not isinstance(value, str):
             continue
         candidate = re.sub(r"\s+", " ", value).strip().strip('"')
-        if len(candidate) < 4 or candidate.casefold() in seen:
+        if len(candidate) < (2 if re.search("[一-龥]",candidate) else 4) or candidate.casefold() in seen:
             continue
         seen.add(candidate.casefold())
         cleaned.append(candidate[:100])
@@ -127,7 +127,7 @@ def _entry_aliases(entry):
             candidates.extend((manual.get(key), titles.get(key), names.get(key)))
         candidates.extend((manual.get("default"), titles.get("en"), names.get("en")))
         # 常见的“官方名 / 另一个常用名”写法拆分，避免把斜杠当成待匹配文本。
-        display = names.get("en")
+        display = names.get(base) or names.get("en")
         if isinstance(display, str):
             candidates.extend(part.strip() for part in display.split("/") if part.strip())
         aliases = _clean_aliases(candidates)
@@ -183,8 +183,9 @@ def _date_from_rss(value):
 def fetch_google_news(aliases, locale, country, feed_language, start, end, exclusions=()):
     """抓取并筛选某个 Google News RSS 语言版的精确时窗结果。"""
     global _google_next_request, _google_paused
-    if _google_paused:
+    if _google_paused and sleep_clock.monotonic() < _google_paused:
         raise RuntimeError("google_news_rate_limited_for_capture")
+    _google_paused = False
     delay = _google_next_request - sleep_clock.monotonic()
     if delay > 0:
         sleep_clock.sleep(delay)
@@ -194,7 +195,12 @@ def fetch_google_news(aliases, locale, country, feed_language, start, end, exclu
     response = requests.get(url, timeout=(4, 18), headers={"User-Agent": USER_AGENT})
     _google_next_request = sleep_clock.monotonic() + 0.3
     if response.status_code in (429, 503):
-        _google_paused = True
+        retry = getattr(response, "headers", {}).get("Retry-After", "")
+        try:
+            delay = float(retry) if retry.isdigit() else parsedate_to_datetime(retry).timestamp()-sleep_clock.time()
+        except (ValueError, TypeError, OverflowError):
+            delay = 0
+        _google_paused = sleep_clock.monotonic() + max(21600, delay)
     response.raise_for_status()
     if len(response.content) > MAX_RSS_BYTES:
         raise ValueError("rss_too_large")
@@ -365,15 +371,23 @@ def capture_external_signals(*, entries=None, as_of=None, force=False, max_entri
     window_end = datetime.combine(clock.date(), time.min, tzinfo=timezone.utc)
     window_start = window_end - timedelta(days=7)
     period_start = window_start.date()
+    previous = {}
     if not force:
         if schedule_week > live_schedule_week(clock):
             return {"status": "waiting-for-weekly-data", "http_calls": 0, "observations": 0}
         existing = RadarSignalSnapshot.query.filter_by(schedule_week=schedule_week).order_by(
             RadarSignalSnapshot.captured_at.desc()).first()
         if existing:
-            return {"status": "already-captured-this-week", "capture_id": existing.capture_id,
-                    "captured_at": existing.captured_at.isoformat(), "http_calls": 0, "observations": 0}
-
+            latest = RadarSignalSnapshot.query.filter_by(capture_id=existing.capture_id).all()
+            attempts = session.query(RadarSignalSnapshot.capture_id).filter_by(schedule_week=schedule_week).distinct().count()
+            if (attempts >= 3 or clock < _utc(existing.captured_at)+timedelta(hours=6)
+                    or not any(r.state=="error" for r in latest)):
+                return {"status":"already-captured-this-week","capture_id":existing.capture_id,
+                        "captured_at":existing.captured_at.isoformat(),"http_calls":0,"observations":0}
+            previous = {(r.slug,r.source_family,r.scope):r for r in latest}
+            entries = Entry.query.filter(Entry.slug.in_({r.slug for r in latest}),
+                     Entry.status.in_(("basic","published"))).order_by(Entry.slug).all()
+            window_start,window_end,period_start = _utc(existing.window_start),_utc(existing.window_end),existing.week_start
     if entries is None:
         # 首次覆盖优先，已采集馆藏按最久未采集轮换，避免始终只看到新档案。
         last = db.session.query(RadarSignalSnapshot.slug,
@@ -391,26 +405,40 @@ def capture_external_signals(*, entries=None, as_of=None, force=False, max_entri
     remaining = _request_budget(session, schedule_week)
     selected, skipped_for_budget = [], 0
     for entry in candidates:
+        if previous:
+            selected.append(entry)
+            continue
         needed = _entry_request_count(entry)
         if needed <= remaining:
             selected.append(entry)
             remaining -= needed
         else:
             skipped_for_budget += 1
-    if not selected:
+    if not selected or (previous and remaining<=0):
         return {"status": "weekly-free-request-budget-exhausted", "capture_id": None,
                 "http_calls": 0, "observations": 0, "tracked_entries": len(candidates),
                 "skipped_for_budget": len(candidates), "budget_remaining": _request_budget(session, schedule_week)}
 
     capture_id = uuid4().hex
-    captured_at = datetime.now(timezone.utc)
+    captured_at = clock
     output = []
     calls = 0
+    def reuse(entry,family,scope):
+        """恢复批次只补原窗口内的失败格，保留原采集时间与成功记录。"""
+        orig=previous.get((entry.slug,family,scope))
+        if not orig or (orig.state=="error" and calls<remaining):
+            return False
+        record={col.name:getattr(orig,col.name) for col in orig.__table__.columns if col.name not in ("id","capture_id","captured_at")}
+        record["detail"]={**orig.detail,"first_seen":orig.detail.get("first_seen",orig.captured_at.isoformat())}
+        output.append(dict(record,capture_id=capture_id,captured_at=captured_at))
+        return True
     # 每个站点都按自己的公开数据源家族保存，不把同平台多个语言版重复算作独立来源。
     for entry in selected:
         details = entry.details if isinstance(entry.details, dict) else {}
         aliases_by_locale, hn_aliases, exclusions = _entry_aliases(entry)
         for locale, country, feed_language in SIGNAL_LOCALES:
+            if reuse(entry,"google-news",locale):
+                continue
             aliases = aliases_by_locale.get(locale, [])
             if not aliases:
                 result = {"state": "no-alias", "metric_value": None,
@@ -435,28 +463,31 @@ def capture_external_signals(*, entries=None, as_of=None, force=False, max_entri
             output.append(_snapshot_values(capture_id, entry.slug, "google-news", locale, period_start,
                                            schedule_week, window_start, window_end, captured_at, result))
 
-        if not hn_aliases:
-            result = {"state": "no-alias", "metric_value": None, "metric_label": "HN Algolia stories in exact seven-day UTC window",
-                      "source_url": HN_SEARCH_BASE, "aliases": [], "detail": {}}
-        else:
-            try:
-                available_pages = max(1, min(HN_MAX_PAGES, _request_budget(session, schedule_week)))
-                result = fetch_hacker_news(hn_aliases, window_start, window_end, exclusions,
-                                           max_pages=available_pages)
-                request_count = int(result.get("detail", {}).get("pages_fetched", 1))
-                calls += request_count
-            except Exception as exc:
-                result = {"state": "error", "metric_value": None,
-                          "metric_label": "HN Algolia stories in exact seven-day UTC window",
-                          "source_url": HN_SEARCH_BASE, "aliases": hn_aliases,
-                          "detail": {"error": type(exc).__name__}}
-                request_count = 1
-                calls += request_count
-            _record_call(session, capture_id, "hacker-news", entry.slug, "global", result,
-                         request_count, captured_at)
-        output.append(_snapshot_values(capture_id, entry.slug, "hacker-news", "global", period_start,
-                                       schedule_week, window_start, window_end, captured_at, result))
+        if not reuse(entry,"hacker-news","global"):
+            if not hn_aliases:
+                result = {"state": "no-alias", "metric_value": None, "metric_label": "HN Algolia stories in exact seven-day UTC window",
+                          "source_url": HN_SEARCH_BASE, "aliases": [], "detail": {}}
+            else:
+                try:
+                    available_pages = max(1, min(HN_MAX_PAGES, remaining-calls if previous else _request_budget(session, schedule_week)))
+                    result = fetch_hacker_news(hn_aliases, window_start, window_end, exclusions,
+                                               max_pages=available_pages)
+                    request_count = int(result.get("detail", {}).get("pages_fetched", 1))
+                    calls += request_count
+                except Exception as exc:
+                    result = {"state": "error", "metric_value": None,
+                              "metric_label": "HN Algolia stories in exact seven-day UTC window",
+                              "source_url": HN_SEARCH_BASE, "aliases": hn_aliases,
+                              "detail": {"error": type(exc).__name__}}
+                    request_count = 1
+                    calls += request_count
+                _record_call(session, capture_id, "hacker-news", entry.slug, "global", result,
+                             request_count, captured_at)
+            output.append(_snapshot_values(capture_id, entry.slug, "hacker-news", "global", period_start,
+                                           schedule_week, window_start, window_end, captured_at, result))
 
+        if reuse(entry,"wikimedia-en","en"):
+            continue
         wiki_titles = details.get("article_titles") if isinstance(details.get("article_titles"), dict) else {}
         wiki_title = wiki_titles.get("en")
         if not wiki_title:

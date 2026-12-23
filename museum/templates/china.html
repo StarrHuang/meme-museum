@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from 'atlas/macros.html' import rank_tabs with context %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css">
+<style>
+.cn-board{max-width:880px;margin:auto}.cn-board h1{font-size:clamp(2rem,5vw,4rem);margin:.55em 0 .2em}
+.cn-board .period,.cn-board summary,.cn-board p{font-size:14px;line-height:1.6;color:#53584e}
+.cn-board article{padding:15px 0;border-top:1px solid #c8c9c1}
+.cn-board .person{display:grid;grid-template-columns:32px 72px 1fr auto;align-items:center;gap:12px;text-decoration:none}
+.cn-board .person img{width:100%;height:72px;border-radius:14px;object-fit:contain;background:#ecece1}
+.cn-board b{font-size:clamp(1rem,3vw,1.4rem);overflow-wrap:anywhere}
+.cn-board .pos{font:italic bold 24px Georgia;text-align:center;background:linear-gradient(transparent 68%,#e4f782 0)}
+.cn-board details{margin:6px 0 0 44px}.cn-board summary{cursor:pointer}
+.cn-board .hit{display:block;margin:10px 0;padding:10px;background:#efefe7;border-radius:10px;overflow-wrap:anywhere}
+.cn-board .hit small{display:block;margin-top:5px}.cn-board h2{margin-top:26px}
+@media(max-width:520px){.cn-board .person{grid-template-columns:23px 58px minmax(0,1fr) auto;gap:9px}.cn-board .person img{height:58px}.cn-board details{margin-left:32px}}
+</style>{% endblock %}
+{% block content %}
+<div class="discovery cn-board">
+<h1>{{title}}</h1><div class="period">{{social.start}} – {{social.end}} UTC+8 · {{social.seen}}/{{social.total}} {{L('charts','份日榜','listas','listas','listes','日次','일별')}}</div>
+{{rank_tabs()}}
+{% if lang=='zh' %}<p>统计 {{entries|length}} 条公开馆藏，{{social.rows|length}} 条在日榜标题中出现。分数衡量社交讨论，无法推算表情发送量。</p>{% endif %}
+{% for row in social.rows %}{% set obj=entries[row.slug] %}
+<article id="{{row.slug}}" style="scroll-margin-top:110px"><a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos">{{row.rank}}</span>
+{% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="" referrerpolicy="no-referrer">{% else %}<span></span>{% endif %}
+<b>{{display_name(obj)}}</b><strong>{{row.value}} {{L('pts','分','pts','pts','pts','点','점')}}</strong></a>
+<details><summary>{{row.events|length}} {{L('records','条计分记录','registros','registos','relevés','件','건')}} · {{row.events|map(attribute='board')|unique|join(' / ')}}</summary>
+{% for hit in row.events|sort(attribute='day',reverse=true) %}
+<a class="hit" href="{{hit.url}}" target="_blank" rel="noreferrer">{{hit.title}} ↗
+<small>{{hit.day}} · {{hit.board}} #{{hit.rank}}/{{hit.total}}{% if hit.heat is not none %} · {{L('Heat','热度','Índice','Índice','Indice','熱度','인기도')}} {{'{:,}'.format(hit.heat)}}{% endif %}</small>
+<small>100 × {{hit.total+1-hit.rank}} / {{hit.total}}{% if hit.shared>1 %} ÷ {{hit.shared}}{% endif %} = {{(hit.score|float*100)|round(2)}}{% if hit.repeated %} · {{L('Repeated chart','整榜重复','Repetida','Repetida','Doublon','重複','중복')}}{% endif %}</small></a>
+{% endfor %}
+{% if social.duplicates %}{{L('Rank excluding duplicate charts','剔除重复整榜后','Sin duplicados','Sem duplicados','Sans doublons','重複除外後','중복 제외')}} #{{row.distinct_rank or '—'}}{% endif %}
+</details></article>
+{% else %}<p>{{L('No matched records','当前没有可比记录','Sin datos','Sem dados','Aucune donnée','データなし','자료 없음')}}</p>{% endfor %}
+<h2>{{L('Method','如何计算','Método','Método','Méthode','計算方法','산정 방식')}}</h2>
+<p>DataXAPI · 抖音 / 微博 / B站 / 小红书 / 快手 / 知乎</p>
+{% if lang=='zh' %}
+<p>取北京时间最近七个完整自然日，每日读取各平台最后一次公开存档。匹配馆藏中文名，长名优先。同平台同日只取最高贡献，抖音热搜和话题合并。每条贡献为 100 ×（榜长 + 1 − 名次）÷ 榜长 ÷ 同题角色数，七日累加，同分并列。</p>
+<p>标题仅作命中证据，可能重名或含未经证实的说法。不同平台热度单位不同。未命中或缺页不估算。窗口内有 {{social.duplicates}} 份整榜与先前一日榜完全相同，展开可查看剔除重复后的排名。</p>
+{% else %}<p>{{L('Seven days of public title matches. Best daily placement per platform. Shared topics split points.','七天公开榜单','Siete días. Mejor puesto diario por plataforma. Los temas compartidos dividen puntos.','Sete dias. Melhor posição diária por plataforma. Pontos divididos por tema.','Sept jours. Meilleur rang quotidien par plateforme. Points partagés par sujet.','7日分の見出しを照合。各日各媒体の最高得点を採用し、同じ話題は均等配分。','7일간 플랫폼별 하루 최고점만 합산하며 공동 주제는 균등 배분합니다.')}}</p>{% endif %}
+</div>{% endblock %}

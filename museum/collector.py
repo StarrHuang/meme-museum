@@ -10,6 +10,11 @@ from .weekly import last_week, run_week
 
 def tick(app, now):
     """地区源故障不阻断周榜，失败的地区只补缺失观测。"""
+    try:
+        from .social import capture
+        capture(app.config["DATA_DIR"])
+    except Exception:
+        logging.exception("Social charts unavailable")
     with app.app_context():
         try:
             collect_regions()

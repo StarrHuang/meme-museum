@@ -6,6 +6,17 @@
   <h1>{{ L('Culture charts','文化趋势榜','Tendencias culturales','Tendências culturais','Tendances culturelles','カルチャーランキング','문화 트렌드 차트') }}</h1>
   {{look()}}</header>
 {{rank_tabs()}}
+{% if front and social.rows %}
+<section class="web-now">
+  <div class="sectionhead"><h2>{{ L('China social charts','中文社交热榜','Tendencias en China','Tendências na China','Tendances en Chine','中国SNSランキング','중국 소셜 순위') }}</h2>
+  <a href="/memes/{{lang}}/rankings/china/">{{ L('Sources','看榜单与出处','Fuentes','Fontes','Sources','出典','출처') }} ↗</a></div>
+  <ol>{% for row in social.rows[:5] %}{% set obj=entries[row.slug] %}
+    <li><a href="/memes/{{lang}}/wiki/{{obj.slug}}/">{% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="" referrerpolicy="no-referrer">{% endif %}
+    <b>{{row.rank}}</b><span>{{display_name(obj)}}<small>{{row.value}} {{L('pts','分','pts','pts','pts','点','점')}}</small></span></a></li>
+  {% endfor %}</ol>
+  <div class="web-period">{{social.start}} – {{social.end}} UTC+8 · {{social.seen}}/{{social.total}} {{L('charts','份日榜','listas','listas','listes','日次','일별')}}</div>
+</section>
+{% endif %}
 {% if front and live.rows %}
 <section class="web-now">
   <div class="sectionhead">

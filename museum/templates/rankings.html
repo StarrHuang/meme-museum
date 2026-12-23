@@ -16,8 +16,14 @@
   {% if board == 'live' and not data.window_start %}<p class="chart-period">{{ L('No external sample has been collected yet.','尚无外部来源采集记录。','Aún no se ha capturado una muestra externa.','Nenhuma amostra externa foi coletada.','Aucun échantillon externe n’a encore été collecté.','外部データはまだ取得されていません。','외부 샘플이 아직 수집되지 않았습니다.') }}</p>{% endif %}
 
   <nav class="tabs edition-tabs" aria-label="{{ L('Ranking boards','榜单类型','Tipos de lista','Tipos de lista','Types de classement','ランキング種別','순위 유형') }}">
+    <a href="/memes/{{lang}}/rankings/china/">{{L('China','中文社交','China','China','Chine','中国SNS','중국')}}</a>
     {% for key in ['live','global','rising','memes','classic'] %}<a {% if board == key and not request.view_args.get('week') %}class="active" aria-current="page"{% endif %} href="/memes/{{lang}}/rankings/{{key}}/">{{ board_names[key] }}</a>{% endfor %}
   </nav>
+  {% if social and social.rows %}
+  <section class="chart-panel"><h2><a href="/memes/{{lang}}/rankings/china/">{{ L('China social charts','中文社交热榜','China','China','Chine','中国SNS','중국') }} ↗</a></h2>
+  <p>{{social.start}} – {{social.end}} UTC+8</p>
+  <div style="display:flex;gap:10px 18px;flex-wrap:wrap">{% for item in social.rows[:6] %}<a href="/memes/{{lang}}/rankings/china/#{{item.slug}}">#{{item.rank}} {{display_name(entries[item.slug])}}</a>{% endfor %}</div></section>
+  {% endif %}
   {% if data.week_start %}<nav class="tags" aria-label="{{ L('Observed weeks','历史期次','Semanas observadas','Semanas observadas','Semaines observées','観測週','관측 주') }}">{% for period in periods %}<a class="tag" href="/memes/{{lang}}/rankings/{{board}}/{{period.week_start}}/">{{ period.week_start }}</a>{% endfor %}</nav>{% endif %}
 
   {% if data.fallback %}<aside class="notice" role="note"><strong>{{ L('Current fallback','当前真实回退','Fallback actual','Fallback atual','Repli actuel','現在の代替表示','현재 대체 표시') }}</strong><p>{{ data.fallback_reason }}</p></aside>{% elif board == 'live' and data.freshness == 'stale' %}<aside class="notice" role="note"><strong>{{ L('Most recent saved sample','最近已保存样本','Última muestra guardada','Amostra salva mais recente','Dernier échantillon enregistré','保存済みの最新サンプル','최근 저장 샘플') }}</strong><p>{{ L('A newer seven-day window has not been captured yet. The saved period and timestamp are shown above.','尚未采集更新的七日窗口；上方保留此样本的观测期与采集时间。','Aún no se ha capturado una ventana más reciente de siete días.','Ainda não foi capturada uma janela mais recente de sete dias.','Une période de sept jours plus récente n’a pas encore été capturée.','新しい7日間の観測は未取得です。','더 최근 7일 창은 아직 수집되지 않았습니다.') }}</p></aside>{% endif %}

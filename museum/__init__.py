@@ -103,6 +103,13 @@ def create_app(config=None):
     app.cli.add_command(proof_command)
     from .scout import scout_command
     app.cli.add_command(scout_command)
+
+    @app.cli.command("social-status")
+    def social_status():
+        """输出中文榜单的未建档线索及可复核名次。"""
+        from .social import report
+        import json
+        print(json.dumps(report(),ensure_ascii=False))
     from .weekly import weekly_command, screen_command
     from .cover_queue import cover_command
     app.cli.add_command(cover_command)

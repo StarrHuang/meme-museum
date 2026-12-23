@@ -1147,7 +1147,9 @@ def ranking_page(lang, board, week=None):
         "growth": _t(lang, "Growth", "增长", "Crecimiento", "Crescimento", "Croissance", "成長", "성장"),
         "cross_cultural": _t(lang, "Cross-language proxy", "跨语言代理", "Indicador intercultural", "Indicador intercultural", "Indicateur interculturel", "言語横断の代理指標", "언어 간 대리지표"),
     }
-    return page("rankings.html", names[board], desc,
+    from .social import current
+    social = current(data["entries"].values()) if board=="live" and not week else None
+    return page("rankings.html", names[board], desc, social=social,
                 index=data["indexable"] and (data.get("published", False) or board == "live"), board=board,
                 board_name=names[board], board_names=names, data=data, rows=data["rows"], entries=data["entries"],
                 periods=data["periods"], dimension_labels=dimension_labels,
