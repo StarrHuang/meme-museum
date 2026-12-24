@@ -95,3 +95,9 @@ flask --app wsgi weekly-covers --status
 - [全网热榜](docs/radar-operations.md)列出时窗、独立来源、缺测和采集预算。
 - [角色三视图与几何复测](frontend-model/README.md)说明如何复现轮廓和关键点误差。
 - [本地辅助和图像初审](docs/local-ai-assist.md)说明单独授权、模型安装和人工复核边界。
+
+### 英文社交榜
+
+`/memes/en/rankings/english/` 展示最近七个已结束的 UTC 日期对应的公开存档。后台每小时检查缺页。运行 `flask --app wsgi english-status` 只读出各来源覆盖、积分明细、线索和 Instagram 样本。原始日期取自 okdata 英文日档，来源时区可能不同。X 美国档缺失时使用 Trends24 对应 UTC 日期的最后可用小时快照。存档缺页不按零热度处理。来源网址、时间和原始响应摘要与榜单行保存在数据目录。Instagram 单列 SocialCrawl 近期 Reels 样本，不参与积分。
+
+按英文馆藏名匹配，非逐帖语言识别。同一平台不同国家和分榜每日只计最高一条，按中文榜公式折算。公开披露的推广保留原榜位置并另算剔除后的排名。未建档梗词只供每周核验。Google News 等周信号按原始窗口补缺，每六小时至多一轮，每周至多 24 轮，共享原有 250 次免费请求预算。

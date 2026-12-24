@@ -15,6 +15,12 @@ def tick(app, now):
         capture(app.config["DATA_DIR"])
     except Exception:
         logging.exception("Social charts unavailable")
+    from .english import capture as english_capture, snapshot_ig
+    for fetch in (english_capture,snapshot_ig):
+        try:
+            fetch(app.config['DATA_DIR'],now)
+        except Exception:
+            logging.exception("English collection failed for %s",fetch.__name__)
     with app.app_context():
         try:
             collect_regions()
@@ -43,7 +49,7 @@ def tick(app, now):
         try:
             from .radar import run_maintenance
             result = run_maintenance(now.date())
-            logging.info("radar created=%d processed=%d calls=%d pending=%d",
+            logging.info("radar created=%d processed=%d calls=%d budget_remaining=%d",
                          result.get("created", 0), result.get("processed", 0),
                          result.get("http_calls", 0), result.get("http_budget_remaining", 0))
         except Exception:

@@ -1,0 +1,215 @@
+"""英文社交榜使用公开存档日期。不同平台的原生计数只供查证。"""
+import calendar
+import fcntl
+import hashlib
+import json
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from html import unescape
+from pathlib import Path
+import requests
+
+ROOT='https://okdata.online/tools/hot-search/'
+LIVE='https://trends24.in/united-states/'
+BOARDS={'x/gb':'X · UK','x/ca':'X · CA','x/au':'X · AU','x/us':'X · US','threads':'Threads','tiktok/searches':'TikTok · Search',
+        'tiktok/hashtags':'TikTok · US tags','tiktok/videos-us':'TikTok · US videos'}
+METRICS={'threads':'Posts','tiktok/hashtags':'Views, 7 days','tiktok/videos-us':'Views'}
+
+
+def parse(body, board, day):
+    """同时验证日期、规范地址、名次连续性和数量，拒绝错误页面。"""
+    stamp=f'{calendar.month_name[day.month]} {day.day}, {day.year}'
+    m=re.search(re.escape(' on '+stamp)+r' \(all (\d+)\)$',body.split('\n')[0])
+    if not m or f'Canonical page: {ROOT}{board}/{day}/' not in body:
+        raise ValueError('date')
+    metric=METRICS.get(board,'Change')
+    if f'| Rank | Entry | {metric} |' not in body:
+        raise ValueError('metric')
+    rows=[]
+    for n,title,value in re.findall(r'^\| (\d+) \| \[(.*?)\]\(https://[^\s]+\) \| ([^|]*) \|',body,re.M):
+        heat=int(value) if board in METRICS and re.fullmatch('[0-9]{1,16}',value) else None
+        rows.append([int(n),unescape(title)[:250],heat])
+    if not rows or [v[0] for v in rows]!=list(range(1,int(m[1])+1)):
+        raise ValueError('rows')
+    return rows
+
+
+def x_snapshot(body, end):
+    """日档缺失时取该 UTC 日可核对的最后一张完整小时榜。"""
+    for stamp,block in sorted(re.findall(r'data-timestamp=([\d.]+)[^>]*>.*?<ol class=trend-card__list>(.*?)</ol>',body,re.S),reverse=True):
+        moment=datetime.fromtimestamp(float(stamp),timezone.utc)
+        if moment.date()!=end:
+            continue
+        names=re.findall(r'class=trend-link>([^<]+)</a>',block)
+        if 10<=len(names)==block.count('<li>') and len(set(names))==len(names):
+            return moment.isoformat(),[[i,unescape(n),None] for i,n in enumerate(names,1)]
+    raise ValueError('no snapshot')
+
+
+def capture(folder, now=None):
+    """只请求缺日，按主机退避并在每次请求后原子保存；限制历史保留长度。"""
+    now=now or datetime.now(timezone.utc)
+    path=Path(folder)/'english-days.json'
+    with path.with_suffix('.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        raw=json.loads(path.read_text()) if path.exists() else {}
+        data={k:v for k,v in raw.items() if v['day']>=str(now.date()-timedelta(days=35))}
+        end=now.date()-timedelta(days=1)
+        queue=[(b,end-timedelta(days=i),False) for i in range(7) for b in BOARDS]
+        queue.append(('x/us',end,True))
+        with requests.Session() as client:
+            for board,day,live in queue:
+                key=f'{board}/{day}'
+                prev=data.get(key,{})
+                if prev.get('rows') or (not live and (prev.get('retry',0)>now.timestamp() or prev.get('attempt',0)>=5)):
+                    continue
+                if live and prev.get('fallback_retry',0)>now.timestamp():
+                    continue
+                if any(bool(v.get('live_block'))==live and v.get('blocked',0)>now.timestamp() for v in data.values()):
+                    continue
+                item=dict(prev,board=board,day=str(day),checked=now.isoformat())
+                if not live:
+                    item['attempt']=prev.get('attempt',0)+1
+                try:
+                    time.sleep(.5)
+                    res=client.get(LIVE if live else ROOT+key+'.md',allow_redirects=False,timeout=(4,9))
+                    if res.status_code!=200:
+                        raise ValueError(str(res.status_code))
+                    body=res.content.decode()
+                    if live:
+                        item['sample'],rows=x_snapshot(body,day)
+                    else:
+                        rows=parse(body,board,day)
+                    item.update(rows=rows,sha=hashlib.sha256(res.content).hexdigest())
+                    for field in ('error','fallback_error','retry','fallback_retry'):
+                        item.pop(field,None)
+                except (ValueError,requests.RequestException) as exc:
+                    prefix='fallback_' if live else ''
+                    code=str(exc)[:30] if isinstance(exc,ValueError) else type(exc).__name__
+                    item[prefix+'error']=code
+                    item[prefix+'retry']=now.timestamp()+3600*(6 if live else 2**item['attempt'])
+                    if code in ('403','429','503'):
+                        item.update(live_block=live,blocked=now.timestamp()+21600)
+                data[key]=item
+                temp=path.with_suffix('.tmp')
+                temp.write_text(json.dumps(data,ensure_ascii=False))
+                os.replace(temp,path)
+    return data
+
+IG='https://www.socialcrawl.dev/data/best-hashtags-for-instagram-reels'
+
+
+def instagram(body, today):
+    """独立校验 Reels 公开样本日期、样本量及十个名次，不将标签榜视为全站排名。"""
+    clean=re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',re.sub(r'<(script|style)\b.*?</\1>','',body,flags=re.S)))
+    stamp=re.search(r'Last updated (\w+ \d+, \d{4})',clean)
+    size=re.search(r'(\d+) Videos sampled',clean)
+    if not stamp or not size or not int(size[1]):
+        raise ValueError('sample')
+    day=datetime.strptime(stamp[1],'%B %d, %Y').date()
+    if not 0<=(today-day).days<=2:
+        raise ValueError('date')
+    rows=[]
+    for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>',body,re.S):
+        cells=re.findall(r'<td\b[^>]*>([^<]*)</td>',tr)
+        if len(cells)==4 and cells[1].startswith('#'):
+            n,tag,share,views=cells
+            if not share.endswith('%') or not 0<=float(share[:-1])<=100 or int(n)!=len(rows)+1:
+                raise ValueError('share')
+            rows.append([int(n),tag,share,int(views.replace(',',''))])
+    if len(rows)!=10:
+        raise ValueError('rows')
+    return dict(day=str(day),size=int(size[1]),rows=rows)
+
+
+def snapshot_ig(folder, now=None):
+    """每六小时最多检查一次，当天已有有效样本则复用，失败保留旧数据及错误。"""
+    now=now or datetime.now(timezone.utc)
+    path=Path(folder)/'reels.json'
+    data=json.loads(path.read_text()) if path.exists() else {}
+    if data.get('day')==str(now.date()) or data.get('retry',0)>now.timestamp():
+        return data
+    try:
+        response=requests.get(IG,timeout=(4,10),allow_redirects=False)
+        if response.status_code!=200:
+            raise ValueError(str(response.status_code))
+        data=instagram(response.content.decode(),now.date())
+        data['sha']=hashlib.sha256(response.content).hexdigest()
+    except (requests.RequestException,ValueError) as exc:
+        data['error']=str(exc)[:32] if isinstance(exc,ValueError) else type(exc).__name__
+    data.update(retry=now.timestamp()+21600,checked=now.isoformat())
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data))
+    os.replace(tmp,path)
+    return data
+
+
+def index_names(entries):
+    """只用公开英文全称及唯一别名，短名和常见歧义词需要语境。"""
+    names={}
+    for entry in entries:
+        for alias in re.split(r'[/()]',entry.names.get('en') or ''):
+            words=re.findall('[a-z0-9]+',alias.lower())
+            if not words or len(''.join(words))<4 or 'mascot' in words:
+                continue
+            name=r'[\W_]*'.join(words)
+            names.setdefault(name,set()).add(entry.slug)
+    return [(re.compile(r'(?<!\w)'+key+r'(?!\w)',re.I),next(iter(names[key])))
+            for key in sorted(names,key=lambda k:(-len(k),k)) if len(names[key])==1]
+
+
+def identify(title,names):
+    """按完整词匹配，避免演员姓名、普通词和嵌套名称误命中。"""
+    context=re.search(r'\b(marvel|dc|comic|x-men|mutant|superhero|dune|villain|cartoon|character|disney)\b',title,re.I)
+    text=re.sub(r'@\w+',' ',title)
+    hits=set()
+    for pattern,slug in names:
+        match=pattern.search(text)
+        if not match:
+            continue
+        if not context and match[0].lower() in {'logan','static','nomad','mystique','nightcrawler','chani','casimir','magneto'}:
+            continue
+        hits.add(slug)
+        text=pattern.sub('|',text)
+    return sorted(hits)
+
+
+def source(key,page):
+    """返回日档或小时快照的公开出处。"""
+    return LIVE if page.get('sample') else ROOT+key+'/'
+
+
+def current(entries,folder=None,end=None):
+    """汇总英文命中、逐来源覆盖情况、推广敏感性和未收录线索。"""
+    from .social import ranking
+    if folder is None:
+        from flask import current_app
+        folder=current_app.config['DATA_DIR']
+    path=Path(folder)/'english-days.json'
+    data=json.loads(path.read_text()) if path.exists() else {}
+    end=end or datetime.now(timezone.utc).date()-timedelta(days=1)
+    entries=list(entries)
+    result=ranking(entries,data,end,BOARDS,index_names,identify,source)
+    pages={k:v for k,v in data.items() if v.get('rows') and v['board'] in BOARDS and result['start']<=v['day']<=result['end']}
+    clean={k:dict(p,rows=[[i,t,h] for i,t,h in p['rows'] if not re.search(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',t,re.I)]) for k,p in pages.items()}
+    # 保留原榜长度和位置，推广只在敏感性复算中屏蔽。
+    for k,p in clean.items():
+        allowed={n for n,_,_ in p['rows']}
+        p['rows']=[[i,t if i in allowed else '',h] for i,t,h in pages[k]['rows']]
+    unmarked=ranking(entries,clean,end,BOARDS,index_names,identify,source)
+    ranks={r['slug']:r['rank'] for r in unmarked['rows']}
+    for row in result['rows']:
+        row['unmarked']=ranks.get(row['slug'])
+    result['coverage']=[]
+    result['count']=sum(len(p['rows']) for p in pages.values())
+    for board,label in BOARDS.items():
+        links=[dict(url=source(k,v),day=v['day'],sample=v.get('sample'),size=len(v['rows'])) for k,v in sorted(pages.items(),reverse=True) if v['board']==board]
+        result['coverage'].append(dict(label=label,links=links))
+    ip=Path(folder)/'reels.json'
+    ig=json.loads(ip.read_text()) if ip.exists() else {}
+    result['ig']=ig if ig.get('day','')>=str(end-timedelta(days=1)) else {}
+    result['ig_url']=IG
+    result['english']=True
+    return result

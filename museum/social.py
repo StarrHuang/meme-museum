@@ -96,9 +96,9 @@ def matches(text, names):
     return sorted(found)
 
 
-def ranking(entries, data, end):
+def ranking(entries, data, end, boards=BOARDS, build=aliases, find=matches, source=None):
     """每平台每天仅计最优一次，按榜长折算，相同话题多人平分，等分并列。"""
-    names=aliases(entries)
+    names=build(entries)
     days={str(end-timedelta(days=i)) for i in range(7)}
     best={}
     unique={}
@@ -106,7 +106,7 @@ def ranking(entries, data, end):
     leads=[]
     seen=0
     for key,page in sorted(data.items()):
-        if page['day'] not in days or not page.get('rows') or page['board'] not in BOARDS:
+        if page['day'] not in days or not page.get('rows') or page['board'] not in boards:
             continue
         seen+=1
         rows=page['rows']
@@ -117,15 +117,19 @@ def ranking(entries, data, end):
         else:
             unique[signature]=key
         for pos,title,heat in rows:
-            hits=matches(title,names)
-            if not hits and re.search('表情包|梗图|玩梗|吉祥物|表情梗|二创|萌宠IP|卡通形象',title):
+            hits=find(title,names)
+            url=source(key,page) if source else ROOT+key+'/'
+            promo=bool(source and re.search(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',title,re.I))
+            if source and not hits and not promo and re.search(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',title,re.I):
+                leads.append(dict(title=title,url=url,rank=pos,board=board,day=page['day']))
+            if not source and not hits and re.search('表情包|梗图|玩梗|吉祥物|表情梗|二创|萌宠IP|卡通形象',title):
                 leads.append(dict(title=title,url=ROOT+key+'/'))
             for slug in hits:
                 slot=(slug,board.split('/')[0],page['day'])
                 score=Fraction(len(rows)+1-pos,len(rows)*len(hits))
                 if slot not in best or score>best[slot]['score']:
-                    best[slot]=dict(score=score,board=BOARDS[board],title=title,heat=heat,day=page['day'],
-                                    rank=pos,total=len(rows),url=ROOT+key+'/',shared=len(hits),repeated=key in duplicate)
+                    best[slot]=dict(score=score,board=boards[board],promo=promo,sample=page.get("sample"),title=title,heat=heat,day=page['day'],
+                                    rank=pos,total=len(rows),url=url,shared=len(hits),repeated=key in duplicate)
     results=[]
     for slug in sorted({k[0] for k in best}):
         evidence=[v for k,v in best.items() if k[0]==slug]
@@ -138,7 +142,7 @@ def ranking(entries, data, end):
     for row in results:
         value=alt[row["slug"]]
         row["distinct_rank"]=1+sum(other>value for other in alt.values()) if value else None
-    return dict(duplicates=len(duplicate),rows=results,start=min(days),end=max(days),seen=seen,total=7*len(BOARDS),leads=leads)
+    return dict(duplicates=len(duplicate),rows=results,start=min(days),end=max(days),seen=seen,total=7*len(boards),leads=leads)
 
 
 def current(entries):
@@ -153,5 +157,7 @@ def report():
     """给每周核图任务列出未匹配的公开线索，禁止自动发布未核题名。"""
     from .public import public_entries
     result=current(public_entries().all())
-    return {**{k:v for k,v in result.items() if k!="rows"},
+    from .english import current as english_current
+    english=english_current(public_entries().all())
+    return {"english_leads":english["leads"],**{k:v for k,v in result.items() if k!="rows"},
             "ranked":[[r["slug"],r["rank"],r["value"],r["distinct_rank"]] for r in result["rows"]]}

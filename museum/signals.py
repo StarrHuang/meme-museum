@@ -193,7 +193,7 @@ def fetch_google_news(aliases, locale, country, feed_language, start, end, exclu
     params = {"q": query, "hl": locale, "gl": country, "ceid": f"{country}:{feed_language}"}
     url = f"{GOOGLE_NEWS_BASE}?{urlencode(params)}"
     response = requests.get(url, timeout=(4, 18), headers={"User-Agent": USER_AGENT})
-    _google_next_request = sleep_clock.monotonic() + 0.3
+    _google_next_request = sleep_clock.monotonic() + 2.0
     if response.status_code in (429, 503):
         retry = getattr(response, "headers", {}).get("Retry-After", "")
         try:
@@ -380,7 +380,9 @@ def capture_external_signals(*, entries=None, as_of=None, force=False, max_entri
         if existing:
             latest = RadarSignalSnapshot.query.filter_by(capture_id=existing.capture_id).all()
             attempts = session.query(RadarSignalSnapshot.capture_id).filter_by(schedule_week=schedule_week).distinct().count()
-            if (attempts >= 3 or clock < _utc(existing.captured_at)+timedelta(hours=6)
+            # 每六小时只补失败项，按同一周的总预算封顶，遵守上游较长的重试时间。
+            resume=max((float((r.detail or {}).get("resume_after",0)) for r in latest if r.state=="error"),default=0)
+            if (clock.timestamp()<resume or attempts >= 24 or clock < _utc(existing.captured_at)+timedelta(hours=6)
                     or not any(r.state=="error" for r in latest)):
                 return {"status":"already-captured-this-week","capture_id":existing.capture_id,
                         "captured_at":existing.captured_at.isoformat(),"http_calls":0,"observations":0}
@@ -457,6 +459,8 @@ def capture_external_signals(*, entries=None, as_of=None, force=False, max_entri
                               "metric_label": "Google News RSS returned items in exact seven-day UTC window",
                               "source_url": GOOGLE_NEWS_BASE,
                               "aliases": aliases, "detail": {"error": type(exc).__name__}}
+                    if _google_paused:
+                        result["detail"]["resume_after"]=clock.timestamp()+max(21600,_google_paused-sleep_clock.monotonic())
                     calls += int(request_made)
                 if request_made:
                     _record_call(session, capture_id, "google-news", entry.slug, locale, result, 1, captured_at)

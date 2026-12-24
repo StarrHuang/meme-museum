@@ -104,6 +104,14 @@ def create_app(config=None):
     from .scout import scout_command
     app.cli.add_command(scout_command)
 
+    @app.cli.command("english-status")
+    def english_status():
+        """读取英文命中、待核线索和覆盖率，不发起采集。"""
+        import json
+        from .english import current
+        from .public import public_entries
+        print(json.dumps(current(public_entries().all()),default=str,ensure_ascii=False))
+
     @app.cli.command("social-status")
     def social_status():
         """输出中文榜单的未建档线索及可复核名次。"""
