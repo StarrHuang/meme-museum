@@ -98,7 +98,14 @@ def matches(text, names):
 
 def ranking(entries, data, end, boards=BOARDS, build=aliases, find=matches, source=None):
     """每平台每天仅计最优一次，按榜长折算，相同话题多人平分，等分并列。"""
+    entries=list(entries)
     names=build(entries)
+    visual={}
+    if source:
+        for entry in entries:
+            link=((getattr(entry,'details',None) or {}).get('visual_match') or {}).get('video')
+            if link:
+                visual.setdefault(link,set()).add(entry.slug)
     days={str(end-timedelta(days=i)) for i in range(7)}
     best={}
     unique={}
@@ -118,6 +125,9 @@ def ranking(entries, data, end, boards=BOARDS, build=aliases, find=matches, sour
             unique[signature]=key
         for pos,title,heat in rows:
             hits=find(title,names)
+            video=page.get('videos',{}).get(str(pos))
+            if title and video in visual:
+                hits=sorted(set(hits)|visual[video])
             url=source(key,page) if source else ROOT+key+'/'
             promo=bool(source and re.search(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',title,re.I))
             if source and not hits and not promo and re.search(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',title,re.I):

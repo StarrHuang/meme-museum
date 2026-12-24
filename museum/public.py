@@ -66,6 +66,11 @@ def absolute_image(src):
     """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
     if src and src.startswith("https://"):
         from .editions import catalogue
+        from .intake import IMAGE
+        if IMAGE.fullmatch(src) and '..' not in src and any(
+                (entry.details or {}).get('intake_id') and (entry.details.get('catalog_hero') or {}).get('src')==src
+                for entry in public_entries().filter(Entry.owner_id.is_(None),Entry.details['intake_id'].as_string().isnot(None))):
+            return src
         from .scout import catalogue as acquisitions
         from .visual_proof import portraits as upgraded
         if src in {obj["src"] for obj in (*catalogue(), *acquisitions(), *upgraded())}:

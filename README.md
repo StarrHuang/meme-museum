@@ -101,3 +101,13 @@ flask --app wsgi weekly-covers --status
 `/memes/en/rankings/english/` 展示最近七个已结束的 UTC 日期对应的公开存档。后台每小时检查缺页。运行 `flask --app wsgi english-status` 只读出各来源覆盖、积分明细、线索和 Instagram 样本。原始日期取自 okdata 英文日档，来源时区可能不同。X 美国档缺失时使用 Trends24 对应 UTC 日期的最后可用小时快照。存档缺页不按零热度处理。来源网址、时间和原始响应摘要与榜单行保存在数据目录。Instagram 单列 SocialCrawl 近期 Reels 样本，不参与积分。
 
 按英文馆藏名匹配，非逐帖语言识别。同一平台不同国家和分榜每日只计最高一条，按中文榜公式折算。公开披露的推广保留原榜位置并另算剔除后的排名。未建档梗词只供每周核验。Google News 等周信号按原始窗口补缺，每六小时至多一轮，每周至多 24 轮，共享原有 250 次免费请求预算。
+
+### 主动发现和基础建档
+
+运行 `flask --app wsgi social-intake`，读取 pending 和 deferred。数据来自英文公开日榜，cue 是含梗词的标题，repeat 是跨日或跨平台再次出现的短语，video 是有原始视频链接但未匹配角色名的线索。按出现平台数、天数和原始名次优先核验。候选属于私有素材，不是公开档案。视频只接受公开来源中确实出现的链接。不得根据标题猜测画面，也不把不同视频的热度相加。未取得可合法核验的原图或视频帧则延后。
+
+仅本地可信审核端可把 JSON 数组通过标准输入交给 `flask --app wsgi social-intake --apply`。每项保留队列 id，decision 为 excluded、deferred 或 verified，附 reason。前两类不建档。每批最多 12 份 verified。不得使用模型原始回答直接调用。对照原作、两个独立出处、署名及图片后，提交以下内容：
+
+- slug、kind（template 或 character）、names 与 summaries（各含 en zh es pt fr ja ko）、origin 原作链接、evidence 独立资料链接、page 图片出处、image 原图直链、sha256 原始字节摘要、version、credit。
+- model 为 Gemini 实际版本，visual 记录盲核可见特征。viewed、independent、identity_verified、safe 均为真且 real_person 为假。档案展示不授予二创权限。原图仅接受登记格式的 YouTube 视频缩略图、Know Your Meme 索引图或 Imgflip 模板。视频线索另附确切 video 和独立核验过的原帧 frame_sha256。原帧仅在审核端临时处理，不存入站点。
+- 审核回执不可指定榜单分数、权限或完整发布状态。服务器从原始榜单恢复日期和名次，重取原图核对哈希，检查冲突。已建档重复提交不创建副本，原件变化或无有效观察不发布。逐条检查 outcomes。保留私有数据目录 intake.json，核验后回读 english-status、公开七语页与分享图。传播天数、平台数及剔除披露推广后的名次均按原观测计算。

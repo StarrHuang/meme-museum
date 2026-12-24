@@ -36,6 +36,11 @@ def parse(body, board, day):
     return rows
 
 
+def video_ids(body):
+    """仅收录来源日榜中的公开 TikTok 视频定位符，不保存带鉴权参数的地址。"""
+    return dict(re.findall(r'^\| (\d+) \| \[.*?\]\((https://www\.tiktok\.com/embed/v2/[0-9]{15,24})\) \|',body,re.M))
+
+
 def x_snapshot(body, end):
     """日档缺失时取该 UTC 日可核对的最后一张完整小时榜。"""
     for stamp,block in sorted(re.findall(r'data-timestamp=([\d.]+)[^>]*>.*?<ol class=trend-card__list>(.*?)</ol>',body,re.S),reverse=True):
@@ -82,6 +87,8 @@ def capture(folder, now=None):
                         item['sample'],rows=x_snapshot(body,day)
                     else:
                         rows=parse(body,board,day)
+                        if board=='tiktok/videos-us':
+                            item['videos']=video_ids(body)
                     item.update(rows=rows,sha=hashlib.sha256(res.content).hexdigest())
                     for field in ('error','fallback_error','retry','fallback_retry'):
                         item.pop(field,None)
@@ -202,6 +209,9 @@ def current(entries,folder=None,end=None):
     ranks={r['slug']:r['rank'] for r in unmarked['rows']}
     for row in result['rows']:
         row['unmarked']=ranks.get(row['slug'])
+    for row in result['rows']:
+        row['platforms']=len({h['board'].split(' · ')[0] for h in row['events']})
+        row['days']=len({h['day'] for h in row['events']})
     result['coverage']=[]
     result['count']=sum(len(p['rows']) for p in pages.values())
     for board,label in BOARDS.items():

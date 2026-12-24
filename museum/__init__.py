@@ -101,6 +101,8 @@ def create_app(config=None):
     from .ops import grant_review
     from .visual_proof import proof_command
     app.cli.add_command(proof_command)
+    from .intake import intake_command
+    app.cli.add_command(intake_command)
     from .scout import scout_command
     app.cli.add_command(scout_command)
 

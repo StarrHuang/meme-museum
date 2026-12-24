@@ -23,6 +23,13 @@ def tick(app, now):
             logging.exception("English collection failed for %s",fetch.__name__)
     with app.app_context():
         try:
+            from .intake import review
+            result=review(app.config['DATA_DIR'])
+            logging.info("social intake pending=%d reviewed=%d",len(result['pending']),result['reviewed'])
+        except Exception:
+            logging.exception("Social intake failed")
+    with app.app_context():
+        try:
             collect_regions()
         except Exception:
             logging.exception("Region sampling failed")

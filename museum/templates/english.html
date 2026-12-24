@@ -23,7 +23,7 @@
 <article id="{{row.slug}}" style="scroll-margin-top:110px"><a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos">{{row.rank}}</span>
 {% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="" referrerpolicy="no-referrer">{% else %}<span></span>{% endif %}
 <b>{{display_name(obj)}}</b><strong>{{row.value}} {{L('pts','分','pts','pts','pts','点','점')}}</strong></a>
-<small style="display:block;margin-left:44px">{{'剔除明确推广后' if lang=='zh' else 'Excluding disclosed ads'}} {{('#' ~ row.unmarked) if row.unmarked else ('无命中' if lang=='zh' else '—')}}</small>
+<small style="display:block;margin-left:44px">{{row.days}} {{'天' if lang=='zh' else 'd'}} · {{row.platforms}} {{'个平台' if lang=='zh' else 'platform(s)'}} · {{'剔除明确推广后' if lang=='zh' else 'Excluding disclosed ads'}} {{('#' ~ row.unmarked) if row.unmarked else ('无命中' if lang=='zh' else '—')}}</small>
 <details><summary>{% if row.events|selectattr('promo')|list %}{{'含推广 · ' if lang=='zh' else 'Ad · '}}{% endif %}{{row.events|length}} {{L('records','条计分记录','registros','registos','relevés','件','건')}} · {{row.events|map(attribute='board')|unique|join(' / ')}}</summary>
 {% for hit in row.events|sort(attribute='day',reverse=true) %}
 <a class="hit" href="{{hit.url}}" target="_blank" rel="noreferrer">{% if hit.promo %}[Ad] {% endif %}{{hit.title}} ↗

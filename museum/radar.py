@@ -263,6 +263,9 @@ def _source_url(src):
     except ValueError:
         return ""
     allowed = _approved_image_hosts()
+    if host == "i.kym-cdn.com":
+        from .intake import IMAGE
+        return src if IMAGE.fullmatch(src) and '..' not in src else ""
     if host == "i.ytimg.com":
         from .collections import youtube_cover_id
         return src if youtube_cover_id(src) else ""
