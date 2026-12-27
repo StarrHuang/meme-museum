@@ -15,6 +15,39 @@ CST = timezone(timedelta(hours=8))
 BOARDS = {'douyin/topics':'抖音话题','douyin':'抖音热搜','weibo':'微博','bilibili':'B站',
           'xiaohongshu':'小红书','kuaishou':'快手','zhihu':'知乎'}
 ROOT = 'https://dataxapi.com/zh/tools/hot-search/'
+VIDEO_URL = re.compile(r'https://www\.tiktok\.com/embed/v2/[0-9]{15,24}\Z')
+
+
+def mark_paid_videos(folder, urls):
+    """将已存英文 TikTok 官方视频地址标为推广，并按页原子保存。"""
+    requested = set(urls)
+    if not requested or any(not isinstance(url, str) or not VIDEO_URL.fullmatch(url) for url in requested):
+        raise ValueError('urls')
+    path = Path(folder) / 'english-days.json'
+    with path.with_suffix('.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = json.loads(path.read_text()) if path.exists() else {}
+        locations = {}
+        for key, page in data.items():
+            if page.get('board') != 'tiktok/videos-us':
+                continue
+            for url in (page.get('videos') or {}).values():
+                if url in requested:
+                    locations.setdefault(url, []).append((key, page))
+        if requested - locations.keys():
+            raise ValueError('unknown video')
+        changed = False
+        for url in requested:
+            for _, page in locations[url]:
+                paid = page.setdefault('paid_videos', [])
+                if url not in paid:
+                    paid.append(url)
+                    changed = True
+        if changed:
+            temp = path.with_suffix('.tmp')
+            temp.write_text(json.dumps(data, ensure_ascii=False))
+            os.replace(temp, path)
+    return sorted(requested)
 
 
 def parse(body, day):
@@ -108,6 +141,7 @@ def ranking(entries, data, end, boards=BOARDS, build=aliases, find=matches, sour
                 visual.setdefault(link,set()).add(entry.slug)
     days={str(end-timedelta(days=i)) for i in range(7)}
     best={}
+    paid={u for page in data.values() for u in page.get('paid_videos',[])}
     unique={}
     duplicate={}
     leads=[]
@@ -126,7 +160,9 @@ def ranking(entries, data, end, boards=BOARDS, build=aliases, find=matches, sour
         for pos,title,heat in rows:
             hits=find(title,names)
             video=page.get('videos',{}).get(str(pos))
-            if title and video in visual:
+            if video in paid:
+                continue
+            if video in visual and pos not in page.get('masked',()):
                 hits=sorted(set(hits)|visual[video])
             url=source(key,page) if source else ROOT+key+'/'
             promo=bool(source and re.search(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',title,re.I))

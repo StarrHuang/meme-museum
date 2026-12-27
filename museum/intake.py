@@ -23,8 +23,14 @@ from .reference_leads import _bounded_get, _safe_url
 
 CUES=re.compile(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',re.I)
 AD=re.compile(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',re.I)
-IMAGE=re.compile(r'https://(?:i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg|i\.kym-cdn\.com/entries/icons/(?:facebook|original)/[0-9/]+/[\w.-]+\.(?:jpg|png)|i\.imgflip\.com/[a-z0-9]+\.(?:jpg|png))')
-VIDEO=re.compile(r'https://www.tiktok.com/embed/v2/[0-9]{15,24}')
+PUBLISHERS={
+    'burst.beyblade.com': re.compile(r'https://burst\.beyblade\.com/characters/[a-z0-9-]+/'),
+    'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/index\.html'),
+}
+IMAGE=re.compile(r'https://(?:i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg|i\.kym-cdn\.com/entries/icons/(?:facebook|original)/[0-9/]+/[\w.-]+\.(?:jpg|png)|i\.imgflip\.com/[a-z0-9]+\.(?:jpg|png)|'
+                 r'burst\.beyblade\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[\w-]+\.(?:jpg|png)|'
+                 r'www\.marvelrivals\.com/pc/gw/[0-9]+/img/heroes/[a-z0-9]+/card-image_[0-9a-f]+\.png)')
+VIDEO=re.compile(r'https://www\.tiktok\.com/embed/v2/[0-9]{15,24}')
 
 
 def normalize(text):
@@ -40,6 +46,7 @@ def digest(value):
 def events(data,end):
     """保留公开原始位置、日期、出处及经验证的媒体地址。"""
     start=str(end-timedelta(days=6))
+    paid={u for p in data.values() for u in p.get('paid_videos',[])}
     for key,page in sorted(data.items()):
         if not start<=page['day']<=str(end) or page['board'] not in BOARDS:
             continue
@@ -48,21 +55,26 @@ def events(data,end):
             url=page.get('videos',{}).get(str(rank),'')
             yield dict(board=page['board'],date=page['day'],rank=rank,total=len(rows),
                        title=title,url=source(key,page),video=url if VIDEO.fullmatch(url) else '',
-                       disclosed=bool(AD.search(title)))
+                       disclosed=url in paid or bool(AD.search(title)))
 
 
 def discover(data,entries,end):
     """无需已有档案，另发现跨日重复短语和没有角色名的视频。"""
+    entries=list(entries)
     names=index_names(entries)
     groups=defaultdict(list)
+    matched={((e.details or {}).get('visual_match') or {}).get('video') for e in entries if getattr(e,'details',None)}
     for ev in events(data,end):
-        if not ev['disclosed'] and not identify(ev['title'],names):
-            groups[normalize(ev['title'])].append(ev)
+        video=ev['video']
+        if not ev['disclosed'] and video not in matched and not identify(ev['title'],names):
+            groups[(video, '' if video else normalize(ev['title']))].append(ev)
     out=[]
-    for title,items in groups.items():
+    for (video,title),items in groups.items():
+        if video:
+            title=normalize(items[0]['title'])
         dates=len({x['date'] for x in items})
         platforms=len({x['board'].split('/')[0] for x in items})
-        kind='cue' if CUES.search(title) else 'video' if any(x['video'] for x in items) else 'repeat'
+        kind='video' if video else 'cue' if CUES.search(title) else 'repeat'
         if kind=='repeat' and (dates<2 and platforms<2 or len(title.split())<2):
             continue
         out.append(dict(id=digest(items),title=title,kind=kind,days=dates,platforms=platforms,
@@ -85,6 +97,8 @@ def verify_card(card,packet,fetch=_bounded_get):
         raise ValueError('stale')
     if any(card.get(k) is not True for k in ('viewed','safe','independent','identity_verified')) or card.get('real_person') is not False:
         raise ValueError('review')
+    if any(card.get(k) for k in ('product','paid_label')):
+        raise ValueError('promotion')
     if not str(card.get('model','')).startswith('gemini-') or len(card.get('visual',''))<16:
         raise ValueError('blind')
     if card.get('kind') not in ('template','character') or not re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',card['slug']) or len(card['slug'])>110:
@@ -101,6 +115,20 @@ def verify_card(card,packet,fetch=_bounded_get):
         raise ValueError('image host')
     if src.startswith('https://i.ytimg.com/') and card['origin']!='https://www.youtube.com/watch?v='+src.split('/')[4]:
         raise ValueError('video')
+    publisher=PUBLISHERS.get(urlsplit(src).hostname)
+    if publisher:
+        if card['kind']!='character' or not publisher.fullmatch(card['page']):
+            raise ValueError('publisher')
+        html,mime=fetch(card['page'],4_000_000)
+        path=urlsplit(src).path
+        linked=path.encode() in html
+        if not linked and urlsplit(src).hostname=='www.marvelrivals.com':
+            # 角色卡使用相对目录，版本路径必须由该页引用的同一角色资源佐证。
+            directory,name=path.rsplit('/',1)
+            relative='../img/heroes/'+directory.rsplit('/',1)[1]+'/'+name
+            linked=(directory+'/').encode() in html and ('src="'+relative+'"').encode() in html
+        if mime!='text/html' or not linked:
+            raise ValueError('unlinked artwork')
     raw,mime=fetch(src,4_000_000)
     if sha256(raw).hexdigest()!=card['sha256'] or mime not in ('image/png','image/jpeg','image/webp'):
         raise ValueError('image changed')
@@ -110,6 +138,28 @@ def verify_card(card,packet,fetch=_bounded_get):
         size=im.size
         im.verify()
     return size
+
+
+def validate_frames(card,packet):
+    """检查不同时间点的独立证据，只接受原榜的同一视频，禁止用文件名或单张封面代替。"""
+    url=card.get('video','')
+    frames=card.get('frames',[])
+    if (packet['kind']!='video' or not VIDEO.fullmatch(url)
+            or any(e['video']!=url or e['disclosed'] for e in packet['events'])
+            or not isinstance(frames,list) or not 2<=len(frames)<=5):
+        raise ValueError('video evidence')
+    stamps=set()
+    hashes=set()
+    for item in frames:
+        if not isinstance(item,dict) or type(item.get('time')) not in (int,float) or not 0<=item['time']<=3600:
+            raise ValueError('timestamp')
+        if not re.fullmatch('[a-f0-9]{64}',item.get('sha256','')):
+            raise ValueError('frame hash')
+        stamps.add(item['time'])
+        hashes.add(item['sha256'])
+    if len(stamps)!=len(frames) or len(hashes)!=len(frames):
+        raise ValueError('duplicate frame')
+    return url
 
 
 def admit(card,packet,fetch=_bounded_get):
@@ -127,14 +177,19 @@ def admit(card,packet,fetch=_bounded_get):
     w,h=verify_card(card,packet,fetch)
     ev=max(packet['events'],key=lambda x:((1+x['total']-x['rank'])/x['total'],x['date']))
     hero=dict(src=card['image'],url=card['page'],credit=card['credit'],alt=card['names'],
-              origin='template',framing='wide' if w>h else 'tall',width=w,height=h,reviewed_media_sha256=card['sha256'])
+              origin='publisher' if urlsplit(card['image']).hostname in PUBLISHERS else 'template',
+              framing='wide' if w>h else 'tall',width=w,height=h,reviewed_media_sha256=card['sha256'])
+    if hero['origin']=='publisher':
+        hero['original_url']=card['image']
     details=dict(intake_id=packet['id'],intake_origin=card['origin'],scout_id='intake:'+packet['id'],
                  catalog_hero=hero,depicts_real_people=False,allow_ai=False,allow_remix=False,allow_story=False,
                  discovery={**ev,'title':BOARDS[ev['board']]+' · '+ev['title']})
     if packet['kind']=='video':
-        if not ev['video'] or not card.get('frame_sha256') or not re.fullmatch('[a-f0-9]{64}',card['frame_sha256']) or card.get('video')!=ev['video']:
-            raise ValueError('video evidence')
-        details['visual_match']=dict(video=ev['video'],sha256=card['frame_sha256'])
+        url=validate_frames(card,packet)
+        if (card.get('paid_label') is not False or card.get('product') is not False or
+                card.get('blind_match') is not True or card.get('screened') is not True):
+            raise ValueError('video review')
+        details['visual_match']=dict(video=url,sha256=card['frames'][0]['sha256'])
     elif not identify(ev['title'],index_names([Entry(slug=card['slug'],names=card['names'])])):
         raise ValueError('title mismatch')
     sources=[dict(url=card['origin'],title=card['version']),dict(url=card['evidence'],title=urlsplit(card['evidence']).hostname),
@@ -145,13 +200,16 @@ def admit(card,packet,fetch=_bounded_get):
     return 'new'
 
 
-def review(folder,cards=()):
+def review(folder,cards=(),end=None):
     """本地独占回执，逐项事务处理，失败不覆盖已有档案或阻断下一项。"""
     path=Path(folder)/'intake.json'
     with path.with_suffix('.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         state=json.loads(path.read_text()) if path.exists() else {}
-        queue={p['id']:p for p in scan(folder)}
+        skipped={c['video'] for c in state.values() if c['decision']=='excluded' and c.get('video')
+                 and (c.get('packet') or {}).get('kind')=='video'}
+        queue={p['id']:p for p in scan(folder,end)
+               if p['kind']!='video' or p['events'][0]['video'] not in skipped}
         outcomes={}
         for c in cards:
             ident=c['id']
@@ -165,6 +223,11 @@ def review(folder,cards=()):
                 if c['decision']=='verified':
                     status=admit(c,queue[ident])
                 elif c['decision'] in ('excluded','deferred') and c.get('reason'):
+                    if queue[ident]['kind']=='video' and c['decision']=='excluded':
+                        url=validate_frames(c,queue[ident])
+                        if c.get('paid_label') is True:
+                            from .social import mark_paid_videos
+                            mark_paid_videos(folder,[url])
                     status=c['decision']
                 else:
                     raise ValueError('decision')
@@ -187,10 +250,15 @@ def review(folder,cards=()):
 
 @click.command('social-intake')
 @click.option('--apply',is_flag=True)
+@click.option('--end',type=click.DateTime(formats=['%Y-%m-%d']))
 @with_appcontext
-def intake_command(apply):
+def intake_command(apply,end):
     """输出发现队列或消费来自本地核验端的批量回执。"""
+    if end:
+        end=end.date()
+        if not 1<=(datetime.now(timezone.utc).date()-end).days<=35:
+            raise click.ClickException('outside stored days')
     cards=json.loads(sys.stdin.read(400000)) if apply else []
     if not isinstance(cards,list) or len(cards)>200 or sum(x['decision']=='verified' for x in cards)>12:
         raise click.ClickException('batch')
-    click.echo(json.dumps(review(current_app.config['DATA_DIR'],cards),ensure_ascii=False))
+    click.echo(json.dumps(review(current_app.config['DATA_DIR'],cards,end),ensure_ascii=False))

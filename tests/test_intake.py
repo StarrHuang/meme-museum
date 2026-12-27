@@ -74,7 +74,66 @@ def test_media_discovery_without_title(site,tmp_path):
     c,fetch=receipt(p)
     with pytest.raises(ValueError):
         admit(c,p,fetch)
-    assert admit(dict(c,video=url,frame_sha256='a'*64),p,fetch)=='new'
+    frames=[dict(time=1,sha256='a'*64),dict(time=2,sha256='b'*64)]
+    card=dict(c,video=url,frames=frames,blind_match=True,screened=True,paid_label=False,product=False)
+    for invalid in [dict(paid_label=True),dict(product=True),dict(screened=False),dict(blind_match=False),
+                    dict(video=url+'1'),dict(frames=frames[:1]),dict(frames=frames[:1]*2),
+                    dict(frames=[frames[0],dict(time=1,sha256='c'*64)])]:
+        with pytest.raises(ValueError):
+            admit({**card,**invalid},p,fetch)
+    assert admit(card,p,fetch)=='new'
     (tmp_path/'english-days.json').write_text(json.dumps(data))
     assert current(Entry.query.all(),tmp_path,END)['rows'][0]['value']==100
     assert discover(source('#Ad Blue Ghost meme'),[],END)==[]
+
+
+def test_separate_videos_and_blank_titles(site,tmp_path):
+    """空标题仍可入馆，重名视频、含梗关键词的视频也必须逐条过视觉审核。"""
+    import json
+    links=['https://www.tiktok.com/embed/v2/123456789012345678'+str(i) for i in range(4)]
+    titles=['','','look meme','look meme']
+    data={'tiktok/videos-us/2026-12-23':dict(board='tiktok/videos-us',day=str(END),
+          rows=[[n+1,t,50] for n,t in enumerate(titles)],videos={str(i+1):v for i,v in enumerate(links)})}
+    packets=discover(data,[],END)
+    assert len(packets)==4 and all(p['kind']=='video' for p in packets)
+    packet=packets[0]
+    c,fetch=receipt(packet)
+    frames=[dict(time=1,sha256='a'*64),dict(time=2,sha256='b'*64)]
+    card=dict(c,video=links[0],frames=frames,blind_match=True,screened=True,paid_label=False,product=False)
+    assert admit(card,packet,fetch)=='new'
+    (tmp_path/'english-days.json').write_text(json.dumps(data))
+    assert current(Entry.query.all(),tmp_path,END)['rows'][0]['value']==100
+    assert len(discover(data,Entry.query.all(),END))==3
+
+
+def test_publisher_must_link_exact_image(site):
+    """即使站点相同也不能接受角色页面未引用的图。"""
+    packet=discover(source(),[],END)[0]
+    card,fetch=receipt(packet)
+    card.update(kind='character',page='https://burst.beyblade.com/characters/blue-ghost/',
+                image='https://burst.beyblade.com/wp-content/uploads/2018/11/blue-ghost.jpg')
+    with pytest.raises(ValueError,match='unlinked artwork'):
+        admit(card,packet,fetch)
+    def proof(url,limit):
+        """测试明确链接。"""
+        if url==card['page']:
+            return b'url(/wp-content/uploads/2018/11/blue-ghost.jpg)','text/html'
+        return fetch(url,limit)
+    assert admit(card,packet,proof)=='new'
+    assert Entry.query.one().details['catalog_hero']['origin']=='publisher'
+
+
+def test_disclosure_replay(site,tmp_path):
+    """重放旧日时只能对已取证的精确 URL 除名，次日不再发现同一广告。"""
+    import json
+    from museum.intake import review
+    url='https://www.tiktok.com/embed/v2/1234567890123456789'
+    data={'tiktok/videos-us/2026-12-23':dict(board='tiktok/videos-us',day=str(END),rows=[[1,'demo',50]],videos={'1':url})}
+    path=tmp_path/'english-days.json'
+    path.write_text(json.dumps(data))
+    packet=review(tmp_path,end=END)['pending'][0]
+    receipt=dict(id=packet['id'],video=url,decision='excluded',reason='player disclosure',paid_label=True,
+                 frames=[dict(time=1,sha256='a'*64),dict(time=2,sha256='b'*64)])
+    assert review(tmp_path,[receipt],END)['outcomes'][packet['id']]=='excluded'
+    assert review(tmp_path,[receipt],END)['outcomes'][packet['id']]=='known'
+    assert discover(json.loads(path.read_text()),[],END)==[]

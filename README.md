@@ -109,5 +109,14 @@ flask --app wsgi weekly-covers --status
 仅本地可信审核端可把 JSON 数组通过标准输入交给 `flask --app wsgi social-intake --apply`。每项保留队列 id，decision 为 excluded、deferred 或 verified，附 reason。前两类不建档。每批最多 12 份 verified。不得使用模型原始回答直接调用。对照原作、两个独立出处、署名及图片后，提交以下内容：
 
 - slug、kind（template 或 character）、names 与 summaries（各含 en zh es pt fr ja ko）、origin 原作链接、evidence 独立资料链接、page 图片出处、image 原图直链、sha256 原始字节摘要、version、credit。
-- model 为 Gemini 实际版本，visual 记录盲核可见特征。viewed、independent、identity_verified、safe 均为真且 real_person 为假。档案展示不授予二创权限。原图仅接受登记格式的 YouTube 视频缩略图、Know Your Meme 索引图或 Imgflip 模板。视频线索另附确切 video 和独立核验过的原帧 frame_sha256。原帧仅在审核端临时处理，不存入站点。
+- model 为 Gemini 实际版本，visual 记录盲核可见特征。viewed、independent、identity_verified、safe 均为真且 real_person 为假。档案展示不授予二创权限。原图接受限定格式的 YouTube 视频缩略图、Know Your Meme 索引图、Imgflip 模板和已登记的 Beyblade Burst、Marvel Rivals 官方角色图。对官网图还会核对源页引用。
 - 审核回执不可指定榜单分数、权限或完整发布状态。服务器从原始榜单恢复日期和名次，重取原图核对哈希，检查冲突。已建档重复提交不创建副本，原件变化或无有效观察不发布。逐条检查 outcomes。保留私有数据目录 intake.json，核验后回读 english-status、公开七语页与分享图。传播天数、平台数及剔除披露推广后的名次均按原观测计算。
+
+### 从视频画面发现无名角色
+
+审核工作站安装 Playwright 和 Chrome。服务器只接收回执。每周在受限目录中保存 `social-intake` 输出，按视频地址去重。必要时可给读取和提交命令同时加上 `--end YYYY-MM-DD`，重放最近 35 天内仍留存的七日窗口。旧榜缺定位符时，`museum.english.restore_video_ids(folder, day, body)` 只接受与该日存档逐行相符的公开 Markdown 原文。补齐后重新读队列。
+
+1. 用 `python tools/video_frames.py queue.json frames --limit 30` 检查公开 TikTok 播放器。无登录、静音，在片长的 7%、27%、50%、73%、93% 取样并留时间和原帧摘要。只在本机复核，复用原目录时跳过完整样本。无人名也可能是真人广告。检查播放器商业披露、真人、商品、版权和安全风险。播放失败、遮挡、识别不足或不足两帧时留待重试。
+2. 逐帧查看，通过本地筛查后，按 `[{"file":"视频编号-0.png","crop":[10,86,300,442],"public_nonhuman":true,"no_handles":true}]` 填写 picks.json。裁剪框使用实际像素，逐张排除真人、人名、账号、联系方式及私有内容。用 `python tools/video_review.py frames picks.json batch01` 生成最多六张匿名切片。仅切片可供 Gemini 关闭搜索盲核，禁止上传清单、回执和原始视频。按实际附件顺序和可见物件核对私有 manifest.json。不要把玩偶、商品标志或通用字幕当成独立模板。
+3. 保留原始 video 和 2–5 项 frames，每项含原帧 time（秒）及 sha256。决定 excluded 时提供对应帧和播放器 paid_label。披露过付费合作的视频从计分和发现中排除。verified 还要求 paid_label=false、product=false、screened=true、blind_match=true，至少两个不同时间点指向同一身份，另经原作资料与单独主图交叉核验。具体模板还须有固定名称、用法和源头。模型输出不能直接提交。
+4. 记录线索、可播放视频、送审切片、命中、独立对照和 token 分母。无视频正例时不估计召回率。核验后将临时画面移至可恢复的受限废纸篓，保留摘要。站点不保存原帧，不在公开档案展示审核记录。

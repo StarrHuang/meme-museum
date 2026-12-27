@@ -41,6 +41,41 @@ def video_ids(body):
     return dict(re.findall(r'^\| (\d+) \| \[.*?\]\((https://www\.tiktok\.com/embed/v2/[0-9]{15,24})\) \|',body,re.M))
 
 
+def restore_video_ids(folder, day, body):
+    """核对原始日榜后，仅原子补回完整且逐名次匹配的视频定位符。"""
+    from datetime import date
+    parsed_day = date.fromisoformat(day)
+    board = 'tiktok/videos-us'
+    rows = parse(body, board, parsed_day)
+    # 分组捕获便于同时核对题名、名次和官方地址。
+    triples = re.findall(r'^\| (\d+) \| \[(.*?)\]\((https://www\.tiktok\.com/embed/v2/[0-9]{15,24})\) \| ([^|]*) \|', body, re.M)
+    if len(triples) != len(rows) or [int(n) for n, _, _, _ in triples] != list(range(1, len(rows) + 1)):
+        raise ValueError('videos')
+    mapping = {}
+    for (rank, title, heat), (n, raw_title, url, raw_heat) in zip(rows, triples):
+        if int(n) != rank or unescape(raw_title)[:250] != title or (int(raw_heat) if re.fullmatch('[0-9]{1,16}', raw_heat) else None) != heat:
+            raise ValueError('videos')
+        mapping[str(rank)] = url
+    path = Path(folder) / 'english-days.json'
+    with path.with_suffix('.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = json.loads(path.read_text()) if path.exists() else {}
+        key = f'{board}/{day}'
+        page = data.get(key)
+        if not page or page.get('board') != board or page.get('day') != day or page.get('rows') != rows:
+            raise ValueError('stored rows')
+        old = page.get('videos')
+        if old:
+            if old != mapping:
+                raise ValueError('existing videos')
+            return mapping
+        page['videos'] = mapping
+        temp = path.with_suffix('.tmp')
+        temp.write_text(json.dumps(data, ensure_ascii=False))
+        os.replace(temp, path)
+    return mapping
+
+
 def x_snapshot(body, end):
     """日档缺失时取该 UTC 日可核对的最后一张完整小时榜。"""
     for stamp,block in sorted(re.findall(r'data-timestamp=([\d.]+)[^>]*>.*?<ol class=trend-card__list>(.*?)</ol>',body,re.S),reverse=True):
@@ -204,6 +239,7 @@ def current(entries,folder=None,end=None):
     # 保留原榜长度和位置，推广只在敏感性复算中屏蔽。
     for k,p in clean.items():
         allowed={n for n,_,_ in p['rows']}
+        p['masked']={i for i,_,_ in pages[k]['rows'] if i not in allowed}
         p['rows']=[[i,t if i in allowed else '',h] for i,t,h in pages[k]['rows']]
     unmarked=ranking(entries,clean,end,BOARDS,index_names,identify,source)
     ranks={r['slug']:r['rank'] for r in unmarked['rows']}
