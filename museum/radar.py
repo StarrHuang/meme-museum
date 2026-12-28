@@ -263,7 +263,7 @@ def _source_url(src):
     except ValueError:
         return ""
     allowed = _approved_image_hosts()
-    if host in ("zukan.pokemon.co.jp","www.southparkshop.com","www.paramountplus.com","haikyu.jp","thespastudios.com","ddlc.plus","gkids.com","kasaneteto.jp","i.kym-cdn.com","burst.beyblade.com","www.marvelrivals.com","www.smashbros.com","swebtoon-phinf.pstatic.net","piapro.net","cmsapi-frontend.naruto-official.com","memestand.com","cdn.shopify.com"):
+    if host in ("zukan.pokemon.co.jp","www.southparkshop.com","www.paramountplus.com","haikyu.jp","frieren-anime.jp","www.tv-tokyo.co.jp","thespastudios.com","ddlc.plus","gkids.com","kasaneteto.jp","i.kym-cdn.com","burst.beyblade.com","www.marvelrivals.com","www.smashbros.com","swebtoon-phinf.pstatic.net","piapro.net","cmsapi-frontend.naruto-official.com","memestand.com","cdn.shopify.com"):
         from .intake import IMAGE
         return src if IMAGE.fullmatch(src) and '..' not in src else ""
     if host == "i.ytimg.com":

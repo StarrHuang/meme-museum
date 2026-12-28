@@ -152,6 +152,26 @@ python -m museum.open_discovery --end YYYY-MM-DD --visible visible.json --limit 
 
 在导入核准帖子前，先从完整清单生成 pool.json。每行包含 url、date（原帖时间，带时区）、gateway、preselected=false、likes（保留网页数值）和唯一处理原因 reason（见 museum/discovery_pool.py 的 REASONS）。已核新帖填 verified，复核老帖填 previously_verified，缺失点赞填 null 和 missing_likes。超窗、时间冲突等无效行在本地逐条留痕，不提交。按平台和原帖编号去重，同周重复提交只允许完全一致的快照。快照在截止日后保留展示六天，缺失或过期时不显示名次。
 
+### 后补审核与无名角色
+
+`python -m museum.open_discovery --end YYYY-MM-DD --communities` 列出四个平台的动画、原创角色、漫画和贴图入口。合并所有入口后再冻结。补审时只提交原样本中的核准原帖，快照不重写。原时间、入口、平台、编号及网址须相符，原采样和审核均须达到千赞。原先标为广告、真人或商品的观测不可经补审转入。冻结之后发现的样本单列，不能混入当周分母。
+
+先在审核机排除真人、广告与商品。清单是一个 JSON 数组，每条包含匿名 `id`、公开原帖 `url`、相对路径列表 `frames`，以及明确的布尔值 `safe`、`real_person`、`promotion` 和 `product`。原图、回执与清单留在审核机。普通过滤可仅使用 Pillow。
+
+```sh
+python tools/visual_clusters.py batch.json --output candidates.json
+```
+
+在支持 Vision 修订版 2 的 Mac 上，建议编译本地程序，再按下列两条 Python 命令分开执行。例中 `work` 为当前批次的私有目录。只运行自己编译的程序。原图按帧读取，打分保留构图、轮廓、颜色和本地图像特征。每个索引桶最多 128 项，候选超过 20,000 对会中止。分批时保留跨批重叠样本并对原帖去重。
+
+```sh
+clang -O1 -fobjc-arc -framework Foundation -framework Vision -framework ImageIO -framework CoreGraphics tools/visual_features.m -o work/features
+python tools/visual_clusters.py batch.json --vision-bin work/features --output candidates.json
+python tools/visual_clusters.py batch.json --vision-bin work/features --decisions decisions.json --output reviewed.json
+```
+
+`clusters` 只供筛查。检查 `duplicate_pairs`，同帖、镜像和近重复画面不作独立传播证据。将 `pairs` 里的两幅匿名帧交给 Gemini 判断。复核文件为数组，保留每对的 `a`、`b`、`frame_a`、`frame_b`，填写 `decision`（SAME 同一角色、MEME 同梗、DIFF 不同、UNKNOWN 不确定）。复核者确认同一角色才填 `reviewed_same=true`。仅双重确认的边进入 `reviewed_clusters`，每两条帖子都须直接匹配。未确认名称和来源前不创建公开身份或调整排名。
+
 仅使用可见原帖，不读取私密接口。记录 `platform`（instagram、threads、tiktok 或 x）、`permalink`、`tag`、`date`（含时区）、`kind`（IMG 或 VIDEO）、`disclosed`（布尔）、`status`（pending）。点赞保留网页原文，Threads 用 Like，其余平台用 likes，缺失留空。先用下列命令校验七日窗口和短码。将日期替换为同一轮的 UTC 截止日。
 
 ```sh

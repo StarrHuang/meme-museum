@@ -32,6 +32,8 @@ PUBLISHERS={
     'ddlc.plus':re.compile(r'https://ddlc\.plus/'),
     'gkids.com':re.compile(r'https://gkids\.com/films/howls-moving-castle/'),
     'thespastudios.com':re.compile(r'https://thespastudios\.com/en/our-work-klaus'),
+    'www.tv-tokyo.co.jp': re.compile(r'https://www\.tv-tokyo\.co\.jp/anime/boruto/chara/'),
+    'frieren-anime.jp': re.compile(r'https://frieren-anime\.jp/character/chara_group1/1-1/'),
     'haikyu.jp':re.compile(r'https://haikyu\.jp/movie/mv2024/movie-special/movie-actionvis/'),
     'swebtoon-phinf.pstatic.net':re.compile(r'https://www\.webtoons\.com/zh-hant/local/[a-z0-9-]+/list\?title_no=[0-9]+'),
     'piapro.net':re.compile(r'https://piapro\.net/intl/en_character\.html'),
@@ -39,12 +41,14 @@ PUBLISHERS={
     'www.smashbros.com': re.compile(r'https://www\.smashbros\.com/en_US/fighter/[0-9]+\.html'),
     'cdn.shopify.com': re.compile(r'https://petethecat\.com/pages/bio'),
     'burst.beyblade.com': re.compile(r'https://burst\.beyblade\.com/characters/[a-z0-9-]+/'),
-    'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/index\.html'),
+    'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/(?:0arjd4dso01gy/)?index\.html'),
 }
 IMAGE=re.compile(r'https://(?:zukan\.pokemon\.co\.jp/zukan-api/up/images/index/[a-f0-9]{32}\.png|'
-                 r'www\.southparkshop\.com/cdn/shop/files/ShopBy_Cartman-FINAL\.png\?v=[0-9]{10}&width=420|'
+                 r'www\.southparkshop\.com/cdn/shop/files/ShopBy_(?:Cartman|Stan)-FINAL\.png\?v=[0-9]{10}&width=420|'
                  r'www\.paramountplus\.com/sneak-peak/wp-content/uploads/2024/07/DoraTheExplorer_S7_Nordics_Thumb_NO_LOGO_16\.9_1920x1080_NB_122120\.jpg|'
                  r'kasaneteto\.jp/assets/images/about/profile/img_about_profile\.png|'
+                 r'www\.tv-tokyo\.co\.jp/anime/boruto/images/sp/chara/img_chara17\.png|'
+                 r'frieren-anime\.jp/wp-content/uploads/2023/08/chara01_full1\.png|'
                  r'haikyu\.jp/c/themes/h/assets/img/movie/special/actionvis/01_[0-9]{2}\.jpg|'
                  r'thespastudios\.com/en/images/our-work/klaus/gallery/klaus_0[1-6]\.jpg|'
                  r'gkids\.com/wp-content/uploads/2024/05/HOWLS_HowlsMovingCastle_KeyStill_5\.jpg|'
@@ -217,15 +221,24 @@ def verify_card(card,packet,fetch=_bounded_get):
         # 部分出品方的页面只在审核工作站可读。此时须提供与预审摘要完全一致的公开图片标签，
         # 仍重新匹配图片标签、匹配原图链接并在线核对每个原图字节。审核回执不保存页面内容。
         path=urlsplit(src).path
-        if urlsplit(src).hostname=='haikyu.jp' and card.get('verified_img_tag'):
+        pins={
+            'haikyu.jp':'16b1c6a6b225d9ac7db1d2d504fa9e619840a8c055ab0f3c121a8ea300224584',
+            'frieren-anime.jp':'776f4e5967ad9420c36e3ce63800a695559e70431332265dd84cbee06d3c8f28',
+        }
+        if urlsplit(src).hostname in pins and card.get('verified_img_tag'):
             import base64
             html=base64.b64decode(card['verified_img_tag'],validate=True)
-            if sha256(html).hexdigest()!='16b1c6a6b225d9ac7db1d2d504fa9e619840a8c055ab0f3c121a8ea300224584':
+            if sha256(html).hexdigest()!=pins[urlsplit(src).hostname]:
                 raise ValueError('publisher snapshot changed')
             mime='text/html'
         else:
             html,mime=fetch(card['page'],4_000_000)
         linked=path.encode() in html
+        if urlsplit(src).hostname=='www.tv-tokyo.co.jp':
+            linked=b'src="../images/sp/chara/img_chara17.png"' in html
+        if urlsplit(src).hostname=='www.marvelrivals.com' and '/heroes/0arjd4dso01gy/' in card['page']:
+            if '/img/heroes/0arjd4dso01gy/' not in path:
+                raise ValueError('different character')
         if urlsplit(src).hostname=='zukan.pokemon.co.jp':
             # 图鉴也会列出进化形态，只接受当前详情卡的主图。
             linked=(f'<img src="{src}" class="img" alt="').encode() in html

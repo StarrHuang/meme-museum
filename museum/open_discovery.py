@@ -16,10 +16,32 @@ SCHEMA = re.compile(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script
 PROMO = re.compile(r'\b(?:affiliate|sponsored|commissions? open|ad|discount|sponsorship|pre.order|merch|shop now|buy now|partnered)\b|带货|广告|業配|商业合作|付费合作|プロモーション',re.I)
 
 
+def community_gateways(end):
+    """以创作社区常用的题材和创作形式发现无名角色，不接受人物或作者参数。"""
+    span=f'since:{end-timedelta(days=6)} until:{end+timedelta(days=1)}'
+    return {
+        **{'instagram-'+topic:'https://www.instagram.com/explore/search/keyword/?q=%23'+topic
+           for topic in ('originalcharacter','originalcharacters','ocart','ocanimation','indieanimation',
+                         'animationloop','characterdesign','webcomic','stickerart')},
+        **{'threads-'+code:'https://www.threads.com/search?'+urlencode(dict(q=topic,serp_type='default'))
+           for code,topic in (('oc','original character'),('ocs','OC art'),('original','原創角色'),
+                              ('originalcn','原创动画'),('ocjp','創作キャラ'),('indie','indie animation'),
+                              ('stickersart','原創貼圖'),('shorts','自主制作アニメ'))},
+        **{'x-'+code:'https://x.com/search?'+urlencode(dict(
+            q=topic+' filter:media min_faves:1000 '+span,src='typed_query',f='top'))
+           for code,topic in (('oc','(#originalcharacter OR #ocart OR #ocanimation)'),
+                              ('indie','(#indieanimation OR #animationloop OR #webcomic)'),
+                              ('ocjp','(#創作キャラ OR #自主制作アニメ OR #オリジナルイラスト)'))},
+        **{'tiktok-'+topic:'https://www.tiktok.com/search?'+urlencode(dict(q='#'+topic))
+           for topic in ('ocanimation','indieanimation','originalcharacter','animationloop')},
+    }
+
+
 def gateways(end):
     """按日期生成固定类别入口。外部传参只接受日期，不注入对象名或账号。"""
     span=f'since:{end-timedelta(days=6)} until:{end+timedelta(days=1)}'
     return {
+        **community_gateways(end),
         'instagram-animation':'https://www.instagram.com/explore/search/keyword/?q=%23animationmeme',
         'threads-fanart':'https://www.threads.com/search?q=fanart&serp_type=default',
         'threads-animation':'https://www.threads.com/search?q=animation%20meme&serp_type=default',
@@ -206,9 +228,12 @@ if __name__=='__main__':
     parser.add_argument('--end',type=date.fromisoformat,required=True)
     parser.add_argument('--limit',type=int,default=12)
     parser.add_argument('--monthly',action='store_true',help='合并窗口内各月份的通用趋势目录，搭配 --limit 160')
+    parser.add_argument('--communities',action='store_true',help='仅打印非定向社区入口，无网络调用')
     parser.add_argument('--visible',help='从浏览器可见原帖观察 JSON 中筛选，禁止使用预设账号或角色词')
     args=parser.parse_args()
-    if args.visible:
+    if args.communities:
+        result=community_gateways(args.end)
+    elif args.visible:
         with open(args.visible,encoding='utf-8') as source:
             result=shortlist(json.load(source),args.end,args.limit)
     else:

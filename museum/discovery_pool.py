@@ -94,6 +94,34 @@ def compute(pool):
     return ranks,coverage
 
 
+def followup_pool(folder, pool, end):
+    """仅为原池中的待审项匹配已核回执，临时启用原样本名次且不改快照。"""
+    eligible={'review_limit','pending_review','unconfirmed','unidentified'}
+    posts=read(Path(folder)/'visual-posts.json')
+    result={key:dict(row) for key,row in pool.items()}
+    for key,row in result.items():
+        if row.get('reason') not in eligible or row.get('likes') is None:
+            continue
+        try:
+            post=posts.get(key)
+            if not isinstance(post,dict):
+                continue
+            link=_observation_permalink(post.get('url'))
+            posted=datetime.fromisoformat(str(post['timestamp']).replace('Z','+00:00'))
+            if (not link or not post.get('slug') or not post.get('model')
+                    or not post.get('frames') or not post.get('query_sha256')
+                    or post.get('platform') != row['platform'] or post.get('shortcode') != row['code']
+                    or posted != datetime.fromisoformat(row['date']) or count_value(row['likes']) < 1000
+                    or link[0] != row['platform'] or link[1] != row['code']
+                    or link[2] != row['url'] or post.get('gateway') != row['gateway']
+                    or not same_week(posted,end) or count_value(post.get('likes')) < 1000):
+                continue
+        except (TypeError, AttributeError, KeyError, ValueError, OverflowError, OSError):
+            continue
+        row['reason']='verified'
+    return result
+
+
 def latest_pool(folder,end):
     """在下一次更新之前显示有明确起止日期的完整快照。过期或缺榜不缩回馆内排名。"""
     state=read(Path(folder)/'discovery-pools.json')
@@ -101,7 +129,8 @@ def latest_pool(folder,end):
     if not dates:
         return {},{}
     last=max(dates)
-    ranks,coverage=compute(state[last])
+    snapshot_end=date.fromisoformat(last)
+    ranks,coverage=compute(followup_pool(folder,state[last],snapshot_end))
     return ranks,dict(start=str(date.fromisoformat(last)-timedelta(days=6)),end=last,coverage=coverage)
 
 
