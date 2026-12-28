@@ -185,6 +185,14 @@ def index_names(entries):
             for key in sorted(names,key=lambda k:(-len(k),k)) if len(names[key])==1]
 
 
+# 常用动词、同名演员和普通人名需要能指明作品的语境。
+WORK_HINTS={
+    'howl':re.compile(r"\b(?:moving castle|ghibli|miyazaki|calcifer|pendragon|sophie hatter)\b",re.I),
+    'klaus':re.compile(r"\b(?:jesper|toymaker|sergio pablos|spa studios|animated film|christmas movie)\b",re.I),
+    'monika':re.compile(r"\b(?:doki doki|ddlc|literature club|just monika|sayori)\b",re.I),
+}
+
+
 def identify(title,names):
     """按完整词匹配，避免演员姓名、普通词和嵌套名称误命中。"""
     context=re.search(r'\b(marvel|dc|comic|x-men|mutant|superhero|dune|villain|cartoon|character|disney)\b',title,re.I)
@@ -193,6 +201,9 @@ def identify(title,names):
     for pattern,slug in names:
         match=pattern.search(text)
         if not match:
+            continue
+        hint=WORK_HINTS.get(match[0].lower())
+        if hint and not hint.search(text):
             continue
         if not context and match[0].lower() in {'logan','static','nomad','mystique','nightcrawler','chani','casimir','magneto'}:
             continue

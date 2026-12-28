@@ -74,3 +74,20 @@ def test_pool_and_ties(tmp_path):
     assert next(p['sample_size'] for p in posts if p['platform']=='Threads')==1
     assert 'position' not in next(p for p in posts if p['platform']=='Instagram')
     assert not any('sha256' in str(p) or 'track=' in p['url'] for p in posts)
+
+
+def test_names_need_context():
+    """同名城市、英文动词和真人同名不计入新角色，明确作品语境仍应命中。"""
+    from museum.social import matches
+    from museum.english import identify,index_names
+    names={'哈尔':'howl','莫妮卡':'monika-ddlc','克劳斯':'klaus'}
+    assert not matches('哈尔滨冰雪大世界萌娃撒欢',names)
+    assert not matches('吉卜力展在齐齐哈尔和哈尔滨举办',names)
+    assert not matches('克劳斯和莫妮卡在哈尔滨',names)
+    assert matches('哈尔滨的哈尔与苏菲同人画',names)==['howl']
+    assert matches('哈尔的移动城堡',names)==['howl']
+    en=index_names([SimpleNamespace(slug=x,names={'en':x})for x in ('howl','klaus','monika')])
+    assert not identify('Hear wolves howl with Klaus and Monika',en)
+    assert identify("Howl's Moving Castle",en)==['howl']
+    assert identify("Just Monika DDLC",en)==['monika']
+    assert identify("Jesper and Klaus",en)==['klaus']

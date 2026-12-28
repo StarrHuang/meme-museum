@@ -118,11 +118,24 @@ def aliases(entries):
     return {k:next(iter(v)) for k,v in result.items() if len(v)==1}
 
 
+# 短名可能恰好是地名、人名的一部分。只在同一标题出现作品线索时接受歧义名称。
+AMBIGUOUS_NAMES={
+    '哈尔': ('哈尔滨|哈尔濱|齐齐哈尔|齊齊哈爾|哈尔姆斯塔德', '移动城堡|移動城堡|苏菲|蘇菲|吉卜力|宫崎骏|宮崎駿|卡西法'),
+    '莫妮卡': ('', '心跳文学|心跳文學|doki|ddlc|文学社'),
+    '克劳斯': ('', '圣诞节的秘密|圣诞|玩具匠|杰斯珀|动画电影'),
+}
+
+
 def matches(text, names):
     """长名优先，已匹配片段不再重复计短名。"""
     title=norm(text)
     found=set()
     for name in sorted(names,key=lambda x:(-len(x),x)):
+        if name in AMBIGUOUS_NAMES:
+            exclude,context=AMBIGUOUS_NAMES[name]
+            candidate=re.sub(exclude,'|',norm(text)) if exclude else norm(text)
+            if name not in candidate or not re.search(context,candidate):
+                continue
         if name in title:
             found.add(names[name])
             title=title.replace(name,'|')
