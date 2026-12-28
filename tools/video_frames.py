@@ -22,6 +22,16 @@ def sources(data):
     return {k:sorted(v) for k,v in urls.items()}
 
 
+async def visible_likes(page):
+    """只读 TikTok 点赞按钮，评论数、分享数和不可见值不回填。"""
+    button=page.locator('a[aria-label="Like this post on TikTok"]')
+    if await button.count()==1 and await button.is_visible():
+        raw=(await button.inner_text(timeout=1500)).strip()
+        if re.fullmatch(r'[0-9][0-9,.]*(?:[KMB])?',raw,re.I):
+            return raw
+    return None
+
+
 async def sample(browser, url, folder):
     """只读公开视频画面。每次 seek 完成并确认实际时间后截帧。"""
     ident = PLAYER.fullmatch(url)[1]
@@ -63,6 +73,11 @@ async def sample(browser, url, folder):
     except Exception as exc:
         data['error']=type(exc).__name__
     finally:
+        # 视频解码失败时仍可能读到公开互动数。
+        try:
+            data['likes']=await visible_likes(page)
+        except Exception:
+            data['likes']=None
         await page.close()
     return data
 

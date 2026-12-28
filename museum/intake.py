@@ -25,6 +25,9 @@ from .reference_leads import _bounded_get, _safe_url
 
 CUES=re.compile(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',re.I)
 PUBLISHERS={
+    'zukan.pokemon.co.jp':re.compile(r'https://zukan\.pokemon\.co\.jp/detail/[0-9]{4}'),
+    'www.southparkshop.com':re.compile(r'https://www\.southparkshop\.com/'),
+    'www.paramountplus.com':re.compile(r'https://www\.paramountplus\.com/sneak-peak/meet-the-characters-from-dora-the-explorer/'),
     'kasaneteto.jp':re.compile(r'https://kasaneteto\.jp/about/'),
     'ddlc.plus':re.compile(r'https://ddlc\.plus/'),
     'gkids.com':re.compile(r'https://gkids\.com/films/howls-moving-castle/'),
@@ -38,7 +41,10 @@ PUBLISHERS={
     'burst.beyblade.com': re.compile(r'https://burst\.beyblade\.com/characters/[a-z0-9-]+/'),
     'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/index\.html'),
 }
-IMAGE=re.compile(r'https://(?:kasaneteto\.jp/assets/images/about/profile/img_about_profile\.png|'
+IMAGE=re.compile(r'https://(?:zukan\.pokemon\.co\.jp/zukan-api/up/images/index/[a-f0-9]{32}\.png|'
+                 r'www\.southparkshop\.com/cdn/shop/files/ShopBy_Cartman-FINAL\.png\?v=[0-9]{10}&width=420|'
+                 r'www\.paramountplus\.com/sneak-peak/wp-content/uploads/2024/07/DoraTheExplorer_S7_Nordics_Thumb_NO_LOGO_16\.9_1920x1080_NB_122120\.jpg|'
+                 r'kasaneteto\.jp/assets/images/about/profile/img_about_profile\.png|'
                  r'haikyu\.jp/c/themes/h/assets/img/movie/special/actionvis/01_[0-9]{2}\.jpg|'
                  r'thespastudios\.com/en/images/our-work/klaus/gallery/klaus_0[1-6]\.jpg|'
                  r'gkids\.com/wp-content/uploads/2024/05/HOWLS_HowlsMovingCastle_KeyStill_5\.jpg|'
@@ -220,6 +226,11 @@ def verify_card(card,packet,fetch=_bounded_get):
         else:
             html,mime=fetch(card['page'],4_000_000)
         linked=path.encode() in html
+        if urlsplit(src).hostname=='zukan.pokemon.co.jp':
+            # 图鉴也会列出进化形态，只接受当前详情卡的主图。
+            linked=(f'<img src="{src}" class="img" alt="').encode() in html
+        if urlsplit(src).hostname=='www.southparkshop.com':
+            linked=src.removeprefix('https:') in unescape(html.decode())
         if urlsplit(src).hostname=='cmsapi-frontend.naruto-official.com':
             from urllib.parse import unquote
             linked=src in unquote(unescape(html.decode()))

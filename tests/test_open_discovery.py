@@ -1,6 +1,6 @@
 """回放非定向原帖采样、去重、身份校验及样本排名。"""
 import json
-from datetime import date,datetime,timezone
+from datetime import date,datetime,timezone,timedelta
 from types import SimpleNamespace
 import pytest
 from museum.open_discovery import INDEX,discover,shortlist,count_value
@@ -69,7 +69,15 @@ def test_pool_and_ties(tmp_path):
     assert count_value('1.3K')==1300
     assert publish(tmp_path,rows,END,True)['added']==5
     assert public_posts(tmp_path,END,[])=={}
-    posts=public_posts(tmp_path,END,[SimpleNamespace(slug='sample')])['sample']
+    from museum.discovery_pool import import_pool
+    visible=[SimpleNamespace(slug='sample')]
+    assert all('position' not in p for p in public_posts(tmp_path,END,visible)['sample'])
+    observations=[dict(r,url=r['permalink'],likes=r.get('Like',r['likes']),reason='verified')for r in rows[:-1]]
+    import_pool(tmp_path,END,observations,True)
+    posts=public_posts(tmp_path,END,visible)['sample']
+    later=public_posts(tmp_path,END+timedelta(days=6),visible)['sample']
+    assert sorted(p['position'] for p in later if p['platform']=='X')==[1,1,3]
+    assert public_posts(tmp_path,END+timedelta(days=7),visible)=={}
     assert sorted(p['position'] for p in posts if p['platform']=='X')==[1,1,3]
     assert next(p['sample_size'] for p in posts if p['platform']=='Threads')==1
     assert 'position' not in next(p for p in posts if p['platform']=='Instagram')

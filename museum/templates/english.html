@@ -49,7 +49,10 @@
 <section id="observations" style="scroll-margin-top:100px">
 <h2>{{social.posts.values()|list|sum(start=[])|map(attribute='platform')|unique|join(' · ')}}</h2>
 <p>{{L('Reviewed posts, excluded from scores','已核原帖，不计入榜单积分','Publicaciones verificadas, sin puntos','Publicações verificadas, sem pontos','Publications vérifiées, hors classement','確認済みの投稿・集計対象外','확인한 게시물 · 점수 제외')}} · UTC</p>
-{% if social.posts.values()|list|sum(start=[])|selectattr('position','defined')|list %}<p>{{L('Post ranks by likes within each platform’s reviewed discovery sample','原帖名次仅比较同平台本周非定向发现且已核准的帖子，按点赞排序。','Puestos por me gusta entre las publicaciones verificadas de cada plataforma','Posições por curtidas na amostra verificada de cada plataforma','Rang par mentions J’aime dans l’échantillon vérifié de chaque plateforme','各サービスの新規発見・確認済み投稿内のいいね順','플랫폼별 검증된 발견 게시물의 좋아요 순위')}}</p>{% endif %}
+{% if social.sample %}
+<p>{{L('Rank by likes in each platform sample · Measured / observed','按同平台样本内的公开点赞排名 · 可排名数 / 观测数','Puesto por me gusta en la muestra de cada plataforma · Medidas / observadas','Posição por curtidas na amostra de cada plataforma · Medidas / observadas','Classement par mentions J’aime dans chaque échantillon · Mesurées / observées','各サービスのサンプル内のいいね順 · 集計可能数 / 観測数','플랫폼별 표본 내 좋아요 순위 · 집계 가능 / 관측 수')}} {{social.sample.start}} – {{social.sample.end}}</p>
+<div style="display:flex;gap:8px 22px;flex-wrap:wrap;padding-bottom:12px">{% for name,n in social.sample.coverage.items() %}<span>{{name}} <b>{{n.measured}}/{{n.observed}}</b></span>{% endfor %}</div>
+{% endif %}
 {% for slug, posts in social.posts.items() %}{% set obj=entries[slug] %}
 <article id="{{slug}}-posts" style="scroll-margin-top:100px">
 <a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos"></span><img src="{{cover_for(obj)}}" referrerpolicy="no-referrer" alt=""><b>{{display_name(obj)}}</b><span>↗</span></a>

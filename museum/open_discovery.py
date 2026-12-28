@@ -30,6 +30,16 @@ def gateways(end):
         'tiktok-clips':'https://ttanon.com/discover/animation-meme-animation-trends',
         'tiktok-memes':'https://ttanon.com/discover/memeanimation',
         'tiktok-index':INDEX,
+        'tiktok-month':ROOT+'/trends/'+end.strftime('%Y-%m'),
+        'tiktok-artist':'https://ttanon.com/discover/artist-animation',
+        'x-comics':'https://x.com/search?'+urlencode(dict(q='(meme OR comics) filter:images min_faves:5000 '+span,src='typed_query',f='top')),
+        **{'instagram-'+topic:'https://www.instagram.com/explore/search/keyword/?q=%23'+topic
+           for topic in ('animememes','animeart','cartoonmemes','memesdaily','fanart','digitalart','kawaiidrawing')},
+        'instagram-animationvideo':'https://www.instagram.com/explore/search/keyword/?q=%23animation',
+        **{'threads-'+code:'https://www.threads.com/search?'+urlencode(dict(q=topic,serp_type='default'))
+           for code,topic in (('comicsearch','漫畫'),('anime','動漫'),('jp','イラスト'),('illustration','插畫'),
+                              ('stickers','表情包'),('tw','梗圖'),('animate','動畫'),('animeart','anime art'),
+                              ('cartoon','cartoon'),('meme','meme'),('artist','絵描きさんと繋がりたい'),('derivative','二創'))},
     }
 
 
@@ -89,8 +99,8 @@ def read_examples(body, source, end):
                            views=views,status='unreviewed',events=[dict(video='https://www.tiktok.com/embed/v2/'+code)])
 
 
-def discover(end,fetch=page_bytes,limit=12):
-    """按公开目录次序抓取至多十二页，保留异常；不按角色偏好加权。"""
+def discover(end,fetch=page_bytes,limit=12,monthly=False):
+    """自动合并按月归档和本周热门目录，按原帖编号去重并保留异常。"""
     rows={}
     errors=[]
     scanned=[]
@@ -102,14 +112,24 @@ def discover(end,fetch=page_bytes,limit=12):
         except Exception as exc:
             errors.append({'url':url,'error':type(exc).__name__})
             return ''
-    paths=list(dict.fromkeys(POST_LINK.findall(read(INDEX))))[:min(12,max(0,limit))]
-    if not paths and not errors:
-        errors.append(dict(url=INDEX,error='no category links'))
-    for path in paths:
+    indexes=[INDEX]
+    if monthly:
+        for day in (end,end-timedelta(days=6)):
+            index=ROOT+'/trends/'+day.strftime('%Y-%m')
+            if index not in indexes:
+                indexes.append(index)
+    paths={}
+    for index in indexes:
+        found=POST_LINK.findall(read(index))
+        if not found and not any(e['url']==index for e in errors):
+            errors.append(dict(url=index,error='no category links'))
+        for path in found:
+            paths.setdefault(path,index)
+    for path,index in list(paths.items())[:min(160 if monthly else 12,max(0,limit))]:
         url=ROOT+path
         scanned.append(url)
         for entry in read_examples(read(url),url,end):
-            rows.setdefault(entry['id'],entry)
+            rows.setdefault(entry['id'],dict(entry,index=index))
     return dict(end=str(end),gateways=gateways(end),scanned=scanned,errors=errors,
                 pending=sorted(rows.values(),key=lambda r:(r['views'] is None,-(r['views'] or 0),r['id'])),ranking=None)
 
@@ -185,11 +205,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--end',type=date.fromisoformat,required=True)
     parser.add_argument('--limit',type=int,default=12)
+    parser.add_argument('--monthly',action='store_true',help='合并窗口内各月份的通用趋势目录，搭配 --limit 160')
     parser.add_argument('--visible',help='从浏览器可见原帖观察 JSON 中筛选，禁止使用预设账号或角色词')
     args=parser.parse_args()
     if args.visible:
         with open(args.visible,encoding='utf-8') as source:
             result=shortlist(json.load(source),args.end,args.limit)
     else:
-        result=discover(args.end,limit=args.limit)
+        result=discover(args.end,limit=args.limit,monthly=args.monthly)
     print(json.dumps(result,ensure_ascii=False))

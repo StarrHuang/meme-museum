@@ -142,18 +142,22 @@ python tools/recall_batch.py queries.json batch01 --pinned
 以最近一个完整 UTC 周的最后一天为截止日。发现过程不读角色库、历史作者或关注列表。先固定通用动画、漫画、插画搜索和公开趋势目录，在查看答案或按角色查证前冻结原帖清单。只用公开可见内容，平台不可读时记为缺失。
 
 ```sh
-python -m museum.open_discovery --end YYYY-MM-DD > leads.json
+python -m museum.open_discovery --end YYYY-MM-DD --monthly --limit 160 > leads.json
 python -m museum.open_discovery --end YYYY-MM-DD --visible visible.json --limit 12 > shortlist.json
 ```
 
-第一条命令输出固定入口、错误和公开目录前十二个趋势中的 TikTok 候选，播放量只控制抽样顺序。第二条处理审核端从这些入口观察到的原帖数组。每行填写下文原帖字段和与平台匹配的 `gateway` 入口名，另填 `preselected`、`disclosed`、`product`、`real_person`、`promotion`。五项均明确为 false 才可入选。可带临时 caption 供广告筛查。按原帖编号去重，疑似广告、真人或商品的重复记录优先阻断。每平台最多五十条。两种候选都不自动计分或入馆。
+第一条命令输出固定入口、错误和当周与当月公开目录中的 TikTok 候选（合并去重后最多访问 160 个趋势页，不加扩展参数时默认十二个），播放量只控制抽样顺序。第二条处理审核端从这些入口观察到的原帖数组。每行填写下文原帖字段和与平台匹配的 `gateway` 入口名，另填 `preselected`、`disclosed`、`product`、`real_person`、`promotion`。五项均明确为 false 才可入选。可带临时 caption 供广告筛查。按原帖编号去重，疑似广告、真人或商品的重复记录优先阻断。每平台最多五十条。两种候选都不自动计分或入馆。
 
-视频取多个时间点，图片只取原画面。先核查敏感内容，再去掉作者、链接和标题，打乱顺序让 Gemini 在关闭搜索的临时会话首答。之后独立搜图，比对出品方页面、原图、角色和原帖，查验商业披露。非定向回执额外填写 `gateway`、`preselected=false`、`blind_match=true`、`disclosure_checked=true` 和匿名查询图片的 `query_sha256`。公开点赞至少 1,000 的已核非定向原帖才能显示名次，在同一平台、同一窗口、已入馆的原帖中按可见点赞排序，同值并列。合照只归一项。它不表示平台总榜，不换算成站内热度。旧定向观察单独保留，不计入分母。
+视频取多个时间点，图片只取原画面。先核查敏感内容，再去掉作者、链接和标题，打乱顺序让 Gemini 在关闭搜索的临时会话首答。之后独立搜图，比对出品方页面、原图、角色和原帖，查验商业披露。非定向回执额外填写 `gateway`、`preselected=false`、`blind_match=true`、`disclosure_checked=true` 和匿名查询图片的 `query_sha256`。公开点赞至少 1,000 的已核非定向原帖才能显示名次。分母是同平台、同一窗口、冻结样本中全部有可见点赞的去重原帖，包含未入馆、低于门槛和未通过内容筛查的观测。未通过筛查的帖子只贡献分布，不显示身份或原帖。名次等于点赞更多的帖子数加一，同值并列。合照只归一项。样本位次不表示平台总榜，不换算成站内热度。旧定向观察单独保留，不计入分母。
+
+在导入核准帖子前，先从完整清单生成 pool.json。每行包含 url、date（原帖时间，带时区）、gateway、preselected=false、likes（保留网页数值）和唯一处理原因 reason（见 museum/discovery_pool.py 的 REASONS）。已核新帖填 verified，复核老帖填 previously_verified，缺失点赞填 null 和 missing_likes。超窗、时间冲突等无效行在本地逐条留痕，不提交。按平台和原帖编号去重，同周重复提交只允许完全一致的快照。快照在截止日后保留展示六天，缺失或过期时不显示名次。
 
 仅使用可见原帖，不读取私密接口。记录 `platform`（instagram、threads、tiktok 或 x）、`permalink`、`tag`、`date`（含时区）、`kind`（IMG 或 VIDEO）、`disclosed`（布尔）、`status`（pending）。点赞保留网页原文，Threads 用 Like，其余平台用 likes，缺失留空。先用下列命令校验七日窗口和短码。将日期替换为同一轮的 UTC 截止日。
 
 ```sh
 python -m museum.meta_visuals --observations observations.json --end YYYY-MM-DD
+flask --app wsgi discovery-pool --end YYYY-MM-DD < pool.json
+flask --app wsgi discovery-pool --end YYYY-MM-DD --apply < pool.json
 flask --app wsgi visual-posts --end YYYY-MM-DD < reviewed.json
 flask --app wsgi visual-posts --end YYYY-MM-DD --apply < reviewed.json
 flask --app wsgi social-intake --end YYYY-MM-DD
