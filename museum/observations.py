@@ -1,4 +1,5 @@
 """只接受可信审查端提交的公开原帖，不向计分器传递任何互动量。"""
+from bisect import bisect_right
 from datetime import timedelta
 from pathlib import Path
 import fcntl
@@ -43,7 +44,11 @@ def checked(row, end):
     if (len(times) != len(clean) or len({f['sha256'] for f in clean}) != len(clean)
             or (video and max(times) - min(times) < 1)):
         raise ValueError('insufficient frames')
-    return dict(slug=row['slug'], platform=item['platform'], shortcode=item['shortcode'],
+    verified={}
+    if row.get('gateway') is not None or item['platform'] in ('tiktok','x'):
+        from .open_discovery import check_source
+        verified=check_source(row,item,end)
+    return dict(**verified, slug=row['slug'], platform=item['platform'], shortcode=item['shortcode'],
                 url=item['permalink'], timestamp=item['posted_at_utc'], kind=item['kind'],
                 likes=item['metrics'].get('likes'), model=row['model'], frames=clean)
 
@@ -81,11 +86,22 @@ def recent_posts(folder, end):
 def public_posts(folder, end, entries):
     """以最近发帖日期分组展示，互动数保持原单位，不合计，不作为热度排名。"""
     visible = {e.slug for e in entries}
+    from .open_discovery import count_value
     groups = {}
+    scores = {}
     for r in recent_posts(folder, end):
         if r['slug'] in visible:
-            groups.setdefault(r['slug'], []).append(dict(url=r['url'], date=r['timestamp'][:10],
-                platform=r['platform'].title(), likes=r['likes']))
+            post=dict(url=r['url'],date=r['timestamp'][:10],
+                      platform={'tiktok':'TikTok','x':'X'}.get(r['platform'],r['platform'].title()),likes=r['likes'])
+            groups.setdefault(r['slug'],[]).append(post)
+            if r.get('gateway'):
+                scores.setdefault(r['platform'],[]).append(post)
+    # 仅在同平台已核准的非定向原帖内比较，显示相同计数并列，不按发布时间破平。
+    for posts in scores.values():
+        values=[count_value(p['likes']) for p in posts]
+        ordered=sorted(values)
+        for p,n in zip(posts,values):
+            p.update(position=1+len(posts)-bisect_right(ordered,n),sample_size=len(posts))
     return groups
 
 

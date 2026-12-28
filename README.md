@@ -137,7 +137,20 @@ python tools/recall_batch.py queries.json batch01 --pinned
 
 `tools/recall-references.json` 保存独立参考图的出处和字节摘要。图源变化时先停用该批，另行审核后更新。也可不加 `--pinned`，在清单中提供经审核的 `reference` 数组，每项含 R 编号、路径、摘要和 `slug`，表外角色另填 `name`。查询与参考图不得重复。用不同临时会话跑同一组查询，每次最多六题。先用 `prompts.json` 中的 baseline，再给另一会话相同图片和参考图册，追加 reference 提示。两次均关闭搜索，记录首答和实际用量。查不到、判成别的角色都算漏识。幼态奶蛙、奶蛙蛋、黄色动物等近似外观要对照作品出处，不确定时留待复核。站内以图搜图在浏览器本地使用 `museum/data/visual-references.json` 中的签名，和 Gemini 的盲测分开评估。
 
-在可访问的公开搜索、作者主页或编辑页寻找近期原帖。仅使用可见原帖，不读取私密接口。记录 `platform`（instagram 或 threads）、`permalink`、`tag`、`date`（含时区）、`kind`（IMG 或 VIDEO）、`disclosed`（布尔）、`status`（pending）。点赞保留网页原文，Instagram 用 likes，Threads 用 Like，缺失留空。先用下列命令校验七日窗口和短码。将日期替换为同一轮的 UTC 截止日。
+### 非定向发现与分平台原帖名次
+
+以最近一个完整 UTC 周的最后一天为截止日。发现过程不读角色库、历史作者或关注列表。先固定通用动画、漫画、插画搜索和公开趋势目录，在查看答案或按角色查证前冻结原帖清单。只用公开可见内容，平台不可读时记为缺失。
+
+```sh
+python -m museum.open_discovery --end YYYY-MM-DD > leads.json
+python -m museum.open_discovery --end YYYY-MM-DD --visible visible.json --limit 12 > shortlist.json
+```
+
+第一条命令输出固定入口、错误和公开目录前十二个趋势中的 TikTok 候选，播放量只控制抽样顺序。第二条处理审核端从这些入口观察到的原帖数组。每行填写下文原帖字段和与平台匹配的 `gateway` 入口名，另填 `preselected`、`disclosed`、`product`、`real_person`、`promotion`。五项均明确为 false 才可入选。可带临时 caption 供广告筛查。按原帖编号去重，疑似广告、真人或商品的重复记录优先阻断。每平台最多五十条。两种候选都不自动计分或入馆。
+
+视频取多个时间点，图片只取原画面。先核查敏感内容，再去掉作者、链接和标题，打乱顺序让 Gemini 在关闭搜索的临时会话首答。之后独立搜图，比对出品方页面、原图、角色和原帖，查验商业披露。非定向回执额外填写 `gateway`、`preselected=false`、`blind_match=true`、`disclosure_checked=true` 和匿名查询图片的 `query_sha256`。公开点赞至少 1,000 的已核非定向原帖才能显示名次，在同一平台、同一窗口、已入馆的原帖中按可见点赞排序，同值并列。合照只归一项。它不表示平台总榜，不换算成站内热度。旧定向观察单独保留，不计入分母。
+
+仅使用可见原帖，不读取私密接口。记录 `platform`（instagram、threads、tiktok 或 x）、`permalink`、`tag`、`date`（含时区）、`kind`（IMG 或 VIDEO）、`disclosed`（布尔）、`status`（pending）。点赞保留网页原文，Threads 用 Like，其余平台用 likes，缺失留空。先用下列命令校验七日窗口和短码。将日期替换为同一轮的 UTC 截止日。
 
 ```sh
 python -m museum.meta_visuals --observations observations.json --end YYYY-MM-DD

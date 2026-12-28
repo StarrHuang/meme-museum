@@ -38,13 +38,23 @@ def canonical_permalink(url):
 
 
 def _observation_permalink(url):
-    """校验审核导入的原帖定位符，并规范平台、账号及短码。"""
+    """校验四个平台的原帖定位符，仅保留规范化的公开地址。"""
     if not isinstance(url, str):
         return None
     try:
         parsed = urlparse(url)
         if parsed.scheme != 'https' or parsed.username or parsed.password or parsed.port or parsed.fragment:
             return None
+        if parsed.hostname in ('x.com','www.x.com','twitter.com','www.twitter.com'):
+            match=re.fullmatch(r'/([A-Za-z0-9_]{1,15})/status/([1-9][0-9]{17,19})/?',parsed.path)
+            if match:
+                user,code=match.groups()
+                return 'x',code,f'https://x.com/{user}/status/{code}'
+        if parsed.hostname in ('tiktok.com','www.tiktok.com'):
+            match=re.fullmatch(r'/@([A-Za-z0-9_.]{1,30})/video/([1-9][0-9]{17,19})/?',parsed.path)
+            if match:
+                user,code=match.groups()
+                return 'tiktok',code,f'https://www.tiktok.com/@{user}/video/{code}'
         if parsed.hostname in INSTAGRAM_HOSTS:
             match = IG_HANDLE_PATH.fullmatch(parsed.path)
             if not match:
@@ -106,13 +116,24 @@ def normalize_observations(records, end_date):
         if not start <= posted.date() <= end:
             errors.append({'index': index, 'error': 'outside_seven_day_window'})
             continue
+        if platform in ('tiktok','x'):
+            from .open_discovery import stamp as decoded_time
+            try:
+                drift=abs((decoded_time(platform,shortcode)-posted).total_seconds())
+            except (OverflowError,ValueError,OSError):
+                drift=121
+            if drift>120 or (platform=='tiktok' and source.get('kind')!='VIDEO'):
+                errors.append({'index':index,'error':'post_time_or_type_mismatch'})
+                continue
         key = (platform, shortcode)
         if key in seen:
             errors.append({'index': index, 'error': 'duplicate_post'})
             continue
         seen.add(key)
         metrics = {}
-        metric_names = {'instagram': {'likes': 'likes', 'comments': 'comments', 'shares': 'shares'},
+        metric_names = {'x': {'likes':'likes','views':'views','reposts':'reposts'},
+                        'tiktok': {'likes':'likes','views':'views','shares':'shares'},
+                        'instagram': {'likes': 'likes', 'comments': 'comments', 'shares': 'shares'},
                         'threads': {'Like': 'likes', 'Reply': 'replies', 'Repost': 'reposts', 'Share': 'shares', 'views': 'views'}}[platform]
         bad_metric = False
         for input_name, output_name in metric_names.items():

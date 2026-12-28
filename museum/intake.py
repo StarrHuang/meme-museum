@@ -25,6 +25,11 @@ from .reference_leads import _bounded_get, _safe_url
 
 CUES=re.compile(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',re.I)
 PUBLISHERS={
+    'kasaneteto.jp':re.compile(r'https://kasaneteto\.jp/about/'),
+    'ddlc.plus':re.compile(r'https://ddlc\.plus/'),
+    'gkids.com':re.compile(r'https://gkids\.com/films/howls-moving-castle/'),
+    'thespastudios.com':re.compile(r'https://thespastudios\.com/en/our-work-klaus'),
+    'haikyu.jp':re.compile(r'https://haikyu\.jp/movie/mv2024/movie-special/movie-actionvis/'),
     'swebtoon-phinf.pstatic.net':re.compile(r'https://www\.webtoons\.com/zh-hant/local/[a-z0-9-]+/list\?title_no=[0-9]+'),
     'piapro.net':re.compile(r'https://piapro\.net/intl/en_character\.html'),
     'cmsapi-frontend.naruto-official.com':re.compile(r'https://naruto-official\.com/en/news/[0-9]{2}_[0-9]+'),
@@ -33,7 +38,12 @@ PUBLISHERS={
     'burst.beyblade.com': re.compile(r'https://burst\.beyblade\.com/characters/[a-z0-9-]+/'),
     'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/index\.html'),
 }
-IMAGE=re.compile(r'https://(?:swebtoon-phinf\.pstatic\.net/[0-9]{8}_[0-9]+/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+\.(?:jpg|png)\?type=crop540_540|piapro\.net/intl/images/ch_img_[a-z0-9_]+\.png|'
+IMAGE=re.compile(r'https://(?:kasaneteto\.jp/assets/images/about/profile/img_about_profile\.png|'
+                 r'haikyu\.jp/c/themes/h/assets/img/movie/special/actionvis/01_[0-9]{2}\.jpg|'
+                 r'thespastudios\.com/en/images/our-work/klaus/gallery/klaus_0[1-6]\.jpg|'
+                 r'gkids\.com/wp-content/uploads/2024/05/HOWLS_HowlsMovingCastle_KeyStill_5\.jpg|'
+                 r'ddlc\.plus/cdn-cgi/image/format=auto/https://cdn\.prod\.website-files\.com/61166a7cfab35c1054c77494/[a-f0-9]{24}_(?:Monika|Sayori|Yuri|Natsuki)-hc-724\.png|'
+                 r'swebtoon-phinf\.pstatic\.net/[0-9]{8}_[0-9]+/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+\.(?:jpg|png)\?type=crop540_540|piapro\.net/intl/images/ch_img_[a-z0-9_]+\.png|'
                  r'cmsapi-frontend\.naruto-official\.com/site/api/naruto/Image/get\?path=/naruto/jp/news/[0-9]{4}/[0-9]{2}/[0-9]{2}/[a-zA-Z0-9]+/[\w-]+\.(?:png|jpg)|'
                  r'www\.smashbros\.com/assets_v2/img/fighter/[a-z0-9_]+/main[0-9]*\.png|'
                  r'cdn\.shopify\.com/s/files/1/2715/7740/files/[a-zA-Z0-9_-]+_480x480\.jpg\?v=[0-9]+|'
@@ -144,7 +154,7 @@ def scan(folder,end=None):
         if post['slug'] in seen:
             continue
         seen.add(post['slug'])
-        ev=dict(board='meta',platform=post['platform'].title(),date=post['timestamp'][:10],
+        ev=dict(board='meta',platform={'tiktok':'TikTok','x':'X'}.get(post['platform'],post['platform'].title()),date=post['timestamp'][:10],
                 rank=None,title=post['slug'],url=post['url'],disclosed=False,video='',
                 slug=post['slug'],proof=digest(post['frames']))
         out.append(dict(id=digest([ev]),title=post['slug'],kind='visual-post',days=1,
@@ -198,8 +208,17 @@ def verify_card(card,packet,fetch=_bounded_get):
     if publisher:
         if card['kind']!='character' or not publisher.fullmatch(card['page']):
             raise ValueError('publisher')
-        html,mime=fetch(card['page'],4_000_000)
+        # 部分出品方的页面只在审核工作站可读。此时须提供与预审摘要完全一致的公开图片标签，
+        # 仍重新匹配图片标签、匹配原图链接并在线核对每个原图字节。审核回执不保存页面内容。
         path=urlsplit(src).path
+        if urlsplit(src).hostname=='haikyu.jp' and card.get('verified_img_tag'):
+            import base64
+            html=base64.b64decode(card['verified_img_tag'],validate=True)
+            if sha256(html).hexdigest()!='16b1c6a6b225d9ac7db1d2d504fa9e619840a8c055ab0f3c121a8ea300224584':
+                raise ValueError('publisher snapshot changed')
+            mime='text/html'
+        else:
+            html,mime=fetch(card['page'],4_000_000)
         linked=path.encode() in html
         if urlsplit(src).hostname=='cmsapi-frontend.naruto-official.com':
             from urllib.parse import unquote
@@ -346,7 +365,7 @@ def review(folder,cards=(),end=None):
                 else:
                     raise ValueError('decision')
                 db.session.commit()
-                state[ident]=dict(c,packet=queue[ident],checked=datetime.now(timezone.utc).isoformat())
+                state[ident]=dict({k:v for k,v in c.items() if k!='verified_img_tag'},packet=queue[ident],checked=datetime.now(timezone.utc).isoformat())
                 outcomes[ident]=status
             except Exception as exc:
                 db.session.rollback()
