@@ -123,4 +123,29 @@
 /** 左右两侧独立切换有来源的版本。 */
 document.querySelectorAll('[data-compare]').forEach(select=>{
   select.addEventListener('change',()=>select.parentElement.querySelectorAll('[data-version]').forEach(item=>item.hidden=item.dataset.version!==select.value))
-})
+});
+
+/** 外部画册偶尔在握手时断开。只重试页面已引用的 HTTPS 原图，保留署名与原链接。 */
+(() => {
+  const failed = new WeakMap()
+  /** 仅处理加载失败的外部图片，防止同一错误触发多次重试。 */
+  function retryPortrait(image) {
+    if (!(image instanceof HTMLImageElement) || !image.complete || image.naturalWidth ||
+        !image.isConnected || image.srcset || !image.src.startsWith('https://') ||
+        new URL(image.src).origin === location.origin) return
+    const url = image.src
+    const previous = failed.get(image)
+    const state = previous?.url === url ? previous : {url, attempts: 0, pending: false}
+    if (state.pending || state.attempts >= 3) return
+    failed.set(image, state)
+    state.pending = true
+    setTimeout(() => {
+      state.pending = false
+      if (!image.isConnected || image.src !== url || image.srcset || !image.complete || image.naturalWidth) return
+      state.attempts++
+      image.src = url
+    }, [800, 2600, 6500][state.attempts])
+  }
+  document.addEventListener('error', event => retryPortrait(event.target), true)
+  for (const image of document.images) retryPortrait(image)
+})()
