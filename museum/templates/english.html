@@ -45,6 +45,18 @@
 <small style="display:block;margin:5px 0 0 44px"><a href="{{row.post}}" rel="noreferrer">{{'TikTok' if row.video else 'Instagram' if 'instagram.com/' in row.post else 'X'}} ↗</a> · <a href="{{row.page}}" rel="noreferrer">{{L('Origin and use','出处与用法','Origen y uso','Origem e uso','Origine et usage','出典と使い方','출처 및 용례')}} ↗</a></small>
 </article>{% endfor %}</section>
 {% endif %}
+{% if social.posts %}
+<section id="observations" style="scroll-margin-top:100px">
+<h2>Instagram · Threads</h2>
+<p>{{L('Reviewed posts, excluded from scores','已核原帖，不计入榜单积分','Publicaciones verificadas, sin puntos','Publicações verificadas, sem pontos','Publications vérifiées, hors classement','確認済みの投稿・集計対象外','확인한 게시물 · 점수 제외')}} · UTC</p>
+{% for slug, posts in social.posts.items() %}{% set obj=entries[slug] %}
+<article id="{{slug}}-posts" style="scroll-margin-top:100px">
+<a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos"></span><img src="{{cover_for(obj)}}" referrerpolicy="no-referrer" alt=""><b>{{display_name(obj)}}</b><span>↗</span></a>
+<details{% if posts|length<=3 %} open{% endif %}><summary>{{posts|map(attribute='platform')|unique|join(' / ')}} · {{posts|length}}</summary>
+{% for post in posts %}<a style="display:flex;gap:8px;padding:9px 0;justify-content:space-between;flex-wrap:wrap" href="{{post.url}}" rel="noreferrer"><time>{{post.date}}</time><span>{{post.platform}} ↗</span>{% if post.likes is not none %}<span>♡ {{post.likes}}</span>{% endif %}</a>{% endfor %}
+</details></article>{% endfor %}
+</section>
+{% endif %}
 <h2>Instagram Reels</h2>
 {% if social.ig.rows %}
 <p><a href="{{social.ig_url}}" rel="noreferrer">SocialCrawl ↗</a> · {{social.ig.day}} · {{social.ig.size}} Reels</p>

@@ -20,7 +20,7 @@
     {% if hero.version %}<p class="intro">{{local(hero.version,lang)}}</p>{% if hero.origin=="publisher" and description %}<p>{{description}}</p>{% endif %}{% else %}<p class="intro">{{description}}</p>{% endif %}
     {% if detail.scout_id %}
     {% set signal=detail.discovery %}
-    <p class="source-reading"><a href="{{signal.url}}" rel="noreferrer">{{signal.title}} · {% if signal.rank %}#{{signal.rank}}{% else %}{{'{:,}'.format(signal.views)}} {{L('views','次阅读','visitas','visitas','vues','閲覧','조회')}}{% endif %} ↗</a><br>{% if signal.start %}{{signal.start}} – {% endif %}{{signal.date}}{% if not detail.intake_id or signal.sample %} UTC{% endif %}</p>
+    <p class="source-reading"><a href="{{signal.url}}" rel="noreferrer">{{signal.title}}{% if signal.board=='meta' %} · UTC{% elif signal.rank %} · #{{signal.rank}}{% else %} · {{'{:,}'.format(signal.views)}} {{L('views','次阅读','visitas','visitas','vues','閲覧','조회')}}{% endif %} ↗</a><br>{% if signal.start %}{{signal.start}} – {% endif %}{{signal.date}}{% if not detail.intake_id or signal.sample %} UTC{% endif %}</p>
     {% endif %}
     {% if example %}
     <section class="meme-reference"><h2>{{local(example.title,lang)}}</h2>

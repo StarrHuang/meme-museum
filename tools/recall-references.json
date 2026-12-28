@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "capylulu",
+    "tag": "R1",
+    "image": "https://wx1.sinaimg.cn/middle/005vZFWSgy1ic9wb9pl4jg31jk1jk4ra.gif",
+    "source": "https://www.sina.cn/news/detail/5288738588201796.html",
+    "sha256": "5f1feda7cd03babb9bf270ad99956e9e9341d0115aa21051319aedcf6dac4885"
+  },
+  {
+    "slug": "capylulu",
+    "tag": "R2",
+    "image": "https://wx3.sinaimg.cn/middle/005vZFWSgy1ic9wb50jnpg30k00k01l5.gif",
+    "source": "https://www.sina.cn/news/detail/5288738588201796.html",
+    "sha256": "664883bb5faf772bcd19dabc2d1c108cfccb07a1f56ecb181e8228642e1e101a"
+  },
+  {
+    "slug": "milky-frog",
+    "tag": "R3",
+    "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-01.webp",
+    "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+    "sha256": "4247d355fae1df84de902fe55ddd8b9fe25d5c6415b93de320b75b965e3dc5a4"
+  },
+  {
+    "slug": "milky-frog",
+    "tag": "R4",
+    "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/expression-laugh-open.webp",
+    "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+    "sha256": "d1789a8d3924954e65353115b463a785fee2fc6c6ece8478e2f52e0d2ce722cd"
+  },
+  {
+    "slug": "pleasant-goat",
+    "tag": "R5",
+    "image": "https://i2.letvimg.com/cms/201208/06/ef18c5e9fc3a032bcd4aeb1a88a968081181.png",
+    "source": "https://comic.le.com/zt/xiyy/index.shtml",
+    "sha256": "91cae60b49ffbe0169c7cb5e1a6bd5951c07ee4c738973355df7708124ac0b90"
+  },
+  {
+    "slug": "milk-dragon",
+    "tag": "R6",
+    "image": "https://www.nailoong.com/_ipx/q_85/img/business/nl_base_3d.png",
+    "source": "https://www.nailoong.com/business/ipIncubation/",
+    "sha256": "e7efd32883b7319f1af0f08af4ffc6cba96e5a5955c6524a2649fa8fb5adbb5c"
+  },
+  {
+    "slug": "milk-egg",
+    "tag": "R7",
+    "image": "https://trends-world.com/memes/static/frog/milk-egg.webp",
+    "source": "https://trends-world.com/memes/static/frog/ATTRIBUTION.md",
+    "sha256": "7f15bf4a2b9c46798cf0c888933ea9d5e4b3f0fa817921c043c3d61564415665"
+  },
+  {
+    "slug": "da-wan-ji",
+    "tag": "R8",
+    "image": "https://trends-world.com/memes/static/gba/dongguan-duo.webp",
+    "source": "https://trends-world.com/memes/static/gba/ATTRIBUTION.md",
+    "sha256": "17b19ece69b8295b49d1aaa40b34d516af8e944e91443bcbce46fbd8a19f154b"
+  }
+]

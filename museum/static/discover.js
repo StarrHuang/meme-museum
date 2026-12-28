@@ -109,8 +109,14 @@
       const response=await fetch(prefix+'api/v1/visual-index')
       if(!response.ok){toast(labels.empty);return}
       const {items}=await response.json()
-      for(const item of items)item.d=distance(vector,item.vector)
-      showResults(items.sort((a,b)=>a.d-b.d).slice(0,12))
+      const unique=new Map()
+      for(const item of items){
+        const distances=[distance(vector,item.vector),...(item.references||[]).map(reference=>distance(vector,reference))]
+        item.d=Math.min(...distances)
+        const prior=unique.get(item.id)
+        if(!prior||item.d<prior.d)unique.set(item.id,item)
+      }
+      showResults([...unique.values()].sort((a,b)=>a.d-b.d).slice(0,12))
     }catch{toast(labels.error)}finally{input.value='';input.parentElement.removeAttribute('aria-busy')}
   })
 })()

@@ -23,6 +23,7 @@
 <article id="{{row.slug}}" style="scroll-margin-top:110px"><a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos">{{row.rank}}</span>
 {% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="" referrerpolicy="no-referrer">{% else %}<span></span>{% endif %}
 <b>{{display_name(obj)}}</b><strong>{{row.value}} {{L('pts','分','pts','pts','pts','点','점')}}</strong></a>
+{% if row.slug in social.posts %}<a style="display:block;margin:8px 0 0 44px;font-size:14px" href="/memes/{{lang}}/rankings/english/#{{row.slug}}-posts">{{social.posts[row.slug]|map(attribute='platform')|unique|join(' / ')}} · {{social.posts[row.slug]|length}} {{L('posts','条原帖','publicaciones','publicações','publications','投稿','게시물')}} ↗</a>{% endif %}
 <details><summary>{{row.events|length}} {{L('records','条计分记录','registros','registos','relevés','件','건')}} · {{row.events|map(attribute='board')|unique|join(' / ')}}</summary>
 {% for hit in row.events|sort(attribute='day',reverse=true) %}
 <a class="hit" href="{{hit.url}}" target="_blank" rel="noreferrer">{{hit.title}} ↗

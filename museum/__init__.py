@@ -103,6 +103,8 @@ def create_app(config=None):
     app.cli.add_command(proof_command)
     from .intake import intake_command
     app.cli.add_command(intake_command)
+    from .observations import visual_posts_command
+    app.cli.add_command(visual_posts_command)
     from .scout import scout_command
     app.cli.add_command(scout_command)
 

@@ -25,12 +25,17 @@ from .reference_leads import _bounded_get, _safe_url
 
 CUES=re.compile(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',re.I)
 PUBLISHERS={
+    'swebtoon-phinf.pstatic.net':re.compile(r'https://www\.webtoons\.com/zh-hant/local/[a-z0-9-]+/list\?title_no=[0-9]+'),
+    'piapro.net':re.compile(r'https://piapro\.net/intl/en_character\.html'),
+    'cmsapi-frontend.naruto-official.com':re.compile(r'https://naruto-official\.com/en/news/[0-9]{2}_[0-9]+'),
     'www.smashbros.com': re.compile(r'https://www\.smashbros\.com/en_US/fighter/[0-9]+\.html'),
     'cdn.shopify.com': re.compile(r'https://petethecat\.com/pages/bio'),
     'burst.beyblade.com': re.compile(r'https://burst\.beyblade\.com/characters/[a-z0-9-]+/'),
     'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/index\.html'),
 }
-IMAGE=re.compile(r'https://(?:www\.smashbros\.com/assets_v2/img/fighter/[a-z0-9_]+/main[0-9]*\.png|'
+IMAGE=re.compile(r'https://(?:swebtoon-phinf\.pstatic\.net/[0-9]{8}_[0-9]+/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+\.(?:jpg|png)\?type=crop540_540|piapro\.net/intl/images/ch_img_[a-z0-9_]+\.png|'
+                 r'cmsapi-frontend\.naruto-official\.com/site/api/naruto/Image/get\?path=/naruto/jp/news/[0-9]{4}/[0-9]{2}/[0-9]{2}/[a-zA-Z0-9]+/[\w-]+\.(?:png|jpg)|'
+                 r'www\.smashbros\.com/assets_v2/img/fighter/[a-z0-9_]+/main[0-9]*\.png|'
                  r'cdn\.shopify\.com/s/files/1/2715/7740/files/[a-zA-Z0-9_-]+_480x480\.jpg\?v=[0-9]+|'
                  r'memestand\.com/images/[a-z0-9-]+\.jpg|i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg|i\.kym-cdn\.com/entries/icons/(?:facebook|original)/[0-9/]+/[\w.-]+\.(?:jpg|png)|i\.imgflip\.com/[a-z0-9]+\.(?:jpg|png)|'
                  r'burst\.beyblade\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[\w-]+\.(?:jpg|png)|'
@@ -90,6 +95,39 @@ def discover(data,entries,end):
     return sorted(out,key=lambda r:(r['kind']!='cue',-r['platforms'],-r['days'],r['best'],r['title']))
 
 
+CN_CUE=re.compile('表情包|手绘|卡通|动漫|动画|吉祥物|二创|同人|角色|手抄报|技能|游戏|手书|漫画|图标|建模|玩梗|番剧|手办|联动')
+CN_PAID=re.compile('带货|折扣码|优惠券|直播间|下单|商品链接|赞助|商业合作|广告推广|付费合作|有偿推广|购买链接|官方商城')
+
+
+def chinese_packets(data,entries,end):
+    """发现跨日或跨平台的新题及单日创作线索。未经核图的题名只进入私有队列。"""
+    from .social import aliases,matches,BOARDS as boards,ROOT
+    start=str(end-timedelta(days=6))
+    known=aliases(entries)
+    groups=defaultdict(list)
+    for key,page in sorted(data.items()):
+        board=page['board']
+        day=page['day']
+        rows=page.get('rows') or []
+        if (not start<=day<=str(end) or board not in boards or key!=board+'/'+day
+                or [r[0] for r in rows]!=list(range(1,len(rows)+1))):
+            continue
+        for n,title,_ in rows:
+            if not title or matches(title,known) or AD.search(title) or CN_PAID.search(title):
+                continue
+            groups[normalize(title)].append(dict(board='zh/'+board,date=day,rank=n,total=len(rows),
+                    title=title,url=ROOT+key+'/',video='',disclosed=False))
+    packets=[]
+    for title,items in groups.items():
+        days=len({x['date'] for x in items})
+        platforms=len({x['board'].split('/')[1] for x in items})
+        if not CN_CUE.search(title) and days<2 and platforms<2:
+            continue
+        packets.append(dict(id=digest(items),title=title,kind='zh-topic',days=days,platforms=platforms,
+                            events=items,best=min(x['rank'] for x in items)))
+    return sorted(packets,key=lambda p:(not bool(CN_CUE.search(p['title'])),-p['platforms'],-p['days'],p['best']))
+
+
 def scan(folder,end=None):
     """每日生成私有核图队列，滚动窗口以外的旧回执单独留存。"""
     end=end or datetime.now(timezone.utc).date()-timedelta(days=1)
@@ -97,6 +135,20 @@ def scan(folder,end=None):
     data=json.loads(path.read_text()) if path.exists() else {}
     entries=Entry.query.filter(Entry.status.in_(['basic','published'])).all()
     out=discover(data,entries,end)
+    cn=Path(folder)/'social-days.json'
+    if cn.exists():
+        out.extend(chinese_packets(json.loads(cn.read_text()),entries,end))
+    from .observations import recent_posts
+    seen={entry.slug for entry in entries}
+    for post in recent_posts(folder,end):
+        if post['slug'] in seen:
+            continue
+        seen.add(post['slug'])
+        ev=dict(board='meta',platform=post['platform'].title(),date=post['timestamp'][:10],
+                rank=None,title=post['slug'],url=post['url'],disclosed=False,video='',
+                slug=post['slug'],proof=digest(post['frames']))
+        out.append(dict(id=digest([ev]),title=post['slug'],kind='visual-post',days=1,
+                        platforms=1,best=None,events=[ev]))
     week=recent(folder,end)
     origins={(e.details or {}).get('intake_origin') for e in entries}
     for row in week.get('rows',[]):
@@ -149,7 +201,12 @@ def verify_card(card,packet,fetch=_bounded_get):
         html,mime=fetch(card['page'],4_000_000)
         path=urlsplit(src).path
         linked=path.encode() in html
-        if urlsplit(src).hostname=='cdn.shopify.com':
+        if urlsplit(src).hostname=='cmsapi-frontend.naruto-official.com':
+            from urllib.parse import unquote
+            linked=src in unquote(unescape(html.decode()))
+        if urlsplit(src).hostname=='piapro.net':
+            linked=('src="'+path.removeprefix('/intl/')+'"').encode() in html or path.encode() in html
+        if urlsplit(src).hostname in ('cdn.shopify.com','swebtoon-phinf.pstatic.net'):
             linked=src in unescape(html.decode())
         if not linked and urlsplit(src).hostname=='www.marvelrivals.com':
             # 角色卡使用相对目录，版本路径必须由该页引用的同一角色资源佐证。
@@ -211,26 +268,44 @@ def admit(card,packet,fetch=_bounded_get):
             photo.append(raw)
         return raw,mime
     w,h=verify_card(card,packet,inspected)
-    ev=max(packet['events'],key=lambda x:((1+x['total']-x['rank'])/x['total'],x['date']))
+    ev=packet['events'][0] if packet['kind']=='visual-post' else max(packet['events'],key=lambda x:((1+x['total']-x['rank'])/x['total'],x['date']))
     hero=dict(src=card['image'],url=card['page'],credit=card['credit'],alt=card['names'],
               origin='publisher' if urlsplit(card['image']).hostname in PUBLISHERS else 'template',
               framing='wide' if w>h else 'tall',width=w,height=h,reviewed_media_sha256=card['sha256'])
     if hero['origin']=='publisher':
         hero['original_url']=card['image']
-    label='MemeStand' if ev['board']=='weekly' else BOARDS[ev['board']]
+    if ev['board']=='meta':
+        if (packet['kind']!='visual-post' or hero['origin']!='publisher' or card['origin']!=ev['url']
+                or card['slug']!=ev['slug'] or card.get('screened') is not True or card.get('product') is not False
+                or card.get('visual_identity_confirmed') is not True or card.get('paid_label') is not False):
+            raise ValueError('unverified post')
+        label=ev['platform']
+    elif ev['board'].startswith('zh/'):
+        from .social import BOARDS as boards, norm
+        label=boards[ev['board'][3:]]
+        if (packet['kind']!='zh-topic' or hero['origin']!='publisher' or card['origin']!=card['page']
+                or card.get('screened') is not True or card.get('product') is not False
+                or card.get('visual_identity_confirmed') is not True or card.get('paid_label') is not False
+                or len(norm(card['names']['zh']))<2 or norm(card['names']['zh']) not in norm(ev['title'])
+                or CN_PAID.search(ev['title']) or AD.search(ev['title'])):
+            raise ValueError('unverified Chinese observation')
+    else:
+        label='MemeStand' if ev['board']=='weekly' else BOARDS[ev['board']]
     details=dict(intake_id=packet['id'],intake_origin=card['origin'],scout_id='intake:'+packet['id'],
                  catalog_hero=hero,depicts_real_people=False,allow_ai=False,allow_remix=False,allow_story=False,
-                 discovery={**ev,'title':label+' · '+(card['names']['en'] if ev['board']=='weekly' else ev['title'])})
+                 discovery={**ev,'title':label+' · '+(card['names']['en'] if ev['board'] in ('weekly','meta') else ev['title'])})
     if packet['kind']=='video':
         url=validate_frames(card,packet)
         if (card.get('paid_label') is not False or card.get('product') is not False or
                 card.get('blind_match') is not True or card.get('screened') is not True):
             raise ValueError('video review')
         details['visual_match']=dict(video=url,sha256=card['frames'][0]['sha256'])
-    elif ev['board']!='weekly' and not identify(ev['title'],index_names([Entry(slug=card['slug'],names=card['names'])])):
+    elif ev['board'] not in ('weekly','meta') and not ev['board'].startswith('zh/') and not identify(ev['title'],index_names([Entry(slug=card['slug'],names=card['names'])])):
         raise ValueError('title mismatch')
     sources=[dict(url=card['origin'],title=card['version']),dict(url=card['evidence'],title=urlsplit(card['evidence']).hostname),
              dict(url=ev['url'],title=ev['title'])]
+    if ev['board']=='meta':
+        sources[-1]=dict(url=card['page'],title=card['credit'])
     db.session.add(Entry(slug=card['slug'],kind=card['kind'],status='basic',names=card['names'],
                          summaries=card['summaries'],details=details,sources=sources))
     db.session.flush()

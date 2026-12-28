@@ -251,6 +251,8 @@ def current(entries,folder=None,end=None):
     ip=Path(folder)/'reels.json'
     ig=json.loads(ip.read_text()) if ip.exists() else {}
     result['ig']=ig if ig.get('day','')>=str(end-timedelta(days=1)) else {}
+    from .observations import public_posts
+    result['posts']=public_posts(folder,end,entries)
     result['ig_url']=IG
     result['english']=True
     return result

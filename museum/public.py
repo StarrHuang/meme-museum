@@ -434,6 +434,9 @@ def china_chart(lang):
     from .social import current
     entries={e.slug:e for e in public_entries().all()}
     social=current(entries.values())
+    from .observations import public_posts
+    from datetime import datetime, timezone, timedelta
+    social['posts']=public_posts(current_app.config['DATA_DIR'],datetime.now(timezone.utc).date()-timedelta(days=1),entries.values())
     title=L("China social charts","中文社交热榜","Tendencias en China","Tendências na China","Tendances en Chine","中国SNSランキング","중국 소셜 순위")
     description=L("Seven days of public charts in China","按七天公开日榜追踪角色与表情包，逐条查看出处、原始名次和热度。","Siete días de listas públicas en China","Sete dias de listas públicas na China","Sept jours de classements publics en Chine","中国の公開ランキング7日間","중국 공개 순위 7일")
     rows=social["rows"]

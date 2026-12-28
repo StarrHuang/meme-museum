@@ -1,5 +1,6 @@
 """以图搜图的本地颜色与轮廓向量。检索照片只在浏览器内解码，不上传或记录。"""
 import base64
+import json
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -17,6 +18,34 @@ from .atlas import record, bp
 from .covers import editions
 from .reference_leads import _bounded_get
 from .collections import youtube_cover_id
+
+
+_REFERENCE_SOURCES={
+    "capylulu":"https://www.sina.cn/news/detail/5288738588201796.html",
+    "milky-frog":"https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+}
+
+
+@lru_cache(maxsize=1)
+def _visual_references():
+    """读取锁定的角色参考签名，并核对 slug、图源和向量长度。"""
+    path=Path(__file__).resolve().parent/"data"/"visual-references.json"
+    try:
+        rows=json.loads(path.read_text(encoding="utf-8")).get("references",[])
+    except (OSError,ValueError,AttributeError):
+        return {}
+    result={}
+    for row in rows:
+        slug=row.get("slug")
+        if slug not in _REFERENCE_SOURCES or row.get("source")!=_REFERENCE_SOURCES[slug]:
+            continue
+        try:
+            vector=base64.b64decode(row["vector"],validate=True)
+        except (KeyError,ValueError,TypeError):
+            continue
+        if len(vector)==432 and len(row.get("sha256",""))==64:
+            result.setdefault(slug,[]).append(row["vector"])
+    return result
 
 
 class ImageSample(db.Model):
@@ -100,8 +129,14 @@ def visual_index(lang):
                 src,hero=obj.media_path,{}
             candidate=externals.get(hero.get("reviewed_media_sha256"))
             vector=candidate.vector if candidate and candidate.src==src else sample_static(src)
+            references=_visual_references().get(obj.slug) if isinstance(obj,Entry) else None
+            if not vector and references:
+                vector=references[0]
             if vector:
-                vectors.append(dict(**record(obj),vector=vector))
+                item=dict(**record(obj),vector=vector)
+                if references:
+                    item["references"]=references
+                vectors.append(item)
     response=jsonify(items=vectors)
     response.headers["Cache-Control"]="private, max-age=300"
     return response

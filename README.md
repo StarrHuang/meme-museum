@@ -124,3 +124,28 @@ flask --app wsgi weekly-covers --status
 2. 逐帧查看，通过本地筛查后，按 `[{"file":"视频编号-0.png","crop":[10,86,300,442],"public_nonhuman":true,"no_handles":true}]` 填写 picks.json。裁剪框使用实际像素，逐张排除真人、人名、账号、联系方式及私有内容。用 `python tools/video_review.py frames picks.json batch01` 生成最多六张匿名切片。仅切片可供 Gemini 关闭搜索盲核，禁止上传清单、回执和原始视频。按实际附件顺序和可见物件核对私有 manifest.json。不要把玩偶、商品标志或通用字幕当成独立模板。
 3. 保留原始 video 和 2–5 项 frames，每项含原帧 time（秒）及 sha256。决定 excluded 时提供对应帧和播放器 paid_label。披露过付费合作的视频从计分和发现中排除。verified 还要求 paid_label=false、product=false、screened=true、blind_match=true，至少两个不同时间点指向同一身份，另经原作资料与单独主图交叉核验。具体模板还须有固定名称、用法和源头。模型输出不能直接提交。
 4. 记录线索、可播放视频、送审切片、命中、独立对照和 token 分母。无视频正例时不估计召回率。核验后将临时画面移至可恢复的受限废纸篓，保留摘要。站点不保存原帧，不在公开档案展示审核记录。
+
+### 中文角色与 Instagram、Threads 原帖复核
+
+`social-intake` 同时读取中文日榜，给跨日、跨平台和单日创作线索生成 `zh-topic`。检索不要求角色已有档案。中文角色的来源页和主图须匹配已登记的出版方，中文名需出现在原榜标题。单条原帖、定向找图和点赞数均不进入社交热度积分。
+
+先去重再核图。仅处理获准使用的公开画面，去掉账号信息、标题和链接。不要上传包含真人或私人内容的图片。每轮在受限目录准备 `queries.json`，其 `queries` 数组逐项填写 `tag`（如 Q01）、`path`、`sha256`。隐去查询答案。通过以下命令从固定公开来源重建参考图册。
+
+```sh
+python tools/recall_batch.py queries.json batch01 --pinned
+```
+
+`tools/recall-references.json` 保存独立参考图的出处和字节摘要。图源变化时先停用该批，另行审核后更新。也可不加 `--pinned`，在清单中提供经审核的 `reference` 数组，每项含 R 编号、路径、摘要和 `slug`，表外角色另填 `name`。查询与参考图不得重复。用不同临时会话跑同一组查询，每次最多六题。先用 `prompts.json` 中的 baseline，再给另一会话相同图片和参考图册，追加 reference 提示。两次均关闭搜索，记录首答和实际用量。查不到、判成别的角色都算漏识。幼态奶蛙、奶蛙蛋、黄色动物等近似外观要对照作品出处，不确定时留待复核。站内以图搜图在浏览器本地使用 `museum/data/visual-references.json` 中的签名，和 Gemini 的盲测分开评估。
+
+在可访问的公开搜索、作者主页或编辑页寻找近期原帖。仅使用可见原帖，不读取私密接口。记录 `platform`（instagram 或 threads）、`permalink`、`tag`、`date`（含时区）、`kind`（IMG 或 VIDEO）、`disclosed`（布尔）、`status`（pending）。点赞保留网页原文，Instagram 用 likes，Threads 用 Like，缺失留空。先用下列命令校验七日窗口和短码。将日期替换为同一轮的 UTC 截止日。
+
+```sh
+python -m museum.meta_visuals --observations observations.json --end YYYY-MM-DD
+flask --app wsgi visual-posts --end YYYY-MM-DD < reviewed.json
+flask --app wsgi visual-posts --end YYYY-MM-DD --apply < reviewed.json
+flask --app wsgi social-intake --end YYYY-MM-DD
+```
+
+可信审核端在原始观察上补充 `slug`、模型识别归一后的 `matched_slug`、`model`、`frames`。每帧留采样秒数 time、原始截图 sha256，图片一帧，视频至少两帧，首末相隔至少一秒。核对原帖日期、商业披露、画面和独立来源，确认后方可将 reviewed、safe、identity_verified、screened 置为 true，product、promotion、real_person 置为 false。原图、长文和签名媒体链接不入库。同平台短码重复时跳过相同回执，冲突停止。只有已公开角色才在原帖栏显示。
+
+新身份生成 `visual-post` 私有待核项。依照基础建档回执要求补齐七语资料，沿用候选 slug，origin 填原帖，page 填出版页，并提供独立出处。两种新候选均须 screened、visual_identity_confirmed 为 true，product、paid_label 为 false。初审只建立基础档案，完整内容和创作授权另审。
