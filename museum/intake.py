@@ -11,6 +11,8 @@ import re
 import sys
 import unicodedata
 from urllib.parse import urlsplit
+from html import unescape
+from .organic import AD, WEEK_IMAGE, WEEK_PAGE, recent
 
 import click
 from flask import current_app
@@ -22,12 +24,15 @@ from .models import Entry, db
 from .reference_leads import _bounded_get, _safe_url
 
 CUES=re.compile(r'\b(?:memes?|cosplay|fan art|cartoon|mascot)\b',re.I)
-AD=re.compile(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',re.I)
 PUBLISHERS={
+    'www.smashbros.com': re.compile(r'https://www\.smashbros\.com/en_US/fighter/[0-9]+\.html'),
+    'cdn.shopify.com': re.compile(r'https://petethecat\.com/pages/bio'),
     'burst.beyblade.com': re.compile(r'https://burst\.beyblade\.com/characters/[a-z0-9-]+/'),
     'www.marvelrivals.com': re.compile(r'https://www\.marvelrivals\.com/heroes/index\.html'),
 }
-IMAGE=re.compile(r'https://(?:i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg|i\.kym-cdn\.com/entries/icons/(?:facebook|original)/[0-9/]+/[\w.-]+\.(?:jpg|png)|i\.imgflip\.com/[a-z0-9]+\.(?:jpg|png)|'
+IMAGE=re.compile(r'https://(?:www\.smashbros\.com/assets_v2/img/fighter/[a-z0-9_]+/main[0-9]*\.png|'
+                 r'cdn\.shopify\.com/s/files/1/2715/7740/files/[a-zA-Z0-9_-]+_480x480\.jpg\?v=[0-9]+|'
+                 r'memestand\.com/images/[a-z0-9-]+\.jpg|i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}/hqdefault\.jpg|i\.kym-cdn\.com/entries/icons/(?:facebook|original)/[0-9/]+/[\w.-]+\.(?:jpg|png)|i\.imgflip\.com/[a-z0-9]+\.(?:jpg|png)|'
                  r'burst\.beyblade\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[\w-]+\.(?:jpg|png)|'
                  r'www\.marvelrivals\.com/pc/gw/[0-9]+/img/heroes/[a-z0-9]+/card-image_[0-9a-f]+\.png)')
 VIDEO=re.compile(r'https://www\.tiktok\.com/embed/v2/[0-9]{15,24}')
@@ -76,7 +81,10 @@ def discover(data,entries,end):
         platforms=len({x['board'].split('/')[0] for x in items})
         kind='video' if video else 'cue' if CUES.search(title) else 'repeat'
         if kind=='repeat' and (dates<2 and platforms<2 or len(title.split())<2):
-            continue
+            # 覆盖无空格的热标签与单日爆发。待查词只进入本机队列。
+            if not any(e['board'] in ('threads','tiktok/hashtags') or e['board'].startswith('x/') for e in items):
+                continue
+            kind='topic'
         out.append(dict(id=digest(items),title=title,kind=kind,days=dates,platforms=platforms,
                         events=items,best=min(x['rank'] for x in items)))
     return sorted(out,key=lambda r:(r['kind']!='cue',-r['platforms'],-r['days'],r['best'],r['title']))
@@ -88,7 +96,17 @@ def scan(folder,end=None):
     path=Path(folder)/'english-days.json'
     data=json.loads(path.read_text()) if path.exists() else {}
     entries=Entry.query.filter(Entry.status.in_(['basic','published'])).all()
-    return discover(data,entries,end)
+    out=discover(data,entries,end)
+    week=recent(folder,end)
+    origins={(e.details or {}).get('intake_origin') for e in entries}
+    for row in week.get('rows',[]):
+        if not row['post'] or row['post'] in origins or not row['image'] or AD.search(row['title']):
+            continue
+        event=dict(board='weekly',date=week['end'],start=week['start'],rank=row['rank'],total=len(week['rows']),
+                   title=row['title'],url=row['page'],video=row['video'],disclosed=False,post=row['post'],image=row['image'])
+        out.append(dict(id=digest([event]),title=normalize(row['title']),kind='video' if row['video'] else 'weekly',
+                        days=1,platforms=1,best=row['rank'],events=[event]))
+    return sorted(out,key=lambda row:(row['events'][0]['board']!='weekly',row['kind']=='topic'))
 
 
 def verify_card(card,packet,fetch=_bounded_get):
@@ -115,6 +133,15 @@ def verify_card(card,packet,fetch=_bounded_get):
         raise ValueError('image host')
     if src.startswith('https://i.ytimg.com/') and card['origin']!='https://www.youtube.com/watch?v='+src.split('/')[4]:
         raise ValueError('video')
+    event=packet['events'][0]
+    if event['board']=='weekly' or WEEK_IMAGE.fullmatch(src):
+        if (event['board']!='weekly' or card['kind']!='template' or not WEEK_PAGE.fullmatch(card['page'])
+                or not WEEK_IMAGE.fullmatch(src) or src!=event['image'] or card['page']!=event['url']
+                or card['origin']!=event['post'] or card.get('screened') is not True or not card.get('usage')):
+            raise ValueError('weekly identity')
+        raw_page,mime=fetch(card['page'],1500000)
+        if mime!='text/html' or urlsplit(src).path.encode() not in raw_page or card['origin'].encode() not in raw_page:
+            raise ValueError('weekly source')
     publisher=PUBLISHERS.get(urlsplit(src).hostname)
     if publisher:
         if card['kind']!='character' or not publisher.fullmatch(card['page']):
@@ -122,6 +149,8 @@ def verify_card(card,packet,fetch=_bounded_get):
         html,mime=fetch(card['page'],4_000_000)
         path=urlsplit(src).path
         linked=path.encode() in html
+        if urlsplit(src).hostname=='cdn.shopify.com':
+            linked=src in unescape(html.decode())
         if not linked and urlsplit(src).hostname=='www.marvelrivals.com':
             # 角色卡使用相对目录，版本路径必须由该页引用的同一角色资源佐证。
             directory,name=path.rsplit('/',1)
@@ -174,29 +203,39 @@ def admit(card,packet,fetch=_bounded_get):
             or hero.get('reviewed_media_sha256')==card['sha256'] or hero.get('src')==card['image']
             or (entry.details or {}).get('intake_origin')==card['origin']):
             raise ValueError('conflict')
-    w,h=verify_card(card,packet,fetch)
+    photo=[]
+    def inspected(url,limit):
+        """复用刚核对的原图生成站内找图索引，不增加对外请求。"""
+        raw,mime=fetch(url,limit)
+        if url==card['image']:
+            photo.append(raw)
+        return raw,mime
+    w,h=verify_card(card,packet,inspected)
     ev=max(packet['events'],key=lambda x:((1+x['total']-x['rank'])/x['total'],x['date']))
     hero=dict(src=card['image'],url=card['page'],credit=card['credit'],alt=card['names'],
               origin='publisher' if urlsplit(card['image']).hostname in PUBLISHERS else 'template',
               framing='wide' if w>h else 'tall',width=w,height=h,reviewed_media_sha256=card['sha256'])
     if hero['origin']=='publisher':
         hero['original_url']=card['image']
+    label='MemeStand' if ev['board']=='weekly' else BOARDS[ev['board']]
     details=dict(intake_id=packet['id'],intake_origin=card['origin'],scout_id='intake:'+packet['id'],
                  catalog_hero=hero,depicts_real_people=False,allow_ai=False,allow_remix=False,allow_story=False,
-                 discovery={**ev,'title':BOARDS[ev['board']]+' · '+ev['title']})
+                 discovery={**ev,'title':label+' · '+(card['names']['en'] if ev['board']=='weekly' else ev['title'])})
     if packet['kind']=='video':
         url=validate_frames(card,packet)
         if (card.get('paid_label') is not False or card.get('product') is not False or
                 card.get('blind_match') is not True or card.get('screened') is not True):
             raise ValueError('video review')
         details['visual_match']=dict(video=url,sha256=card['frames'][0]['sha256'])
-    elif not identify(ev['title'],index_names([Entry(slug=card['slug'],names=card['names'])])):
+    elif ev['board']!='weekly' and not identify(ev['title'],index_names([Entry(slug=card['slug'],names=card['names'])])):
         raise ValueError('title mismatch')
     sources=[dict(url=card['origin'],title=card['version']),dict(url=card['evidence'],title=urlsplit(card['evidence']).hostname),
              dict(url=ev['url'],title=ev['title'])]
     db.session.add(Entry(slug=card['slug'],kind=card['kind'],status='basic',names=card['names'],
                          summaries=card['summaries'],details=details,sources=sources))
     db.session.flush()
+    from .similarity import enroll_verified
+    enroll_verified(card['slug'],card['image'],card['sha256'],photo[0])
     return 'new'
 
 

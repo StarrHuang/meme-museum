@@ -9,10 +9,11 @@ import time
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
+from .x_archive import LIVE_REGIONS, calendar_url
+from .organic import AD, matches, recent
 import requests
 
 ROOT='https://okdata.online/tools/hot-search/'
-LIVE='https://trends24.in/united-states/'
 BOARDS={'x/gb':'X · UK','x/ca':'X · CA','x/au':'X · AU','x/us':'X · US','threads':'Threads','tiktok/searches':'TikTok · Search',
         'tiktok/hashtags':'TikTok · US tags','tiktok/videos-us':'TikTok · US videos'}
 METRICS={'threads':'Posts','tiktok/hashtags':'Views, 7 days','tiktok/videos-us':'Views'}
@@ -76,18 +77,6 @@ def restore_video_ids(folder, day, body):
     return mapping
 
 
-def x_snapshot(body, end):
-    """日档缺失时取该 UTC 日可核对的最后一张完整小时榜。"""
-    for stamp,block in sorted(re.findall(r'data-timestamp=([\d.]+)[^>]*>.*?<ol class=trend-card__list>(.*?)</ol>',body,re.S),reverse=True):
-        moment=datetime.fromtimestamp(float(stamp),timezone.utc)
-        if moment.date()!=end:
-            continue
-        names=re.findall(r'class=trend-link>([^<]+)</a>',block)
-        if 10<=len(names)==block.count('<li>') and len(set(names))==len(names):
-            return moment.isoformat(),[[i,unescape(n),None] for i,n in enumerate(names,1)]
-    raise ValueError('no snapshot')
-
-
 def capture(folder, now=None):
     """只请求缺日，按主机退避并在每次请求后原子保存；限制历史保留长度。"""
     now=now or datetime.now(timezone.utc)
@@ -97,43 +86,37 @@ def capture(folder, now=None):
         raw=json.loads(path.read_text()) if path.exists() else {}
         data={k:v for k,v in raw.items() if v['day']>=str(now.date()-timedelta(days=35))}
         end=now.date()-timedelta(days=1)
-        queue=[(b,end-timedelta(days=i),False) for i in range(7) for b in BOARDS]
-        queue.append(('x/us',end,True))
+        queue=[(b,end-timedelta(days=i)) for i in range(7) for b in BOARDS]
+        # 实时地区快照由独立采集任务维护，不占用主站重试次数。
         with requests.Session() as client:
-            for board,day,live in queue:
+            for board,day in queue:
                 key=f'{board}/{day}'
                 prev=data.get(key,{})
-                if prev.get('rows') or (not live and (prev.get('retry',0)>now.timestamp() or prev.get('attempt',0)>=5)):
+                if prev.get('rows') and not prev.get('sample'):
                     continue
-                if live and prev.get('fallback_retry',0)>now.timestamp():
+                if prev.get('retry',0)>now.timestamp() or prev.get('attempt',0)>=5:
                     continue
-                if any(bool(v.get('live_block'))==live and v.get('blocked',0)>now.timestamp() for v in data.values()):
-                    continue
-                item=dict(prev,board=board,day=str(day),checked=now.isoformat())
-                if not live:
-                    item['attempt']=prev.get('attempt',0)+1
+                if any(not v.get('live_block') and v.get('blocked',0)>now.timestamp() for v in data.values()):
+                    break
+                item=dict(prev,board=board,day=str(day),checked=now.isoformat(),attempt=prev.get('attempt',0)+1)
                 try:
                     time.sleep(.5)
-                    res=client.get(LIVE if live else ROOT+key+'.md',allow_redirects=False,timeout=(4,9))
+                    res=client.get(ROOT+key+'.md',allow_redirects=False,timeout=(4,9))
                     if res.status_code!=200:
                         raise ValueError(str(res.status_code))
                     body=res.content.decode()
-                    if live:
-                        item['sample'],rows=x_snapshot(body,day)
-                    else:
-                        rows=parse(body,board,day)
-                        if board=='tiktok/videos-us':
-                            item['videos']=video_ids(body)
+                    rows=parse(body,board,day)
+                    if board=='tiktok/videos-us':
+                        item['videos']=video_ids(body)
                     item.update(rows=rows,sha=hashlib.sha256(res.content).hexdigest())
-                    for field in ('error','fallback_error','retry','fallback_retry'):
+                    for field in ('error','fallback_error','retry','fallback_retry','provider','sample'):
                         item.pop(field,None)
                 except (ValueError,requests.RequestException) as exc:
-                    prefix='fallback_' if live else ''
                     code=str(exc)[:30] if isinstance(exc,ValueError) else type(exc).__name__
-                    item[prefix+'error']=code
-                    item[prefix+'retry']=now.timestamp()+3600*(6 if live else 2**item['attempt'])
+                    item['error']=code
+                    item['retry']=now.timestamp()+3600*2**item['attempt']
                     if code in ('403','429','503'):
-                        item.update(live_block=live,blocked=now.timestamp()+21600)
+                        item.update(live_block=False,blocked=now.timestamp()+21600)
                 data[key]=item
                 temp=path.with_suffix('.tmp')
                 temp.write_text(json.dumps(data,ensure_ascii=False))
@@ -220,7 +203,9 @@ def identify(title,names):
 
 def source(key,page):
     """返回日档或小时快照的公开出处。"""
-    return LIVE if page.get('sample') else ROOT+key+'/'
+    if page.get('provider')=='Trend Calendar':
+        return calendar_url(page['board'],datetime.fromisoformat(page['day']).date())
+    return LIVE_REGIONS[page['board']] if page.get('sample') else ROOT+key+'/'
 
 
 def current(entries,folder=None,end=None):
@@ -235,23 +220,33 @@ def current(entries,folder=None,end=None):
     entries=list(entries)
     result=ranking(entries,data,end,BOARDS,index_names,identify,source)
     pages={k:v for k,v in data.items() if v.get('rows') and v['board'] in BOARDS and result['start']<=v['day']<=result['end']}
-    clean={k:dict(p,rows=[[i,t,h] for i,t,h in p['rows'] if not re.search(r'#(?:ad|sponsored|\w*partner)\b|paid partnership',t,re.I)]) for k,p in pages.items()}
-    # 保留原榜长度和位置，推广只在敏感性复算中屏蔽。
+    clean={k:dict(p,rows=[[i,t,h] for i,t,h in p['rows'] if not AD.search(t)]) for k,p in pages.items()}
+    # 去除披露推广时保持原始榜长、位置和其他非商业观察。
     for k,p in clean.items():
         allowed={n for n,_,_ in p['rows']}
         p['masked']={i for i,_,_ in pages[k]['rows'] if i not in allowed}
         p['rows']=[[i,t if i in allowed else '',h] for i,t,h in pages[k]['rows']]
     unmarked=ranking(entries,clean,end,BOARDS,index_names,identify,source)
-    ranks={r['slug']:r['rank'] for r in unmarked['rows']}
+    all_ranks={r['slug']:r['rank'] for r in result['rows']}
+    result['rows']=unmarked['rows']
+    result['leads']=unmarked['leads']
+    result['duplicates']=unmarked['duplicates']
+    result['excluded']=len(set(all_ranks)-{r['slug'] for r in result['rows']})
     for row in result['rows']:
-        row['unmarked']=ranks.get(row['slug'])
+        row['unmarked']=row['rank']
+        row['including_disclosures']=all_ranks[row['slug']]
+    week=recent(folder,end)
+    result['formats']=matches(week,entries)
+    result['period']={k:week[k] for k in ('start','end') if k in week}
+    result['samples']=sum(bool(p.get('sample')) for p in pages.values())
+    result['calendar']=sum(p.get('provider')=='Trend Calendar' for p in pages.values())
     for row in result['rows']:
         row['platforms']=len({h['board'].split(' · ')[0] for h in row['events']})
         row['days']=len({h['day'] for h in row['events']})
     result['coverage']=[]
     result['count']=sum(len(p['rows']) for p in pages.values())
     for board,label in BOARDS.items():
-        links=[dict(url=source(k,v),day=v['day'],sample=v.get('sample'),size=len(v['rows'])) for k,v in sorted(pages.items(),reverse=True) if v['board']==board]
+        links=[dict(url=source(k,v),day=v['day'],sample=v.get('sample'),size=len(v['rows']),provider=v.get('provider') or ('Trends24' if v.get('sample') else 'okdata')) for k,v in sorted(pages.items(),reverse=True) if v['board']==board]
         result['coverage'].append(dict(label=label,links=links))
     ip=Path(folder)/'reels.json'
     ig=json.loads(ip.read_text()) if ip.exists() else {}

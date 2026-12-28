@@ -16,7 +16,8 @@ def tick(app, now):
     except Exception:
         logging.exception("Social charts unavailable")
     from .english import capture as english_capture, snapshot_ig
-    for fetch in (english_capture,snapshot_ig):
+    from .organic import repair
+    for fetch in (english_capture,snapshot_ig,repair):
         try:
             fetch(app.config['DATA_DIR'],now)
         except Exception:

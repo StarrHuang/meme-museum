@@ -23,7 +23,8 @@ def test_english_scoring(tmp_path):
     data={b:dict(day=str(day),board=b,rows=[[1,'#Ad Shrek',None],[2,'TonyStark and Shrek',None],[3,'Static electricity',None]]) for b in ['x/us','x/gb']}
     (tmp_path/'english-days.json').write_text(json.dumps(data))
     r=en.current(iter(entries),tmp_path,day)
-    assert [(v['slug'],v['value'],v['unmarked']) for v in r['rows']]==[('Shrek',100,1),('Tony Stark',33.33,1)]
+    assert [(v['slug'],v['value'],v['unmarked']) for v in r['rows']]==[('Shrek',33.33,1),('Tony Stark',33.33,1)]
+    assert r['rows'][1]['including_disclosures']==2
     assert r['count']==6 and r['seen']==2
 
 

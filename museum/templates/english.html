@@ -16,14 +16,14 @@
 </style>{% endblock %}
 {% block content %}
 <div class="discovery cn-board">
-<h1>{{title}}</h1><div class="period">{{social.start}} – {{social.end}} · {{social.seen}}/{{social.total}} {{L('charts','份日榜','listas','listas','listes','日次','일별')}}</div>
+<h1>{{title}}</h1><div class="period">{{social.start}} – {{social.end}} · {{social.seen}}/{{social.total}} {{L('charts','份榜单','listas','listas','listes','日次','일별')}}</div>
 {{rank_tabs()}}
-{% if lang=='zh' %}<p>统计 {{entries|length}} 条公开馆藏，{{social.rows|length}} 条在日榜标题中出现。仅衡量上榜位置。Instagram 样本单列。</p>{% endif %}
+{% if lang=='zh' %}<p>{{social.seen-social.samples}} 份日榜，{{social.samples}} 份小时快照。已剔除确认的商业推广。</p>{% endif %}
 {% for row in social.rows %}{% set obj=entries[row.slug] %}
 <article id="{{row.slug}}" style="scroll-margin-top:110px"><a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos">{{row.rank}}</span>
 {% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="" referrerpolicy="no-referrer">{% else %}<span></span>{% endif %}
 <b>{{display_name(obj)}}</b><strong>{{row.value}} {{L('pts','分','pts','pts','pts','点','점')}}</strong></a>
-<small style="display:block;margin-left:44px">{{row.days}} {{'天' if lang=='zh' else 'd'}} · {{row.platforms}} {{'个平台' if lang=='zh' else 'platform(s)'}} · {{'剔除明确推广后' if lang=='zh' else 'Excluding disclosed ads'}} {{('#' ~ row.unmarked) if row.unmarked else ('无命中' if lang=='zh' else '—')}}</small>
+<small style="display:block;margin-left:44px">{{row.days}} {{'天' if lang=='zh' else 'd'}} · {{row.platforms}} {{'个平台' if lang=='zh' else 'platform(s)'}}</small>
 <details><summary>{% if row.events|selectattr('promo')|list %}{{'含推广 · ' if lang=='zh' else 'Ad · '}}{% endif %}{{row.events|length}} {{L('records','条计分记录','registros','registos','relevés','件','건')}} · {{row.events|map(attribute='board')|unique|join(' / ')}}</summary>
 {% for hit in row.events|sort(attribute='day',reverse=true) %}
 <a class="hit" href="{{hit.url}}" target="_blank" rel="noreferrer">{% if hit.promo %}[Ad] {% endif %}{{hit.title}} ↗
@@ -34,6 +34,17 @@
 </details></article>
 {% else %}<p>{{L('No matched records','当前没有可比记录','Sin datos','Sem dados','Aucune donnée','データなし','자료 없음')}}</p>{% endfor %}
 
+{% if social.formats %}
+<section id="viral">
+<h2>{{L('Meme formats of the week','本周热门模板','Memes de la semana','Memes da semana','Mèmes de la semaine','今週のミーム','이번 주 밈')}}</h2>
+<p><a href="https://memestand.com/trending-memes-this-week/" rel="noreferrer">MemeStand ↗</a> · {{social.period.start}} – {{social.period.end}}</p>
+<p>{{'只展示已核实的公开模板，保留原榜名次，单独列出。' if lang=='zh' else 'Verified formats only. Original weekly positions, separate from the social chart.'}}</p>
+{% for row in social.formats %}{% set obj=entries[row.slug] %}
+<article id="{{row.slug}}-format">
+<a class="person" href="/memes/{{lang}}/wiki/{{obj.slug}}/"><span class="pos">{{row.rank}}</span><img src="{{cover_for(obj)}}" referrerpolicy="no-referrer" alt=""><b>{{display_name(obj)}}</b><span>↗</span></a>
+<small style="display:block;margin:5px 0 0 44px"><a href="{{row.post}}" rel="noreferrer">{{'TikTok' if row.video else 'Instagram' if 'instagram.com/' in row.post else 'X'}} ↗</a> · <a href="{{row.page}}" rel="noreferrer">{{L('Origin and use','出处与用法','Origen y uso','Origem e uso','Origine et usage','出典と使い方','출처 및 용례')}} ↗</a></small>
+</article>{% endfor %}</section>
+{% endif %}
 <h2>Instagram Reels</h2>
 {% if social.ig.rows %}
 <p><a href="{{social.ig_url}}" rel="noreferrer">SocialCrawl ↗</a> · {{social.ig.day}} · {{social.ig.size}} Reels</p>
@@ -43,6 +54,6 @@
 {% else %}<p>{{'暂无可核实的近期样本' if lang=='zh' else 'No recent verified sample'}}</p>{% endif %}
 <h2>{{'来源与覆盖' if lang=='zh' else 'Sources'}} · {{social.count}}</h2>
 {% for c in social.coverage %}<details style="margin:12px 0"><summary>{{c.label}} · {{c.links|length}}/7</summary>
-{% for link in c.links %}<a class="hit" href="{{link.url}}" rel="noreferrer">{{link.sample or link.day}} · {{link.size}} ↗</a>{% endfor %}</details>{% endfor %}
-<p>{% if lang=='zh' %}按 okdata 存档日期统计七天。X 美国日档缺失时使用 Trends24 当天最后可取得的 UTC 小时榜，链接为滚动页。按角色英文名匹配，非逐帖语言识别。每平台每日只计最高一条，跨地区不累加，同题角色均分。同分并列，缺页不补零。推广标记仅依据标题披露。{% else %}Seven archive dates from okdata. Missing US X days may use the last available UTC snapshot from Trends24 (rolling link). English names, not language-filtered posts. Best daily position per platform across regions. Shared topics split points. Missing days remain unknown. Ad labels use explicit disclosures.{% endif %}</p>
+{% for link in c.links %}<a class="hit" href="{{link.url}}" rel="noreferrer">{{link.sample or link.day}} · {{link.provider}} · {{link.size}} ↗</a>{% endfor %}</details>{% endfor %}
+<p>{% if lang=='zh' %}按公开榜单的标注日期汇总。优先采用 okdata，X 缺档时使用 Trend Calendar 地区日榜或 Trends24 当日最后可核实的 UTC 小时快照。小时榜链接会滚动更新。每个平台每天只计最高一条，同题多角色均分。缺失日期不计分。剔除标题及播放器已披露的推广，未披露的商业合作仍可能存在。{% else %}Seven dates from okdata, with regional Trend Calendar charts or the latest available UTC snapshot from Trends24 for missing X dates. Live links rotate. Best score per platform and day. Shared topics split points. Missing charts and disclosed ads are excluded. Undisclosed ads may remain.{% endif %}</p>
 </div>{% endblock %}
