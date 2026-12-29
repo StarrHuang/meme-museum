@@ -11,6 +11,7 @@ from flask import current_app
 from flask.cli import with_appcontext
 
 from .meta_visuals import _observation_permalink
+from .observations import recovered_media
 from .open_discovery import count_value, gateways, same_week, stamp
 from .organic import read, save
 
@@ -97,14 +98,19 @@ def compute(pool):
 def followup_pool(folder, pool, end):
     """仅为原池中的待审项匹配已核回执，临时启用原样本名次且不改快照。"""
     eligible={'review_limit','pending_review','unconfirmed','unidentified'}
+    recoverable={'no_media','insufficient_frames'}
     posts=read(Path(folder)/'visual-posts.json')
     result={key:dict(row) for key,row in pool.items()}
     for key,row in result.items():
-        if row.get('reason') not in eligible or row.get('likes') is None:
+        if row.get('reason') not in eligible | recoverable or row.get('likes') is None:
             continue
         try:
             post=posts.get(key)
             if not isinstance(post,dict):
+                continue
+            if row['reason'] in recoverable and not recovered_media(post):
+                continue
+            if row['reason']=='insufficient_frames' and post.get('kind')!='VIDEO':
                 continue
             link=_observation_permalink(post.get('url'))
             posted=datetime.fromisoformat(str(post['timestamp']).replace('Z','+00:00'))

@@ -120,7 +120,14 @@ flask --app wsgi weekly-covers --status
 
 审核工作站安装 Playwright 和 Chrome。服务器只接收回执。每周在受限目录中保存 `social-intake` 输出，按视频地址去重。必要时可给读取和提交命令同时加上 `--end YYYY-MM-DD`，重放最近 35 天内仍留存的七日窗口。旧榜缺定位符时，`museum.english.restore_video_ids(folder, day, body)` 只接受与该日存档逐行相符的公开 Markdown 原文。补齐后重新读队列。
 
-1. 用 `python tools/video_frames.py queue.json frames --limit 30` 检查公开 TikTok 播放器。无登录、静音，在片长的 7%、27%、50%、73%、93% 取样并留时间和原帧摘要。只在本机复核，复用原目录时跳过完整样本。无人名也可能是真人广告。检查播放器商业披露、真人、商品、版权和安全风险。播放失败、遮挡、识别不足或不足两帧时留待重试。
+1. 使用下面的采样和复核命令。输入可以是原有的待核包，也可以是含 `platform`、`tag` 和 `url` 的 JSON 数组。链接须为 X 或 TikTok 的公开原帖。先排除已知的推广、真人和商品，再按平台与原帖编号去重。按任务量调整上限。一个 Chrome 默认只开一页，可用 `--workers 2` 将并发上限调到两页。受限、私密、需要登录或验证的原帖在本批停止。
+
+   ```sh
+   python tools/video_frames.py queue.json frames --limit 120 --workers 1 --retries 1
+   python tools/video_frames.py queue.json frames --audit-only > quality.json
+   ```
+
+   TikTok 只核对原帖首条视频及同编号的官方播放器。X 使用官方嵌入，核验主帖链接、视频归属和图片编号，剔除引用帖及视频封面。图片需有一张主帖图。视频需有 2 至 5 帧内容不同、时间递增的有效画面，首末至少相隔一秒。极短视频读取解码帧时间，不拼接循环。普通字幕提示和滚动教学关闭后复查，其他遮挡不取帧。`--audit-only` 不联网，对全部输入任务逐帧重算文件摘要和画面差异，未执行、失败、缺失和损坏的样本都进入分母。取到画面后仍须单独筛查广告和真人。
 2. 逐帧查看，通过本地筛查后，按 `[{"file":"视频编号-0.png","crop":[10,86,300,442],"public_nonhuman":true,"no_handles":true}]` 填写 picks.json。裁剪框使用实际像素，逐张排除真人、人名、账号、联系方式及私有内容。用 `python tools/video_review.py frames picks.json batch01` 生成最多六张匿名切片。仅切片可供 Gemini 关闭搜索盲核，禁止上传清单、回执和原始视频。按实际附件顺序和可见物件核对私有 manifest.json。不要把玩偶、商品标志或通用字幕当成独立模板。
 3. 保留原始 video 和 2–5 项 frames，每项含原帧 time（秒）及 sha256。决定 excluded 时提供对应帧和播放器 paid_label。披露过付费合作的视频从计分和发现中排除。verified 还要求 paid_label=false、product=false、screened=true、blind_match=true，至少两个不同时间点指向同一身份，另经原作资料与单独主图交叉核验。具体模板还须有固定名称、用法和源头。模型输出不能直接提交。
 4. 记录线索、可播放视频、送审切片、命中、独立对照和 token 分母。无视频正例时不估计召回率。核验后将临时画面移至可恢复的受限废纸篓，保留摘要。站点不保存原帧，不在公开档案展示审核记录。
@@ -129,13 +136,23 @@ flask --app wsgi weekly-covers --status
 
 `social-intake` 同时读取中文日榜，给跨日、跨平台和单日创作线索生成 `zh-topic`。检索不要求角色已有档案。中文角色的来源页和主图须匹配已登记的出版方，中文名需出现在原榜标题。单条原帖、定向找图和点赞数均不进入社交热度积分。
 
-先去重再核图。仅处理获准使用的公开画面，去掉账号信息、标题和链接。不要上传包含真人或私人内容的图片。每轮在受限目录准备 `queries.json`，其 `queries` 数组逐项填写 `tag`（如 Q01）、`path`、`sha256`。隐去查询答案。通过以下命令从固定公开来源重建参考图册。
+仅处理获准使用的公开画面。先在本机去掉账号信息、标题和链接，排除真人与私人内容。按来源页和媒体分组，先锁定独立的验证集与标准答案。工作站的 `queries.json` 包含 `queries` 数组，每项保留 `tag`（如 Q01）、`path`、`sha256`、`source`（出处页）和 `image`（原图网址）。参考图与验证图分开，同源页面、同一文件、重编码近似图与镜像不得跨组。批次只使用新目录。
 
 ```sh
-python tools/recall_batch.py queries.json batch01 --pinned
+python tools/recall_library.py work/refs work/references.json
+python tools/recall_batch.py queries.json work/batch --pinned --library work/refs --grids
+python tools/recall_rank.py queries.json work/refs work/nearby.json
 ```
 
-`tools/recall-references.json` 保存独立参考图的出处和字节摘要。图源变化时先停用该批，另行审核后更新。也可不加 `--pinned`，在清单中提供经审核的 `reference` 数组，每项含 R 编号、路径、摘要和 `slug`，表外角色另填 `name`。查询与参考图不得重复。用不同临时会话跑同一组查询，每次最多六题。先用 `prompts.json` 中的 baseline，再给另一会话相同图片和参考图册，追加 reference 提示。两次均关闭搜索，记录首答和实际用量。查不到、判成别的角色都算漏识。幼态奶蛙、奶蛙蛋、黄色动物等近似外观要对照作品出处，不确定时留待复核。站内以图搜图在浏览器本地使用 `museum/data/visual-references.json` 中的签名，和 Gemini 的盲测分开评估。
+第一步按 `tools/recall-references.json` 校验原件、取样框及缩略图像素，逐张生成无元数据的本机图库和待审索引。图源漂移时中止发布。当前 28 图覆盖 14 个角色，4 张易混对照只参与复核。保留核验过的图库，后两步可完全离线。第三步用 Node.js 加载随站编码器，也可指定 `--vision-bin work/features` 使用下文本机编译的 macOS Vision。每个角色只占一个候选位。近邻分数不能用于确认身份、自动建档或计分。
+
+匿名盲测每次最多六题。仅将去标识的编号图交给模型。分别开临时会话，用 `prompts.json` 中的 baseline 做无参照识别，再给相同图片、reference.png 与附加提示。关闭搜索，记录模型、推理档位、逐题首答和输入、输出、思考用量。截断与未答计错，重跑另列。真实动物等负例参与准确率，不进入正例召回率。临时会话的上传文件仍可能保留在提供方。自备对照库时去掉 `--pinned --library work/refs`，另在清单提供 `reference` 数组，逐项填写 R 编号、路径、摘要、slug、名称与来源。
+
+#### 站内以图搜图
+
+查询图片只在浏览器解码。用户选图后，页面请求 `/memes/zh/api/v1/visual-index?features=1`（语言码随页面变化），短时启动同源 Worker。每张图单独计算特征与颜色距离，同一条目的多张图取最近的一张。网络超时、模型不符或浏览器不支持时保留颜色检索。默认 API 仍可使用原字段。站内按首位、前三和前十二命中率验收，另用未调参的图片复测。
+
+更新时先逐项审核 `work/references.json`，再更新 `museum/data/visual-references.json` 及 `museum/similarity.py` 中对应摘要。运行 `python tools/visual_index.py work/refs work/features.json --covers work/approved.json`。封面清单是逐项含 path 和 sha256 的已审原件数组。省略封面清单只重建参考图部分。复核合并后的全部特征及覆盖率，再更新 `museum/data/visual-features.json` 与对应摘要。图片本身留在审核机。模型来源和重建方法见 [编码器说明](museum/static/visual/NOTICE.md)。
 
 ### 非定向发现与分平台原帖名次
 
@@ -155,6 +172,8 @@ python -m museum.open_discovery --end YYYY-MM-DD --visible visible.json --limit 
 ### 后补审核与无名角色
 
 `python -m museum.open_discovery --end YYYY-MM-DD --communities` 列出四个平台的动画、原创角色、漫画和贴图入口。合并所有入口后再冻结。补审时只提交原样本中的核准原帖，快照不重写。原时间、入口、平台、编号及网址须相符，原采样和审核均须达到千赞。原先标为广告、真人或商品的观测不可经补审转入。冻结之后发现的样本单列，不能混入当周分母。
+
+X 和 TikTok 原先因 `no_media` 或 `insufficient_frames` 搁置时，可在取到合格画面后补审。仅提交通过全部身份与内容检查的原帖。在 `visual-posts` 回执中使用同一帖子切片映射的 `recovery`，含 route、source 和 observed_at。图帖来源是绑定同编号的 X 图片链接，视频必须绑定原帖并满足帧间隔。缺帧视频不能改报图帖。采样和补审均须达到千赞。后来的点赞只检查门槛，展示位次仍使用原始快照。访问受限、真人、广告、商品和安全筛除不适用。
 
 先在审核机排除真人、广告与商品。清单是一个 JSON 数组，每条包含匿名 `id`、公开原帖 `url`、相对路径列表 `frames`，以及明确的布尔值 `safe`、`real_person`、`promotion` 和 `product`。原图、回执与清单留在审核机。普通过滤可仅使用 Pillow。
 

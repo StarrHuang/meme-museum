@@ -70,8 +70,34 @@
       const ctx=canvas.getContext('2d',{willReadFrequently:true})
       ctx.fillStyle='#fff';ctx.fillRect(0,0,12,12)
       ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,12,12)
-      return ctx.getImageData(0,0,12,12).data.filter((_,i)=>i%4!==3)
-    }finally{URL.revokeObjectURL(url)}
+      const vector=ctx.getImageData(0,0,12,12).data.filter((_,i)=>i%4!==3)
+      canvas.width=canvas.height=160
+      const scale=160/Math.max(image.naturalWidth,image.naturalHeight)
+      const w=Math.max(1,Math.round(image.naturalWidth*scale)),h=Math.max(1,Math.round(image.naturalHeight*scale))
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,160,160)
+      ctx.imageSmoothingQuality='high';ctx.drawImage(image,Math.floor((160-w)/2),Math.floor((160-h)/2),w,h)
+      return {vector,pixels:ctx.getImageData(0,0,160,160).data}
+    }finally{image.removeAttribute('src');URL.revokeObjectURL(url)}
+  }
+  /** 只在用户选图时启动一个临时线程，传递缩略像素的所有权。弱网或旧浏览器沿用颜色检索。 */
+  function localFeature(pixels){
+    return new Promise(resolve=>{
+      if(!window.Worker || !window.isSecureContext) return resolve(null)
+      let worker, timer
+      /** 所有退出路径都释放线程和模型。 */
+      function finish(value){
+        clearTimeout(timer)
+        worker?.terminate()
+        resolve(value instanceof Float32Array && value.length===288 ? value : null)
+      }
+      try{
+        worker=new Worker('/memes/static/visual/encoder.js?v=1')
+        timer=setTimeout(()=>finish(null),3500)
+        worker.onmessage=event=>finish(event.data)
+        worker.onerror=()=>finish(null)
+        worker.postMessage(pixels,[pixels.buffer])
+      }catch{finish(null)}
+    })
   }
   /** 比较颜色、水平边缘和垂直轮廓。只给出视觉近邻，不作身份认定。 */
   function distance(query,encoded){
@@ -83,6 +109,18 @@
       if(i>=36)d+=.48*Math.abs(delta-data[i-36]+query[i-36])
     }
     return d
+  }
+  /** 在同一张图上结合外观方向与颜色布局，避免把不同图的最小值拼在一起。 */
+  function comparePicture(vector,picture,query,feature){
+    const rgb=distance(vector,picture)/(432*112)
+    if(!rgb||!query||feature?.length!==384)return rgb
+    const bytes=atob(feature)
+    let dot=0,squared=0
+    for(let i=0;i<288;i++){
+      const byte=bytes.charCodeAt(i),value=byte>127 ? byte-256 : byte
+      dot+=value*query[i];squared+=value*value
+    }
+    return squared ? .3*rgb+.7*Math.max(0,1-dot/Math.sqrt(squared)) : rgb
   }
   /** 创建搜索结果节点。标题与用户作品仅通过 DOM 文本接口插入。 */
   function showResults(cards){
@@ -101,23 +139,28 @@
     if(!cards.length)shelf.textContent=labels.empty
     dialog.replaceChildren(nav,shelf);dialog.showModal()
   }
+  let searching=false
   all('[data-picture]').forEach(input=>input.onchange=async()=>{
     if(!input.files.length)return
+    if(searching){input.value='';return}
+    searching=true
     input.parentElement.setAttribute('aria-busy','true')
     try{
-      const vector=await sample(input.files[0])
-      const response=await fetch(prefix+'api/v1/visual-index')
+      const {vector,pixels}=await sample(input.files[0])
+      const response=await fetch(prefix+'api/v1/visual-index?features=1')
       if(!response.ok){toast(labels.empty);return}
       const {items}=await response.json()
+      const query=items.some(item=>item.features) ? await localFeature(pixels) : null
       const unique=new Map()
       for(const item of items){
-        const distances=[distance(vector,item.vector),...(item.references||[]).map(reference=>distance(vector,reference))]
+        const distances=[item.vector,...(item.references||[])].map((picture,i)=>
+          comparePicture(vector,picture,query,item.features?.[i]))
         item.d=Math.min(...distances)
         const prior=unique.get(item.id)
         if(!prior||item.d<prior.d)unique.set(item.id,item)
       }
       showResults([...unique.values()].sort((a,b)=>a.d-b.d).slice(0,12))
-    }catch{toast(labels.error)}finally{input.value='';input.parentElement.removeAttribute('aria-busy')}
+    }catch{toast(labels.error)}finally{searching=false;input.value='';input.parentElement.removeAttribute('aria-busy')}
   })
 })()
 /** 左右两侧独立切换有来源的版本。 */

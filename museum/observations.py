@@ -1,5 +1,5 @@
 """只接受可信审查端提交的公开原帖，不向计分器传递任何互动量。"""
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 import fcntl
 import json
@@ -12,6 +12,40 @@ from flask.cli import with_appcontext
 
 from .meta_visuals import normalize_observations
 from .organic import read, save
+
+
+def recovered_media(post):
+    """核对补取画面的公开来源、时间和帧回执。只开放 X 原帖与 TikTok 原视频。"""
+    proof = post.get('recovery')
+    if not isinstance(proof, dict) or set(proof) != {'route', 'source', 'observed_at'}:
+        return False
+    try:
+        source, route = proof['source'], proof['route']
+        published = datetime.fromisoformat(post['timestamp'].replace('Z', '+00:00'))
+        observed = datetime.fromisoformat(proof['observed_at'].replace('Z', '+00:00'))
+        if (not observed.tzinfo or not published.tzinfo or observed < published
+                or not re.fullmatch('[0-9a-f]{64}', post['query_sha256'])):
+            return False
+        frames = post['frames']
+        if not isinstance(frames, list) or not 1 <= len(frames) <= 5:
+            return False
+        times = [f['time'] for f in frames]
+        digests = [f['sha256'] for f in frames]
+        if (not all(type(t) in (int, float) and 0 <= t <= 3600 for t in times)
+                or not all(re.fullmatch('[0-9a-f]{64}', d) for d in digests)
+                or len(set(digests)) != len(times)):
+            return False
+        if post['platform'] == 'x' and route == 'x_widget':
+            if post['kind'] == 'IMG':
+                match = re.fullmatch(r'https://x\.com/[\w]{1,15}/status/([0-9]+)/photo/[1-9][0-9]?',
+                                     source, re.ASCII)
+                return bool(match and match[1] == post['shortcode'] and times == [0])
+        elif post['platform'] != 'tiktok' or route not in ('tt_post', 'tt_player'):
+            return False
+        return (post['kind'] == 'VIDEO' and source == post['url'] and times == sorted(set(times))
+                and times[-1] - times[0] >= 1)
+    except (KeyError, ValueError, AttributeError, TypeError, OverflowError):
+        return False
 
 
 def checked(row, end):
@@ -47,9 +81,14 @@ def checked(row, end):
     if row.get('gateway') is not None or item['platform'] in ('tiktok','x'):
         from .open_discovery import check_source
         verified=check_source(row,item,end)
-    return dict(**verified, slug=row['slug'], platform=item['platform'], shortcode=item['shortcode'],
+    post = dict(**verified, slug=row['slug'], platform=item['platform'], shortcode=item['shortcode'],
                 url=item['permalink'], timestamp=item['posted_at_utc'], kind=item['kind'],
                 likes=item['metrics'].get('likes'), model=row['model'], frames=clean)
+    if 'recovery' in row:
+        post['recovery'] = row['recovery']
+        if not recovered_media(post):
+            raise ValueError('invalid media recovery')
+    return post
 
 
 def publish(folder, rows, end, apply=False):

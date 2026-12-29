@@ -1,36 +1,198 @@
 {
+  "revision": 2,
+  "manifest_sha256": "d8d3c71a4baab88d346e2b8457ea86e6f11902d35be8b7b6740c120fcd3e0e2f",
   "references": [
     {
-      "slug": "capylulu",
       "tag": "R1",
+      "slug": "capylulu",
       "source": "https://www.sina.cn/news/detail/5288738588201796.html",
       "image": "https://wx1.sinaimg.cn/middle/005vZFWSgy1ic9wb9pl4jg31jk1jk4ra.gif",
       "sha256": "5f1feda7cd03babb9bf270ad99956e9e9341d0115aa21051319aedcf6dac4885",
       "vector": "9Miw8bun8bWk8LWa5qt177OU77es77ew8bq18r249MS99cvE8bqn8bSi76+f7KNb6Y046plV7beo7ras77aw8bu28sG69cfA8bGg77KY67Ca78Fs89Fo9dls9dxy8s6L7bas77iz8bu28sC56qmZ26NV8dJy9txxu6BS17xo881i37db6b6B7Les7rey77m03aKW4Kx7+OOB9dls88dc7qhE65c565U365tF7Kpw6rOs7cK3oJuR4L6P9t6E8b1Y6pI56Yc06Yk06ow36o1A6o9K5q2g3aqml5eP3biC8MFp45hB4Xkx5Hkx5n0z6IM66IRF54FG4Kee2aajupCK1KaN36hY1JBD1HMx13Av2XEv23M123Q53YZY46uG3KqfzMK2zsS407GAypBGyH87zHIzznAx0nY4x3k+wXo836Nn3ayo6eHS29Cs4Klaz5VJxYpCyItDzY1I2JVS4qVc0ZVi0J6Lxrq1iYp9yqBdv3474adW5KlT4qNQ5ahU77lj8cFt3qt7u5SMlb21cXhxgXlntG4/2IdJ14dF3Y1I4pZO5JtV4phY14lXro2Gkbiw"
     },
     {
-      "slug": "capylulu",
       "tag": "R2",
+      "slug": "capylulu",
       "source": "https://www.sina.cn/news/detail/5288738588201796.html",
       "image": "https://wx3.sinaimg.cn/middle/005vZFWSgy1ic9wb50jnpg30k00k01l5.gif",
       "sha256": "664883bb5faf772bcd19dabc2d1c108cfccb07a1f56ecb181e8228642e1e101a",
       "vector": "rJ2Up5WVn5GPoJCNqpeUrJaQsZiHoZWCkpKPjo6LmH13l4F4rai2q6GutZSMwLnBhpKetaeQ27SSwbrAm5ejmJWksKy4uKqrtKq0zcHHzqqRhXp8WVFW2J9U8LBW0a5wupJciHaHem59rpqazqyu2c/Pz7SWfnFx78x498ts1q5b7Ltf3bBlcHGihn6SpZCNw5yg4dfT0Licoo5w37Fa9bBM8a1J9bdR9bpW05lagHuQpZSPuKav4tbOyLGbvYtU7Isv6IMo4n8m334m45U7zJ9ojY2an4yFlafX0cjHvKeVlHFWxnInxG8kvGkhumYgw3Yrqntpf3V5l4V+i5/Yybyzsp6Qdmpjq3tLomIqnVokr2cqxII5zZZLfGlujX12jpvBu6mZo49/b2NdwIlRvXpGtHE+vHQ7ynw+oGlGdGRkgnRtnYyGc2hibWJfaF1ZhWBJh1AvfUwwgEstllQukls9al1XYlZSWFNXUExPVFNWYGBldm5mmHhKQT1AS0I9mW4+ZVRMW1hZVFFTeYOReoOPdn+Jc3uCcnd9cXN3am1zaGtwbm5vbW1ubG1xbG5x"
     },
     {
-      "slug": "milky-frog",
       "tag": "R3",
+      "slug": "milky-frog",
       "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
       "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-01.webp",
       "sha256": "4247d355fae1df84de902fe55ddd8b9fe25d5c6415b93de320b75b965e3dc5a4",
       "vector": "////////////////////////////////////////////////////////////////7OS639GP++3C/////////////////////////////////v7+06lQ26M19MVR/PLW///+////////////////////////////6cZ86bI68sNO+dp7/fvy////////////////////////8OLF5L9z7MJZ5bA6+NBh+OKp///+///+////////////2Mel1rR216xi6rhU6LI97bxF+ctj/frz////////////////zsKupIBAr38sypU51Z5E7LFI9b5S+u7W/////////////////fv41alh1JYy3Zsx5aI26ag867hj/fv2////////////////////+PPoxIciyos01Zw36LA8+PLk////////////////////////////0bSEwZdm3MOSy5c0/v79///////////////9/P35+fn0tKyZoItjpo9s3tbCrIVQ+fj2///////////////+/f77/Pz4+/v1+vnz8/Hpv7uu19LF/v78///+////////"
     },
     {
-      "slug": "milky-frog",
       "tag": "R4",
+      "slug": "milky-frog",
       "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
       "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/expression-laugh-open.webp",
       "sha256": "d1789a8d3924954e65353115b463a785fee2fc6c6ece8478e2f52e0d2ce722cd",
       "vector": "///////////////////////////////////////////////+/////////////////////////////v37//74///+///////9///////////+///////////+//77eGFNrIlB7Nur/v79///9/////////////////vzu+/HH+uy67cZi8cpU896Z/v78///9///////////+/PLF5cJv9+vN9+3S9ObB6sVo89Ff9evL///9///+/////v79ybuesaCA2cmmqJZz3rVi2ahCzp1I+PTq///9///9///+/v797eDG2r2FxKdyqYpVv5dZwpJMzqJT/v79///9///9/v7+/v78+PDi3KZO15s805Y605U4zpA338Ob///9///9///+/v7+/v79/v791axsunsx37+S0p493blo///9/v79///9///+///+/v79/Pz63tK/p35R///95dKxuo9K/v79/v79///9///9/Pz59/fx2dbLx7yozcKw8u/kxb2wk3tZ/Pz6///9///9///////+///+///9/v/9/v78/v78/v78/v78/v79///+///+"
+    },
+    {
+      "tag": "R5",
+      "slug": "pleasant-goat",
+      "source": "https://comic.le.com/zt/xiyy/index.shtml",
+      "image": "https://i2.letvimg.com/cms/201208/06/ef18c5e9fc3a032bcd4aeb1a88a968081181.png",
+      "sha256": "91cae60b49ffbe0169c7cb5e1a6bd5951c07ee4c738973355df7708124ac0b90",
+      "vector": "rdbdzebrz+frz+fsz+frz+frz+fr0Ojsz+frz+frzufrqtXcu9vg4dzW8vDu/f399fX19PT09fX1+fn5/////fz8+Pf2wuHmvdzh2NDHtKKS7Ovq/Pz8////////9/f3t6mckHNXvrCitdLWweDl8PDw+fj349jQ+vn36ebk6dzS+/r58/Hw1svB////w+HmvNzh7Obi69zRyran6sSp7ces0Lin8dbC+vj27dnK+ff1wuHmwODl8/Pz7d/U1L6uwKKO9s+zxa2d8NK8+fb17Oro////wuHmwODl9/f37Ofj+c+wvJF85bOb/9Cw69vP79O/7ubf////wuHmwODl////+vPuuqyyRkOZvKGG0MnP7t/T/fz7////////wuHmwODl////7M65zs/cq7Hb9PX1////8vLy////////////wuHmwN/l////+/r59/f37efi8vHw7+jj+Pj4////////////wuHmwN/l////////8fLysrXHy87XnaC2////////////////wuHmrNbdyOToyuXpy+XqyuXpyOPnyuXpy+XqyuXpyuXpyeTpqdTc"
+    },
+    {
+      "tag": "R6",
+      "slug": "milk-dragon",
+      "source": "https://www.nailoong.com/business/ipIncubation/",
+      "image": "https://www.nailoong.com/_ipx/q_85/img/business/nl_base_3d.png",
+      "sha256": "e7efd32883b7319f1af0f08af4ffc6cba96e5a5955c6524a2649fa8fb5adbb5c",
+      "vector": "//////////////////74//fV//S///XC//nb///9//////////////////////XO/+N1/+Bi/+Jk/+Nl/OFv7tqE//3z//////////////zy/99r6clpTVAf4MNM/+Bf9dt4anQ5/umh//////////////XZ/9lg+Mxj1rxR/dFV+tJY885e/9hl/9tz//nj//////////jo/81V/8ZL/8dI/8lI+sZH9MRI/89P/9NW//PN////////+e/h6KpP7KY7/7kz/8A3/8E3/8A3/8E6/9mI//77/////////+7O/79F/70/7osl6IMd7Yoh8pAl/Kk4/+Gd//34/////////96W/8ZP/8BA+6ZD5ppE/8BN/81V/9Nd/9hm//fd/////////9qt/7xK/79Q/9WU98mG/b9Q/8ZN/8pT/9Jx/////////////9OL/9Fa/+mm/+64/+65/+y2/+y1/+62/+J3//np/////////9Bz/9ha/+21/+64/++6//C8//G///PC/+qW//PM/////////9WC/81J/+aU/+uq/+us/+yu/+yw/+60/+SI/+mx"
+    },
+    {
+      "tag": "R7",
+      "slug": "milk-egg",
+      "source": "https://trends-world.com/memes/static/frog/ATTRIBUTION.md",
+      "image": "https://trends-world.com/memes/static/frog/milk-egg.webp",
+      "sha256": "7f15bf4a2b9c46798cf0c888933ea9d5e4b3f0fa817921c043c3d61564415665",
+      "vector": "lLmrjbWkhK6ao8Gw3OXZ2+TW0t7Ou9C+p8W0utDCtsq8o7utlrmsiLCfiK6bjLWir8u8sc29tc68uMmzr8e5wdTIrse5kbOknbiqoMCwlMWylci22uni0ufbzdu6uqM6tLd4v9XGrcO3k7Smmr+xfLemgb2qtNvJ2+vm3ezk0eHMka11jLCKlMS0jLmqiq2hoMW5psm8pce6tc/CzNzOtdHArMu6xNTIr8m8psW3qsa4q8O3nsS2udDCq8u8tM+/0MeP48yF2NGfuc+9ts/Cv9LGo8a3nMOzocK2s8y+uMy9tcat3rRb7cBf9Mts2MaGqse2yNjKqcm5mMCxoMi4pMq3psu3osmzt7ySzrl80r6AwMWjssm5pMSzpMi2qM6/v9TMxdXQytbT2d7a2+Dc4uXi1drUztLJxcrAvMO5v8e9xtDJuMfExc/N2N7c7/Du8vLw8PDu5OPZ49Or08KXwMK1trqtuL6xwtDO1dza6ezq7u/t3+Ti5efk6NeyxJ1Vso1Dxqx2v7+vwMKzytXR4eXi6+zp6erm5OTg7+zm7NKm2atYyKJYvq6Gwb6twsCu"
+    },
+    {
+      "tag": "R8",
+      "slug": "da-wan-ji",
+      "source": "https://trends-world.com/memes/static/gba/ATTRIBUTION.md",
+      "image": "https://trends-world.com/memes/static/gba/dongguan-duo.webp",
+      "sha256": "17b19ece69b8295b49d1aaa40b34d516af8e944e91443bcbce46fbd8a19f154b",
+      "vector": "UGmcTWicR2WaRmOZQ2OYQ2KYP1+WP1+WQGCXQmKXRmSZSGWZVnChUW2gTGqfSmieSWidRWWaQ2OZQ2OYRWSZS2mcTmyeTmudW3akVnKjUW+iUG6hTmyfSWmdRWSXj4CYSmSWVHCgVHGiUm+hYHmjWnWiVXKgU3GgXnurZ3y8coet2tHkwMjeZXymV3OjTmWJZn+kZH2ks6/OnXeifl6IbXa8wsXY1tnp5OfzvcPUV2+UNkJRcYalZnycvH6tpY+rlmKIkFuDrrDDgHuVyMbX0dPiSVdiOEFBi5Wge4KFlG2JlXSNk1N4tGOJpp6poqCuta++sK+9LjMmNjkgOD0tMzcgNDMrzLXPzpW3TSQta2Ngd3Byp6Oss7G4Pz43HB8PLzAXLC0WTT84qpTAxIq4Dg0JT0tSmoaS0tPj1c7bypGKNCYaZ0szhlFEsF99qmGVgkd3OSsvRjk+ZFlhi4iSv7C9q00zlVU6cmREdmdTpkdPjUJBrGRsk2BgykRTyEhYwFdowVNqxTVKjVRIkoZUiIBOhHxLgHZIe2lChXBNfVxAZFc0c2NHbl5FZVw7YmFA"
+    },
+    {
+      "tag": "R9",
+      "slug": "capylulu",
+      "source": "https://www.sina.cn/news/detail/5288300663276407.html",
+      "image": "https://wx4.sinaimg.cn/middle/005vZFWSgy1ic8i1xxxa0g30rs0rs7wn.gif",
+      "sha256": "d3b8ac29a6114a03b07e389970886d26908a7513a91204799527ba751cb67aa6",
+      "vector": "lcbS1uvt1+vt6u3nydbRcKu5crXDcrG/cLHCbq+/ca6+ca6/lsHJ1Obmzebp5Orly9bRdau10KZu25tXgamtba29bq2+bq6+vsy29OrY/f377O3n09fIubuR8rdd8rpdzbt/mbCdjKidbKu+uriP0KOH27iY2tLAz7+V6cRv9Mhl37dhzqti6sBrkaKTa6m7XYmRY4yUX4qRnK+f7cR48KhQ7ppB7ppB8KZL7r1jt7GIcKu/ZXl8eZ2mfKOtz62E6ZNS6IU46IM26II155BB7rpf0a9yhrXKw8G5kqeor6ig0olR03I503Az1XIz1nMzzno847NlvJFetKij6a2Y7qiN+Orbz4xWx2QwxGAuxGAuxWEuvV0tyItNl19D2r635I1x5p+H9eDSzqWHtGc3u2YyuWEvtF8vrGlCxpBm7tzM8+Pk35uC2peB4cW558qg88+E88ds8cBn7MeY+fDm/Pjz9OTlsKPL+ena+enb+uzf+Obc7crJ5b7B26650J2yz6y+0b/WrpjLeXO0xqirxKap3sTB07W6nXGJmG6KlG6Skm6ck3Orlnq7o5DI2NLn"
+    },
+    {
+      "tag": "R10",
+      "slug": "capylulu",
+      "source": "https://www.sina.cn/news/detail/5288300663276407.html",
+      "image": "https://wx4.sinaimg.cn/middle/005vZFWSgy1ic8i1drhkgg30xc0xc7x6.gif",
+      "sha256": "2b1daa8665f48b9ff69a94e9b11670a304580ab39d20e1f09998088ebf93f5e9",
+      "vector": "7tOc6s2G4cR81rR246xp7qxX66xZ0aSEz6eNyqqRzKOK2q2K5cGp2LSZyqaJw5p36axc7KhR7alP1qRzwrGXt8Oux6iP4bOO3bmj062M2LR24rhg4LJb4K9X47NZ6rlb6Lli16t1zqKD4rWR3bqN6MRt58ZzhXVhqo1Z679i7MBiwp1Ufm5e78Nm1adyzKCLzauP5MRu3rZjvZBPzZJF4ppD5JhB4ZlDyY1E6LJZ57djyJ2I4MSI5blf45U+5IMv5oAs6IAs6IEt6IEt6IIu54gy6qFF2Kl26dCA5J1F5IMu54At6IQv54Yx54cx6IUw6IIu6IAt54Mv4KNf5st64ZA64X4r5Xwq6IAt6YIu6IIu6IEt5n0r43kp43kq3pVLzrR8244623co3XMn33MnrF8o25VdyoNMx2Qk2mwm2W0mw4tZip2av5dU0XQo2Gsl2Gwp0Jxcz6dk0Kdl0X081mMkwIJLoZ2RfZaXxrl046tU5p5N3qNS0aVizKRhz6Zj3qZV6qlQ1rNnlaWic5CXo5ln5cJr5cJs4q5ZzqBcyqFfzaNg2qFS57NYzKdefp2y"
+    },
+    {
+      "tag": "R11",
+      "slug": "capylulu",
+      "source": "https://www.sina.cn/news/detail/5288300663276407.html",
+      "image": "https://wx3.sinaimg.cn/middle/005vZFWSgy1ic8i1i9c6kg315o15o4r9.gif",
+      "sha256": "bb4467b516df4e59a242839eba2b28b65a43fd3d782f12a4ea88b63880066358",
+      "vector": "bIZiZHxgaHFUg4Z0f4VuWn6BV3lxSGJNVmJLTVZCPVY8OVE3nYFs3JaM05KA3JmF66SO5aSVyKKbnYhwaHRbUlNAPkw8OVI4jGVY35K4sXKAuHNzs29vpmhmoWdpu3iGXWFNSF5DOD41Okg1j11R6JnCnmRzkFtayZpmzJZtxn6RypCvRWNVPVQ8N0UzNTswoWJt6ZKgZWlfsI9j86Yz9bA4sXtZtH6bSmtlPlY8O084PlJlt2p78pmWXHBVo4RSum0qxHQsuX1Rp3d/Xn2ERl5RP1tqKz9lvmlx7paTbZCQlqeW2YxE34tBq59uoIWUknipc3OpV3CjV3ynv2Vm0IiMUYWmdqe0r7OQoqWBgaqrc5Guw4OpfmueVWeRU36WsG5lnG2FSXyjZZuzhsjdYKjVWqbXVJnFyYasgmqeX2WVUn2Vh2tzfV2TRT9DaWthhcjfdL7gUqDWTJjLgom3Y1qEXF2GU3SUfH6Sa1mLQThDV0g/Yo2obLbcUp3TSZXNR5DDUYKsUjdKSGBcgYebYFR/bFE7g2U4iHhWX6jSR5PLSpfRT5rRUJvKTm+RWHB4"
+    },
+    {
+      "tag": "R12",
+      "slug": "capylulu",
+      "source": "https://www.sina.cn/news/detail/5209060111812086.html",
+      "image": "https://wx4.sinaimg.cn/middle/005KjC7Jgy1i57pebuhdtj31kw1kwtql.jpg",
+      "sha256": "5e9f751e7eeee01c752e0043c99fd95e9573ca915ce3c540ba52d1ed4f67aa31",
+      "vector": "cHshcn0ifYgpjZYzj5YzipMxjpUyiowwkpgzkZczeYQleYQjcn0idYAkgYwrjJUyi5QxiI8xgF8hekcajpIykpgze4cme4Ykb3shc30if4oqgXoveFQgf1Ac1XYipFcckJUyj5YyeoUkeYUkbnkhcn4ieIEnhHA5noNXl2EmnFYcklAbgnwrj5YyeYQleIQjXWkZYGwaZ2Qg2aRUzaB14ZtMkFgpnGUsbmkifIYoYm4bYW0aVF8VX2sadGMj9JtE7Y9C3X9O12s89MZqUUgdanQgV2MWWGMWVWAVVWAVX2capXAv3oU+3mlM2nNDrYdDcHoicHwhV2MWWWQWVWAVVF8VX2oaVEEhYkMwaUAlYEIrUD8gcHoicX4iVGAVV2MVVWAVVF8VX2caY00oYzwpajomd1QySzIfV08cZ24fVmEVV2MVVWAVVWEWYG0bZmsgSkE4TllkSklHVFteZWcna3IgZmIbZFYUUVwUVWEVYW0bX2scT1MfV1YqSVAZX14rUV4XbnsgVVITUU4SYm0bY3Acc30jgosre4UoeoQod4EmeoQohI0rhI0rZnEcZ3Mc"
+    },
+    {
+      "tag": "R13",
+      "slug": "capylulu",
+      "source": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16",
+      "image": "https://pic.kts.g.mi.com/26657380143e914cd75a5abbb69bc3a94746470833922905999.jpg",
+      "sha256": "087d13c81505d9f31999fbbf9029e523aa00ddfeba6db96f01a0b6c99eeeed7e",
+      "vector": "//zb//zb/vvZ+/fR+/fR+/bP+/XM+/bO+vbQ+PTO9/PN9/PN//zb//zb+vfS+fXP+vC+++1x+ecw+tdr9+689fHL9PDK8+/J//zb/frY9e3E6NSV8t2I89JK88o777Y+6MyF5s6R8OzG7enD//zb+PTQ69uVtpxh+M9e/ttlppVjz7Rs87lG2qFP6ua/6eW//frY7L9k/KYn/J4e/J4e+58g+6Ys/MFN+s1Y6KpM4diw5uK89PDK548p+ZEZ+pUb+JUb95Ia+I0Y9YgY8qk45Zsz3M6i5OC68OzG48CJ5Xkb7XsT7HwU7XwU6nYS4WwQ3IAh055X5N+55OC68OzG6+S64KNE769I6p465I4s4Igl3och35Uv7btV4dmy5eG78OzG6d+u5rBL9chd+tNi+c5c8rxN4J4988pd7b9a4dqy6OS+7urE7OjC0Xs903Q3zWw0zGsz0nM20HE1t1gt1bOK6OS+6eW/7enD6ubA0p5lzXUuuGIxxZR0zIFE0XoywHE85Nmy6+fB6ubA7enD6ubA5dqs48yU39Cj5+O94tKd4smM4tSn7OjC6+fB7OjC"
+    },
+    {
+      "tag": "R14",
+      "slug": "milky-frog",
+      "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/juvenile-02.webp",
+      "sha256": "18242ca05b729c7551712e641cb023ddda3fdb08edcb0715194c8db67cab4387",
+      "vector": "/v78/v/6/v/7/v/7/v/7/v/7/v/7/v/7/v/7/v/7/v76/v77/v76/f35/v75/v/6+ffJ/fOS+fKg/Pzv/v76/v75/f35/v77/v76/f35/v76/f33qahj8d5pta9X6ue//f35/f35/f75/v77/v76/f35/f75+vXe5sBV3rVN4bdL79mQ/f35/f35/f35/v76/v76/f35/vzr+Oic6MFS4bBG47VH79Fo/fXK/f32/f35/v/7/f76/Pnp68Zb8tZo9ddh8MxY8M5a9tpo6cBU892N/f35/v77/v76+/jq68Ze9Nls99xm+N5m99tk9tlp781s8NaF/f35/v76/v76/f758uK27s5i8NBb8tNc8NBb7sxb68pu+/bm/f35/f76/v76/f75/fz16sdo6L9R6L5P575P6L9V8uCr/f35/f35/v76/v77/f35/f3579WX4rBI5LNM47FK47NP+vTk/f35/f35/v76/f75/f35/f359eOu1qFO9u/i37+V5Lpe/Prw/f35/f75/v/7/v77/v77/v77/v76/f35/f36/f76/f76/f76/f77/v/7/v/8"
+    },
+    {
+      "tag": "R15",
+      "slug": "milky-frog",
+      "source": "https://milkyfrog.com/design",
+      "image": "https://static.milkyfrog.com/assets/family/fam-01-cacf4573.webp",
+      "sha256": "de3a43ea8d34db5d10e357856e8676692fb2e51c5527066b5363888d5171cb8d",
+      "vector": "/////////////////fve/fjJ/vrd////////////////////////////////9/Ku+uty+edqzcRj7um5/////////////////////////v35eXNE581a+tthnItA0Llq/v37/////////////////////fv2471a1KJGvX8z1J5E8sRd+/LZ/////////////////////v358cFa5q5K459A7LJI9MRV+t13+uOH9tl9/////////PHF/OeW+dFc9MNR8sFQ9shV+dNb+9xm9c9o+u3S////////9tua99Bk/Npi+Nhd+tpe+dle+dZc+NJe+eWh////////////////++/N+NBh+NJc+dFa+MxX98JK9MRU77dW/Pbq/////////////frx9Mlh9MNW88JT8bpM8LJB7bFJ6alC+/Lj////////////////+OKz77hQ7rNM7rZb8s2P78J28c2T/////////////////////frz77JL3ZUp9OTM///////////////////////////////////++N6z7c2c/Pfw////////////////////"
+    },
+    {
+      "tag": "R16",
+      "slug": "milky-frog",
+      "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+      "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-02.webp",
+      "sha256": "098251fb15b0451b45ce7a73871b875bf65088871feefefde7eeea2ce726f3f6",
+      "vector": "////////////////////////////////////////////////////////////////7OOr0Mxy4uPH////////////////////////////////+/nv3L1YzKxN69+3////////////+Pf1////////////////8OOp4MBY2bBM7dmZ/Prp/fz11MaqoZF1////////////+vfj6NNq5cle581069eO48Rj2rFN1bZ6+fj1////////////7uCm48Na48Vx3MmZ7Nqu6dOk7N3F///+////////////////69u01KpKzqJIlnZA48yf6NOn+PPo////////////////////8+fNy5tJxJ1bzK521rqF2r2B9OzZ////////////////////+/jv2a1R1qhM16lR2qtU2KlR7dek//79////////////////6Nab0qxLypxI1a1m17Jywo9Jx5tC9O/c///////////+///+08CXw6Vz+Pbw/f38/v797ubeuphq/v/+////////+vr38fPtnZN6o5F11NPH1dTJ2NfNxb2qoopfsKmU6enl+/v5"
+    },
+    {
+      "tag": "R17",
+      "slug": "milky-frog",
+      "source": "https://naiwahub.com/zh/memes/ghn-naiwa-wallpaper-8b65f3ff8b38",
+      "image": "https://naiwahub.com/media/naiwa/ghn-naiwa-wallpaper-8b65f3ff8b38-poster.webp",
+      "sha256": "7cee9a3ff4fa9e2a4952700dd6c908cef835d7e02829fa16ec431601aeaea177",
+      "vector": "+/39/P38/P38+/38xsO51MyY9O2ropuJ9PPw+/38/P38+/39/P38/P38/P389OjCjHlL0s1z09B1in5K4suY+/v0+/38+/38+/z7+/z49eag4rhjyaJqzrVn0rdlxZdS3bFi8uGO+/rr+v38+/z68+e84rhj2rJ45MmZn3dEpHhF0ZtU27Fr4rhl79mV+/37+/z67d2/1qNYypBM37Vj37Fg3K1d3rBf0Z5U051U37Vz/P38+v37+/z53rmG16dZ6s1z7NSE7NKB689z4Ldi0ppT5cql/P37+v76+v379vLi6tKP7+G88eTG8uXG7+C76dKS5L9z9/Pq+/38+vz7+/378+7Y8OLD8uTG8uXH8OPE7uDA7N666tak+PHg+/379PXy9fXz6+DF69y77N2969286t256Nm25ta049Kv7uDC8vPx4+Th5eXi2sqm2sim28up3Mqp2smo2cem18Sh1L6W38qj4uLfysrIy8zIxrGFwah5wKuFwKyHv6uEv6mBwaZ2xKFlyrONysnGsbKusrKvsKaQsY5RtJFTspFVtJJVtZBStY5Qs4tRtaSGrayo"
+    },
+    {
+      "tag": "R18",
+      "slug": "milk-egg",
+      "source": "https://milkyfrog.com/design",
+      "image": "https://static.milkyfrog.com/assets/family/fam-02-1129e7f1.webp",
+      "sha256": "da4f3f3a3207ce4d14fe3cc61585b1a2fc8f7206ad10f7a9dd52535c292f2b01",
+      "vector": "/////////////////vvz+/HT+vDR/frx////////////////////////////+/LX9tyO9NeB8tN98dKB+OzR/////////////////////PXl7tOCa3k/89Bw7stuY3E45MNw+vLj//////////////7+9t+i89B31rdc47xp37Vgy6lR6L5l79Sb//7+////////+/Pg9dWD88947cVs5LBV4KtR57ti68Nu7Md4+fHi////////9+a89M9289GA8Mx37MRn6cFk6sRr7ch46sNr8+G8////////9dqd8stu8tGB78x37cZp68Nm6sRq7Md16b9l79Od////////9NeW8Mdq78hs68Zq68Nn6cBl6L5j57xi5rpf7M2S////////9d6s7sVo7MRm6cFk6L5i57tg5blf47Zc47Ve79Wn////////+/Li68Bo6rxg57pe5Ldc4rRb4LJY369W37Be+O/g////////////9N+64qxR3qhN26VL16FI1J5G0ppF69Sx////////////////////9OjZ4MOj1LGN0a6M2Lmb8OPV////////////"
+    },
+    {
+      "tag": "R19",
+      "slug": "milk-dragon",
+      "source": "https://www.nailoong.com/business/ipIncubation/",
+      "image": "https://www.nailoong.com/_ipx/q_85/img/business/nl_cute_3d.png",
+      "sha256": "c781e9e6f4ec8c0ef776dfa2fa4dabbfb0a47376c069c9618c732a4c251f5573",
+      "vector": "//////////////////37/v36/v36////////////////////////////+/373vj7zfr+0vfs6/W9+fjH/fv0////////////////7/j8vPH/u/n/2OW4/tZL/+BG/+xU8e6a8/rz//7+////+/3+suP+tfL/td3c/c1N471i27Va/+ZLxK5u3/S6+Pv3////4PL+qeH/tvP/n62d/MxF37ZM6sJB/+NI/+dO+Oto2/X5///+2PD/pNv/ruj/lKqq7Lw//9A//9NA/9k+/9k87Nlwv/P//fz33vP/pdz/qeL/o8/er5pZ/cs0/8ss/MEw+9No8O66vOn27Pr59/z/rOP/qeD/p9v4na2j97Yl/74l/++k///M//7T5+y68/r6////2vT/ref/p937vbaE+LUk/8cy/9FK/tpd+rcx97Y199iq////////5vn/wOz+us270794/c9F/8s68a9O/bM9/7l9/vDg/////////////////////v////fb/+GD/794/+rN//Ti///+//////////////////////////////////79////////////"
+    },
+    {
+      "tag": "R20",
+      "slug": "da-wan-ji",
+      "source": "https://kyodonewsprwire.jp/release/202411150050",
+      "image": "https://cdn.kyodonewsprwire.jp/prwfile/release/M000010/202411150050/_prw_OI1fl_4QObfhZB.jpg",
+      "sha256": "a56b6078505694ea9e32bf9ce9f5c92f9944dc036a0e190a3ef6a5a6a92f4d98",
+      "vector": "D1iDEFmDEFqEEFmDD1iDDliCD1iDD1iDDleCDleCD1iDD1iDDFWADVWBD1eCD1eBDVWADVaADleCEFmCD1eBDVWADlaBD1iBDFJ9DFJ9E1R/M2B6D1J9DlN9D1V+F1iAGVuBEFR+DlV/D1eADVJ8DlJ8OFWPzKqjIFyCD1J8EVR9MF6AlZCYE1V9EFZ/EFaADVN9D1J8pLrG6+vrrL3HEVJ4FFR4uq7G783gfoypEVV9DVR9DFN8Eld9vMTN5+XmwMLKF1V4Ill627fL3brOt6W9EVJ4DVF7DVJ7FVl9xM3VzNLXxszRLWB/K1t8zMDMy8HNtaG8E1F2DFB6DVN8GVuAmrC9z9LUsbzDT3aPGlR0lKCww8jNeHubElB1C1F6DleAN2+Qjaa1xdbQhpOpF1Z4N2GFpKi318bSr5K2E1R6DFF7F2ONJGqRTX+bjaOzXIKaJ2aJKmqMYXOZlHmkSmyTImSLHmKLR5TAVJnBUpS6SIitTYyxVZS3VZS3S4qvQX6nSoSsS4mxSYmydrHSc67PZ6THWprAVZe8Vpi8U5W5Roy0PoOsQIGrR4WuSomv"
+    },
+    {
+      "tag": "R21",
+      "slug": "tibbie",
+      "source": "https://comic.le.com/zt/xiyy/index.shtml",
+      "image": "https://i3.letvimg.com/cms/201208/06/8abee215d75e4e6dfcf12cf86fcec7a02321.png",
+      "sha256": "67f3cbbb7b408504bbaf6e24e1efe5e05523d404838357c2ae1103a7d68dfe5e",
+      "vector": "8Lnh89Pr89Xs89Xs89Xs89Xs89Xs9Nbs89Xs89Xs89Tr77Xf8sjn+//9+v799/r49Pn39fr39fr49/z6+v/9+v/9+v/98snn6bTU48bM2JCk2J6y9vb2+/v7+/z75cvU36G45ZWh583R6rHS88nn5cfR26y74+Lh+/v6/f398u3q+vf44rzJ2pqx+/n69Mno9Mjn8vLx5tLI0ayc6LOd6rig3auW68y89/Tz7Mm58/Lw9Mno88jn7u7s4szBu66p26iT8LymqZyW6bKb+fn58eTe8u/s9Mno9Mjn9PPz68vK+rShxpKC7q+a+rWf7tTH////7/Du////9Mno9Mjn+/j27KO53sG13pqe57mw5q2c7eDZ9fb1/v7+////9Mno9Mjn/v/++vLz6ePe9vf28tzg7cvJ8e3q////////////9Mno88jn////////9/j38e3q8fDu59zZ+fn5////////////88jo9Mjn////////9O/x2pms59DW2pCn+fb3////////////9Mno77fg88/p89Hq89Lr89Hq89Hq89Hq89Lr89Hq89Hq89Dq7rTe"
+    },
+    {
+      "tag": "R22",
+      "slug": "paddi",
+      "source": "https://comic.le.com/zt/xiyy/index.shtml",
+      "image": "https://i1.letvimg.com/cms/201208/06/8a2d4783c21e8296db0225bb0f2443933831.png",
+      "sha256": "aad2e0c2ed891a24e3b5e54900a78370aaa17e166f74936dc095026440ea9e26",
+      "vector": "8sSo99rI99zL99zL99zL99zL99zL99zL99zL99vK99vK8sGj9dG7/////////////f398vLy7O3t+Pj4////////////9dG73bWaoY12tKCL4+Hg5OPk8fHx+fj54N/g7Ovs3tnTv6+e06eI9dG77u3sz8e/+/r6////////////////6+nnl3tcp5WA7su078q05ePi8uzo6M695sey7cu14sSu7NXE+ff38Orn2MCw7ciy9dG77Ozt7NnN+8yt+Mqq/M6t98io/c2s6dHA////7u7u7sq09dG76unq6drQ/Mivx6SL5byf/sqt/Muu6drP////6+zs8s649dG7+Pj46OXj5cGm4b2V7sKa/c6t5sKn6unq7+/v9PTz9dG79dG7////8u3p27+m4Mqu2beM2bWK693T7+7u////////9dG79NG7////58On4Mq67eTR2Lmd4My1///+7u3s////////9dG79dG7////9Ojg7ePc8/Py68+76d3U8PDv/v7+////////9dG78sKl9tfD99jG99nH99jG99jG99jG99nH99jG99jG9tfE8cCh"
+    },
+    {
+      "tag": "R23",
+      "slug": "wolffy",
+      "source": "https://comic.le.com/zt/xiyy/index.shtml",
+      "image": "https://i0.letvimg.com/cms/201208/06/30bc354c750634c36a42ae1bcf2879f89940.png",
+      "sha256": "6bc7a6738a199ad00c3fad0cbcd2b479973dffd1692b20d55aff715d1a9f78ae",
+      "vector": "ubm509PT1dXV1dXV1dXV1dXV1dXV1tbW1dXV1dXV1NTUtrW2yMjI19fX1tbW+fn57+Xe17OW3r6L5dKo+/v73Nzcy8vLycnJyMjI2NjYampqiHJiyYBLxYFPtn1Uo3pab25uZmZmwcHBycnJycnJ////gICATUtJU09NYmJiV1dXSkpKT09Pbm5u+Pj4ycnJyMjIr6+vY2NjcnJyenp6XFxcY2Njbm5uZWVlZWVlmpqaycnJyMjIoaGhZmZmW1tbZGRkR0dHPT09eXl5bm5uZWVliIiIwMDAyMjI////y8vLXFxcb2hikoBykoBzZmBcXl5ey8vL////ycnJyMjI9PT0tbW1sLCwenVusZ6Fq5mCfXhttra2tra27+/vycnJyMjI/f39////9fX1aGhogn5xj4ZvaWlp19fX/////f39ycnJyMjI////////+/v7fHx8fn5+c3NzZmZmdHR03d3d////yMjIyMjI////////3NzcbW1t+/v7/f39srKyaGho4+Pj////ycnJt7e3z8/P0dHRyMjIu7u70dHR0dHR0NDQw8PD0dHR0NDQs7S0"
+    },
+    {
+      "tag": "R24",
+      "slug": "pingtouge",
+      "source": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16",
+      "image": "https://pic.kts.g.mi.com/2ce522e96009c33aca515ac02de9775a7894664577792730170.jpg",
+      "sha256": "5a9b18dd28419458d1a60d94f20ef0674539a97a80c55e8f7da9db6482ddf522",
+      "vector": "9/f39/f39/f39PT08PDw7+/v8PDw8fHx8fHx8PDw8PDw7+7v9/f39/f36Ojq9PT2+/v89/b66urx4+Ts2Njj4uLl7Ozs6+vs9/f39PT0ubnEwsHPxMPRwcHQubvKq63BpKa7kZGp1dba5OTm9vb23t7fj4qTfXl+ZmNsfHyLf3h8r668kJKngIKXycnO29rd9/f36+vrwcHGlJWifH6Te32Sc3WKcG5/jYygysvQ19ba0tLW8PDw5OTk4dq50KZ2oZ2ln5KKwKto16tXln5ws6+z0NDUzMzQ4uLi4eHhtrO17d5e8N1r6eB32sxpt5FOpqi9kpOjzMzQycnO3t7eyMjLoZ6Y5d6U3NR17+GA1Mx5yqlXqqesh4mcy8rPysrO3d3d2NjZta2dsKV+xLmItqp0rJ5tj39VcWtopaawy8vQzMvQ3t7e39/fvcm9lLOVY3xndIp5l7aXf5qCdIN8zMzRzs7T0tHV4ODg39/gzc3QhYiYam1+l5mjgYWVa2+Bmpun0M/U0tLW1dTY4uLi2trd19fazMzRy8vQzc3SycrPycnPz8/U09LX19fb1tba"
     }
   ]
 }

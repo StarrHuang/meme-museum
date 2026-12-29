@@ -7,7 +7,7 @@ from pathlib import Path
 from functools import lru_cache
 
 import click
-from flask import current_app, jsonify, g
+from flask import current_app, jsonify, g, request
 from PIL import Image, ImageOps
 import requests
 
@@ -20,32 +20,53 @@ from .reference_leads import _bounded_get
 from .collections import youtube_cover_id
 
 
-_REFERENCE_SOURCES={
-    "capylulu":"https://www.sina.cn/news/detail/5288738588201796.html",
-    "milky-frog":"https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
-}
+# 此摘要绑定经复核的 slug、来源、原图摘要及全部公开向量。更新前先离线复建并验收。
+_REFERENCE_INDEX_SHA256 = "5779de0165fd05f8f5d95d3efe13192e4394d8657e4f75ef5170f8fc287933fe"
+_FEATURE_INDEX_SHA256 = "51e90f061df805bb1972abce5192bf9095609a38324a52e38339079fab1d97fa"
+
+
+def checked_references(raw):
+    """只信任审核通过的离线包，不接收用户链接，索引损坏时退回已有主图。"""
+    if sha256(raw).hexdigest() != _REFERENCE_INDEX_SHA256:
+        return {}
+    result = {}
+    for row in json.loads(raw)['references']:
+        if len(base64.b64decode(row['vector'], validate=True)) != 432:
+            return {}
+        result.setdefault(row['slug'], []).append(row['vector'])
+    return result
 
 
 @lru_cache(maxsize=1)
 def _visual_references():
-    """读取锁定的角色参考签名，并核对 slug、图源和向量长度。"""
-    path=Path(__file__).resolve().parent/"data"/"visual-references.json"
+    """读取本地已审核索引。生产进程不抓取或解码远端原图。"""
+    path = Path(__file__).resolve().parent/'data'/'visual-references.json'
     try:
-        rows=json.loads(path.read_text(encoding="utf-8")).get("references",[])
-    except (OSError,ValueError,AttributeError):
+        return checked_references(path.read_bytes()) if path.stat().st_size <= 65536 else {}
+    except OSError:
         return {}
-    result={}
-    for row in rows:
-        slug=row.get("slug")
-        if slug not in _REFERENCE_SOURCES or row.get("source")!=_REFERENCE_SOURCES[slug]:
-            continue
-        try:
-            vector=base64.b64decode(row["vector"],validate=True)
-        except (KeyError,ValueError,TypeError):
-            continue
-        if len(vector)==432 and len(row.get("sha256",""))==64:
-            result.setdefault(slug,[]).append(row["vector"])
-    return result
+
+
+@lru_cache(maxsize=1)
+def _visual_features():
+    """只读一次离线特征表。缺件或损坏不影响原来的颜色索引。"""
+    path = Path(__file__).resolve().parent/'data'/'visual-features.json'
+    try:
+        if path.stat().st_size <= 1_500_000:
+            raw = path.read_bytes()
+            if sha256(raw).hexdigest() == _FEATURE_INDEX_SHA256:
+                return json.loads(raw)
+    except OSError:
+        pass
+    return {}
+
+
+def append_features(item, index):
+    """严格匹配已公开的颜色签名，每个特征对应一张图。未知图不借用同角色的旧特征。"""
+    ordered = [item['vector'], *item.get('references', [])]
+    features = [index.get(sha256(v.encode('ascii')).hexdigest()) for v in ordered]
+    if any(features):
+        item['features'] = features
 
 
 class ImageSample(db.Model):
@@ -117,6 +138,7 @@ def scan():
 def visual_index(lang):
     """只发已发布资产的特征与链接。来自用户的查询图片不进入请求。"""
     vectors=[]
+    features = _visual_features() if request.args.get('features') == '1' else {}
     externals={o.digest:o for o in ImageSample.query.limit(2000)}
     for items in (public_entries().limit(1500),public_works().filter(Work.media_path.isnot(None)).limit(1500)):
         for obj in items:
@@ -136,6 +158,8 @@ def visual_index(lang):
                 item=dict(**record(obj),vector=vector)
                 if references:
                     item["references"]=references
+                if features:
+                    append_features(item, features)
                 vectors.append(item)
     response=jsonify(items=vectors)
     response.headers["Cache-Control"]="private, max-age=300"

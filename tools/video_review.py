@@ -10,6 +10,11 @@ from pathlib import Path
 
 from PIL import Image
 
+if __package__:
+    from .post_media import bound_media, reusable, stem
+else:
+    from post_media import bound_media, reusable, stem
+
 PLAYER = re.compile(r"https://www\.tiktok\.com/embed/v2/([0-9]{15,24})")
 FRAME_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.png")
 
@@ -19,21 +24,32 @@ def fail(message):
     raise ValueError(message)
 
 
-def public_frames(folder):
+def public_frames(folder, selected=None):
     """从抽帧器清单构建公开播放器帧索引，并核对原帧哈希。"""
     indexed = {}
     for sidecar in sorted(folder.glob("*.json")):
+        if selected is not None and sidecar.stem not in selected:
+            continue
         if sidecar.is_symlink() or sidecar.resolve().parent != folder.resolve():
             fail(f"抽帧清单路径越界: {sidecar.name}")
+        if sidecar.stat().st_size > 262144:
+            fail("抽帧清单过大")
         try:
             data = json.loads(sidecar.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             fail(f"无法读取抽帧清单 {sidecar.name}: {exc}")
+        if not isinstance(data, dict):
+            fail("抽帧清单格式错误")
         if data.get("status") != "sampled":
             continue
         video = data.get("video", "")
         match = PLAYER.fullmatch(video) if isinstance(video, str) else None
-        if not match or sidecar.stem != match.group(1):
+        if 'version' in data:
+            if not bound_media(data) or sidecar.stem != stem(data) or not reusable(sidecar, data):
+                fail(f"抽帧清单不是匹配的原帖记录: {sidecar.name}")
+            if data.get('paid_label') is not False:
+                continue
+        elif not match or sidecar.stem != match.group(1):
             fail(f"抽帧清单不是匹配的公开播放器记录: {sidecar.name}")
         frames = data.get("frames")
         if not isinstance(frames, list):
@@ -49,13 +65,18 @@ def public_frames(folder):
             path = folder / name
             if path.is_symlink() or not path.is_file() or path.resolve().parent != folder.resolve():
                 fail(f"原帧不存在或路径越界: {name}")
-            raw = path.read_bytes()
-            actual = hashlib.sha256(raw).hexdigest()
-            if actual != digest:
-                fail(f"原帧哈希与清单不符: {name}")
+            if 'version' in data and name != f'{stem(data)}-{digest[:20]}.png':
+                fail(f"原帧编号错误: {name}")
+            if path.stat().st_size > 12_000_000:
+                fail(f"原帧过大: {name}")
             if name in indexed:
                 fail(f"原帧在多个公开播放器记录中重复: {name}")
-            indexed[name] = {"video": video, "time": stamp, "sha256": actual, "raw": raw}
+            indexed[name] = {"video": video, "time": stamp, "sha256": digest}
+            if data.get('post'):
+                indexed[name]['post'] = data['post']
+                if 'version' in data and data.get('observed_at'):
+                    indexed[name]['recovery'] = dict(route=data['route'], observed_at=data['observed_at'],
+                                                     source=data.get('image_source') or data['post'])
     return indexed
 
 
@@ -67,7 +88,9 @@ def prepare(folder, picks_path):
         fail(f"无法读取 picks.json: {exc}")
     if not isinstance(picks, list) or not 1 <= len(picks) <= 6:
         fail("picks.json 必须是 1 至 6 条记录的数组")
-    indexed = public_frames(folder)
+    if not all(isinstance(item, dict) and isinstance(item.get('file'), str) for item in picks):
+        fail("无效的切片选择")
+    indexed = public_frames(folder, {item['file'].rsplit('-', 1)[0] for item in picks})
     used = set()
     prepared = []
     for item in picks:
@@ -86,9 +109,15 @@ def prepare(folder, picks_path):
                 or any(type(x) is not int for x in crop)):
             fail(f"裁剪框必须是四个整数: {name}")
         left, top, right, bottom = crop
+        # 只在实际使用时读取和核对该帧，避免数百帧常驻内存。
+        raw = (folder/name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != indexed[name]['sha256']:
+            fail(f"原帧哈希与清单不符: {name}")
         try:
-            with Image.open(io.BytesIO(indexed[name]["raw"])) as image:
+            with Image.open(io.BytesIO(raw), formats=['PNG']) as image:
                 width, height = image.size
+                if width*height > 3_000_000:
+                    fail(f"原帧像素超限: {name}")
                 if not (0 <= left < right <= width and 0 <= top < bottom <= height):
                     fail(f"裁剪框超出原帧边界: {name} ({width}x{height})")
                 tile = image.convert("RGB").crop((left, top, right, bottom))
@@ -96,7 +125,7 @@ def prepare(folder, picks_path):
                 tile.save(out, format="PNG", optimize=True)
         except (OSError, ValueError) as exc:
             fail(f"原帧无法读取或裁剪: {name}: {exc}")
-        prepared.append((out.getvalue(), {key: indexed[name][key] for key in ("video", "time", "sha256")}))
+        prepared.append((out.getvalue(), indexed[name]))
     return prepared
 
 

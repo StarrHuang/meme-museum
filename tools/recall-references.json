@@ -4,55 +4,329 @@
     "tag": "R1",
     "image": "https://wx1.sinaimg.cn/middle/005vZFWSgy1ic9wb9pl4jg31jk1jk4ra.gif",
     "source": "https://www.sina.cn/news/detail/5288738588201796.html",
-    "sha256": "5f1feda7cd03babb9bf270ad99956e9e9341d0115aa21051319aedcf6dac4885"
+    "sha256": "5f1feda7cd03babb9bf270ad99956e9e9341d0115aa21051319aedcf6dac4885",
+    "name": "水豚噜噜",
+    "credit": "水豚噜噜官方微博",
+    "variant": "橘子顶，侧转近景",
+    "thumb_sha256": "e82174bf2fcd615554bbd1d87796b185104209eba5f8669b92f98538a1165409"
   },
   {
     "slug": "capylulu",
     "tag": "R2",
     "image": "https://wx3.sinaimg.cn/middle/005vZFWSgy1ic9wb50jnpg30k00k01l5.gif",
     "source": "https://www.sina.cn/news/detail/5288738588201796.html",
-    "sha256": "664883bb5faf772bcd19dabc2d1c108cfccb07a1f56ecb181e8228642e1e101a"
+    "sha256": "664883bb5faf772bcd19dabc2d1c108cfccb07a1f56ecb181e8228642e1e101a",
+    "name": "水豚噜噜",
+    "credit": "水豚噜噜官方微博",
+    "variant": "通勤站姿",
+    "thumb_sha256": "853d5e7c17201bb5ab8f5985ec2b5bce8d82ca8c6d75ba1c97a63b10315580ae"
   },
   {
     "slug": "milky-frog",
     "tag": "R3",
     "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-01.webp",
     "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
-    "sha256": "4247d355fae1df84de902fe55ddd8b9fe25d5c6415b93de320b75b965e3dc5a4"
+    "sha256": "4247d355fae1df84de902fe55ddd8b9fe25d5c6415b93de320b75b965e3dc5a4",
+    "name": "奶蛙",
+    "credit": "Neta 奶蛙百科",
+    "variant": "成熟态，侧身托腹",
+    "thumb_sha256": "035dcf6420f5b7b62a8510562e4560c3b100385c408727f69580157ceb7f2ade"
   },
   {
     "slug": "milky-frog",
     "tag": "R4",
     "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/expression-laugh-open.webp",
     "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
-    "sha256": "d1789a8d3924954e65353115b463a785fee2fc6c6ece8478e2f52e0d2ce722cd"
+    "sha256": "d1789a8d3924954e65353115b463a785fee2fc6c6ece8478e2f52e0d2ce722cd",
+    "name": "奶蛙",
+    "credit": "Neta 奶蛙百科",
+    "variant": "成熟态，仰头大笑",
+    "thumb_sha256": "10a054983f0a327a2afee7213b255b9c23174881e56f1670a201bed491480c24"
   },
   {
     "slug": "pleasant-goat",
     "tag": "R5",
     "image": "https://i2.letvimg.com/cms/201208/06/ef18c5e9fc3a032bcd4aeb1a88a968081181.png",
     "source": "https://comic.le.com/zt/xiyy/index.shtml",
-    "sha256": "91cae60b49ffbe0169c7cb5e1a6bd5951c07ee4c738973355df7708124ac0b90"
+    "sha256": "91cae60b49ffbe0169c7cb5e1a6bd5951c07ee4c738973355df7708124ac0b90",
+    "name": "喜羊羊",
+    "credit": "乐视动漫角色资料",
+    "variant": "经典版，蓝铃铛",
+    "thumb_sha256": "423351bf32bd2f3ab27fca84e9f6bec4615c509b16b22630a741fe173a3b86f1"
   },
   {
     "slug": "milk-dragon",
     "tag": "R6",
     "image": "https://www.nailoong.com/_ipx/q_85/img/business/nl_base_3d.png",
     "source": "https://www.nailoong.com/business/ipIncubation/",
-    "sha256": "e7efd32883b7319f1af0f08af4ffc6cba96e5a5955c6524a2649fa8fb5adbb5c"
+    "sha256": "e7efd32883b7319f1af0f08af4ffc6cba96e5a5955c6524a2649fa8fb5adbb5c",
+    "name": "奶龙",
+    "credit": "第七印象",
+    "variant": "标准三维形象",
+    "thumb_sha256": "f3adbba4c4934fc6f2b4a3f5de6cc05b938bbe1ddaf4798f48745f329ef95521"
   },
   {
     "slug": "milk-egg",
     "tag": "R7",
     "image": "https://trends-world.com/memes/static/frog/milk-egg.webp",
     "source": "https://trends-world.com/memes/static/frog/ATTRIBUTION.md",
-    "sha256": "7f15bf4a2b9c46798cf0c888933ea9d5e4b3f0fa817921c043c3d61564415665"
+    "sha256": "7f15bf4a2b9c46798cf0c888933ea9d5e4b3f0fa817921c043c3d61564415665",
+    "name": "奶蛋",
+    "credit": "Neta 奶蛙百科，馆藏转存",
+    "variant": "泳池三联画",
+    "thumb_sha256": "be2e0dffbe1788c609c8a5d2cdd08323732181ca402c68d7625b9044162b44f4"
   },
   {
     "slug": "da-wan-ji",
     "tag": "R8",
     "image": "https://trends-world.com/memes/static/gba/dongguan-duo.webp",
     "source": "https://trends-world.com/memes/static/gba/ATTRIBUTION.md",
-    "sha256": "17b19ece69b8295b49d1aaa40b34d516af8e944e91443bcbce46fbd8a19f154b"
+    "sha256": "17b19ece69b8295b49d1aaa40b34d516af8e944e91443bcbce46fbd8a19f154b",
+    "name": "大湾鸡",
+    "credit": "X-SHLIED，馆藏 CC BY 4.0 照片",
+    "variant": "全运会吉祥物双人装置",
+    "thumb_sha256": "e3c44d7e8118d73993857206cca6300dd3daa9b8ff6c63bf02218141ab5b93f0"
+  },
+  {
+    "source": "https://www.sina.cn/news/detail/5288300663276407.html",
+    "image": "https://wx4.sinaimg.cn/middle/005vZFWSgy1ic8i1xxxa0g30rs0rs7wn.gif",
+    "sha256": "d3b8ac29a6114a03b07e389970886d26908a7513a91204799527ba751cb67aa6",
+    "tag": "R9",
+    "slug": "capylulu",
+    "name": "水豚噜噜",
+    "credit": "水豚噜噜官方微博",
+    "variant": "侧脸，泡澡",
+    "thumb_sha256": "b7f7e7a1478a44165082cb0ab28ad2283a4b219421be52fb0a51fb659205c878"
+  },
+  {
+    "source": "https://www.sina.cn/news/detail/5288300663276407.html",
+    "image": "https://wx4.sinaimg.cn/middle/005vZFWSgy1ic8i1drhkgg30xc0xc7x6.gif",
+    "sha256": "2b1daa8665f48b9ff69a94e9b11670a304580ab39d20e1f09998088ebf93f5e9",
+    "tag": "R10",
+    "slug": "capylulu",
+    "name": "水豚噜噜",
+    "credit": "水豚噜噜官方微博",
+    "variant": "正面，泪眼",
+    "thumb_sha256": "ead6d4ac8f710907eca4d07a53aa24b40150d1b4260e494f5b6c62a96595d61a"
+  },
+  {
+    "source": "https://www.sina.cn/news/detail/5288300663276407.html",
+    "image": "https://wx3.sinaimg.cn/middle/005vZFWSgy1ic8i1i9c6kg315o15o4r9.gif",
+    "sha256": "bb4467b516df4e59a242839eba2b28b65a43fd3d782f12a4ea88b63880066358",
+    "tag": "R11",
+    "slug": "capylulu",
+    "name": "水豚噜噜",
+    "credit": "水豚噜噜官方微博",
+    "variant": "远景，滑梯笑脸",
+    "thumb_sha256": "b7d15c3f16ec2156aa309c28608ccb96051fc1b5eb50472a11335d2bcd0bcdc1"
+  },
+  {
+    "source": "https://www.sina.cn/news/detail/5209060111812086.html",
+    "image": "https://wx4.sinaimg.cn/middle/005KjC7Jgy1i57pebuhdtj31kw1kwtql.jpg",
+    "sha256": "5e9f751e7eeee01c752e0043c99fd95e9573ca915ce3c540ba52d1ed4f67aa31",
+    "tag": "R12",
+    "slug": "capylulu",
+    "name": "水豚噜噜",
+    "credit": "水豚噜噜超话主持人转载，非官方原帖",
+    "variant": "二维画风，路锥帽",
+    "thumb_sha256": "e5c9a154b468c5395699330856a76138344ae2ba68cda1d0cb6493165f0177b3",
+    "box": [
+      0,
+      0,
+      690,
+      649
+    ]
+  },
+  {
+    "source": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16",
+    "image": "https://pic.kts.g.mi.com/26657380143e914cd75a5abbb69bc3a94746470833922905999.jpg",
+    "sha256": "087d13c81505d9f31999fbbf9029e523aa00ddfeba6db96f01a0b6c99eeeed7e",
+    "tag": "R13",
+    "slug": "capylulu",
+    "name": "水豚噜噜",
+    "credit": "西普大陆联动角色卡",
+    "variant": "游戏模型，侧身站立",
+    "box": [
+      570,
+      285,
+      990,
+      860
+    ],
+    "thumb_sha256": "814826f7f69d4829b717b856d3bb864140545d2d435b7393692ad0bd29e4b8c3"
+  },
+  {
+    "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+    "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/juvenile-02.webp",
+    "sha256": "18242ca05b729c7551712e641cb023ddda3fdb08edcb0715194c8db67cab4387",
+    "tag": "R14",
+    "slug": "milky-frog",
+    "name": "奶蛙",
+    "credit": "Neta 奶蛙百科",
+    "variant": "幼态，双手叉腰",
+    "thumb_sha256": "49b5e09ec2b82c96d16e955222514261854fea9e80244073293c5dbda3c9948c"
+  },
+  {
+    "source": "https://milkyfrog.com/design",
+    "image": "https://static.milkyfrog.com/assets/family/fam-01-cacf4573.webp",
+    "sha256": "de3a43ea8d34db5d10e357856e8676692fb2e51c5527066b5363888d5171cb8d",
+    "tag": "R15",
+    "slug": "milky-frog",
+    "name": "奶蛙",
+    "credit": "Milky Frog 设计图鉴",
+    "variant": "小奶蛙，抬腿张臂",
+    "thumb_sha256": "362a474965c153a41bf81be11c2ddd60abde93eedc8beba0dc9db875b3679522"
+  },
+  {
+    "source": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/index.html",
+    "image": "https://works.cohub.live/w/0d0f026e-322c-4d1b-bd87-3d67c2ba7454/milk-frog-wiki/839b74847078/content/archive/mature-classic-02.webp",
+    "sha256": "098251fb15b0451b45ce7a73871b875bf65088871feefefde7eeea2ce726f3f6",
+    "tag": "R16",
+    "slug": "milky-frog",
+    "name": "奶蛙",
+    "credit": "Neta 奶蛙百科",
+    "variant": "成熟态，弓步挥掌",
+    "thumb_sha256": "9447582e98356d1527e9b8afe52a88f6bc4216d67894e0db9ca0fd62ae7bd167"
+  },
+  {
+    "source": "https://naiwahub.com/zh/memes/ghn-naiwa-wallpaper-8b65f3ff8b38",
+    "image": "https://naiwahub.com/media/naiwa/ghn-naiwa-wallpaper-8b65f3ff8b38-poster.webp",
+    "sha256": "7cee9a3ff4fa9e2a4952700dd6c908cef835d7e02829fa16ec431601aeaea177",
+    "tag": "R17",
+    "slug": "milky-frog",
+    "name": "奶蛙",
+    "credit": "Naiwa Hub 社区图集",
+    "variant": "双手抱头，张嘴",
+    "thumb_sha256": "e3a5b86a196b353a4ff9c1eb6a2c3e21d6ab50b953128073d82534abfc672489"
+  },
+  {
+    "source": "https://milkyfrog.com/design",
+    "image": "https://static.milkyfrog.com/assets/family/fam-02-1129e7f1.webp",
+    "sha256": "da4f3f3a3207ce4d14fe3cc61585b1a2fc8f7206ad10f7a9dd52535c292f2b01",
+    "tag": "R18",
+    "slug": "milk-egg",
+    "name": "奶蛋",
+    "credit": "Milky Frog 设计图鉴",
+    "variant": "蛋形，正面绿眼",
+    "thumb_sha256": "ab6bdce18974f973ae8488f84243402d9158a3110098e78ad0394482cd47c59e"
+  },
+  {
+    "source": "https://www.nailoong.com/business/ipIncubation/",
+    "image": "https://www.nailoong.com/_ipx/q_85/img/business/nl_cute_3d.png",
+    "sha256": "c781e9e6f4ec8c0ef776dfa2fa4dabbfb0a47376c069c9618c732a4c251f5573",
+    "tag": "R19",
+    "slug": "milk-dragon",
+    "name": "奶龙",
+    "credit": "第七印象",
+    "variant": "Q 版三维形象",
+    "thumb_sha256": "713de2bc3c7b96ff21a20e857e4f2ca6594a51af58d00fb4eac583e8374de3f2"
+  },
+  {
+    "source": "https://kyodonewsprwire.jp/release/202411150050",
+    "image": "https://cdn.kyodonewsprwire.jp/prwfile/release/M000010/202411150050/_prw_OI1fl_4QObfhZB.jpg",
+    "sha256": "a56b6078505694ea9e32bf9ce9f5c92f9944dc036a0e190a3ef6a5a6a92f4d98",
+    "tag": "R20",
+    "slug": "da-wan-ji",
+    "name": "大湾鸡",
+    "credit": "十五运会吉祥物发布稿",
+    "variant": "双角色标准形象",
+    "thumb_sha256": "a43288da7b2d6308f59adeb66938bb3fed0e7f008ae0e6ce237b6df788065f96"
+  },
+  {
+    "source": "https://comic.le.com/zt/xiyy/index.shtml",
+    "image": "https://i3.letvimg.com/cms/201208/06/8abee215d75e4e6dfcf12cf86fcec7a02321.png",
+    "sha256": "67f3cbbb7b408504bbaf6e24e1efe5e05523d404838357c2ae1103a7d68dfe5e",
+    "tag": "R21",
+    "slug": "tibbie",
+    "name": "美羊羊",
+    "credit": "乐视动漫角色资料",
+    "variant": "粉色蝴蝶结",
+    "thumb_sha256": "848884c972b8e12d72e197dd8855b0efa8a704d49199721d4e1b94589210f904"
+  },
+  {
+    "source": "https://comic.le.com/zt/xiyy/index.shtml",
+    "image": "https://i1.letvimg.com/cms/201208/06/8a2d4783c21e8296db0225bb0f2443933831.png",
+    "sha256": "aad2e0c2ed891a24e3b5e54900a78370aaa17e166f74936dc095026440ea9e26",
+    "tag": "R22",
+    "slug": "paddi",
+    "name": "懒羊羊",
+    "credit": "乐视动漫角色资料",
+    "variant": "头顶卷毛",
+    "thumb_sha256": "7a5b59051cd6dad3c393ed53152aa93ef733133acf74ed8b718cc0122b99d2b6"
+  },
+  {
+    "source": "https://comic.le.com/zt/xiyy/index.shtml",
+    "image": "https://i0.letvimg.com/cms/201208/06/30bc354c750634c36a42ae1bcf2879f89940.png",
+    "sha256": "6bc7a6738a199ad00c3fad0cbcd2b479973dffd1692b20d55aff715d1a9f78ae",
+    "tag": "R23",
+    "slug": "wolffy",
+    "name": "灰太狼",
+    "credit": "乐视动漫角色资料",
+    "variant": "补丁帽和刀疤",
+    "thumb_sha256": "f965d27bb1324ed11a6e28bf780d907f21c2105e0c018088b81b1bfd6bec3877"
+  },
+  {
+    "source": "https://game.xiaomi.com/viewpoint/1613613506_1745937400216_16",
+    "image": "https://pic.kts.g.mi.com/2ce522e96009c33aca515ac02de9775a7894664577792730170.jpg",
+    "sha256": "5a9b18dd28419458d1a60d94f20ef0674539a97a80c55e8f7da9db6482ddf522",
+    "tag": "R24",
+    "slug": "pingtouge",
+    "name": "平头哥",
+    "credit": "西普大陆联动角色卡",
+    "variant": "蜜獾，黄色上衣",
+    "box": [
+      595,
+      197,
+      998,
+      859
+    ],
+    "thumb_sha256": "b3a7308bf52c846b9177f5706882b715ca45e76481d1a54177ab8454181fc309"
+  },
+  {
+    "source": "https://milkyfrog.com/design",
+    "image": "https://static.milkyfrog.com/assets/family/fam-03-76e07cb5.webp",
+    "sha256": "60e6f728fb2cd7fbc43d1eb251faa2a2fbdde3490f81fa25466650c52725921b",
+    "tag": "R25",
+    "slug": "milk-mouse",
+    "name": "奶鼠",
+    "credit": "Milky Frog 设计图鉴",
+    "variant": "大圆耳，细尾",
+    "control": true,
+    "thumb_sha256": "d13e8373d8b16fe051c08cc694a0c37608319a34d54e6d551858eae25ccfb882"
+  },
+  {
+    "source": "https://milkyfrog.com/design",
+    "image": "https://static.milkyfrog.com/assets/family/fam-06-d3d910e9.webp",
+    "sha256": "c83eb7e599dafc03ddce50935b4d56c9655b22b6be22d0d875abf664baf4110c",
+    "tag": "R26",
+    "slug": "milk-bean",
+    "name": "奶豆",
+    "credit": "Milky Frog 设计图鉴",
+    "variant": "圆身短腿",
+    "control": true,
+    "thumb_sha256": "46d4ac68d4be3c8ea8dc8710c610be8e0989d9c289e0a0dff93b79ba82181632"
+  },
+  {
+    "source": "https://milkyfrog.com/design",
+    "image": "https://static.milkyfrog.com/assets/family/fam-11-336879ba.webp",
+    "sha256": "24cc74368b137b6f39c94f1bf25b2044fbf9c90994ff221ecd5bad7c2eeffda5",
+    "tag": "R27",
+    "slug": "milk-cat",
+    "name": "奶猫",
+    "credit": "Milky Frog 设计图鉴",
+    "variant": "尖耳猫形",
+    "control": true,
+    "thumb_sha256": "fd7a25fd50cc1a4db534df3a2b3f944f147e721cbbc4266f0afd2bfac3e5822a"
+  },
+  {
+    "source": "https://capybara.cn/brand-story/index.html",
+    "image": "https://capybara.cn/brand-story/img/SketchPng15505015ddcbf7059759b0ee2b128e95badb662f75aeb1f26a79f0ce3f66ebeb.png",
+    "sha256": "01c7048c42126ad83a04bd73147762e4f46501b3c7e3dd2dd0ad8a2e4ec8fd32",
+    "tag": "R28",
+    "slug": "little-capybara",
+    "name": "卡皮巴拉小黄豚",
+    "credit": "卡皮巴拉小黄豚品牌故事",
+    "variant": "扁平棕色，长鼻线",
+    "control": true,
+    "thumb_sha256": "513db59ee3754601dadd16b15de7cdc888d75f52df655c7d6e76970bf5feda0f"
   }
 ]
