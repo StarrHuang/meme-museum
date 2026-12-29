@@ -105,6 +105,24 @@ def test_references_fail_closed(tmp_path):
         checked_tile(row,tmp_path)
 
 
+def test_cache_only_the_versioned_visual_encoder(tmp_path):
+    """带版本的精确资源可私有缓存。未指定版本、错误页、其他脚本和查询图不适用。"""
+    app = create_app(dict(TESTING=True, DATA_DIR=str(tmp_path), SQLALCHEMY_DATABASE_URI='sqlite://'))
+    client = app.test_client()
+    for suffix in ('visual/encoder-v1.bin', 'visual/encoder.js?v=1'):
+        response = client.get('/memes/static/'+suffix)
+        assert response.status_code == 200
+        assert response.cache_control.private and response.cache_control.max_age == 604800
+        assert 'immutable' in response.headers['Cache-Control']
+        assert 'Set-Cookie' not in response.headers
+        cached = client.get('/memes/static/'+suffix, headers={'If-None-Match': response.headers['ETag']})
+        assert cached.status_code == 304 and cached.cache_control.max_age == 604800
+    for other in ('visual/encoder.js','visual/encoder.js?v=2','visual/encoder.js?v=1&x=1',
+                  'visual/encoder-v1.bin?z','discover.js?v=17','other.bin'):
+        result = client.get('/memes/static/'+other)
+        assert 'immutable' not in result.headers.get('Cache-Control', '')
+
+
 def test_visual_neighbors_group_one_name():
     """同一角色多个角度只占一位，不把易混对照自动升级为角色。"""
     a = dict(tag='R1',slug='blue',name='蓝')

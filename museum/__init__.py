@@ -73,6 +73,13 @@ def create_app(config=None):
         if lang not in LOCALES:
             abort(404)
         g.lang=lang
+        # 只有这两份版本固定的公开文件与登录态无关。更新内容时须一起变更版本号。
+        if (request.endpoint == 'static' and request.method in ('GET', 'HEAD')
+                and ((request.view_args['filename'] == 'visual/encoder-v1.bin' and not request.query_string)
+                     or (request.view_args['filename'] == 'visual/encoder.js' and request.query_string == b'v=1'))):
+            g.user = None
+            g.visual_asset = True
+            return
         g.user=db.session.get(User,session["uid"]) if session.get("uid") else None
         if request.method in {"POST","PUT","PATCH","DELETE"}:
             expected=session.get("csrf","")
@@ -95,7 +102,9 @@ def create_app(config=None):
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="strict-origin-when-cross-origin"
         response.headers["X-Frame-Options"]="SAMEORIGIN"
-        if request.endpoint and (request.endpoint.startswith("community.") or request.endpoint.startswith("studio.")) or g.get("user"):
+        if g.get("visual_asset") and response.status_code in (200, 304):
+            response.headers["Cache-Control"]="private, max-age=604800, immutable"
+        elif request.endpoint and (request.endpoint.startswith("community.") or request.endpoint.startswith("studio.")) or g.get("user"):
             response.headers["Cache-Control"]="private, no-store"
         return response
     from .ops import grant_review

@@ -147,10 +147,12 @@
     input.parentElement.setAttribute('aria-busy','true')
     try{
       const {vector,pixels}=await sample(input.files[0])
-      const response=await fetch(prefix+'api/v1/visual-index?features=1')
+      // 用户选图后并行获取索引和运行一次本地编码，避免弱网串联等待。
+      const [response,query]=await Promise.all([
+        fetch(prefix+'api/v1/visual-index?features=1'),localFeature(pixels)
+      ])
       if(!response.ok){toast(labels.empty);return}
       const {items}=await response.json()
-      const query=items.some(item=>item.features) ? await localFeature(pixels) : null
       const unique=new Map()
       for(const item of items){
         const distances=[item.vector,...(item.references||[])].map((picture,i)=>
