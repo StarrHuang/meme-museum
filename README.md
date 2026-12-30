@@ -154,6 +154,10 @@ python tools/recall_rank.py queries.json work/refs work/nearby.json
 
 更新时先逐项审核 `work/references.json`，再更新 `museum/data/visual-references.json` 及 `museum/similarity.py` 中对应摘要。运行 `python tools/visual_index.py work/refs work/features.json --covers work/approved.json`。封面清单是逐项含 path 和 sha256 的已审原件数组。省略封面清单只重建参考图部分。复核合并后的全部特征及覆盖率，再更新 `museum/data/visual-features.json` 与对应摘要。图片本身留在审核机。模型来源和重建方法见 [编码器说明](museum/static/visual/NOTICE.md)。
 
+动画主图里有群像、黑边或多姿势设定图时，可以从同一张已审原件再取一至三个角色区域。将原件按摘要存为 `work/originals/<sha256>.img`，用 `python -m tools.visual_subjects work/originals work/subjects.json` 逐张复建。默认从 `museum/data/visual-subjects.json` 只读取标注。新增区域时用 `--regions` 指定列表，每项保留 slug、sha256 和 views。每个区域的 box 是校正方向后的左、上、右、下像素边界，thumb_sha256 由 `tools.recall_library.pixels(preview(pic))` 计算。
+
+复核后替换特征包并同步 `museum/similarity.py` 中的摘要。只在请求特征且公开档案、审核记录、主图、向量均匹配时附加区域。局部特征与整图共享一个结果位，不给原帖重复计分。回放题图不入库。站内返回相似图，不能把前十二命中率当成 Gemini 的身份识别准确率。
+
 ### 非定向发现与分平台原帖名次
 
 以最近一个完整 UTC 周的最后一天为截止日。发现过程不读角色库、历史作者或关注列表。先固定通用动画、漫画、插画搜索和公开趋势目录，在查看答案或按角色查证前冻结原帖清单。只用公开可见内容，平台不可读时记为缺失。

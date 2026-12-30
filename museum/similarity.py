@@ -23,6 +23,7 @@ from .collections import youtube_cover_id
 # 此摘要绑定经复核的 slug、来源、原图摘要及全部公开向量。更新前先离线复建并验收。
 _REFERENCE_INDEX_SHA256 = "5779de0165fd05f8f5d95d3efe13192e4394d8657e4f75ef5170f8fc287933fe"
 _FEATURE_INDEX_SHA256 = "df39fd19c92fd920c419456ee42b8f567e1ddd72fda723374e78a3eadd6d683c"
+_SUBJECT_INDEX_SHA256 = "1f6b471cde3fc13a3e496997f89e75f11e30de91016105ffb4c306862237f2dd"
 
 
 def checked_references(raw):
@@ -67,6 +68,39 @@ def append_features(item, index):
     features = [index.get(sha256(v.encode('ascii')).hexdigest()) for v in ordered]
     if any(features):
         item['features'] = features
+
+
+@lru_cache(maxsize=1)
+def _visual_subjects():
+    """按馆藏标识与原图双重索引。标注丢失或字节变化时仅停用局部特征。"""
+    path = Path(__file__).resolve().parent/'data'/'visual-subjects.json'
+    try:
+        if path.stat().st_size <= 256 * 1024:
+            raw = path.read_bytes()
+            if sha256(raw).hexdigest() == _SUBJECT_INDEX_SHA256:
+                return {(row['slug'], row['sha256']):
+                        tuple((v['vector'], v['feature']) for v in row['views'])
+                        for row in json.loads(raw)}
+    except OSError:
+        pass
+    return {}
+
+
+def append_subjects(item, entry, candidate):
+    """只给仍在公开展示的核准主图补充局部特征。同名作品和变更过的图片不继承。"""
+    from .creator_intake import record_for
+    if (not candidate or item['src'] != candidate.src or item['vector'] != candidate.vector
+            or not item.get('features') or not item['features'][0]):
+        return
+    views = _visual_subjects().get((entry.slug, candidate.digest))
+    if not views or not (row := record_for(entry)):
+        return
+    art = row['card']['art']
+    if art['image'] != candidate.src or art['sha256'] != candidate.digest:
+        return
+    # 独立分配数组，避免修改其他请求复用的参考库。
+    item['references'] = [*item.get('references', ()), *(v for v, _ in views)]
+    item['features'] = [*item['features'], *(f for _, f in views)]
 
 
 class ImageSample(db.Model):
@@ -162,6 +196,8 @@ def visual_index(lang):
                     item["references"]=references
                 if features:
                     append_features(item, features)
+                    if isinstance(obj, Entry):
+                        append_subjects(item, obj, candidate)
                 vectors.append(item)
     response=jsonify(items=vectors)
     response.headers["Cache-Control"]="private, max-age=300"
