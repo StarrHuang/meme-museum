@@ -52,3 +52,16 @@
 
 .atelier .instant-remix .press-flag{display:flex;align-items:center;gap:7px;font:500 14px/1.35 var(--display);cursor:pointer;min-height:34px;color:#374135}
 .atelier .instant-remix .press-flag input{width:18px;height:18px;accent-color:#1b271e;margin:0}
+/* 复制与分享均可触控。剪贴板不可用时仍保留本地下载。 */
+.atelier .instant-actions #copy-caption{background:transparent;border-color:transparent;text-underline-offset:4px;text-decoration:underline}
+.atelier .instant-actions #copy-png{background:#172334;border-color:#172334;color:#fff}
+.atelier .instant-actions :is(#copy-caption,#copy-template,#copy-credit){line-height:1.2;color:#172334}
+@media(max-width:720px){
+  .atelier[data-quick] .instant-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:5px}
+  .atelier[data-quick] .instant-actions button{white-space:normal;overflow-wrap:anywhere;font-size:14px;padding:8px 6px;line-height:1.2;min-height:44px}
+  .atelier[data-quick] .instant-actions :is(#copy-template,#export-gif:has(+[hidden])){grid-column:auto}
+  .atelier[data-quick] .instant-actions #copy-credit{grid-column:auto}
+  .atelier[data-quick] .instant-actions:has(#send-file:not([hidden])) #copy-credit{grid-column:1/-1;min-height:36px}
+  .atelier[data-quick] .reply-buttons{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;max-width:100%;padding-bottom:3px}
+  .atelier[data-quick] .reply-buttons button{flex:0 0 auto;white-space:normal;max-width:80%}
+}

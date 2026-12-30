@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'atlas/macros.html' import look with context %}
+{% block content %}
+<div class="meaning-hub">
+  <header class="index-title"><h1>{{title}}</h1>{{look()}}</header>
+  <div class="meaning-intro">
+    <div><h2>{{L('What is a meme?', '什么是梗？', '¿Qué es un meme?', 'O que é um meme?', 'Qu’est-ce qu’un mème ?', 'ミームとは？', '밈이란?')}}</h2>
+      <p>{{description}}</p>
+      <a href="{{definition_source}}" rel="noreferrer">Cambridge Dictionary ↗</a></div>
+    <nav><a href="/memes/{{lang}}/templates/">{{t('templates')}} ↗</a>
+      <a href="/memes/{{lang}}/wiki/">Meme Wiki ↗</a></nav>
+  </div>
+  <div class="meaning-list">
+  {% for card in cards %}
+    <article>
+      <a class="meaning-visual" href="{{card.url}}" aria-label="{{card.title}}">
+        {% if card.src %}<img referrerpolicy="no-referrer" src="{{card.src}}" alt="{{card.title}}" width="250" height="200" {% if loop.index>4 %}loading="lazy"{% endif %}>{% else %}<b>{{card.title[:1]}}</b>{% endif %}
+      </a>
+      <div>
+        <h2><a href="{{card.url}}#meaning">{{card.title}} ↗</a></h2>
+        <p>{{card.meaning}}</p>
+        <a class="meaning-example" href="{{card.url}}#meaning">{{L('See an example','看用法','Ver ejemplo','Ver exemplo','Voir un exemple','例を見る','예시 보기')}} →</a>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}

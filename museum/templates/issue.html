@@ -29,7 +29,7 @@
       <p>{{coverage.platforms}} {{L('platforms','个平台','plataformas','plataformas','plateformes','サービス','개 플랫폼')}} · {{'{:,}'.format(coverage.titles)}} {{L('titles','条标题','títulos','títulos','titres','件の見出し','개 제목')}} · {{issue.tracked}} {{L('records checked','个馆藏档案参与匹配','fichas cotejadas','registros verificados','fiches comparées','件の照合対象','개 대조 항목')}}</p>
       <ul>{% for board,n in coverage.boards.items() %}<li>{{board_labels[board]}} <b>{{n}}/{{coverage.days}}</b></li>{% endfor %}</ul>
     </details>
-    <nav><a href="data.csv" download>{{L('Matches','命中明细','Coincidencias','Ocorrências','Résultats','該当記録','상세')}} CSV ↓</a>
+    <nav>{% if days %}<a href="#daily">{{L('Daily','逐日榜','Por día','Por dia','Par jour','日別','날짜별')}} ↓</a>{% endif %}<a href="data.csv" download>{{L('Matches','命中明细','Coincidencias','Ocorrências','Résultats','該当記録','상세')}} CSV ↓</a>
     <a href="sources.csv" download>{{L('Sources','来源','Fuentes','Fontes','Sources','出典','출처')}} CSV ↓</a></nav>
   </div>
   <div class="press-columns"><span>{{share_packet.scope}}</span><span>{{share_packet.metric}}</span></div>
@@ -59,6 +59,7 @@
     </li>
   {% endfor %}
   </ol>
+  {% include 'atlas/day.html' %}
   <nav class="press-history" aria-label="Meme Charts">
     {% for link in history %}<a href="{{link.url}}"{% if link.url == request.path %} aria-current="page"{% endif %}>{{link.label}} · {{link.end}}</a>{% endfor %}
   </nav>

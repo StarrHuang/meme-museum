@@ -9,13 +9,15 @@ import os
 import re
 import secrets
 from pathlib import Path
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from .exhibitions import depicts_real_people
-from .frog import work_text, PIXEL_WORK, PIXEL_ROOT, pixel_replies
+from .frog import work_text, PIXEL_WORK, PIXEL_ROOT
+from .play import suggestions
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file
 from werkzeug.security import generate_password_hash
-from .models import Entry as MuseumEntry, Work as MuseumWork
+from .models import Entry as MuseumEntry, Work as MuseumWork, User as MuseumUser
 from .assist import AI_DEMO_NAMES, AI_DEMO_SLUG, ASSIST_UI, seed_ai_assist_exhibit
 
 bp = Blueprint("studio", __name__, template_folder="templates", static_folder="static")
@@ -110,17 +112,21 @@ def studio(lang: str):
     selected = request.args.get("work", "signal-moth-lost-frequency")
     copy = COPY.get(lang, _COPY_FALLBACK)
     works = {}
-    for work in MuseumWork.query.filter_by(status="published", allow_remix=True).filter(MuseumWork.media_path.isnot(None)).order_by(MuseumWork.created_at.desc()).all():
-        if not _eligible_source(work):
+    sources = (MuseumWork.query.with_entities(MuseumWork, MuseumEntry)
+               .join(MuseumEntry, MuseumEntry.slug == MuseumWork.entry_slug)
+               .filter(MuseumWork.status == "published", MuseumWork.allow_remix.is_(True),
+                       MuseumWork.media_path.isnot(None), MuseumEntry.status == "published")
+               .order_by(MuseumWork.created_at.desc(), MuseumWork.slug))
+    for work, entry in sources:
+        if not _eligible_source(work, entry):
             continue
         spec=WORKS.get(work.slug,{})
-        entry = MuseumEntry.query.filter_by(slug=work.entry_slug, status="published").first()
         title=spec.get("title") if spec.get("entry_slug")==work.entry_slug else (AI_DEMO_NAMES if work.slug == AI_DEMO_SLUG else None)
         works[work.slug] = {"title": title or {lang: work_text(work,"title",lang), "en": work_text(work,"title","en")},
                             "art":spec.get("art"), "image_url": work.media_path, "entry_slug": work.entry_slug,
                             "license": work.license, "allow_remix": work.allow_remix,
-                            "allow_ai": work.allow_ai and _entry_permission(work.entry_slug, "allow_ai"),
-                            "allow_story": work.allow_story and _entry_permission(work.entry_slug,"allow_story"),
+                            "allow_ai": work.allow_ai and entry.details.get("allow_ai") is True,
+                            "allow_story": work.allow_story and entry.details.get("allow_story") is True,
                             "ai_notice": (entry.details or {}).get("ai_assistance_notice", {}) if entry and work.allow_ai else {}}
     if selected not in works:
         if "work" in request.args or not works:
@@ -128,17 +134,24 @@ def studio(lang: str):
         selected=next(iter(works))
     if PIXEL_WORK in works:
         works[PIXEL_WORK].update(export_credit="Maple498 · Naiwa Codex Pet · CC BY 4.0 · Remix", frames=[f"{PIXEL_ROOT}frame-{i}.png" for i in range(5)])
+    if selected != PIXEL_WORK:
+        work = MuseumWork.query.filter_by(slug=selected).one()
+        author = MuseumUser.query.filter_by(id=work.author_id).first()
+        if author:
+            works[selected]['export_credit'] = f"{author.handle} · {work.license} · Remix"
     http_ai_ready = bool((current_app.config.get("STUDIO_AI_URL") or os.getenv("STUDIO_AI_URL")) and (current_app.config.get("STUDIO_AI_TOKEN") or os.getenv("STUDIO_AI_TOKEN")))
     provider_ready = callable(current_app.config.get("STUDIO_AI_CREATOR")) or http_ai_ready
     reviewer_ready = callable(current_app.config.get("STUDIO_AI_PREFLIGHT")) or http_ai_ready
     ai_configured = provider_ready and reviewer_ready
     selected_source = works[selected]
-    replies = pixel_replies() if selected == PIXEL_WORK else {}
+    replies = suggestions(selected, selected_source["entry_slug"])
     example = request.args.get('reply', '')
     if example not in replies:
         example = ''
     ai_allowed = bool(selected_source.get("allow_ai"))
-    meta={"title":copy["title"], "replies":replies, "example":example}
+    domain = urlsplit(current_app.config["PUBLIC_ORIGIN"]).hostname
+    meta={"title":copy["title"], "replies":replies, "example":example,
+          "credit_url":domain+"/memes" if domain else ""}
     if not request.args:
         origin=current_app.config["PUBLIC_ORIGIN"].rstrip("/")
         canonical=origin+request.path
@@ -159,12 +172,14 @@ def _entry_permission(entry_slug: str, permission: str) -> bool:
     return bool(entry and not depicts_real_people(entry) and isinstance(entry.details, dict) and entry.details.get(permission) is True)
 
 
-def _eligible_source(work) -> bool:
+def _eligible_source(work, entry=None) -> bool:
     """筛选已公开且获准改编的非真人角色或模板作品。"""
-    if not work or not work.media_path or not work.allow_remix:
+    if not work or work.status != "published" or not work.media_path or not work.allow_remix:
         return False
-    entry = MuseumEntry.query.filter_by(slug=work.entry_slug, status="published").first()
-    return bool(entry and not depicts_real_people(entry) and entry.kind in {"character", "template"} and isinstance(entry.details, dict)
+    if entry is None:
+        entry = MuseumEntry.query.filter_by(slug=work.entry_slug, status="published").first()
+    return bool(entry and entry.slug == work.entry_slug and entry.status == "published"
+                and not depicts_real_people(entry) and entry.kind in {"character", "template"} and isinstance(entry.details, dict)
                 and entry.details.get("allow_remix") is True)
 
 

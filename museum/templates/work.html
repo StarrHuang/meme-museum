@@ -9,6 +9,11 @@
       {% if item.media_path %}<figure class="work-media"><img src="{{item.media_path}}" alt="{{title}}" fetchpriority="high">{% if work_source and work_source.preview_label %}<figcaption>{{ work_source.preview_label }}</figcaption>{% endif %}</figure>{% endif %}
       <div class="work-record">
         {% if item.body %}<p class="work-description" lang="{{lang if work_source else item.language}}">{{description if work_source else item.body}}</p>{% endif %}
+        {% if starters %}
+        <nav class="starter-links" aria-label="{{t('remix')}}">
+          {% for key, line in starters.items() %}<a href="/memes/{{lang}}/studio/?work={{item.slug}}&amp;reply={{key}}">{{line}} ↗</a>{% endfor %}
+        </nav>
+        {% endif %}
         <dl class="work-facts">
           <dt>{{L('Character / template','角色或模板','Personaje / plantilla','Personagem / modelo','Personnage ou modèle','キャラクター・テンプレート','캐릭터·템플릿')}}</dt><dd><a href="/memes/{{lang}}/wiki/{{entry.slug}}/">{{display_name(entry)}}</a></dd>
           {% if work_source and work_source.url %}<dt>{{L('Source','原始出处','Fuente','Fonte','Source','出典','출처')}}</dt><dd><a href="{{ work_source.url }}" rel="external">{{ work_source.title or work_source.credit or work_source.url }} ↗</a>{% if work_source.credit and work_source.credit != work_source.title %}<small>{% if work_source.image_url %}<a href="{{work_source.image_url}}">{{work_source.credit}}</a>{% else %}{{work_source.credit}}{% endif %}</small>{% endif %}</dd>{% endif %}

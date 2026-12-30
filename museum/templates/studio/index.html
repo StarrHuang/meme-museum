@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ copy.title }} · Meme Museum{% endblock %}
 {% block content %}
-<div class="atelier" data-quick="{{1 if replies else 0}}" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-ai-configured="{{ 'true' if ai_configured else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-assist-url="{{ url_for('studio.authorize_ai_assist') }}" data-assist-model-url="{{ url_for('static', filename='atelier-ai/model.json') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}" data-assist-ui="{{ assist_ui|tojson|forceescape }}">
+<div class="atelier" data-credit-url="{{credit_url}}" data-quick="{{1 if source.get('frames') else 0}}" data-lang="{{ lang }}" data-selected="{{ selected }}" data-ai-allowed="{{ 'true' if ai_allowed else 'false' }}" data-ai-configured="{{ 'true' if ai_configured else 'false' }}" data-frames='{{ source.get("frames",[])|tojson }}' data-export-credit="{{ source.get('export_credit','') }}" data-work-title="{{ source.title.get(lang,source.title.get('en','')) }}" data-entry-slug="{{ source.entry_slug }}" data-license="{{ source.license }}" data-source-remix="{{ 'true' if source.allow_remix else 'false' }}" data-source-ai="{{ 'true' if source.allow_ai else 'false' }}" data-source-story="{{ 'true' if source.allow_story else 'false' }}" data-gif-url="{{ url_for('studio.export_gif') }}" data-ai-url="{{ url_for('studio.create_ai_variation') }}" data-assist-url="{{ url_for('studio.authorize_ai_assist') }}" data-assist-model-url="{{ url_for('static', filename='atelier-ai/model.json') }}" data-preflight-url="{{ url_for('studio.preflight_image') }}" data-csrf="{{ csrf_token() }}" data-aux="{{ aux|tojson|forceescape }}" data-ui="{{ ui|tojson|forceescape }}" data-assist-ui="{{ assist_ui|tojson|forceescape }}">
   <header class="atelier-head">
     <div class="atelier-heading">
-      <h1>{{ source.title.get(lang,source.title.get('en','')) if replies else copy.title }}</h1>
+      <h1>{{ source.title.get(lang,source.title.get('en','')) if source.get('frames') or example else copy.title }}</h1>
     </div>
     <div class="atelier-links">
-      <a class="source-link" href="/memes/{{ lang }}/works/{{ selected }}/">{{ 'Maple498 · CC BY 4.0' if replies else source.title.get(lang,source.title.get('en','')) }} ↗</a>
-      {% if assist_demo_available and not replies %}<a class="source-link ai-demo-link" href="/memes/{{ lang }}/studio/?work=orbit-wisp-local-ai#assist-rights">{{ assist_ui.title }} ↗</a>{% endif %}
+      <a class="source-link" href="/memes/{{ lang }}/works/{{ selected }}/">{{ 'Maple498 · CC BY 4.0' if source.get('frames') else source.title.get(lang,source.title.get('en','')) }} ↗</a>
+      {% if assist_demo_available and not source.get('frames') %}<a class="source-link ai-demo-link" href="/memes/{{ lang }}/studio/?work=orbit-wisp-local-ai#assist-rights">{{ assist_ui.title }} ↗</a>{% endif %}
       {% if source.entry_slug == 'signal-moth' %}
       <a class="model-link" href="/memes/{{ lang }}/wiki/signal-moth/model/">{{ ui.model_3d }} ↗</a>
       <a class="source-link" href="/memes/static/exhibits/signal-moth-model-sheet.svg" target="_blank" rel="noopener">{{ copy.model_sheet }} ↗</a>
@@ -44,6 +44,8 @@
           <button type="button" class="primary" id="download-png" disabled>↓ PNG</button>
           <button type="button" id="export-gif" disabled>↓ GIF</button>
           <button type="button" id="send-file" hidden>{{L('Share','发送','Compartir','Enviar','Partager','送る','보내기')}} <span>PNG</span></button>
+          <button type="button" id="copy-png" disabled data-saved="{{L('Clipboard unavailable. Saving PNG.','无法写入剪贴板，改为下载图片。','No se puede copiar. Se guardará el PNG.','Não foi possível copiar. Salvando PNG.','Copie indisponible. Téléchargement du PNG.','コピーできないためPNGを保存します。','복사할 수 없어 PNG로 저장합니다.')}}">{{L('Copy image','复制图片','Copiar imagen','Copiar imagem','Copier l’image','画像をコピー','이미지 복사')}}</button>
+          <button type="button" id="copy-caption" disabled>{{L('Copy caption','复制配文','Copiar texto','Copiar legenda','Copier le texte','セリフをコピー','문구 복사')}}</button>
           <button type="button" id="copy-template">{{L('Copy template link','复制同款链接','Copiar enlace','Copiar link','Copier le lien','リンクをコピー','링크 복사')}}</button>
           {% if source.get('export_credit') %}<button type="button" id="copy-credit">{{L('Copy credit','复制署名','Copiar crédito','Copiar autoria','Copier le crédit','クレジットをコピー','출처 복사')}}</button>{% endif %}
         </div>
@@ -60,7 +62,7 @@
     </section>
 
     <aside class="editor-panel">
-      <details class="more-tools" {% if not replies %}open{% endif %}>
+      <details class="more-tools" {% if not source.get('frames') %}open{% endif %}>
       <summary>{{L('Layers & projects','图层与工程','Capas y proyectos','Camadas e projetos','Calques et projets','レイヤーとプロジェクト','레이어와 프로젝트')}}</summary>
       <section class="panel-block project-block">
         <div class="section-heading"><div><span class="section-kicker">01 / PROJECT</span><h2>{{ ui.save }}</h2></div><span class="autosave-dot" aria-hidden="true"></span></div>
@@ -118,6 +120,6 @@
 
   <section class="gallery"><div class="section-heading"><div><span class="section-kicker">COLLECTION / {{ '%02d'|format(works|length) }}</span><h2>{{ copy.works }}</h2></div></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span><small>{{ work.license }} · Remix {{ '✓' if work.allow_remix else '—' }} · AI {{ '✓' if work.allow_ai else '—' }}</small></a>{% endfor %}</div></section>
 </div>
-<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}?v=17">
-<script src="{{ url_for('studio.static', filename='studio.js') }}?v=17" defer></script>
+<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}?v=18">
+<script src="{{ url_for('studio.static', filename='studio.js') }}?v=18" defer></script>
 {% endblock %}

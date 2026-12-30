@@ -7,6 +7,7 @@ from flask import Blueprint, abort, current_app, g, jsonify, request
 from sqlalchemy import func, or_
 
 from .models import Entry, User, Work, db
+from . import play, meanings, translate as L
 from .public import public_entries, public_works, page, display_name, local, public_summary
 from .exhibitions import exhibition, depicts_real_people, EXHIBITS
 from .frog import cover_for, gallery, work_text, work_credit
@@ -44,7 +45,7 @@ def tag_matches(query):
     return hits
 
 
-def record(entity):
+def record(entity, parent=None):
     """生成只含可展示字段的卡片。作品卡保留改编入口和父角色标识。"""
     work = isinstance(entity, Work)
     slug = entity.slug
@@ -54,7 +55,7 @@ def record(entity):
     return dict(id=kind + "/" + slug, slug=slug, title=title, kind=kind,
                 src=src or "", url=f"/memes/{g.lang}/{kind}/{slug}/",
                 parent=entity.entry_slug if work else None,
-                remix=bool(work and _eligible_source(entity)), theme=STYLE.get(slug,"paper"))
+                remix=bool(work and _eligible_source(entity, parent)), theme=STYLE.get(slug,"paper"))
 
 
 def featured_works():
@@ -105,13 +106,18 @@ def find(query="", mode="all", offset=0, limit=60):
         return (bool(query and norm(title)==query), terms.get(obj.slug,0), bool(query and query in norm(title)),
                 bool(picture), bool(work and obj.allow_remix))
     pool.sort(key=score,reverse=True)
-    if mode == "remix":
-        pool = [x for x in pool if _eligible_source(x)]
     if mode=="all" and not query:
         pool = sorted(pool, key=lambda x: not bool(x.media_path if isinstance(x, Work) else cover_for(x)))
         groups = [[x for x in pool if isinstance(x, typ)] for typ in (Work,Entry)]
         pool = [items[i] for i in range(max(map(len,groups))) for items in groups if i<len(items)]
-    return [record(obj) for obj in pool[offset:offset+limit]], len(pool)
+    # 同页的作品共享一次角色查询，避免每张缩略图重复请求权限。
+    selected = pool if mode == "remix" else pool[offset:offset+limit]
+    needed = {obj.entry_slug for obj in selected if isinstance(obj, Work) and obj.allow_remix}
+    parents = {obj.slug: obj for obj in public_entries().filter(Entry.slug.in_(needed))} if needed else {}
+    if mode == "remix":
+        pool = [x for x in pool if x.entry_slug in parents and _eligible_source(x, parents[x.entry_slug])]
+    return [record(obj, parents.get(obj.entry_slug) if isinstance(obj, Work) else None)
+            for obj in pool[offset:offset+limit]], len(pool)
 
 
 def topic_cards(section, key):
@@ -195,11 +201,88 @@ def explore(lang):
     mode="templates" if request.path.endswith("/templates/") else request.args.get("type","all")
     if mode not in ("all","templates","works","wiki","remix","gif"):
         abort(404)
+    if request.path.endswith("/templates/") and not q:
+        return template_shelf(lang, None)
     n=max(1,request.args.get("page",1,type=int))
     cards,total=find(q,mode,(n-1)*60,60 if not personal else 1000)
     title=t("saved" if personal else "templates" if mode=="templates" else "explore")
     return grid_page(title,cards,mode=mode,q=q,personal=personal,total=total,number=n,
                      sections=[] if personal else [(k,groups(k)) for k in ("emotions","situations")])
+
+
+def meaning_cards():
+    """释义只跟随公开且仍有来源的档案，不从搜索硬凑条目。"""
+    entries = {e.slug: e for e in public_entries().filter(Entry.slug.in_(meanings.definitions()))}
+    return [dict(**record(entries[k]), **note) for k in meanings.definitions()
+            if k in entries and (note := meanings.guide(entries[k]))]
+
+
+@bp.get("/<lang>/meme-meaning/")
+def meaning_index(lang):
+    """用具体例子区分可复用格式和每次分享的上下文。"""
+    cards = meaning_cards()
+    label = meanings.label()
+    definition = meanings.definition()
+    source = "https://dictionary.cambridge.org/dictionary/english/meme"
+    data = as_list(cards)
+    data.update(citation=[source], about={"@type": "DefinedTerm", "name": "meme", "description": definition})
+    seo_title = L("Meme Meaning: What Is a Meme? Examples & Origins", "什么是梗？表情包的含义、出处与用法",
+                  "Qué es un meme y cómo se usa", "O que é um meme? Origem e exemplos",
+                  "Qu’est-ce qu’un mème ? Origines et exemples", "ミームとは？意味と使い方", "밈이란? 뜻과 사용 예시")
+    return page("atlas/guide.html", label, definition, index=bool(cards) and not request.args, seo_title=seo_title,
+                cards=cards, structured=data, definition_source=source,
+                social_image=next((c["src"] for c in cards if c["src"]), None))
+
+
+def playable():
+    """任何时候仅返回满足工厂双重授权的公开作品。"""
+    cards, _ = find(mode="remix", limit=2000)
+    lookup = {card["slug"]: card for card in cards}
+    return {slug: lookup[slug] for slug in (*play.PARENTS, *lookup) if slug in lookup}
+
+
+@bp.get("/<lang>/templates/<section>/")
+def template_shelf(lang, section):
+    """把有授权的创作入口和只可查阅的资料分开呈现。"""
+    topics = play.collections()
+    if section and section not in topics:
+        abort(404)
+    allowed = playable()
+    tabs = [(k, label) for k, (label, _, group) in topics.items()
+            if any(slug in allowed for slug, _ in group)]
+    if section:
+        heading, desc, picks = topics[section]
+        archive, total = [], 0
+    else:
+        heading = play.title()
+        desc = L("Pick a meme template, change the caption and save a PNG or GIF. Look up the meaning and source of classic formats.",
+                 "挑一张表情，换字后存成图片或 GIF。经典模板还可以查梗义、出处和例子。",
+                 "Elige una plantilla, cambia el texto y guarda un PNG o GIF. Consulta el origen de los clásicos.",
+                 "Escolha um modelo, mude o texto e salve em PNG ou GIF. Veja a origem dos clássicos.",
+                 "Choisissez un modèle, changez le texte et enregistrez un PNG ou un GIF. Retrouvez aussi les origines des classiques.",
+                 "画像を選んでセリフを入れ、PNGやGIFで保存。定番ミームの由来も調べられます。",
+                 "문구를 바꾸고 PNG나 GIF로 저장하세요. 유명한 짤의 유래도 알아보세요.")
+        picks = [(slug, None) for slug in allowed]
+        archive, total = find(mode="templates", limit=2000)
+    playable_cards = []
+    for slug, keys in picks:
+        if slug not in allowed:
+            continue
+        card = allowed[slug]
+        replies = play.suggestions(slug, card["parent"])
+        lines = [(key, replies[key]) for key in (keys or list(replies)[:2]) if key in replies]
+        playable_cards.append(dict(card, lines=lines))
+    if section and not playable_cards:
+        abort(404)
+    cards = playable_cards + archive
+    schema = as_list(cards)
+    if section:
+        base = current_app.config['PUBLIC_ORIGIN'] + f"/memes/{lang}/templates/"
+        schema['isPartOf'] = {"@type":"CollectionPage", "name":play.title(), "url":base}
+    return page("atlas/templates.html", heading, desc, index=bool(cards) and not request.args,
+                playable=playable_cards, archive=archive, tabs=tabs, section=section,
+                structured=schema, library_title=play.title(),
+                social_image=next((card['src'] for card in cards if card['src']), None))
 
 
 @bp.get("/<lang>/collections/")
@@ -277,8 +360,14 @@ def api_record(lang,slug):
 def public_tails():
     """站点地图仅纳入有真实馆藏的页面。"""
     tails=["explore/","collections/","creators/","universe/","developers/"]
-    if public_entries().filter_by(kind="template").first():
+    if meaning_cards():
+        tails.append("meme-meaning/")
+    available = playable()
+    if public_entries().filter_by(kind="template").first() or available:
         tails.append("templates/")
+    for section, (_, _, picks) in play.collections().items():
+        if any(slug in available for slug, _ in picks):
+            tails.append(f"templates/{section}/")
     for section in TOPICS:
         tails.extend(section+"/"+g["key"]+"/" for g in groups(section))
     tails.extend(f"wiki/{key}/versions/" for key, in public_entries().join(VisualEdition,VisualEdition.entry_slug==Entry.slug).filter(VisualEdition.state=="visible").with_entities(Entry.slug).group_by(Entry.slug).having(func.count()>1))
@@ -295,7 +384,7 @@ def public_tails():
 
 def install(app):
     """为全站设置统一发现入口。"""
-    app.jinja_env.globals.update(t=t,public_summary=public_summary,visual_editions=visual_editions,theme_for=lambda slug:STYLE.get(slug,"paper"))
+    app.jinja_env.globals.update(t=t,meaning_label=meanings.label,public_summary=public_summary,visual_editions=visual_editions,theme_for=lambda slug:STYLE.get(slug,"paper"))
 
 
 @bp.get("/<lang>/wiki/<slug>/memes/")

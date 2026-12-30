@@ -14,7 +14,7 @@
     {% else %}<p class="intro">{{description}}</p>{% endif %}
   </header>
   {% if mode=='heat' %}{% from 'atlas/macros.html' import rank_tabs with context %}{{rank_tabs()}}{% endif %}
-  {% if mode in ['wiki','works'] %}<nav class="ribbon">{% for path in ['explore','templates','collections','creators'] %}<a href="/memes/{{lang}}/{{path}}/">{{t(path)}}</a>{% endfor %}</nav>{% endif %}
+  {% if mode in ['wiki','works'] %}<nav class="ribbon">{% for path in ['explore','templates','collections','creators'] %}<a href="/memes/{{lang}}/{{path}}/">{{t(path)}}</a>{% endfor %}<a href="/memes/{{lang}}/meme-meaning/">{{meaning_label()}}</a></nav>{% endif %}
   <div class="collection-grid">
   {% for obj,metric in items %}
     {% if mode in ['wiki','heat'] %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% from 'atlas/macros.html' import tile, look, save with context %}
+{% block content %}
+<div class="template-library">
+  <header class="index-title"><h1>{{ title }}</h1>{{look()}}</header>
+  <nav class="library-choices" aria-label="{{library_title}}">
+    <a {% if not section %}aria-current="page"{% endif %} href="/memes/{{lang}}/templates/">{{t('all')}}</a>
+    {% for key,label in tabs %}<a href="/memes/{{lang}}/templates/{{key}}/" {% if key==section %}aria-current="page"{% endif %}>{{label}}</a>{% endfor %}
+    {% if archive %}<a href="#formats">{{L('Classic formats','经典模板','Formatos clásicos','Formatos clássicos','Classiques','定番','고전 밈')}} ↓</a>{% endif %}
+  </nav>
+  {% if section %}<p class="library-dek">{{description}}</p>{% endif %}
+  {% if playable %}<div class="play-list{% if section=='animated' %} play-single{% endif %}">
+    {% for card in playable %}
+    {% set editor='/memes/'~lang~'/studio/?work='~card.slug %}
+    <article class="play-item" data-item="{{card.id}}">
+      <div class="play-inner">
+        <a href="{{editor}}" class="play-image" aria-label="{{t('remix')}} · {{card.title}}">
+          <img src="{{card.src}}" alt="{{card.title}}" width="420" height="420" referrerpolicy="no-referrer" {% if loop.index>4 %}loading="lazy"{% endif %}>
+        </a>{{save(card.id)}}
+      </div>
+      <div class="play-copy">
+        <h2><a href="{{card.url}}">{{card.title.split(' · ')[0] if card.slug=='nai-wa-belly-laugh' else card.title}} ↗</a></h2>
+        {% if card.lines %}<div class="play-lines">
+        {% for key, text in card.lines %}<a href="{{editor}}&amp;reply={{key}}">{{text}} <span aria-hidden="true">↗</span></a>{% endfor %}
+        </div>{% endif %}
+        <a class="play-start" href="{{editor}}">{{L('Add your text','自己配字','Añadir texto','Adicionar texto','Ajouter du texte','文字を入れる','문구 넣기')}} <span aria-hidden="true">＋</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>{% endif %}
+  {% if archive %}
+  <section id="formats" class="play-classics">
+    <header><h2>{{L('Classic meme formats','经典模板图鉴','Memes clásicos','Memes clássicos','Mèmes classiques','定番ミーム図鑑','고전 밈 도감')}}</h2>
+      <a href="/memes/{{lang}}/meme-meaning/">{{meaning_label()}} ↗</a></header>
+    <div class="shelf loose">{% for card in archive %}{{tile(card, not playable and loop.index<=4)}}{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if not section and not archive and not playable %}<p class="empty">{{t('empty')}}</p>{% endif %}
+</div>
+{% endblock %}

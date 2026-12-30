@@ -3,8 +3,11 @@
 {% block content %}{% from 'atlas/macros.html' import tile,ribbon,look,rank_tabs with context %}
 <div class="discovery museum-home">
 <header class="discovery-heading">
-  <h1>{{ L('Culture charts','文化趋势榜','Tendencias culturales','Tendências culturais','Tendances culturelles','カルチャーランキング','문화 트렌드 차트') }}</h1>
+  <h1>{% if front %}{{L('Trending Memes','热门表情包与角色','Memes en tendencia','Memes em alta','Mèmes populaires','人気ミーム','인기 밈')}}{% else %}{{ L('Culture charts','文化趋势榜','Tendencias culturales','Tendências culturais','Tendances culturelles','カルチャーランキング','문화 트렌드 차트') }}{% endif %}</h1>
   {{look()}}</header>
+{% if front %}
+<nav class="make-or-learn"><a href="/memes/{{lang}}/templates/">{{L('Meme Templates','选模板做同款','Plantillas de memes','Modelos de memes','Modèles de mèmes','ミーム素材','밈 템플릿')}} ↗</a><a href="/memes/{{lang}}/meme-meaning/">{{meaning_label()}} →</a></nav>
+{% endif %}
 {{rank_tabs()}}
 {% if front and posts %}{% include 'atlas/post_strip.html' %}{% endif %}
 {% if issue_links %}<aside class="press-strip"><strong>Meme Charts</strong>

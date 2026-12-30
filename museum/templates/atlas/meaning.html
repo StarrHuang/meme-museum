@@ -1,0 +1,18 @@
+{% if guide %}
+<section id="meaning" class="meaning-note">
+  <div><h2>{{L('What it means','这个梗什么意思','Qué significa','O que significa','Signification','どんな意味？','무슨 뜻일까?')}}</h2>
+    <p>{{guide.meaning}}</p>
+    <a href="{{guide.source}}" rel="noreferrer">{{guide.host}} ↗</a>
+  </div>
+  <div><h3>{{L('Example','用法示例','Ejemplo','Exemplo','Exemple','使用例','사용 예시')}}</h3>
+    <p>{{guide.example}}</p>
+    <a href="/memes/{{lang}}/meme-meaning/">{{meaning_label()}} →</a>
+  </div>
+</section>
+{% endif %}
+{% if chart_mentions %}
+<nav class="chart-mentions" aria-label="Meme Charts">
+  <b>Meme Charts</b>
+  {% for mention in chart_mentions %}<a href="{{mention.url}}">{{mention.label}} <time datetime="{{mention.end}}">{{mention.end}}</time> <strong>#{{mention.rank}} ↗</strong></a>{% endfor %}
+</nav>
+{% endif %}

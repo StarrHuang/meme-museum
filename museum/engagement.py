@@ -35,14 +35,22 @@ def activity(lang):
         abort(400)
     action=data.get("action")
     path=data.get("id")
-    cite = ("card_open", "cite_copy", "card_download", "card_share", "x_intent", "visit_card", "visit_x")
-    if action not in ("save","share","export","discover", *cite) or not isinstance(path,str) or len(path)>170:
+    cite = ("card_open", "cite_copy", "card_download", "card_share", "x_intent", "visit_card", "visit_x",
+            "card_copy", "embed_copy", "visit_embed")
+    creative = ("caption_copy", "remix_copy", "image_copy", "visit_remix", "remix_export", "export_marked", "export_plain")
+    if action not in ("save","share","export","discover", *cite, *creative) or not isinstance(path,str) or len(path)>170:
         abort(400)
     kind,_,slug=path.partition("/")
+    if action in creative and kind != "works":
+        abort(400)
     if kind=="wiki":
         public_entries().filter(Entry.slug==slug).first_or_404()
     elif kind=="works":
-        public_works().filter(Work.slug==slug).first_or_404()
+        work = public_works().filter(Work.slug==slug).first_or_404()
+        if action in creative:
+            from .studio import _eligible_source
+            if not _eligible_source(work):
+                abort(404)
     elif kind == "rankings" and action in cite:
         series, sep, end = slug.partition("/")
         if not sep or (series, end) not in public_issues():
@@ -68,4 +76,10 @@ def report(lang):
     q=Engagement.query.filter_by(week=monday())
     sampled=q.with_entities(func.count(func.distinct(Engagement.visitor))).scalar()
     actions=dict(q.with_entities(Engagement.action,func.count(func.distinct(Engagement.visitor))).group_by(Engagement.action))
-    return jsonify(week=monday().isoformat(),opt_in_unique=sampled,by_action=actions)
+    # 分母与分子都是访客和作品在一周内的去重组合，跨作品不错误归因。
+    pairs = q.with_entities(Engagement.visitor, Engagement.item)
+    visits = pairs.filter_by(action="visit_remix")
+    paired = visits.intersect(pairs.filter_by(action="remix_export")).count()
+    total = visits.count()
+    remix = dict(visit_pairs=total, export_pairs=paired, rate=paired/total if total else None)
+    return jsonify(week=monday().isoformat(),opt_in_unique=sampled,by_action=actions,remix=remix)

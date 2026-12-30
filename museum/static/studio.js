@@ -26,6 +26,8 @@
   const png = document.getElementById('download-png');
   const gif = document.getElementById('export-gif');
   const suggestions = [...panel.querySelectorAll('[data-reply]')];
+  const copyPng = document.getElementById('copy-png');
+  const copyCaption = document.getElementById('copy-caption');
   let latestGif = null;
   let revision = 0;
   let ready = false;
@@ -40,14 +42,24 @@
     renderLayers();
     await restoreDraft(false);
     ready = true;
-    png.disabled = gif.disabled = false;
+    png.disabled = gif.disabled = copyPng.disabled = false;
     share.hidden = !hasShare;
     resetOutput();
   };
   if (artSrc) image.src = artSrc;
 
   const status = (message) => { document.getElementById('canvas-status').textContent = message; };
-  const emitExport = () => document.dispatchEvent(new CustomEvent('museum:export', { detail: root.dataset.selected }));
+  /** 只记录公开作品名及动作。不把配字、图片和图层发给统计接口。 */
+  function note(action) {
+    document.dispatchEvent(new CustomEvent('museum:cite',{detail:{action,id:'works/'+root.dataset.selected}}));
+  }
+  /** 同一作品从公开同款链接进入、成功导出才计入回流创作。 */
+  function emitExport() {
+    document.dispatchEvent(new CustomEvent('museum:export', { detail: root.dataset.selected }));
+    const args = new URL(location.href).searchParams;
+    if (args.get('via')==='remix' && args.get('work')===root.dataset.selected) note('remix_export');
+    note(museumMark.checked ? 'export_marked' : 'export_plain');
+  }
   const projectKey = ['museum','studio',root.dataset.lang,root.dataset.entrySlug,root.dataset.selected,panel.dataset.example].filter(Boolean).join(':');
   const cloneLayer = (item) => ({ ...item, src: item.type === 'image' ? (item.image?.src || item.src || '') : undefined, image: undefined });
   const captureSnapshot = () => ({
@@ -62,14 +74,14 @@
   function draw(pulse = 0, frame = sourceImage, guides = true, layers = objects, captionValue = document.getElementById('caption-input').value.trim()) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (frame) {
-      const pixelArt = Boolean(root.dataset.exportCredit);
+      const pixelArt = root.dataset.frames !== '[]';
       ctx.fillStyle = pixelArt ? '#f9edc7' : '#fff';
       ctx.fillRect(0, 0, 900, 900);
       ctx.imageSmoothingEnabled = !pixelArt;
-      const scale = (pixelArt ? 715 : 900) * (1 + pulse * .006) / Math.max(frame.naturalWidth || frame.width, frame.naturalHeight || frame.height);
+      const scale = (pixelArt ? 670 : 900) * (1 + pulse * .006) / Math.max(frame.naturalWidth || frame.width, frame.naturalHeight || frame.height);
       const w = frame.naturalWidth * scale;
       const h = frame.naturalHeight * scale;
-      ctx.drawImage(frame, (900-w)/2, (900-h)/2, w, h);
+      ctx.drawImage(frame, (900-w)/2, ((pixelArt ? 780 : 900)-h)/2, w, h);
     }
     for (const item of layers) {
       if (item.visible === false) continue;
@@ -94,23 +106,33 @@
       ctx.restore();
     }
     if (captionValue) {
-      ctx.save(); ctx.font = '600 34px "DM Sans", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-      ctx.fillStyle = '#172334'; ctx.globalAlpha = .84; ctx.fillRect(38, 790, 824, 72);
-      ctx.globalAlpha = 1; ctx.fillStyle = '#fff5da'; ctx.fillText(captionValue, 58, 844, 780); ctx.restore();
+      ctx.save();
+      ctx.font = '650 43px "Helvetica Neue", "PingFang SC", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#172334'; ctx.globalAlpha = .9; ctx.fillRect(28, 750, 844, 73);
+      ctx.globalAlpha = 1; ctx.fillStyle = '#fff5da'; ctx.fillText(captionValue, 48, 788, 802); ctx.restore();
     }
-    // 原作署名与网站出处分别绘制，取消网站署名不影响原作许可。
+    // 原作者与网站分区。关闭右侧网站标记不会移除作者、改编说明或许可。
     ctx.save();
+    ctx.textBaseline = 'middle';
     if (root.dataset.exportCredit) {
-      ctx.fillStyle = '#f9edc7'; ctx.fillRect(20, 866, 518, 32);
-      ctx.fillStyle = '#243521'; ctx.font = '19px sans-serif';
-      ctx.fillText(root.dataset.exportCredit, 32, 889, 500);
+      const parts = root.dataset.exportCredit.split(' · ');
+      const below = parts.splice(-2).join(' · ');
+      ctx.fillStyle = '#faf9f4'; ctx.fillRect(28, 829, 486, 63);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#16201b';
+      ctx.font = '600 26px "Helvetica Neue", sans-serif';
+      ctx.fillText(parts.join(' · '), 41, 847, 456);
+      ctx.font = '24px "Helvetica Neue", sans-serif';
+      ctx.fillText(below, 41, 876, 456);
     }
     if (museumMark.checked) {
-      const via = 'Meme Museum · ' + location.host + '/memes';
-      ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'right';
-      const width = Math.min(ctx.measureText(via).width, 320);
-      ctx.fillStyle = '#171c1b'; ctx.fillRect(868 - width, 866, width + 22, 32);
-      ctx.fillStyle = '#d5fa61'; ctx.fillText(via, 879, 889, 320);
+      ctx.fillStyle = '#161d1a'; ctx.fillRect(530, 829, 342, 63);
+      ctx.font = 'bold 34px Georgia, "Times New Roman", serif';
+      ctx.letterSpacing = '-.7px'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#d5fa61'; ctx.fillText('Meme Museum', 701, 849, 318);
+      ctx.font = '500 24px "Helvetica Neue", sans-serif';
+      ctx.letterSpacing = '0px'; ctx.fillStyle = '#fff';
+      ctx.fillText(root.dataset.creditUrl, 701, 878, 318);
     }
     ctx.restore();
   }
@@ -378,6 +400,7 @@
   /** 编辑发生后丢弃上一个 GIF，避免分享旧画面。 */
   function resetOutput() {
     revision++;
+    copyCaption.disabled = !caption.value.trim();
     latestGif = null;
     share.querySelector('span').textContent='PNG';
     feedback.textContent='';
@@ -388,17 +411,21 @@
   function templateLink() {
     const url = new URL(location.pathname, location.origin);
     url.searchParams.set('work',root.dataset.selected);
+    url.searchParams.set('via','remix');
     const preset=suggestions.find(button=>button.textContent===caption.value);
     if(preset)url.searchParams.set('reply',preset.dataset.reply);
     return url.href;
   }
   /** 只复制现成的公开地址或原作者署名。设备拒绝剪贴板权限时允许手动复制。 */
-  async function copyPublic(value) {
-    try{await navigator.clipboard.writeText(value);feedback.textContent=panel.dataset.copied}
+  async function copyPublic(value, action) {
+    try{await navigator.clipboard.writeText(value);feedback.textContent=panel.dataset.copied;if(action)note(action)}
     catch{window.prompt(root.dataset.workTitle,value)}
   }
   museumMark.addEventListener('change', () => { resetOutput(); draw(); });
-  document.getElementById('copy-template').addEventListener('click',()=>copyPublic(templateLink()));
+  document.getElementById('copy-template').addEventListener('click',()=>copyPublic(templateLink(),'remix_copy'));
+  copyCaption.addEventListener('click',()=>{
+    if (caption.value.trim()) copyPublic(caption.value.trim(),'caption_copy');
+  });
   document.getElementById('copy-credit')?.addEventListener('click',()=>{
     const source=root.querySelector('.atelier-links a.source-link').href;
     copyPublic([root.dataset.exportCredit,source].join('\n'));
@@ -410,6 +437,24 @@
     try{return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error(labels.image_size)),'image/png'))}
     finally{draw()}
   }
+  // 在点击回调中直接交给系统剪贴板，以保留移动浏览器的用户手势。
+  copyPng.addEventListener('click',async () => {
+    if (!ready) return;
+    const imageData = still();
+    const started = revision;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({'image/png':imageData})]);
+      if (started !== revision) return;
+      feedback.textContent=panel.dataset.copied;
+      note('image_copy'); emitExport();
+    } catch {
+      if (started !== revision) return;
+      try {
+        downloadBlob(await imageData,'meme-studio-remix.png');
+        feedback.textContent=copyPng.dataset.saved; emitExport();
+      } catch { feedback.textContent=labels.image_size; }
+    }
+  });
   png.addEventListener('click',async () => {
     if(!ready)return;
     try{
@@ -432,6 +477,7 @@
       if(!navigator.canShare({files}))throw new Error();
       const text=[root.dataset.exportCredit||root.dataset.workTitle,'via Meme Museum',link].join('\n');
       await navigator.share({files,title:root.dataset.workTitle,text});
+      note('share'); emitExport();
     }catch(error){
       if(error.name!=='AbortError'){
         if(blob){downloadBlob(blob,name);emitExport();feedback.textContent=panel.dataset.fallback}

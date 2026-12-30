@@ -74,7 +74,11 @@
   }
   document.addEventListener('museum:cite', e=>count(e.detail.action,e.detail.id))
   const via=new URL(location.href).searchParams.get('via')
-  if(document.getElementById('press-packet') && ['card','x'].includes(via)) count('visit_'+via,linked)
+  const editor=document.querySelector('.atelier[data-selected]')
+  if (editor && via==='remix' && new URL(location.href).searchParams.get('work')===editor.dataset.selected) {
+    count('visit_remix','works/'+editor.dataset.selected)
+  }
+  if(document.getElementById('press-packet') && ['card','x','embed'].includes(via)) count('visit_'+via,linked)
   document.addEventListener('museum:export',e=>count('export','works/'+e.detail))
   /** 保持浏览器端 RGB 采样和服务端白底标准网格一致。 */
   async function sample(file){

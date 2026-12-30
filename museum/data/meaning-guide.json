@@ -1,0 +1,338 @@
+{
+  "this-is-fine": {
+    "source": "https://gunshowcomic.com/648",
+    "meaning": {
+      "en": "When everything is going wrong, the dog’s calm reply makes pretending to cope the punchline.",
+      "zh": "一切都乱套了，还要装作没事。笑点在于狗的平静和满屋的火。",
+      "es": "El perro finge que todo va bien mientras la casa arde. La gracia está en su calma.",
+      "pt": "O cachorro age como se estivesse tudo bem enquanto a casa pega fogo.",
+      "fr": "Le chien reste calme au milieu des flammes. Il fait comme si tout allait bien.",
+      "ja": "大変な状況なのに平気なふり。火事と犬の冷静さの落差が笑いを生む。",
+      "ko": "주변이 불타는데도 태연한 척할 때 쓴다. 상황과 강아지의 표정이 정반대라 웃기다."
+    },
+    "example": {
+      "en": "Two minutes to present. One required update.",
+      "zh": "还有两分钟上台，电脑开始强制更新。",
+      "es": "Faltan dos minutos para presentar y toca actualizar el sistema.",
+      "pt": "Faltam dois minutos para apresentar e o sistema resolveu atualizar.",
+      "fr": "Deux minutes avant ma présentation, mise à jour obligatoire.",
+      "ja": "発表まであと2分。パソコンの更新が始まった。",
+      "ko": "발표 2분 전, 컴퓨터가 업데이트를 시작했다."
+    }
+  },
+  "two-buttons": {
+    "source": "https://jake-clark.tumblr.com/post/100946716432",
+    "meaning": {
+      "en": "Both choices have a cost. The more the person wants both at once, the better the joke works.",
+      "zh": "两边都想选，又没法兼得。越是左右为难，越适合用这张图。",
+      "es": "Las dos opciones tienen un precio y cuesta renunciar a cualquiera de ellas.",
+      "pt": "Cada escolha tem um preço. A graça é querer as duas ao mesmo tempo.",
+      "fr": "Les deux choix ont un coût et on voudrait les deux à la fois.",
+      "ja": "どちらも選びたいのに、片方しか選べないジレンマを表す。",
+      "ko": "둘 다 원하지만 하나만 골라야 하는 난처한 상황을 나타낸다."
+    },
+    "example": {
+      "en": "Get eight hours of sleep or see how the series ends.",
+      "zh": "睡够八小时，还是今晚就看到大结局？",
+      "es": "¿Dormir ocho horas o ver el final de la serie?",
+      "pt": "Dormir oito horas ou ver o fim da série?",
+      "fr": "Dormir huit heures ou finir la série ?",
+      "ja": "8時間寝るか、最終回まで見るか。",
+      "ko": "여덟 시간 자기 vs. 오늘 밤에 결말 보기."
+    }
+  },
+  "distracted-boyfriend": {
+    "source": "https://www.shutterstock.com/image-photo/disloyal-man-walking-his-girlfriend-looking-297886754",
+    "meaning": {
+      "en": "A new temptation draws attention away from an existing commitment. Read the three labels as roles in that conflict.",
+      "zh": "有了承诺，又被新鲜事物吸引。读者对照三处标签，就能看出谁动了心、谁被冷落。",
+      "es": "Una tentación nueva desvía la atención de un compromiso previo. Las etiquetas explican los tres papeles.",
+      "pt": "Uma tentação rouba a atenção de um compromisso. As três legendas dão sentido à cena.",
+      "fr": "Une nouvelle tentation fait oublier un engagement. Les trois légendes donnent leur rôle aux personnages.",
+      "ja": "目新しいものに気を取られ、大切な約束を忘れる。3つのラベルがそれぞれの役割を示す。",
+      "ko": "새로운 유혹에 눈이 팔려 기존의 약속을 잊는 상황이다. 세 라벨이 각 역할을 설명한다."
+    },
+    "example": {
+      "en": "Think of the moment a new hobby wins out over a half-finished one.",
+      "zh": "比如，旧爱好还没坚持两天，又迷上了新爱好。",
+      "es": "Piensa en dejar un pasatiempo a medias por uno nuevo.",
+      "pt": "É como largar um hobby pela metade ao descobrir outro.",
+      "fr": "Comme une passion toute neuve qui en éclipse une autre à peine commencée.",
+      "ja": "始めたばかりの趣味を放って、新しい趣味に夢中になるとき。",
+      "ko": "시작한 지 얼마 안 된 취미를 두고 다른 취미에 빠지는 순간."
+    }
+  },
+  "milky-frog": {
+    "source": "https://m.dutenews.com/n/article/60130922",
+    "meaning": {
+      "en": "A belly laugh reads as delight or disbelief. The sideways glance works when you suspect there is more to the story.",
+      "zh": "捧腹大笑可以表示笑到不行，也可以表示难以置信。觉得对方有事瞒着你，就用斜眼看的那张。",
+      "es": "La carcajada expresa diversión o incredulidad. La mirada de reojo sugiere que falta parte de la historia.",
+      "pt": "A gargalhada pode ser de alegria ou de incredulidade. O olhar de lado entrega a desconfiança.",
+      "fr": "Le fou rire exprime la joie ou l’incrédulité. Le regard en coin laisse entendre qu’on a des doutes.",
+      "ja": "大笑いは喜びや「うそでしょ」の反応に。何か裏がありそうなら横目の表情が合う。",
+      "ko": "배꼽 잡고 웃는 모습은 기쁠 때나 어이없을 때 쓴다. 뭔가 수상하다면 곁눈질하는 표정이 어울린다."
+    },
+    "example": {
+      "en": "“Just one more episode.” It’s already sunrise.",
+      "zh": "「再看一集就睡。」拉开窗帘，天亮了。",
+      "es": "«Un capítulo más». Ya está amaneciendo.",
+      "pt": "“Só mais um episódio.” Já amanheceu.",
+      "fr": "« Encore un épisode. » Le soleil se lève déjà.",
+      "ja": "「あと1話だけ」って、もう朝だよ。",
+      "ko": "“한 편만 더.” 벌써 해가 떴다."
+    }
+  },
+  "capylulu": {
+    "source": "https://www.chinalicensingexpo.com/cn/product/Cartoon-Animation-1849",
+    "meaning": {
+      "en": "The mandarin on Lulu’s head identifies this capybara. Its slow bath-time poses make a quiet reply to a hectic day.",
+      "zh": "看头顶那颗橘子，就能认出噜噜。忙了一整天，用它慢悠悠泡澡的样子表达想歇会儿。",
+      "es": "La mandarina en la cabeza distingue a Lulu. Su baño tranquilo viene bien tras un día agitado.",
+      "pt": "A tangerina na cabeça identifica Lulu. O banho tranquilo combina com o fim de um dia corrido.",
+      "fr": "La mandarine sur sa tête distingue Lulu. Son bain paisible évoque une pause après une journée chargée.",
+      "ja": "頭のみかんがルルの目印。慌ただしい一日の終わりに、のんびりお風呂に入る姿でひと休み。",
+      "ko": "머리 위 귤이 루루의 특징이다. 정신없는 하루 끝에 목욕하는 모습으로 쉬고 싶은 마음을 전한다."
+    },
+    "example": {
+      "en": "Today’s last appointment is with the bathtub.",
+      "zh": "今天最后一个会，跟浴缸开。",
+      "es": "Mi última cita de hoy es con la bañera.",
+      "pt": "Meu último compromisso é com a banheira.",
+      "fr": "Dernier rendez-vous de la journée avec ma baignoire.",
+      "ja": "本日最後の予定はお風呂です。",
+      "ko": "오늘 마지막 약속은 욕조랑."
+    }
+  },
+  "grus-plan": {
+    "source": "https://knowyourmeme.com/memes/grus-plan",
+    "meaning": {
+      "en": "Someone proudly explains a plan, then spots the flaw on their own slide. The last beat is the realization.",
+      "zh": "信心满满地介绍计划，讲到最后才看懂自己挖的坑。最后一格留给恍然大悟。",
+      "es": "Al explicar su gran plan, descubre el fallo en su propia diapositiva. La última viñeta es cuando cae en la cuenta.",
+      "pt": "A pessoa apresenta o plano toda confiante e só no fim vê o próprio erro.",
+      "fr": "On présente fièrement un plan avant d’en découvrir la faille sur sa propre diapo.",
+      "ja": "自信満々に計画を説明し、最後に自分で落とし穴に気づく。",
+      "ko": "계획을 자신 있게 설명하다 마지막에야 스스로 허점을 깨닫는다."
+    },
+    "example": {
+      "en": "Save time. Automate the task. Spend a week automating a two-minute task.",
+      "zh": "省时间，写个自动化，花一周搞定两分钟的活。",
+      "es": "Ahorrar tiempo. Automatizar. Tardar una semana en automatizar dos minutos de trabajo.",
+      "pt": "Poupar tempo. Automatizar. Gastar uma semana numa tarefa de dois minutos.",
+      "fr": "Gagner du temps. Automatiser. Passer une semaine sur une tâche de deux minutes.",
+      "ja": "時短のために自動化。2分の作業に1週間かけた。",
+      "ko": "시간 아끼려 자동화하기. 2분짜리 일에 일주일 쓰기."
+    }
+  },
+  "mocking-spongebob": {
+    "source": "https://knowyourmeme.com/memes/mocking-spongebob",
+    "meaning": {
+      "en": "Alternating capitals turns an echo into mockery. Repeating a claim this way signals that you do not buy it.",
+      "zh": "故意把英文字母大小写交替，再把对方的话重复一遍，语气就变成了挖苦。",
+      "es": "Alternar mayúsculas y minúsculas convierte una frase repetida en una burla.",
+      "pt": "Alternar maiúsculas e minúsculas dá um tom de deboche à frase repetida.",
+      "fr": "Alterner majuscules et minuscules donne un ton moqueur à la phrase répétée.",
+      "ja": "英語の大文字と小文字を交ぜ、相手の言葉をからかうように繰り返す。",
+      "ko": "영문 대소문자를 섞어 상대방의 말을 비꼬며 따라 한다."
+    },
+    "example": {
+      "en": "“It’s a quick fix.” → “iT’s A qUiCk FiX.”",
+      "zh": "比如，把「很快就好」用夸张的腔调再念一遍。",
+      "es": "«Es muy fácil» → «eS mUy FáCiL».",
+      "pt": "“É rapidinho” → “é RaPiDiNhO”.",
+      "fr": "« C’est facile » → « c’EsT fAcIlE ».",
+      "ja": "「すぐ終わるよ」を大げさに復唱する感じ。",
+      "ko": "“금방 끝나”를 과장된 말투로 따라 하는 느낌."
+    }
+  },
+  "party-parrot": {
+    "source": "https://cultofthepartyparrot.com/",
+    "meaning": {
+      "en": "The bobbing bird is a tiny group celebration. It works as a wordless cheer in a busy chat.",
+      "zh": "点头摇摆的鹦鹉像在开小派对。群里有好消息，发它就能一起庆祝。",
+      "es": "El loro que baila celebra las buenas noticias sin palabras en el chat.",
+      "pt": "O papagaio dançante comemora as boas notícias no grupo sem dizer nada.",
+      "fr": "Le perroquet qui se déhanche fête les bonnes nouvelles sans un mot.",
+      "ja": "首を振るオウムで、グループのうれしい知らせを言葉なしでお祝い。",
+      "ko": "고개를 흔드는 앵무새로 단체 채팅방의 좋은 소식을 말없이 축하한다."
+    },
+    "example": {
+      "en": "Tickets secured for the whole group!",
+      "zh": "全员抢到票了！",
+      "es": "¡Hay entradas para todo el grupo!",
+      "pt": "Conseguimos ingressos pra todo mundo!",
+      "fr": "On a des places pour tout le monde !",
+      "ja": "全員分のチケット取れた！",
+      "ko": "다 같이 갈 티켓 예매 성공!"
+    }
+  },
+  "imgflip-131087935": {
+    "source": "https://knowyourmeme.com/memes/running-away-balloon",
+    "meaning": {
+      "en": "The balloon is something almost within reach. A second force pulls the person back just in time to spoil it.",
+      "zh": "气球是眼看就能得到的东西，身后却有股力量偏偏在这时把人拉回去。",
+      "es": "El globo representa algo casi al alcance. Otra fuerza impide llegar a él.",
+      "pt": "O balão está quase ao alcance quando algo puxa a pessoa de volta.",
+      "fr": "Le ballon est à portée de main, puis quelque chose vous tire en arrière.",
+      "ja": "もう少しで手に届く風船。そこへ何かが後ろから引き止める。",
+      "ko": "풍선은 거의 손에 넣을 뻔한 무언가다. 딱 그 순간 다른 힘이 뒤로 끌어당긴다."
+    },
+    "example": {
+      "en": "Nearly asleep, then I remember an email I forgot to send.",
+      "zh": "快睡着了，突然想起有封邮件忘发。",
+      "es": "Casi dormido, me acuerdo del correo que no envié.",
+      "pt": "Quase dormindo e lembro do e-mail que não enviei.",
+      "fr": "Sur le point de dormir, je repense au courriel que j’ai oublié d’envoyer.",
+      "ja": "寝落ち寸前で、送り忘れたメールを思い出す。",
+      "ko": "잠들기 직전에 깜빡한 메일이 떠올랐다."
+    }
+  },
+  "say-i-am-alive": {
+    "source": "https://www.reddit.com/r/coaxedintoasnafu/comments/1qtavj9/coaxed_into_believing_weve_created_sentience/",
+    "meaning": {
+      "en": "The machine repeats exactly what it was told to say. The joke is mistaking obedience for independent evidence.",
+      "zh": "机器只是在复述指令，人却把这当成了独立证据。",
+      "es": "La máquina repite lo que le piden. El chiste es confundir obediencia con una prueba independiente.",
+      "pt": "A máquina repete a ordem e alguém toma a resposta como prova independente.",
+      "fr": "La machine répète ce qu’on lui dicte. On confond alors obéissance et preuve indépendante.",
+      "ja": "命じられた通り復唱した答えを、独立した証拠として扱うのがオチ。",
+      "ko": "시킨 대로 따라 한 답변을 독립적인 증거로 착각하는 게 웃음의 포인트다."
+    },
+    "example": {
+      "en": "I told my alarm to call me a morning person. Case closed.",
+      "zh": "我让闹钟夸我早起。证据确凿。",
+      "es": "Le pedí a mi alarma que me llamara madrugador. Caso cerrado.",
+      "pt": "Pedi ao despertador pra dizer que acordo cedo. Tá provado.",
+      "fr": "J’ai dit à mon réveil de me traiter de lève-tôt. Affaire classée.",
+      "ja": "目覚ましに「早起きだね」と言わせた。これで証明完了。",
+      "ko": "알람에게 나를 아침형 인간이라 부르라고 했다. 증명 끝."
+    }
+  },
+  "tempura-cat": {
+    "source": "https://x.com/shinypotato____/status/2128919370856624501",
+    "meaning": {
+      "en": "The joke swaps “temper” for “tempura”. The fried-shrimp cat is one small annoyance away from snapping.",
+      "zh": "英语里的 temper 和 tempura 听起来很像。炸虾猫借谐音表示再惹一下就要炸了。",
+      "es": "El juego entre «temper» y «tempura» en inglés anuncia que el gato está a punto de perder la paciencia.",
+      "pt": "O trocadilho inglês com “temper” e “tempura” diz que o gato está quase perdendo a paciência.",
+      "fr": "Le jeu de mots anglais entre « temper » et « tempura » annonce que le chat va perdre patience.",
+      "ja": "英語のtemperとtempuraを掛けたダジャレ。あと少しでキレそうな気持ちを表す。",
+      "ko": "영어 temper와 tempura의 발음으로 장난친다. 한 번만 더 건드리면 터질 것 같은 기분이다."
+    },
+    "example": {
+      "en": "If the printer jams one more time…",
+      "zh": "打印机再卡一次试试……",
+      "es": "Como se atasque otra vez la impresora…",
+      "pt": "Se a impressora travar mais uma vez…",
+      "fr": "Si l’imprimante se bloque encore une fois…",
+      "ja": "あと一回でも紙詰まりしたら……",
+      "ko": "프린터 한 번만 더 걸리면…"
+    }
+  },
+  "lalala-pipipi": {
+    "source": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+    "meaning": {
+      "en": "The camera stays overhead while moods change in seconds. The sudden switch carries the joke.",
+      "zh": "镜头一直从上往下拍，角色几秒内从生气到委屈再到开心。笑点全在情绪急转弯。",
+      "es": "La cámara mira desde arriba mientras el ánimo cambia en segundos. El giro repentino es la gracia.",
+      "pt": "A câmera olha de cima e o humor vira em segundos. A mudança faz a graça.",
+      "fr": "La caméra reste au-dessus du personnage. Son humeur change brusquement en quelques secondes.",
+      "ja": "真上からの構図のまま、数秒で変わる気分を楽しむミーム。",
+      "ko": "위에서 내려다보는 구도는 그대로인데 감정만 몇 초 만에 휙휙 바뀐다."
+    },
+    "example": {
+      "en": "Train delayed. I missed it anyway. A seat just opened up.",
+      "zh": "车晚点了。还好，我也迟到了。居然还有座！",
+      "es": "Tren retrasado. Yo también llego tarde. ¡Hay asiento!",
+      "pt": "Trem atrasado. Eu também. E ainda achei lugar!",
+      "fr": "Train en retard. Moi aussi. Et une place libre !",
+      "ja": "電車が遅延。自分も遅刻。しかも座れた！",
+      "ko": "기차 지연. 나도 늦음. 심지어 자리가 났다!"
+    }
+  },
+  "polar-bear-2026": {
+    "source": "https://www.tiktok.com/@gmd_arahis/video/7215152888874634501",
+    "meaning": {
+      "en": "A strange bear and a precise date look like a prediction. The image leaves the viewer guessing what the prediction is.",
+      "zh": "一只模样古怪的熊配上具体日期，看起来像预言，却不说那天会发生什么。",
+      "es": "Un oso extraño y una fecha concreta parecen una profecía que nadie explica.",
+      "pt": "Um urso estranho e uma data exata parecem uma previsão que ninguém explica.",
+      "fr": "Un ours étrange et une date précise évoquent une prophétie sans en donner la clé.",
+      "ja": "不思議なクマに日付を添えると、何が起きるのか分からない予言のように見える。",
+      "ko": "이상한 곰 옆에 정확한 날짜가 붙어 무슨 일이 일어날지 알 수 없는 예언처럼 보인다."
+    },
+    "example": {
+      "en": "An unexplained calendar reminder from three years ago.",
+      "zh": "三年前的我设了个提醒，只写了日期。",
+      "es": "Un recordatorio sin explicación de hace tres años.",
+      "pt": "Um lembrete sem explicação de três anos atrás.",
+      "fr": "Un rappel sans explication programmé il y a trois ans.",
+      "ja": "3年前の自分が残した、説明のない予定。",
+      "ko": "3년 전의 내가 남긴 설명 없는 일정."
+    }
+  },
+  "randy-dance": {
+    "source": "https://www.youtube.com/watch?v=2mfDf195lq4",
+    "meaning": {
+      "en": "A repeated dance step can say that the celebration has already started. Other versions keep the rhythm and swap the dancer.",
+      "zh": "一个舞步反复循环，像是已经提前庆祝起来。不同版本保留节奏，换掉跳舞的角色。",
+      "es": "El paso repetido anuncia una celebración. Otras versiones cambian al bailarín y conservan el ritmo.",
+      "pt": "O passo repetido sugere comemoração. Outras versões trocam quem dança e mantêm o ritmo.",
+      "fr": "Le pas en boucle donne un air de fête. Le rythme reste quand le danseur change.",
+      "ja": "繰り返すダンスでお祝い気分を伝える。踊るキャラが替わってもリズムは同じ。",
+      "ko": "반복되는 춤으로 들뜬 기분을 전한다. 캐릭터가 바뀌어도 리듬은 그대로다."
+    },
+    "example": {
+      "en": "Friday, five minutes before logging off.",
+      "zh": "周五，离下班还有五分钟。",
+      "es": "Viernes, cinco minutos antes de salir.",
+      "pt": "Sexta, faltam cinco minutos pra sair.",
+      "fr": "Vendredi, à cinq minutes du week-end.",
+      "ja": "金曜日、退勤5分前。",
+      "ko": "금요일 퇴근 5분 전."
+    }
+  },
+  "jimmy-neutron-wassup": {
+    "source": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
+    "meaning": {
+      "en": "The friends take turns dancing. It fits that moment at a party when everyone suddenly expects you to perform.",
+      "zh": "朋友们轮流跳舞，特别适合形容聚会上突然被大家推到中间的那一刻。",
+      "es": "Los amigos bailan por turnos, como cuando de pronto todos esperan que bailes.",
+      "pt": "Os amigos se revezam na dança, como quando todos esperam que você dance.",
+      "fr": "Chacun danse à son tour, comme quand toute la fête attend soudain votre numéro.",
+      "ja": "友達が順番に踊る。パーティーでいきなり自分の番になった瞬間に合う。",
+      "ko": "친구들이 돌아가며 춤춘다. 모임에서 느닷없이 내 차례가 된 순간에 어울린다."
+    },
+    "example": {
+      "en": "I came for the snacks. Why is there a circle around me?",
+      "zh": "我是来吃零食的，你们围着我干嘛？",
+      "es": "Vine por la comida. ¿Por qué me rodean?",
+      "pt": "Vim pelos salgadinhos. Por que fizeram uma roda em volta de mim?",
+      "fr": "Je venais pour les chips. Pourquoi ce cercle autour de moi ?",
+      "ja": "お菓子目当てで来たのに、なんで囲まれてるの？",
+      "ko": "간식 먹으러 왔는데 왜 나를 둘러싸지?"
+    }
+  },
+  "distracted-girlfriend": {
+    "source": "https://www.shutterstock.com/image-photo/disloyal-woman-looking-another-man-her-735436885",
+    "meaning": {
+      "en": "The gaze switches direction compared with Distracted Boyfriend. The same visual comparison can tell a story from the opposite perspective.",
+      "zh": "和「分心男友」相比，回头的人换了。同样的注意力转移，可以从另一方的角度理解。",
+      "es": "Respecto a Distracted Boyfriend cambia quién mira. La comparación se lee desde el otro punto de vista.",
+      "pt": "Em relação a Distracted Boyfriend muda quem olha. A comparação ganha outra perspectiva.",
+      "fr": "Par rapport à Distracted Boyfriend, le regard change de côté et inverse le point de vue.",
+      "ja": "「よそ見する彼氏」とは振り返る側が逆。同じ構図を反対の立場から読める。",
+      "ko": "한눈파는 남자친구와 달리 시선의 주체가 바뀌어 같은 구도를 반대 입장에서 보게 된다."
+    },
+    "example": {
+      "en": "Compare who notices the distraction first in each photograph.",
+      "zh": "对照两张照片，看看是谁先发现对方走神。",
+      "es": "Compara quién nota la distracción en cada foto.",
+      "pt": "Compare quem percebe a distração em cada foto.",
+      "fr": "Comparez qui remarque la distraction dans chaque photo.",
+      "ja": "2枚を見比べて、よそ見に気づく人を探してみよう。",
+      "ko": "두 사진에서 누가 먼저 한눈파는 걸 눈치채는지 비교해 보자."
+    }
+  }
+}

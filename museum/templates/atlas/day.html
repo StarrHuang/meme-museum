@@ -1,0 +1,27 @@
+{% if days %}
+<section class="day-slice" id="daily">
+  <h2>{{L('Day by day','逐日看榜','Día a día','Dia a dia','Jour par jour','日ごとの記録','날짜별 기록')}}</h2>
+  <nav>{% for day in days %}<a href="#day-{{day.date}}"><time datetime="{{day.date}}">{{day.date[5:]}}</time></a>{% endfor %}</nav>
+  {% for day in days %}
+  <details id="day-{{day.date}}"{% if loop.first %} open{% endif %}>
+    <summary><time>{{day.date}}</time><span>{{day.observed}}/{{issue.boards|length}} {{share_packet.sample.split(' ',1)[-1]}}</span></summary>
+    {% if day.rows %}
+      <div class="day-column">{{share_packet.scope}}<b>{{L('Platforms','平台数','Plataformas','Plataformas','Plateformes','サービス数','플랫폼 수')}}</b></div>
+      <ol>
+      {% for record in day.rows %}
+        <li><span>#{{record.rank}}</span><a href="/memes/{{lang}}/wiki/{{record.slug}}/">{{names[record.slug]}}</a>
+          <div>{% for event in record.events %}{% for ref in event.evidence %}<a href="{{ref.url}}" title="{{ref.title}}" rel="noreferrer" target="_blank">{{platforms[event.platform]}}{% if ref.provider!='GitHub' %} #{{ref.pos}}{% endif %} ↗</a>{% endfor %}{% endfor %}</div>
+          <strong>{{record.count}}</strong>
+        </li>
+      {% endfor %}
+      </ol>
+    {% elif day.observed %}
+      <p>{{L('No tracked name in the lists collected.','采到的日榜中没有匹配的名字。','Sin nombres coincidentes en estas listas.','Nenhum nome encontrado nas listas.','Aucun nom repéré dans les listes.','取得したランキングに該当なし。','수집한 목록에 해당 이름이 없습니다.')}}</p>
+    {% else %}
+      <p>{{L('No lists collected.','未采到日榜。','Sin listas.','Sem listas.','Aucune liste recueillie.','未取得。','수집된 목록이 없습니다.')}}</p>
+    {% endif %}
+    <a class="day-link" href="{{canonical}}#day-{{day.date}}">{{L('Daily link','当日链接','Enlace del día','Link do dia','Lien du jour','この日のリンク','이 날짜 링크')}} ↗</a>
+  </details>
+  {% endfor %}
+</section>
+{% endif %}

@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta, timezone
 from xml.etree import ElementTree as ET
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, Response
 from sqlalchemy import func, or_, case
-from . import LOCALES, translate as L
+from . import LOCALES, translate as L, meanings, play
 from .covers import cover_aliases, examples
 from .collections import FEATURED, alias_matches, youtube_cover_id
 from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
@@ -104,6 +104,8 @@ def page(template,title,description,typ="CollectionPage",index=True,**values):
     canonical=origin+path
     alternates={code:origin+path.replace(f"/memes/{lang}/",f"/memes/{code}/",1) for code in LOCALES}
     extra=values.pop("structured",{})
+    values.setdefault("seo_title", title)
+    values.setdefault("seo_summary", description)
     structured={"@context":"https://schema.org","@type":typ,"@id":canonical,"url":canonical,"name":title,"description":description,"inLanguage":lang,**extra}
     if request.endpoint in {"public.entry","public.work"}:
         section="wiki" if request.endpoint=="public.entry" else "works"
@@ -203,6 +205,23 @@ def public_issues():
     return chart_issues.visible(slugs)
 
 
+@bp.get("/<lang>/rankings/daily/")
+@bp.get("/<lang>/rankings/daily/<day>/")
+def day_view(lang, day=None):
+    """逐日短地址定位到含该日的公开周刊，保留期末版本号。"""
+    for (kind, end), issue in public_issues().items():
+        if kind != "weekly":
+            continue
+        target = day or end
+        try:
+            stamp = date.fromisoformat(target)
+        except ValueError:
+            abort(404)
+        if stamp.isoformat() == target and issue["start"] <= target <= end:
+            return redirect(f"/memes/{lang}/{press.period_path(issue)}/#day-{target}", 302)
+    abort(404)
+
+
 @bp.get("/<lang>/rankings/weekly/", defaults={"kind": "weekly", "end": None})
 @bp.get("/<lang>/rankings/monthly/", defaults={"kind": "monthly", "end": None})
 @bp.get("/<lang>/rankings/weekly/<end>/", defaults={"kind": "weekly"})
@@ -254,8 +273,13 @@ def issue_page(lang, kind, end, asset=None):
         schema["image"] = absolute_image(thumb)
     history = [{"url": f"/memes/{lang}/{press.period_path(v)}/",
                 "label": press.section(v), "end": v["end"]} for v in issues.values()]
-    return page("issue.html", title, desc, structured=schema, social_image=thumb, share_packet=packet,
+    heading = L("Trending Memes", "热门表情包与角色", "Memes en tendencia", "Memes em alta",
+                "Mèmes populaires", "人気ミーム", "인기 밈")
+    dated_title = f"{heading} · {press.section(issue)} · {packet['dates']}"
+    return page("issue.html", title, desc, seo_title=dated_title if kind == "weekly" else title,
+                structured=schema, social_image=thumb, share_packet=packet,
                 issue=issue, history=history, coverage=chart_issues.coverage(issue),
+                days=play.day_rows(issue, rows),
                 rows=rows, names=names, entries=entries, board_labels=chart_issues.BOARDS,
                 platforms={**chart_issues.PLATFORMS, **({"douyin": "抖音", "xiaohongshu": "小红书", "weibo": "微博",
                             "kuaishou": "快手", "zhihu": "知乎", "bilibili": "B站"} if lang == "zh" else {})},
@@ -511,8 +535,27 @@ def entry(lang,slug):
             metadata["isBasedOn"] = row['card']['origin']
     if exhibit["interest"]:
         references.extend(row.source_url for row in exhibit["interest"]["editions"])
+    # 同一档案可在多个刊期出现。每种榜只链接最近一次实际命中的刊期。
+    if any(hit[0] == slug for issue in chart_issues.catalogue().values() for hit in issue["hits"]):
+        mentions = {}
+        for (kind, end), issue in public_issues().items():
+            if kind in mentions or not any(hit[0] == slug for hit in issue["hits"]):
+                continue
+            row = next(r for r in chart_issues.score(issue) if r["slug"] == slug)
+            href = press.permalink(press.period_path(issue)) + "#rank-" + slug
+            mentions[kind] = dict(label=press.section(issue), end=end, url=href, rank=row["rank"])
+        if mentions:
+            exhibit["chart_mentions"] = list(mentions.values())
+    guide = meanings.guide(e)
+    if guide:
+        exhibit["guide"] = guide
+        exhibit["seo_title"] = meanings.title(display_name(e))
+        exhibit["seo_summary"] = guide["meaning"]
+        metadata["mainEntity"] = {"@type": "DefinedTerm", "name": display_name(e),
+                                  "description": guide["meaning"], "url": press.permalink("wiki/"+slug)+"#meaning"}
+        references = list(dict.fromkeys([guide["source"], *references]))
     aliases = sorted(set(e.names.values()) | set(detail.get("aliases", [])))
-    exhibit["share_packet"] = press.record(e, display_name(e), description, media=image, author=owner, exhibit=exhibit)
+    exhibit["share_packet"] = press.record(e, display_name(e), guide['meaning'] if guide else description, media=image, author=owner, exhibit=exhibit)
     return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":aliases,**({"sameAs":"https://www.wikidata.org/wiki/"+detail["qid"]} if detail.get("qid") else {})},"citation":references})
 
 @bp.get("/<lang>/works/<slug>/")
@@ -532,7 +575,15 @@ def work(lang,slug):
     if w.media_path:
         metadata["image"]=absolute_image(w.media_path)
     packet = press.record(e, work_text(w, "title", lang), "", work=w, media=w.media_path, author=u, source=credit)
-    return page("work.html",work_text(w,"title",lang),work_text(w,"alt",lang) or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,share_packet=packet,work_source=credit,reference_only=depicts_real_people(e),social_image=w.media_path,structured=metadata)
+    eligible = _eligible_source(w, e)
+    starters = play.suggestions(w.slug, w.entry_slug) if eligible else {}
+    if eligible:
+        packet['remix'] = f"/memes/{lang}/studio/?work={w.slug}"
+        if starters:
+            packet['caption'] = next(iter(starters.values()))
+    name = work_text(w,"title",lang)
+    return page("work.html",name,work_text(w,"alt",lang) or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,share_packet=packet,
+                starters=starters, seo_title=name+" · "+play.title() if eligible else name, work_source=credit,reference_only=depicts_real_people(e),social_image=w.media_path,structured=metadata)
 
 
 @bp.get("/<lang>/creators/<handle>/")

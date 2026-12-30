@@ -68,7 +68,7 @@ LABELS = {key: words(value) for key, value in {
     "saved":"Saved|收藏|Guardados|Salvos|Favoris|保存済み|저장됨",
     "works":"Memes|表情与作品|Memes|Memes|Mèmes|ミーム|밈",
     "wiki":"Characters|角色图鉴|Personajes|Personagens|Personnages|キャラクター|캐릭터",
-    "templates":"Templates|经典模板|Plantillas|Modelos|Modèles|テンプレート|템플릿",
+    "templates":"Templates|表情包模板|Plantillas|Modelos|Modèles|テンプレート|템플릿",
     "local":"Saved on this device|收藏保存在这台设备上|Guardado en este dispositivo|Salvo neste dispositivo|Enregistré sur cet appareil|この端末に保存|이 기기에 저장",
     "image":"Find by image|以图搜图|Buscar por imagen|Buscar por imagem|Recherche par image|画像検索|이미지 검색",
     "similar":"Visually similar · processed on your device|相似画面 · 搜索图片仅在本机处理|Similares · búsqueda local|Semelhantes · busca local|Similaires · recherche locale|似た画像 · 端末内で処理|비슷한 이미지 · 기기에서 처리",

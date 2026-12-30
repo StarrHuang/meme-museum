@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="{{ lang }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}{{ title|default('Meme Museum') }}{% if title %} · Meme Museum{% endif %}{% endblock %}</title>
-<meta name="description" content="{{ description|default('Meme Museum') }}">
+<title>{% block title %}{{ seo_title|default(title)|default('Meme Museum') }}{% if title %} · Meme Museum{% endif %}{% endblock %}</title>
+<meta name="description" content="{{ seo_summary|default(description)|default('Meme Museum') }}">
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
 {% if indexable %}{% for code,href in alternates.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ href }}">{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ alternates.en }}">{% else %}<meta name="robots" content="noindex,follow">{% endif %}
-<meta name="twitter:card" content="{{'summary_large_image' if social_image else 'summary'}}"><meta property="og:type" content="website"><meta property="og:site_name" content="Meme Museum"><meta property="og:title" content="{{ title|default('Meme Museum') }}{% if title %} · Meme Museum{% endif %}">
-<meta name="twitter:title" content="{{ title|default('Meme Museum') }}{% if title %} · Meme Museum{% endif %}">
-<meta name="twitter:description" content="{{ description|default('Meme Museum') }}"><meta property="og:description" content="{{ description|default('Meme Museum') }}">{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta name="twitter:card" content="{{'summary_large_image' if social_image else 'summary'}}"><meta property="og:type" content="website"><meta property="og:site_name" content="Meme Museum"><meta property="og:title" content="{{ seo_title|default(title)|default('Meme Museum') }}{% if title %} · Meme Museum{% endif %}">
+<meta name="twitter:title" content="{{ seo_title|default(title)|default('Meme Museum') }}{% if title %} · Meme Museum{% endif %}">
+<meta name="twitter:description" content="{{ seo_summary|default(description)|default('Meme Museum') }}"><meta property="og:description" content="{{ seo_summary|default(description)|default('Meme Museum') }}">{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
 {% if social_image %}
 <meta property="og:image" content="{{ social_image }}"><meta name="twitter:image" content="{{ social_image }}">
 {% if issue %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -18,9 +18,9 @@
 <meta name="csrf-token" content="{{csrf_token()}}">
 {% if posts %}<link rel="preconnect" href="https://pbs.twimg.com">{% endif %}
 {% if posts or post_links or replies %}<link rel="stylesheet" href="/memes/static/post-chart.css?v=3">{% endif %}
-{% if share_packet or issue_links %}<link rel="stylesheet" href="/memes/static/press.css?v=1">{% endif %}
-{% if share_packet %}<script type="module" src="/memes/static/press.js?v=1"></script>{% endif %}
-<script defer src="/memes/static/discover.js?v=19"></script></head>
+{% if share_packet or issue_links %}<link rel="stylesheet" href="/memes/static/press.css?v=2">{% endif %}
+{% if share_packet %}<script type="module" src="/memes/static/press.js?v=2"></script>{% endif %}
+<script defer src="/memes/static/discover.js?v=20"></script>{% if request.endpoint in ['atlas.template_shelf','atlas.explore','atlas.meaning_index','public.entry','public.work','public.issue_page','public.home','public.directory','studio.studio'] %}<link rel="stylesheet" href="/memes/static/play.css?v=1">{% endif %}</head>
 <body {% if request.endpoint=='public.entry' %}class="room theme-{{theme_for(item.slug)}}"{% endif %} data-app="{{lang}}" data-copied="{{t('copied')}}" data-similar="{{t('similar')}}" data-error="{{t('visualerror')}}" data-empty="{{t('empty')}}" data-save-title="{{t('saved')}}" data-remix="{{t('remix')}}"><header class="mast"><div class="wrap bar"><a href="/memes/{{ lang }}/" class="brand"><span class="brandmark" aria-hidden="true">m</span>Meme Museum</a>
 {% from 'atlas/macros.html' import icon with context %}<nav class="global"><a href="/memes/{{lang}}/">{{ L('Charts','热榜','Listas','Paradas','Classements','ランキング','차트') }}</a><a href="/memes/{{lang}}/explore/">{{t('explore')}}</a><a href="/memes/{{lang}}/wiki/">Wiki</a><a href="/memes/{{lang}}/works/">{{ L('Memes','作品库','Memes','Memes','Mèmes','ミーム','밈') }}</a><a href="/memes/{{lang}}/universe/">{{t('universe')}}</a><a class="go-studio" href="/memes/{{lang}}/studio/">{{ L('Studio','工厂','Taller','Estúdio','Atelier','工房','스튜디오') }}</a></nav>
 <div class="utilities"><a class="saved-link" href="/memes/{{lang}}/saved/" aria-label="{{t('saved')}}">{{icon('save')}}</a><details class="langswitch"><summary>{{ lang|upper }} ▾</summary><div>{% for code, label in locales.items() %}<a lang="{{code}}" href="{{ request.path.replace('/memes/'+lang+'/', '/memes/'+code+'/',1) if request.path.startswith('/memes/'+lang+'/') else '/memes/'+code+'/' }}">{{ label }}</a>{% endfor %}</div></details>
