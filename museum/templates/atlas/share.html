@@ -1,0 +1,16 @@
+{% set card_label=L('Share card','分享卡','Tarjeta para compartir','Cartão para compartilhar','Carte à partager','シェアカード','공유 카드') %}
+<script type="application/json" id="press-packet">{{share_packet|tojson}}</script>
+<dialog id="press-dialog" aria-labelledby="press-title">
+  <header><h2 id="press-title">{{card_label}}</h2>
+    <form method="dialog"><button aria-label="{{ L('Close','关闭','Cerrar','Fechar','Fermer','閉じる','닫기') }}" value="close" autofocus>×</button></form>
+  </header>
+  <div class="press-art"><canvas width="1200" height="630" role="img" aria-label="{{share_packet.alt}}"></canvas></div>
+  <div class="press-actions">
+    <button type="button" class="press-primary" data-download-card disabled>{{ L('Save PNG','保存图片','Guardar PNG','Salvar PNG','Enregistrer le PNG','画像を保存','이미지 저장') }}</button>
+    <button type="button" data-send-card hidden>{{t('share')}} ↗</button>
+    <button type="button" data-copy-quote>{{ L('Copy citation','复制引用','Copiar cita','Copiar citação','Copier la référence','引用をコピー','출처 복사') }}</button>
+    <a href="{{share_packet.intent}}" data-compose target="_blank" rel="nofollow noopener noreferrer">{{ L('Draft on X','写 X 帖子','Redactar en X','Escrever no X','Rédiger sur X','X で下書き','X에 작성') }} ↗</a>
+  </div>
+  <p class="press-status" role="status" data-wait="{{ L('Preparing image…','正在生成图片…','Generando imagen…','Gerando imagem…','Préparation…','画像を準備中…','이미지 준비 중…') }}"
+     data-unavailable="{{ L('Image unavailable. You can copy the citation.','图片暂不可用，可复制引用。','Imagen no disponible. Copia la cita.','Imagem indisponível. Copie a citação.','Image indisponible. Copiez la référence.','画像を取得できません。引用をコピーできます。','이미지가 없습니다. 출처를 복사하세요.') }}"></p>
+</dialog>

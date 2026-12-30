@@ -40,17 +40,25 @@
       persist(key,[...favorites]); refresh()
     }else{
       const anchor=b.dataset.postShare
-      const url=location.origin+location.pathname+(anchor?'#'+encodeURIComponent(anchor):'')
+      const url=(document.querySelector('link[rel=canonical]')?.href||location.origin+location.pathname)+(anchor?'#'+encodeURIComponent(anchor):'')
       const name=anchor && document.getElementById(anchor)?.querySelector('h3')?.textContent
+      const packet=document.getElementById('press-packet')
+      const quote=packet && JSON.parse(packet.textContent).quote
       try{
         if(navigator.share){
-          await navigator.share({url,title:name||document.title})
+          const credit=b.dataset.postCredit
+          const text=credit?[name,credit,'via Meme Museum'].filter(Boolean).join('\n'):quote
+          await navigator.share({url,title:name||document.title,...(text?{text}:{})})
           if(b.dataset.share)count('share',b.dataset.share)
           return
         }
       }catch(error){if(error.name==='AbortError')return}
-      try{await navigator.clipboard.writeText(url);toast(labels.copied)}
-      catch{window.prompt(name||document.title,url)}
+      const copy=quote?quote+'\n'+url:url
+      try{
+        await navigator.clipboard.writeText(copy)
+        if(quote && b.dataset.share)count('cite_copy',b.dataset.share)
+        toast(labels.copied)
+      }catch{window.prompt(name||document.title,copy)}
     }
   })
   refresh()
@@ -64,6 +72,9 @@
       sessionStorage.setItem('mm:last',linked)
     }catch{}
   }
+  document.addEventListener('museum:cite', e=>count(e.detail.action,e.detail.id))
+  const via=new URL(location.href).searchParams.get('via')
+  if(document.getElementById('press-packet') && ['card','x'].includes(via)) count('visit_'+via,linked)
   document.addEventListener('museum:export',e=>count('export','works/'+e.detail))
   /** 保持浏览器端 RGB 采样和服务端白底标准网格一致。 */
   async function sample(file){
@@ -181,6 +192,9 @@ document.querySelectorAll('[data-compare]').forEach(select=>{
   const failed = new WeakMap()
   /** 仅处理加载失败的外部图片，防止同一错误触发多次重试。 */
   function retryPortrait(image) {
+    if (image instanceof HTMLImageElement && image.complete && !image.naturalWidth && image.closest('.press-thumb')) {
+      image.classList.add('temporarily-missing')
+    }
     if (!(image instanceof HTMLImageElement) || !image.complete || image.naturalWidth ||
         !image.isConnected || image.srcset || !image.src.startsWith('https://') ||
         new URL(image.src).origin === location.origin) return
@@ -203,6 +217,7 @@ document.querySelectorAll('[data-compare]').forEach(select=>{
   document.addEventListener('load', event => {
     if (event.target instanceof HTMLImageElement && event.target.naturalWidth){
       event.target.closest('[data-portrait-link]')?.classList.remove('temporarily-missing')
+      if (event.target.closest('.press-thumb')) event.target.classList.remove('temporarily-missing')
     }
   },true)
   for (const image of document.images) retryPortrait(image)

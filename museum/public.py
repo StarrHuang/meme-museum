@@ -10,7 +10,7 @@ from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_ENTRY, PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text, pixel_replies
 from .studio import _eligible_source
 from .models import Entry, Work, User, db
-from . import social_pages
+from . import social_pages, chart_issues, press
 from .social_edition import catalogue as post_catalogue
 from .creator_intake import approved_image, catalogue as creator_catalogue, record_for, appearances, appearances_for
 from .regions import RegionDay, REGIONS
@@ -185,7 +185,7 @@ def chart(lang,edition="all",week=None):
         parts = social_pages.home_lists(posts, entries, display_name, social, english, live, animation)
         if parts:
             structured["hasPart"] = parts
-    return page("chart.html",title,desc,front=front,english=english,live=live,social=social,posts=posts,animation=animation,
+    return page("chart.html",title,desc,front=front,issue_links=press.links(chart_issues.visible(entries)) if front else [],english=english,live=live,social=social,posts=posts,animation=animation,
                 scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,
                 index=bool(rows or posts) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,
                 weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,structured=structured)
@@ -194,6 +194,73 @@ def chart(lang,edition="all",week=None):
 def home(lang):
     """展示最新可核验的跨语言文化数据。"""
     return chart(lang)
+
+
+def public_issues():
+    """查验所有被引用档案，未公开的角色不会出现在导出和索引中。"""
+    needed = {hit[0] for item in chart_issues.catalogue().values() for hit in item["hits"]}
+    slugs = {r[0] for r in public_entries().with_entities(Entry.slug).filter(Entry.slug.in_(needed))}
+    return chart_issues.visible(slugs)
+
+
+@bp.get("/<lang>/rankings/weekly/", defaults={"kind": "weekly", "end": None})
+@bp.get("/<lang>/rankings/monthly/", defaults={"kind": "monthly", "end": None})
+@bp.get("/<lang>/rankings/weekly/<end>/", defaults={"kind": "weekly"})
+@bp.get("/<lang>/rankings/monthly/<end>/", defaults={"kind": "monthly"})
+@bp.get("/<lang>/rankings/weekly/<end>/<asset>", defaults={"kind": "weekly"})
+@bp.get("/<lang>/rankings/monthly/<end>/<asset>", defaults={"kind": "monthly"})
+def issue_page(lang, kind, end, asset=None):
+    """当期短链、带日期的引用页及同一版本的明细文件。"""
+    issues = public_issues()
+    if not end:
+        latest = next((v for (k, _), v in issues.items() if k == kind), None)
+        if latest:
+            return redirect(f"/memes/{lang}/{press.period_path(latest)}/", 302)
+        abort(404)
+    issue = issues.get((kind, end))
+    if not issue or asset not in (None, "sources.csv", "data.csv", "card.png"):
+        abort(404)
+    rows = chart_issues.score(issue)
+    entries = {e.slug: e for e in public_entries().filter(Entry.slug.in_([r["slug"] for r in rows]))}
+    if len(entries) != len(rows):
+        abort(404)
+    names = {k: display_name(e) for k, e in entries.items()}
+    packet = press.issue_packet(issue, rows, names)
+    if asset in ("sources.csv", "data.csv"):
+        stream = chart_issues.csv_text(issue, names, packet["url"], manifest=asset == "sources.csv")
+        return Response(stream, mimetype="text/csv", headers={
+            "Content-Disposition": f'attachment; filename="meme-charts-{kind}-{end}-{asset}"',
+            "X-Robots-Tag": "noindex"})
+    graphic = press.graphic_path(packet)
+    if asset == "card.png":
+        if not graphic.is_file():
+            abort(404)
+        return Response(graphic.read_bytes(), mimetype="image/png", headers={"Cache-Control": "public, max-age=900"})
+    thumb = request.path + "card.png" if graphic.is_file() else None
+    title = f"{packet['title']} · {packet['dates']}"
+    values = [f"#{r['rank']} {r['name']} ({r['count']})" for r in packet["rows"]]
+    desc = f"{packet['scope']} · {packet['sample']} · {packet['metric']} — " + ", ".join(values)
+    ordered = [{"@type": "ListItem", "position": r["rank"], "name": names[r["slug"]],
+                "url": press.permalink("wiki/" + r["slug"])} for r in rows]
+    schema = {"temporalCoverage": issue["start"] + "/" + end,
+              "publisher": {"@type": "Organization", "name": "Meme Museum", "url": current_app.config["PUBLIC_ORIGIN"] + f"/memes/{lang}/"},
+              "mainEntity": {"@type": "ItemList", "name": title, "numberOfItems": len(rows),
+                             "itemListElement": ordered},
+              "hasPart": [{"@type": "Dataset", "name": title, "description": desc, "url": packet["url"],
+                           "temporalCoverage": issue["start"] + "/" + end, "variableMeasured": packet["metric"],
+                           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
+                                             "contentUrl": packet["url"] + file} for file in ("data.csv", "sources.csv")]}]}
+    if thumb:
+        schema["image"] = absolute_image(thumb)
+    history = [{"url": f"/memes/{lang}/{press.period_path(v)}/",
+                "label": press.section(v), "end": v["end"]} for v in issues.values()]
+    return page("issue.html", title, desc, structured=schema, social_image=thumb, share_packet=packet,
+                issue=issue, history=history, coverage=chart_issues.coverage(issue),
+                rows=rows, names=names, entries=entries, board_labels=chart_issues.BOARDS,
+                platforms={**chart_issues.PLATFORMS, **({"douyin": "抖音", "xiaohongshu": "小红书", "weibo": "微博",
+                            "kuaishou": "快手", "zhihu": "知乎", "bilibili": "B站"} if lang == "zh" else {})},
+                issue_links=press.links(issues), current_posts_url=social_pages.url(end)
+                if kind == "weekly" and end in social_pages.public_periods(public_entries()) else None)
 
 
 @bp.get("/<lang>/rankings/social/")
@@ -218,6 +285,7 @@ def social_posts(lang, period=None):
     schema = dict(mainEntity=social_pages.lists(posts, display_name),
                   dateModified=posts['collected'], temporalCoverage=posts['start']+'/'+period)
     return page('post_chart.html',headline+' · '+dates,dates+' · TikTok, X, Instagram, Threads. '+desc,
+                issue_links=press.links(chart_issues.visible({e.slug for e in entries})),
                 headline=headline,posts=posts,animation=_animation_groups(entries), structured=schema,
                 social_image=cover_for(posts['featured'][0]['items_shown'][0]))
 
@@ -331,8 +399,8 @@ def directory(lang,number=1):
         if q:
             columns=[Entry.slug]+[field[code].as_string() for field in (Entry.names,Entry.summaries) for code in LOCALES]
             query=query.filter(or_(Entry.slug.in_([*alias_matches(q), *cover_aliases(q)]), *(column.icontains(q,autoescape=True) for column in columns)))
-        title=L("Character index","角色与模板图鉴","Índice de personajes","Índice de personagens","Index des personnages","キャラクター名鑑","캐릭터 도감")
-        desc=L("Explore characters and named meme templates by their names in seven languages.","用七种语言的名字查找角色和有固定用法的表情模板。","Busca personajes y plantillas por sus nombres en siete idiomas.","Pesquise personagens e modelos por seus nomes em sete idiomas.","Retrouvez personnages et modèles par leurs noms dans sept langues.","7言語の名前からキャラクターやテンプレートを探せます。","일곱 언어의 이름으로 캐릭터와 밈 템플릿을 찾아보세요.")
+        title=L("Meme Wiki","角色与模板图鉴","Índice de personajes","Índice de personagens","Index des personnages","キャラクター名鑑","캐릭터 도감")
+        desc=L("Find meme characters and templates in seven languages. Trace their origins, meanings, creators and related memes.","用七种语言查找表情包、角色和模板，追溯原作、用法和衍生关系。","Busca personajes y plantillas por sus nombres en siete idiomas.","Pesquise personagens e modelos por seus nomes em sete idiomas.","Retrouvez personnages et modèles par leurs noms dans sept langues.","7言語の名前からキャラクターやテンプレートを探せます。","일곱 언어의 이름으로 캐릭터와 밈 템플릿을 찾아보세요.")
     else:
         query=public_works().order_by(Work.created_at.desc(),Work.slug)
         if q:
@@ -444,6 +512,7 @@ def entry(lang,slug):
     if exhibit["interest"]:
         references.extend(row.source_url for row in exhibit["interest"]["editions"])
     aliases = sorted(set(e.names.values()) | set(detail.get("aliases", [])))
+    exhibit["share_packet"] = press.record(e, display_name(e), description, media=image, author=owner, exhibit=exhibit)
     return page(template,display_name(e),description,"WebPage",index=bool(description),item=e,owner=owner,observations=observations,works=works,related=related,detail=detail,**exhibit,structured={**metadata,"about":{"@type":"Thing","@id":current_app.config["PUBLIC_ORIGIN"]+f"/memes/en/wiki/{e.slug}/#identity","name":display_name(e),"alternateName":aliases,**({"sameAs":"https://www.wikidata.org/wiki/"+detail["qid"]} if detail.get("qid") else {})},"citation":references})
 
 @bp.get("/<lang>/works/<slug>/")
@@ -462,7 +531,8 @@ def work(lang,slug):
             metadata["license"]=credit["license_url"]
     if w.media_path:
         metadata["image"]=absolute_image(w.media_path)
-    return page("work.html",work_text(w,"title",lang),work_text(w,"alt",lang) or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,work_source=credit,reference_only=depicts_real_people(e),social_image=w.media_path,structured=metadata)
+    packet = press.record(e, work_text(w, "title", lang), "", work=w, media=w.media_path, author=u, source=credit)
+    return page("work.html",work_text(w,"title",lang),work_text(w,"alt",lang) or display_name(e),"CreativeWork",item=w,entry=e,author=u,parent=parent,children=children,share_packet=packet,work_source=credit,reference_only=depicts_real_people(e),social_image=w.media_path,structured=metadata)
 
 
 @bp.get("/<lang>/creators/<handle>/")
@@ -502,6 +572,7 @@ def _sitemap_paths():
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
     from .atlas import public_tails
     tails.extend(public_tails())
+    tails.extend(press.period_path(item) + "/" for item in public_issues().values())
     tails.extend("rankings/social/"+end+"/" for end in social_pages.public_periods(public_entries()))
     if any(record_for(obj) or appearances_for(obj) for obj in
            public_entries().filter(Entry.slug.in_(creator_catalogue().keys() | appearances().keys()))):

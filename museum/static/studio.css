@@ -49,3 +49,6 @@
   .atelier .workbench-foot{order:3;margin-top:0}
   .atelier .timeline-panel{order:4}
 }
+
+.atelier .instant-remix .press-flag{display:flex;align-items:center;gap:7px;font:500 14px/1.35 var(--display);cursor:pointer;min-height:34px;color:#374135}
+.atelier .instant-remix .press-flag input{width:18px;height:18px;accent-color:#1b271e;margin:0}

@@ -2,6 +2,7 @@
 <nav class="room-links">
 {% if remix_work and can_remix(remix_work) %}<a class="remix-now" href="/memes/{{lang}}/studio/?work={{remix_work.slug}}">{{icon('plus')}}{% if item.slug=='milky-frog' %}{{ L('Remix pixel art','做像素版','Remezclar píxeles','Remix em pixel','Remix pixel','ピクセル版で作る','픽셀로 만들기') }}{% else %}{{t('remix')}}{% endif %}</a>{% endif %}
 {{save('wiki/'+item.slug)}}<button class="mm-icon-btn" data-share="wiki/{{item.slug}}" aria-label="{{t('share')}}">{{icon('share')}}</button>
+{% if share_packet %}<button type="button" class="press-open" data-open-card>{{ L('Share card','分享卡','Tarjeta','Cartão','Carte','シェアカード','공유 카드') }}</button>{% endif %}
 <a href="/memes/{{lang}}/universe/{{item.slug}}/">{{icon("graph")}}{{t('universe')}}</a>
 {% if item.status=='published' and item.slug in ['darth-vader','milky-frog','yoda','distracted-boyfriend'] %}<a href="/memes/{{lang}}/wiki/{{item.slug}}/design/">{{t('design')}}</a>{% endif %}
 {% if works %}<a href="/memes/{{lang}}/wiki/{{item.slug}}/memes/">{{t('works')}}</a>{% endif %}

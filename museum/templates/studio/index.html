@@ -47,6 +47,7 @@
           <button type="button" id="copy-template">{{L('Copy template link','复制同款链接','Copiar enlace','Copiar link','Copier le lien','リンクをコピー','링크 복사')}}</button>
           {% if source.get('export_credit') %}<button type="button" id="copy-credit">{{L('Copy credit','复制署名','Copiar crédito','Copiar autoria','Copier le crédit','クレジットをコピー','출처 복사')}}</button>{% endif %}
         </div>
+        <label class="press-flag"><input type="checkbox" checked id="museum-mark"> {{L('Show Meme Museum on exports','导出图片带 Meme Museum 署名','Incluir Meme Museum al exportar','Mostrar Meme Museum ao exportar','Afficher Meme Museum à l’export','書き出し画像に Meme Museum を表示','내보낼 때 Meme Museum 표시')}}</label>
         <small id="output-state" aria-live="polite"></small>
       </section>
       <div class="workbench-foot"><span id="canvas-status" role="status">{{ copy.instructions }}</span><a href="/memes/{{ lang }}/submit/?type=work" class="submit-work">{{ copy.submit }} ↗</a></div>
@@ -117,6 +118,6 @@
 
   <section class="gallery"><div class="section-heading"><div><span class="section-kicker">COLLECTION / {{ '%02d'|format(works|length) }}</span><h2>{{ copy.works }}</h2></div></div><div class="gallery-grid">{% for slug, work in works.items() %}<a class="gallery-card{% if selected == slug %} is-selected{% endif %}" href="?work={{ slug }}" data-work="{{ slug }}" data-image-url="{{ work.image_url }}"><img src="{{ work.image_url }}" alt="{{ work.title[lang] if lang in work.title else work.title['en'] }}"><span>{{ work.title[lang] if lang in work.title else work.title['en'] }}</span><small>{{ work.license }} · Remix {{ '✓' if work.allow_remix else '—' }} · AI {{ '✓' if work.allow_ai else '—' }}</small></a>{% endfor %}</div></section>
 </div>
-<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}?v=16">
-<script src="{{ url_for('studio.static', filename='studio.js') }}?v=16" defer></script>
+<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}?v=17">
+<script src="{{ url_for('studio.static', filename='studio.js') }}?v=17" defer></script>
 {% endblock %}

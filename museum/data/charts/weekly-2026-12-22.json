@@ -1,0 +1,661 @@
+{
+ "boards": [
+  "douyin/topics",
+  "douyin",
+  "weibo",
+  "bilibili",
+  "xiaohongshu",
+  "kuaishou",
+  "zhihu",
+  "x/gb",
+  "x/ca",
+  "x/au",
+  "x/us",
+  "threads",
+  "tiktok/searches",
+  "tiktok/hashtags",
+  "tiktok/videos-us"
+ ],
+ "end": "2026-12-22",
+ "hits": [
+  [
+   "capylulu",
+   "douyin/topics/2026-12-16",
+   10,
+   "水豚噜噜"
+  ],
+  [
+   "capylulu",
+   "douyin/topics/2026-12-19",
+   9,
+   "水豚噜噜"
+  ],
+  [
+   "capylulu",
+   "douyin/topics/2026-12-20",
+   9,
+   "水豚噜噜"
+  ],
+  [
+   "capylulu",
+   "douyin/topics/2026-12-22",
+   9,
+   "水豚噜噜"
+  ],
+  [
+   "free-de-la-hoya",
+   "tiktok/searches/2026-12-20",
+   56,
+   "free de la hoya x cristina"
+  ],
+  [
+   "free-de-la-hoya",
+   "tiktok/searches/2026-12-20",
+   78,
+   "free de la hoya manga"
+  ],
+  [
+   "free-de-la-hoya",
+   "tiktok/searches/2026-12-22",
+   53,
+   "free de la hoya x cristina"
+  ],
+  [
+   "free-de-la-hoya",
+   "tiktok/searches/2026-12-22",
+   82,
+   "free de la hoya manga"
+  ],
+  [
+   "ganondorf",
+   "x/gb/2026-12-22",
+   30,
+   "Ganondorf"
+  ],
+  [
+   "ganondorf",
+   "x/us/2026-12-22",
+   3,
+   "Ganondorf"
+  ],
+  [
+   "jiraiya",
+   "bilibili/2026-12-20",
+   24,
+   "火影妖怪自来也PV及初爆料"
+  ],
+  [
+   "jiraiya",
+   "bilibili/2026-12-22",
+   41,
+   "火影妖怪自来也全技能爆料"
+  ],
+  [
+   "jiraiya",
+   "douyin/2026-12-20",
+   22,
+   "火影妖怪自来也PV及初爆料"
+  ],
+  [
+   "jiraiya",
+   "douyin/2026-12-22",
+   29,
+   "火影妖怪自来也全技能爆料"
+  ],
+  [
+   "milk-dragon",
+   "bilibili/2026-12-17",
+   39,
+   "奶龙把奶蛙告了"
+  ],
+  [
+   "milk-dragon",
+   "douyin/2026-12-16",
+   6,
+   "奶龙IP方发布维权律师声明"
+  ],
+  [
+   "milk-dragon",
+   "weibo/2026-12-16",
+   35,
+   "奶龙告了奶蛙"
+  ],
+  [
+   "milky-frog",
+   "bilibili/2026-12-17",
+   39,
+   "奶龙把奶蛙告了"
+  ],
+  [
+   "milky-frog",
+   "weibo/2026-12-16",
+   35,
+   "奶龙告了奶蛙"
+  ],
+  [
+   "pleasant-goat",
+   "bilibili/2026-12-22",
+   15,
+   "和平精英喜羊羊与灰太狼联动"
+  ],
+  [
+   "pleasant-goat",
+   "douyin/2026-12-22",
+   31,
+   "我给喜羊羊与灰太狼做了新春视频"
+  ],
+  [
+   "pleasant-goat",
+   "douyin/2026-12-22",
+   37,
+   "全网都在问怎么和喜羊羊联名"
+  ],
+  [
+   "q105424624",
+   "douyin/2026-12-17",
+   33,
+   "万磁王依旧场面人"
+  ],
+  [
+   "q23894967",
+   "x/au/2026-12-17",
+   35,
+   "Tony Stark"
+  ],
+  [
+   "randy-dance",
+   "tiktok/searches/2026-12-17",
+   81,
+   "Randy Dance Meme Original"
+  ],
+  [
+   "steve-rogers",
+   "kuaishou/2026-12-17",
+   46,
+   "美国队长大战中国保安"
+  ],
+  [
+   "steve-rogers",
+   "x/au/2026-12-18",
+   33,
+   "Steve Rogers"
+  ],
+  [
+   "steve-rogers",
+   "x/gb/2026-12-17",
+   22,
+   "Steve Rogers"
+  ],
+  [
+   "wolffy",
+   "bilibili/2026-12-22",
+   15,
+   "和平精英喜羊羊与灰太狼联动"
+  ],
+  [
+   "wolffy",
+   "douyin/2026-12-22",
+   31,
+   "我给喜羊羊与灰太狼做了新春视频"
+  ]
+ ],
+ "kind": "weekly",
+ "pages": {
+  "bilibili/2026-12-16": [
+   "DataX",
+   50,
+   "731860b414f9c486c3e2cde02a4c04af2be45db896ecced0387fd5734f9896d5"
+  ],
+  "bilibili/2026-12-17": [
+   "DataX",
+   50,
+   "93d813c892cf8251cdd644afbde71598f155d0adb79c069b6ffb361fbf235bd0"
+  ],
+  "bilibili/2026-12-18": [
+   "DataX",
+   50,
+   "32916fbf1649642d8619aa298b6cfae44bbd52085611eff0378cc6476a53b06c"
+  ],
+  "bilibili/2026-12-19": [
+   "DataX",
+   50,
+   "413a81e5ec49f5ff9bf434737a42927945f10600bf1a7a8c81617d9c9b2b2285"
+  ],
+  "bilibili/2026-12-20": [
+   "DataX",
+   50,
+   "1837934e7bc0a85a30b7a7efa71916e8372bf046c01d2e47b79c26c26446dc26"
+  ],
+  "bilibili/2026-12-21": [
+   "DataX",
+   50,
+   "87eb02e47f05ea896c461fff71f28e9270f90c42d01356ca5852b55077fe817a"
+  ],
+  "bilibili/2026-12-22": [
+   "DataX",
+   50,
+   "9faad1579e9eb2ff599d47c0dbfa4bdf7faa0a32d2fc47808d43e035e69eee46"
+  ],
+  "douyin/2026-12-16": [
+   "DataX",
+   51,
+   "4e3e17984c7b0881f6cf59f1d9e34ee59005480481da404dac4905bf7d8c4b10"
+  ],
+  "douyin/2026-12-17": [
+   "DataX",
+   51,
+   "7ecfc0c0a1fb418834ddef68e5e34b606264d5b0425eec10cf77ce2953968615"
+  ],
+  "douyin/2026-12-18": [
+   "DataX",
+   51,
+   "b15fab010f5e100ad4f2a15718f64159fef3e1ce0ae161b9f60d8fd0e2747647"
+  ],
+  "douyin/2026-12-19": [
+   "DataX",
+   51,
+   "a33bf719e49ccd9514dba8777f0178f02936450f68a6d0743a26aa7269fc1c59"
+  ],
+  "douyin/2026-12-20": [
+   "DataX",
+   51,
+   "859cc018d5e6ca15fae04b13c3fbfccd86a24c0f037ba5ab9a48d83bf74472ea"
+  ],
+  "douyin/2026-12-21": [
+   "DataX",
+   51,
+   "26a01a44f26bfd403a1db699ba4ac2a639567175ca960b952a95882b42abed6f"
+  ],
+  "douyin/2026-12-22": [
+   "DataX",
+   51,
+   "be83fc6e9c76c948269522d5dbd4d3a27ee685faf7013f6128fba3380afaabfb"
+  ],
+  "douyin/topics/2026-12-16": [
+   "DataX",
+   10,
+   "6c69f8bef64cb48d75f3ee40fddb57a961346bda64c4d1a7497ebeb995e6f2d0"
+  ],
+  "douyin/topics/2026-12-17": [
+   "DataX",
+   10,
+   "7722ce41d84edc8604b322e7b1adc78439b2473beb6b23255a61b620936daf13"
+  ],
+  "douyin/topics/2026-12-18": [
+   "DataX",
+   10,
+   "19a98286c9a1701bc07aff893d4377737a2e76fc40d2778bb298ae1c54e9bf50"
+  ],
+  "douyin/topics/2026-12-19": [
+   "DataX",
+   10,
+   "b4f6feac31680bbc9488fc194faafbe9d243d40481405150815366382a912e62"
+  ],
+  "douyin/topics/2026-12-20": [
+   "DataX",
+   10,
+   "415365237d191c3a8563930c3ec7679affd93968ec9046d1a23a198ac39c41eb"
+  ],
+  "douyin/topics/2026-12-21": [
+   "DataX",
+   10,
+   "e3b7afb52e8ebb4b55f20b18e73aad7e278a7a7b0f6a4620a53e0267de136e6e"
+  ],
+  "douyin/topics/2026-12-22": [
+   "DataX",
+   10,
+   "34d131a6ec3cac456e2d9b0a50aff47d2d63708dc1adc843861e27056bb941ac"
+  ],
+  "kuaishou/2026-12-16": [
+   "DataX",
+   50,
+   "9fa98e1614d6036ae4dca2e5401c1ef3d1332fdc13ac3290b20887b8a763dd38"
+  ],
+  "kuaishou/2026-12-17": [
+   "DataX",
+   51,
+   "965f98e1d07f1f55501b2f58e73938c5c22dcd881da3d16202e57bcdad6929b8"
+  ],
+  "kuaishou/2026-12-18": [
+   "DataX",
+   51,
+   "d117c89ec831d644e670789c81a6a74bc3812758118b28d62e3bc02cd4e938fa"
+  ],
+  "kuaishou/2026-12-19": [
+   "DataX",
+   51,
+   "4564c9560c69e9787a7081b93dfe4d61065c0ce076b14c984d74d5575fff1e12"
+  ],
+  "kuaishou/2026-12-20": [
+   "DataX",
+   51,
+   "b421ff0d9e9f70782370bcbbfe9c5bf81ec415790fbe372f509cfa53d3d6c8a7"
+  ],
+  "kuaishou/2026-12-21": [
+   "DataX",
+   50,
+   "03c9a55b7b46baeb387c9f093f691c4daa9f9040424ad2e335b5356954f5b348"
+  ],
+  "kuaishou/2026-12-22": [
+   "DataX",
+   51,
+   "7d68fcf1ac54a4395c960f377d94d65b4f1eb0bbc3d1afb9a3325f3a805ea9be"
+  ],
+  "threads/2026-12-16": [
+   "OKData",
+   15,
+   "8118c3b268feae027c257f5f847ff979a7ea5f0871f0edc62563156a139a07ff"
+  ],
+  "threads/2026-12-17": [
+   "OKData",
+   15,
+   "6d6a9132176db35b6156bbea8e852ed309c04112a8eff9c4e90ec774180d29f8"
+  ],
+  "threads/2026-12-18": [
+   "OKData",
+   15,
+   "c91525f8e657d01db0de165cc588a7e38242a70d6f58ff4fc91c31694099462a"
+  ],
+  "threads/2026-12-21": [
+   "OKData",
+   15,
+   "595427a61fb277231b39b6a1deeede76eaf4ebcc8c3661810d0c3dda12d3124a"
+  ],
+  "threads/2026-12-22": [
+   "OKData",
+   15,
+   "7aab7c2d6aed5b056360574744aceb43744f9d2913075c8025bac3180a2213cc"
+  ],
+  "tiktok/hashtags/2026-12-16": [
+   "OKData",
+   54,
+   "382e987c54cd23312f99c19b1ab2cc42a6775e17a5b1582ca5ccd81c6719fcce"
+  ],
+  "tiktok/hashtags/2026-12-17": [
+   "OKData",
+   54,
+   "877f50b96a2c2f834c680f1f5003e570c14e661de0ae2f7fc1fca97e95d43957"
+  ],
+  "tiktok/hashtags/2026-12-21": [
+   "OKData",
+   56,
+   "8b6bb09df517c420703234472ff9029d81ddc7849d0fe625df914c26290a53c6"
+  ],
+  "tiktok/hashtags/2026-12-22": [
+   "OKData",
+   50,
+   "0e07c2e80349eb52f4963c0daf2c44ab47bb0c0518b31793d5acd4810f5ac48a"
+  ],
+  "tiktok/searches/2026-12-16": [
+   "OKData",
+   97,
+   "5f0557dcf3772b99d2e4f47ce59fec39611ca1fdab7d321780caed76e2a0354f"
+  ],
+  "tiktok/searches/2026-12-17": [
+   "OKData",
+   99,
+   "feb6a087958793114c67a39b71762f23a766224a6ed3b71aa6544e7eddf1ea54"
+  ],
+  "tiktok/searches/2026-12-18": [
+   "OKData",
+   98,
+   "fb91953fcb8cdfac45fab9912307c3e5eef6c3e061ac2e8c2450128412b4579f"
+  ],
+  "tiktok/searches/2026-12-19": [
+   "OKData",
+   98,
+   "aa89dde8baf708681a1dbfb24b5c2f7c13a5ff3837583a193184d487305af54c"
+  ],
+  "tiktok/searches/2026-12-20": [
+   "OKData",
+   100,
+   "c5f0915c07ab65dceea0a1facdb9ee68aa13921218cde45ec34481a0bba8a49f"
+  ],
+  "tiktok/searches/2026-12-21": [
+   "OKData",
+   97,
+   "da334cb365c9f29545973cd4cfac8a472d2ad4b3834ef10cb6ffc5a74fb48e5a"
+  ],
+  "tiktok/searches/2026-12-22": [
+   "OKData",
+   100,
+   "7e332d34e5a2e1da26e98a8fde76f9da0dcb852ab1997f285bb54eea76d8b7fd"
+  ],
+  "tiktok/videos-us/2026-12-22": [
+   "OKData",
+   50,
+   "ef23c1af54cc9e52bc9bbaa1dbd562686692342ad1224f42580139a56b849c0c"
+  ],
+  "weibo/2026-12-16": [
+   "DataX",
+   50,
+   "6db9065a8648a618efd7ad197eea8952acdbdc1d1d0b68c9feacf881cf5c4d9e"
+  ],
+  "weibo/2026-12-17": [
+   "DataX",
+   50,
+   "a515ab2dbfb72f0d458d21cb56ebf70f5f6400b4af9f049c7e05517f77dfb159"
+  ],
+  "weibo/2026-12-18": [
+   "DataX",
+   50,
+   "c666d53c890b700c7ab3a6639a81b4984713a3e4e313e7d79ce679247d5422b3"
+  ],
+  "weibo/2026-12-19": [
+   "DataX",
+   50,
+   "03830f01b4f31ff5515b9087dd7028d1f41d6587e56b3d444cb26f36ff4e2d30"
+  ],
+  "weibo/2026-12-20": [
+   "DataX",
+   50,
+   "3e91a9806dc5ad99dcee200af872d70e2fdf8106a74a4e31f87def8037a137a0"
+  ],
+  "weibo/2026-12-21": [
+   "DataX",
+   50,
+   "9cfed700776c0395cb35b57e9a0499d420c1013f33ed01c9002c1fe6bbfedf97"
+  ],
+  "weibo/2026-12-22": [
+   "DataX",
+   50,
+   "a34456201c20773015bc592ecabcee86714b8ae705938989e19a888d53723135"
+  ],
+  "x/au/2026-12-16": [
+   "OKData",
+   50,
+   "b522e1ef5c37be5041799fdf4d8543c0ab91f0809860dca30e21508c0bc9c9e4"
+  ],
+  "x/au/2026-12-17": [
+   "OKData",
+   50,
+   "2f79ff1d4bf210c14e49ea8d8b34f3d9391c81a1dedf78d8987dd0f9d79cadc7"
+  ],
+  "x/au/2026-12-18": [
+   "OKData",
+   50,
+   "88deb0e9d9452b5a7747d324ed3013b6fb30c994be1ced13388406a84230ed04"
+  ],
+  "x/au/2026-12-19": [
+   "OKData",
+   50,
+   "e66f462392da3f53d3e03302f241c22fa9d6216c6740ba8d468d2dda4af66fe4"
+  ],
+  "x/au/2026-12-21": [
+   "OKData",
+   50,
+   "793b03927d258bcd79b2441bfe4c54917876c0978a0393577e197ca513195bf3"
+  ],
+  "x/ca/2026-12-16": [
+   "OKData",
+   50,
+   "bb817cad8495ad649ae3219cd7e07599f182ede05db1c262ed6f709286606ce5"
+  ],
+  "x/ca/2026-12-17": [
+   "OKData",
+   50,
+   "77b6f9b3d36ad4e4b51d5fa52443395d40a20834e3e21fcd9bb82c374c5f0d76"
+  ],
+  "x/ca/2026-12-18": [
+   "OKData",
+   50,
+   "d438bb6b4bbf8d9aa8079ec68c90983077fd764370bd477c15a800409b774eb5"
+  ],
+  "x/ca/2026-12-19": [
+   "OKData",
+   50,
+   "81f27b4a48c6218390f66b9b7bfa68a3636ca5711a3d02a31814c747c12151ef"
+  ],
+  "x/ca/2026-12-21": [
+   "OKData",
+   50,
+   "a528fe0646ad290b8c746744a327441bf10fd0a7cfd60e23d0955d8c730b5b03"
+  ],
+  "x/gb/2026-12-16": [
+   "OKData",
+   50,
+   "f42ea68731346e2dd2d030cbef757bc6ce832f3359f23e4807c53508b37f7147"
+  ],
+  "x/gb/2026-12-17": [
+   "OKData",
+   50,
+   "c86c82b048365187afc12821295c38421e171386870cd9738825018e77a69fc3"
+  ],
+  "x/gb/2026-12-18": [
+   "OKData",
+   50,
+   "e059b10931fe1f1657150e256b55de3a7156f867f2c858240caa76cc1b509b77"
+  ],
+  "x/gb/2026-12-19": [
+   "OKData",
+   50,
+   "98632915c23707de526896912a292863958d5ac6b3d51b49d6ca5095c9981d6e"
+  ],
+  "x/gb/2026-12-20": [
+   "Trend Calendar",
+   50,
+   "f304c93b614e743bd6c96b697ee58b08e163a134adbb45b6dd742439bb0611fd"
+  ],
+  "x/gb/2026-12-21": [
+   "OKData",
+   50,
+   "8b4e8264bbcac38940e624e9786dbc37a68a4eb2a3e8b3d0a5ccb9b18f8ae7fe"
+  ],
+  "x/gb/2026-12-22": [
+   "Trend Calendar",
+   50,
+   "55f6a2610297df1a4f9cfcb44d1de2c927813e036de8478f3b1168c1f4c2f605"
+  ],
+  "x/us/2026-12-16": [
+   "OKData",
+   50,
+   "5a815cf3a053bc02ecf03b49a47464d581906567b7ac26f7c19e36c88ce17047"
+  ],
+  "x/us/2026-12-17": [
+   "OKData",
+   50,
+   "412155df0b8f9f0a21ad2fa2f76747bc7614846c2e7acb23fe176e90715ff2bc"
+  ],
+  "x/us/2026-12-18": [
+   "OKData",
+   30,
+   "13ce04e40d3277cb2e993b6a132beb6ccb45b16e962af865aa97b9280e560689"
+  ],
+  "x/us/2026-12-19": [
+   "OKData",
+   50,
+   "37ec27927f54a73747766bc0817d21d68d424988dd0b4fba65fe5a5a3ad105bf"
+  ],
+  "x/us/2026-12-20": [
+   "Trend Calendar",
+   50,
+   "b99dc300601ab28a4288f5beb7ce13dbbcafd2643ab3723d9d9aba52b37d9451"
+  ],
+  "x/us/2026-12-21": [
+   "OKData",
+   46,
+   "efbdebf17e5d4250ac5836936408c1e5507009bc2b5d0a81b8a2b701ec512084"
+  ],
+  "x/us/2026-12-22": [
+   "Trend Calendar",
+   50,
+   "478a63ea660cededc5b5e8b5e5d1d0ec36404be5f0f6b4320668248bda65baab"
+  ],
+  "xiaohongshu/2026-12-16": [
+   "DataX",
+   20,
+   "2d52c6076ef4789aebd580d232fe4a80eb58b6fb01a2c9ecd1d6ace543fe8a94"
+  ],
+  "xiaohongshu/2026-12-17": [
+   "DataX",
+   15,
+   "0a2d9fd572212372bb5cfad3911d46ed5d9130df55f84a0b22a1432782524587"
+  ],
+  "xiaohongshu/2026-12-18": [
+   "DataX",
+   15,
+   "74ff50f9c758b2984d160c3b0ef05be9659ece204267cd9b2c7a0742de4d8cad"
+  ],
+  "xiaohongshu/2026-12-19": [
+   "DataX",
+   15,
+   "1016d8a133cd372c8ec3ec0c69b697601cdc90dfc56c4ec4cd26f62084b472d5"
+  ],
+  "xiaohongshu/2026-12-20": [
+   "DataX",
+   15,
+   "b6d98264d1b3939307f807f99f5c77ae5b1af72dc55dc07c80e967033b844f23"
+  ],
+  "xiaohongshu/2026-12-21": [
+   "DataX",
+   20,
+   "4e88eb768f26b1d1933e9e8fafbf3967925e91ae9cd2df238baa475f57c12564"
+  ],
+  "xiaohongshu/2026-12-22": [
+   "DataX",
+   15,
+   "7746191af00c1ee0b8a1910ba8d8032b3b703ae0b58db73263b01572cf5e461d"
+  ],
+  "zhihu/2026-12-16": [
+   "DataX",
+   30,
+   "84a34bd995cec65c17a36ddcb9a20bae46882f78d4fc288f8cd7ad79d4743c5a"
+  ],
+  "zhihu/2026-12-17": [
+   "DataX",
+   30,
+   "4a217c9ce2d40f541a1894ebf2d3a06584e17e4903c819a257827a95ad720380"
+  ],
+  "zhihu/2026-12-18": [
+   "DataX",
+   30,
+   "41166da5cd3f081ed25631538af7df2c0dede42adf826b7c7e24cc43443ad288"
+  ],
+  "zhihu/2026-12-19": [
+   "DataX",
+   30,
+   "6772d29073426b94c5fad34ee75e072c7d483ae0a2ef114554b5dd130b9ece6a"
+  ],
+  "zhihu/2026-12-20": [
+   "DataX",
+   30,
+   "8c3592b533e4655b62b5a3622ae2540cc02f46913ce7dcea3fb9a309c17e62dc"
+  ],
+  "zhihu/2026-12-21": [
+   "DataX",
+   30,
+   "9275561c3fbeb805621d58047271fd83e87a94af9104d892c8efb903af953eda"
+  ],
+  "zhihu/2026-12-22": [
+   "DataX",
+   30,
+   "7734ee071bcb056a0101f901b6ef467e12285d100a9f87fa1ef4d694a7df97d2"
+  ]
+ },
+ "rejected": {
+  "promotion_or_masked": 2
+ },
+ "start": "2026-12-16",
+ "tracked": 123,
+ "version": 1
+}

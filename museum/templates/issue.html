@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% from 'atlas/macros.html' import rank_tabs with context %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css">{% endblock %}
+{% block content %}
+<article class="press-sheet">
+  {{rank_tabs()}}
+  <header class="press-head">
+    <div class="press-lead">
+      <h1>Meme Charts</h1>
+      <p><b>{{share_packet.title.split(' · ')[1]}}</b> <time>{{issue.start}}</time> – <time>{{issue.end}}</time></p>
+    </div>
+    <div class="press-actions">
+      <button type="button" data-open-card class="press-primary">{{L('Share chart','分享榜图','Compartir','Compartilhar','Partager','ランキングを共有','차트 공유')}} ↗</button>
+      <button type="button" data-copy-quote>{{L('Copy citation','复制引用','Copiar cita','Copiar citação','Copier la référence','引用をコピー','출처 복사')}}</button>
+      <a data-compose href="{{share_packet.intent}}" target="_blank" rel="noopener noreferrer nofollow">{{ L('Draft on X','写 X 帖子','Redactar en X','Escrever no X','Rédiger sur X','X で下書き','X에 작성') }} ↗</a>
+    </div>
+  </header>
+  <div class="press-tools">
+    <details id="coverage">
+      <summary>{% if coverage.observed * 2 < coverage.expected %}<b>{{L("Limited sample","样本有限","Muestra limitada","Amostra limitada","Échantillon limité","標本数に注意","표본 부족")}}</b> · {% endif %}{{share_packet.sample}} · {{L('How we count','怎么算','Cálculo','Cálculo','Calcul','集計方法','집계 방식')}}</summary>
+      <p>{{L(
+      'We match names in social trend titles, including names shared with a franchise. A name counts once per platform per source date, across all regions and feeds. Equal totals share a rank. Missing lists and marked promotions are omitted. These counts measure appearances in this sample, not likes or audience size.',
+      '按社交日榜标题中的名字统计，同名作品也计入。一个名字在同一平台同一天最多计一次，跨地区和频道合并，日期以来源为准。次数相同并列。剔除标明的推广，缺榜不补零。这里只统计入样日榜中的出现频次，无法推断点赞量或受众规模。',
+      'Contamos nombres en los títulos, incluidas las obras homónimas. Cada nombre cuenta una vez por plataforma y fecha de origen, sin duplicar regiones ni canales. Los empates comparten puesto. Se excluyen listas ausentes y promociones marcadas. Se miden apariciones en la muestra, sin estimar audiencia.',
+      'Contamos nomes em títulos, inclusive obras homônimas. Cada nome conta uma vez por plataforma e data de origem, reunindo regiões e canais. Empates dividem a posição. Listas ausentes e publicidade identificada ficam de fora. Só medimos aparições na amostra.',
+      'Les titres incluent les œuvres homonymes. Un nom compte une fois par plateforme et par date locale, toutes régions et rubriques confondues. Les ex æquo partagent leur rang. Les listes manquantes et les promotions déclarées sont exclues. Seules les apparitions dans cet échantillon sont mesurées.',
+      '同名作品を含む話題名を集計します。地域や欄が違っても同一サービスの同じ掲載日は一回です。同数は同順位。欠測と広告表記のある項目を除外し、この標本での掲載回数だけを示します。',
+      '동명 작품을 포함해 제목에 등장하는 이름을 셉니다. 지역과 채널에 관계없이 플랫폼마다 출처의 날짜별로 한 번만 셉니다. 동점은 공동 순위입니다. 누락된 차트와 명시된 광고를 제외하며 표본 안의 등장 횟수만 나타냅니다.') }}</p>
+      <p>{{coverage.platforms}} {{L('platforms','个平台','plataformas','plataformas','plateformes','サービス','개 플랫폼')}} · {{'{:,}'.format(coverage.titles)}} {{L('titles','条标题','títulos','títulos','titres','件の見出し','개 제목')}} · {{issue.tracked}} {{L('records checked','个馆藏档案参与匹配','fichas cotejadas','registros verificados','fiches comparées','件の照合対象','개 대조 항목')}}</p>
+      <ul>{% for board,n in coverage.boards.items() %}<li>{{board_labels[board]}} <b>{{n}}/{{coverage.days}}</b></li>{% endfor %}</ul>
+    </details>
+    <nav><a href="data.csv" download>{{L('Matches','命中明细','Coincidencias','Ocorrências','Résultats','該当記録','상세')}} CSV ↓</a>
+    <a href="sources.csv" download>{{L('Sources','来源','Fuentes','Fontes','Sources','出典','출처')}} CSV ↓</a></nav>
+  </div>
+  <div class="press-columns"><span>{{share_packet.scope}}</span><span>{{share_packet.metric}}</span></div>
+  <ol class="press-ranked">
+  {% for row in rows %}
+    {% set obj=entries[row.slug] %}{% set img=cover_for(obj) %}
+    <li id="rank-{{row.slug}}" value="{{row.rank}}">
+      <div class="press-line">
+        <span class="press-position">{{'%02d'|format(row.rank)}}</span>
+        <a class="press-person" href="/memes/{{lang}}/wiki/{{row.slug}}/">
+          <span class="press-thumb" aria-hidden="true">{{names[row.slug][:1]}}{% if img %}<img src="{{img}}" alt="" width="76" height="76" loading="{{'eager' if loop.index <= 3 else 'lazy'}}" referrerpolicy="no-referrer">{% endif %}</span>
+          <h2>{{names[row.slug]}}</h2>
+        </a>
+        <div class="press-meter" aria-hidden="true"><meter min="0" max="{{rows[0].count}}" value="{{row.count}}"></meter></div>
+        <button class="press-value" type="button" data-rank-card data-rank="{{row.rank}}" data-points="{{row.count}}" data-slug="{{row.slug}}" aria-label="{{t('share')}} · #{{row.rank}} {{names[row.slug]}} · {{row.count}} {{share_packet.metric}}">{{row.count}}<span aria-hidden="true">↗</span></button>
+      </div>
+      <details class="press-evidence">
+        <summary>{% for network in row.events|map(attribute='platform')|unique %}{{platforms[network]}}{% if not loop.last %} · {% endif %}{% endfor %}</summary>
+        <div>
+        {% for event in row.events %}
+          <section><time>{{event.day}}</time><div>{% for source in event.evidence %}
+              <a href="{{source.url}}" rel="noreferrer" target="_blank"><small>{{board_labels[source.board]}} {% if source.provider != 'GitHub' %}#{{source.pos}}{% endif %}</small> {{source.title}} ↗</a>
+          {% endfor %}</div></section>
+        {% endfor %}
+        </div>
+      </details>
+    </li>
+  {% endfor %}
+  </ol>
+  <nav class="press-history" aria-label="Meme Charts">
+    {% for link in history %}<a href="{{link.url}}"{% if link.url == request.path %} aria-current="page"{% endif %}>{{link.label}} · {{link.end}}</a>{% endfor %}
+  </nav>
+</article>
+{% endblock %}

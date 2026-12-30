@@ -6,7 +6,7 @@ import secrets
 from flask import request, session, current_app, g, abort, jsonify
 from sqlalchemy import func
 from .models import db, Entry, Work
-from .public import public_entries, public_works
+from .public import public_entries, public_works, public_issues
 from .atlas import bp
 
 
@@ -35,13 +35,18 @@ def activity(lang):
         abort(400)
     action=data.get("action")
     path=data.get("id")
-    if action not in ("save","share","export","discover") or not isinstance(path,str) or len(path)>170:
+    cite = ("card_open", "cite_copy", "card_download", "card_share", "x_intent", "visit_card", "visit_x")
+    if action not in ("save","share","export","discover", *cite) or not isinstance(path,str) or len(path)>170:
         abort(400)
     kind,_,slug=path.partition("/")
     if kind=="wiki":
         public_entries().filter(Entry.slug==slug).first_or_404()
     elif kind=="works":
         public_works().filter(Work.slug==slug).first_or_404()
+    elif kind == "rankings" and action in cite:
+        series, sep, end = slug.partition("/")
+        if not sep or (series, end) not in public_issues():
+            abort(404)
     else:
         abort(400)
     from sqlalchemy.dialects.postgresql import insert as pg

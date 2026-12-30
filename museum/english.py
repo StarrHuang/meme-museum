@@ -26,10 +26,15 @@ def parse(body, board, day):
     if not m or f'Canonical page: {ROOT}{board}/{day}/' not in body:
         raise ValueError('date')
     metric=METRICS.get(board,'Change')
-    if f'| Rank | Entry | {metric} |' not in body:
+    # 首日还没有可比较的前一日，来源只列在榜天数。该列不能当作播放量。
+    first_day = (metric == 'Change' and 'This is the first day kept for this board,' in body
+                 and '| Rank | Entry | Days on |' in body)
+    if not first_day and f'| Rank | Entry | {metric} |' not in body:
         raise ValueError('metric')
     rows=[]
     for n,title,value in re.findall(r'^\| (\d+) \| \[(.*?)\]\(https://[^\s]+\) \| ([^|]*) \|',body,re.M):
+        if first_day and value != "1/1":
+            raise ValueError('metric')
         heat=int(value) if board in METRICS and re.fullmatch('[0-9]{1,16}',value) else None
         rows.append([int(n),unescape(title)[:250],heat])
     if not rows or [v[0] for v in rows]!=list(range(1,int(m[1])+1)):

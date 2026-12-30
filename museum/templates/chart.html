@@ -7,6 +7,9 @@
   {{look()}}</header>
 {{rank_tabs()}}
 {% if front and posts %}{% include 'atlas/post_strip.html' %}{% endif %}
+{% if issue_links %}<aside class="press-strip"><strong>Meme Charts</strong>
+{% for link in issue_links %}<a href="/memes/{{lang}}/{{link.path}}/">{{link.label}} <time>{{link.path.split('/')[-1]}}</time> ↗</a>{% endfor %}
+</aside>{% endif %}
 {% macro english_cards() %}{% if front and english.rows %}
 <section class="web-now">
   <div class="sectionhead"><h2>{{ L('English social charts','英文社交热榜','Tendencias en inglés','Tendências em inglês','Tendances anglophones','英語圏SNSランキング','영어권 소셜 순위') }}</h2>

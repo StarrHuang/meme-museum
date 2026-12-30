@@ -22,6 +22,7 @@
   const caption = document.getElementById('caption-input');
   const feedback = document.getElementById('output-state');
   const share = document.getElementById('send-file');
+  const museumMark = document.getElementById('museum-mark');
   const png = document.getElementById('download-png');
   const gif = document.getElementById('export-gif');
   const suggestions = [...panel.querySelectorAll('[data-reply]')];
@@ -97,7 +98,21 @@
       ctx.fillStyle = '#172334'; ctx.globalAlpha = .84; ctx.fillRect(38, 790, 824, 72);
       ctx.globalAlpha = 1; ctx.fillStyle = '#fff5da'; ctx.fillText(captionValue, 58, 844, 780); ctx.restore();
     }
-    if (root.dataset.exportCredit) { ctx.fillStyle = '#243521'; ctx.font = '19px sans-serif'; ctx.fillText(root.dataset.exportCredit, 32, 886); }
+    // 原作署名与网站出处分别绘制，取消网站署名不影响原作许可。
+    ctx.save();
+    if (root.dataset.exportCredit) {
+      ctx.fillStyle = '#f9edc7'; ctx.fillRect(20, 866, 518, 32);
+      ctx.fillStyle = '#243521'; ctx.font = '19px sans-serif';
+      ctx.fillText(root.dataset.exportCredit, 32, 889, 500);
+    }
+    if (museumMark.checked) {
+      const via = 'Meme Museum · ' + location.host + '/memes';
+      ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'right';
+      const width = Math.min(ctx.measureText(via).width, 320);
+      ctx.fillStyle = '#171c1b'; ctx.fillRect(868 - width, 866, width + 22, 32);
+      ctx.fillStyle = '#d5fa61'; ctx.fillText(via, 879, 889, 320);
+    }
+    ctx.restore();
   }
 
   function point(event) {
@@ -382,6 +397,7 @@
     try{await navigator.clipboard.writeText(value);feedback.textContent=panel.dataset.copied}
     catch{window.prompt(root.dataset.workTitle,value)}
   }
+  museumMark.addEventListener('change', () => { resetOutput(); draw(); });
   document.getElementById('copy-template').addEventListener('click',()=>copyPublic(templateLink()));
   document.getElementById('copy-credit')?.addEventListener('click',()=>{
     const source=root.querySelector('.atelier-links a.source-link').href;
@@ -414,7 +430,7 @@
       blob=latestGif||await still();
       const files=[new File([blob],name,{type:blob.type})];
       if(!navigator.canShare({files}))throw new Error();
-      const text=[root.dataset.exportCredit||root.dataset.workTitle,link].join('\n');
+      const text=[root.dataset.exportCredit||root.dataset.workTitle,'via Meme Museum',link].join('\n');
       await navigator.share({files,title:root.dataset.workTitle,text});
     }catch(error){
       if(error.name!=='AbortError'){
