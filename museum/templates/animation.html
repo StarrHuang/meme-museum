@@ -1,12 +1,17 @@
 {% extends 'base.html' %}
 {% from 'atlas/macros.html' import rank_tabs with context %}
-{% block head %}<link rel="stylesheet" href="/memes/static/animation.css?v=1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/memes/static/animation.css?v=2">{% endblock %}
 {% macro cast(row) %}
 <div class="cast">
   {% for obj in row.characters %}
-  <a id="{{obj.slug}}" class="still" href="/memes/{{lang}}/wiki/{{obj.slug}}/">
+  <a id="{{row.anchors[obj.slug]}}" class="still" href="/memes/{{lang}}/wiki/{{obj.slug}}/">
+    {% set frame=row.frames.get(obj.slug) %}
+    {% if frame %}
+    <figure class="animation-version"><img alt="{{local(frame.caption,lang)}}" src="{{frame.image}}" width="{{frame.size[0]}}" height="{{frame.size[1]}}" referrerpolicy="no-referrer" loading="lazy"></figure>
+    {% else %}
     {% set hero=obj.details.catalog_hero %}
     <figure><img alt="{{display_name(obj)}}" src="{{cover_for(obj)}}" width="{{hero.width}}" height="{{hero.height}}" referrerpolicy="no-referrer" {% if row.event.scope!='week' or row.event.rank>1 %}loading="lazy"{% endif %}></figure>
+    {% endif %}
     <strong>{{display_name(obj)}} <span aria-hidden="true">↗</span></strong>
   </a>
   {% endfor %}

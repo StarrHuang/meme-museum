@@ -1,0 +1,129 @@
+{
+  "end": "2026-12-27",
+  "digests": {
+    "community.csv": "43cfdaa172f85ce80716929e3247ee91d187404232ab0980a20abdedf7cca779",
+    "original-ten.json": "5d770709fc7502dd60c709a785c2ea89d15448740ef03cbb2f9a4d77ac6900df",
+    "subject-proof.json": "af43bde9a8252a00b5960dd033fad0883e035a7b7d1b27a8bcf908d81285586b"
+  },
+  "samples": {
+    "TikTok": {
+      "collected": "2026-12-28",
+      "posts": {
+        "ceb66fa2a134aae7e2849450fac53eb678cac7c1eb73daa58e345c4b152a4068": 64200,
+        "ed40df7bb79d636534cfe2b189a79a61e813085e803a87d979d5e748b03908f4": 41300,
+        "aef889e91ab30c6d301236762151a0c57cb7da9276c5990f19ff3aeb0a78d7d1": 6952
+      }
+    }
+  },
+  "sources": {
+    "P11": {
+      "artist": "東京真中",
+      "platform": "TikTok",
+      "post": "https://www.tiktok.com/@tokyomanaka/video/7723576650750905621",
+      "scope": "week",
+      "published": "2026-12-26"
+    }
+  },
+  "appearances": [
+    {
+      "slug": "kasane-teto",
+      "source": "P11",
+      "name": "Kasane Teto",
+      "work": "プアプア · Poor Poor",
+      "art": {
+        "image": "https://kasaneteto.jp/assets/images/about/profile/img_about_profile.png",
+        "page": "https://kasaneteto.jp/about/",
+        "sha256": "bc1a49b234a62e1823afa4935151b54bb15ce58974fd1b9fbf72340fd73750a9"
+      },
+      "proofs": [
+        {
+          "artist": "ohuton",
+          "role": "animation",
+          "url": "https://x.com/nyr50ml/status/2128084852641792063",
+          "sha256": "2dc6ea4c0a0cb331c9d5ccf3bc9b7bb3c1b4c57ece89751090ee7ea01556dd4b"
+        },
+        {
+          "artist": "星りんご",
+          "role": "drawing",
+          "url": "https://x.com/_Hoshi_Ringo_/status/2128084899869684158",
+          "sha256": "fd6a8ae65eddd323170a374fe5fd89ab68393b88a4fcd4550298fc90e0c5a12c"
+        },
+        {
+          "artist": "ゐむで",
+          "role": "design",
+          "url": "https://x.com/zoshe099/status/2128089220967452879",
+          "sha256": "4900a49f246971b129d8b3bfdbbca9c10e786cb65a631c4ee1ac0ae70f41b092"
+        },
+        {
+          "artist": "東京真中",
+          "role": "release",
+          "url": "https://x.com/tokyomanaka/status/2128080485612126660",
+          "sha256": "7a21ce05e39d1c07f9c9eabb48000b0df2624f78feceb208ed9f5ae3c7dfbded"
+        },
+        {
+          "artist": "東京真中",
+          "role": "version",
+          "url": "https://x.com/tokyomanaka/status/2136788545750921511",
+          "sha256": "0bf0570314365088205d05e32034d6d5dddbd80437e5fc28001b0fc8b3217293"
+        }
+      ],
+      "review": {
+        "call": "M2",
+        "board": "compare3.jpg",
+        "sha256": "15b93360593bd5227d56fb6d177dc5df70561fe680d4dbca5a540257ce6ce98f",
+        "subject": "8ab46e403435978568ac085529f54d77d1d17e54c607a257fae79f281a606594",
+        "same": 3,
+        "source_checked": true,
+        "identity_verified": true,
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "frame_sha256": [
+          "32ad1cfd3da7799734b26919e4dbb9b677cab46575835fb1f6659a39cba02e22",
+          "67600f6f458a18d6bdd72003ecd8ba6bbba7fd386205eae0e03be5e9d4e6e21a"
+        ],
+        "still_sha256": "da9f3093f3cf1d69b111ed391993b64e2aec406f564eea2b5000fc35a69ff85a",
+        "subject_id": "U14Q",
+        "screen": {
+          "id": "S4",
+          "model": "gemini-3.5-flash-lite",
+          "thinking": "Minimal",
+          "channel": "Google AI Studio",
+          "grounded": false,
+          "prompt": 2460,
+          "output": 45,
+          "thoughts": 0,
+          "total": 2505,
+          "version": {
+            "sha256": "da9f3093f3cf1d69b111ed391993b64e2aec406f564eea2b5000fc35a69ff85a",
+            "verdict": "PASS"
+          },
+          "post": {
+            "sha256": "8ab46e403435978568ac085529f54d77d1d17e54c607a257fae79f281a606594",
+            "verdict": "PASS"
+          },
+          "pair": "SAME"
+        }
+      },
+      "frame": {
+        "image": "https://pbs.twimg.com/amplify_video_thumb/2136788520945811456/img/OU4w3nupdf85l3e1.jpg",
+        "page": "https://x.com/tokyomanaka/status/2136788545750921511",
+        "sha256": "da9f3093f3cf1d69b111ed391993b64e2aec406f564eea2b5000fc35a69ff85a",
+        "size": [
+          675,
+          1200
+        ],
+        "bytes": 30416,
+        "caption": {
+          "en": "Blue-haired Teto in ohuton’s animation",
+          "zh": "ohuton 笔下的蓝发重音 Teto",
+          "es": "Teto de pelo azul en la animación de ohuton",
+          "pt": "Teto de cabelo azul na animação de ohuton",
+          "fr": "Teto aux cheveux bleus dans l’animation d’ohuton",
+          "ja": "ohuton が描いた青髪の重音テト",
+          "ko": "ohuton이 그린 파란 머리의 카사네 테토"
+        }
+      }
+    }
+  ]
+}

@@ -52,3 +52,12 @@
  .animation-outside article:first-child {grid-column:1/-1}
  .animation-outside h3 {font-size:1rem}
 }
+/* 同一角色的新造型保留发布方静帧。点击档案中的画面可回到作者原帖。 */
+.animation-edition .ensemble .still:only-child figure.animation-version {aspect-ratio:1.38}
+.animation-edition figure.animation-version img {object-fit:cover}
+.collection-hero .animation-credit {display:grid;grid-template-columns:min(30%,124px) minmax(0,1fr);align-items:start;gap:14px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;overflow-wrap:anywhere}
+.collection-hero .animation-credit img {aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:8px}
+.animation-credit .source-reading {margin:6px 0}
+.animation-credit details {font-size:.93rem;line-height:1.75}
+.animation-credit summary {cursor:pointer;font-weight:650}
+.animation-credit details a {display:inline-block;padding:.2em 0}

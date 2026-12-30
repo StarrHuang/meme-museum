@@ -24,6 +24,7 @@ SHA = re.compile('[a-f0-9]{64}')
 POST = {
     'YouTube': re.compile(r'https://www\.youtube\.com/(?:watch\?v=|shorts/)[a-zA-Z0-9_-]{11}'),
     'X': re.compile(r'https://x\.com/[A-Za-z0-9_]{1,15}/status/[0-9]{15,22}'),
+    'TikTok': re.compile(r'https://www\.tiktok\.com/@[a-zA-Z0-9_.]{2,24}/video/[0-9]{18,20}'),
     'Bluesky': re.compile(r'https://bsky\.app/profile/(did:plc:[a-z2-7]{24})/post/[a-z2-7]{13}'),
     'Newgrounds': re.compile(r'https://www\.newgrounds\.com/portal/view/[0-9]{5,9}'),
 }
@@ -122,11 +123,11 @@ def observations(bundle):
                                 collected=board['seen'], start=start.isoformat(), end=end.isoformat())
             continue
         when = date.fromisoformat(source['published'])
-        if platform == 'X':
+        if platform in ('X', 'TikTok'):
             # 网页日期取决于访客时区，窗口和详情页都用原帖编号解出的 UTC 日期。
             from .open_discovery import stamp
             number = post.rsplit('/',1)[-1]
-            _require(int(number) < 2**64 and stamp('x', number).date() == when, 'post_date')
+            _require(int(number) < 2**64 and stamp(platform.lower(), number).date() == when, 'post_date')
         event = dict(source, start=start.isoformat(), end=end.isoformat())
         reading = pools[platform].get(sha256(post.encode()).hexdigest())
         if scope == 'week':
@@ -221,6 +222,114 @@ def record_for(entry):
     return None
 
 
+def _check_version_frame(credit, source):
+    """只使用发布者本人公开的对应版本静帧，核对文件、同日来源、双图初审和实际用量。"""
+    from .open_discovery import stamp
+    frame, review = credit['frame'], credit['review']
+    media = re.fullmatch(r'https://pbs\.twimg\.com/amplify_video_thumb/([0-9]{15,20})/img/[\w-]{8,48}\.jpg',
+                         frame['image'], re.ASCII)
+    _require(media and POST['X'].fullmatch(source) and frame['page'] == source
+             and frame['sha256'] == review['still_sha256'], 'credit_still')
+    seconds = (stamp('x', source.rsplit('/', 1)[1]) - stamp('x', media[1])).total_seconds()
+    width, height = frame['size']
+    _require(0 <= seconds <= 3600 and 0 < frame['bytes'] <= 4000000
+             and type(width) is int and type(height) is int and min(width, height) >= 200
+             and width * height <= 8000000 and set(frame['caption']) == set(LOCALES)
+             and all(v.strip() for v in frame['caption'].values()), 'credit_frame')
+    check = review['screen']
+    _require(check.get('pair') == 'SAME' and check['model'].startswith('gemini-')
+             and check.get('version') == dict(sha256=frame['sha256'], verdict='PASS')
+             and check.get('post') == dict(sha256=review['subject'], verdict='PASS')
+             and check['total'] == check['prompt'] + check['output'] + check['thoughts']
+             and check['prompt'] > 0 and check['output'] > 0 and check['thoughts'] >= 0, 'credit_review')
+
+
+def validate_appearances(bundle, edition):
+    """已有角色只补原帖和署名。复用同周的分母、视觉回执与原始证据，禁止重复建档。"""
+    _require(bundle['end'] == edition['end'] and
+             all(bundle['digests'].get(k) == edition['digests'][k] for k in
+                 ('community.csv', 'original-ten.json', 'subject-proof.json')), 'credit_window')
+    for name, sample in bundle['samples'].items():
+        if name in edition['samples']:
+            _require(sample == edition['samples'][name], 'credit_sample')
+    events = observations(bundle)
+    primary = {r['post'] for r in edition['sources'].values()}
+    rows, seen, works = [], set(), {}
+    for credit in bundle['appearances']:
+        slug, work = credit['slug'], credit['work']
+        event = events[credit['source']]
+        post = event['post']
+        _require(post not in primary and event['scope'] == 'week' and (slug, post) not in seen
+                 and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) and credit['name'].strip()
+                 and work.strip() and works.setdefault(post, work) == work
+                 and not any(credit.get(k) for k in ('depicts_real_people', 'paid_label', 'product', 'advertisement')),
+                 'credit_conflict')
+        seen.add((slug, post))
+        approval = credit['review']
+        call = edition['review']['calls'].get(approval['call'])
+        _require(call and call['grounded'] is False and approval['call'].startswith('M')
+                 and SHA.fullmatch(approval['sha256'])
+                 and call['boards'].get(approval['board']) == approval['sha256']
+                 and re.fullmatch(r'U[0-9]+Q', approval['subject_id'])
+                 and type(approval['same']) is int and approval['same'] >= 1
+                 and approval['frame_sha256'] and all(SHA.fullmatch(v) for v in
+                     [approval['subject'], approval['still_sha256'], *approval['frame_sha256']])
+                 and all(approval.get(k) is False for k in ('paid_label', 'product', 'depicts_real_people'))
+                 and all(approval.get(k) is True for k in ('source_checked', 'identity_verified')),
+                 'credit_evidence')
+        art, proofs = credit['art'], credit['proofs']
+        _require(SHA.fullmatch(art['sha256']) and art['image'].startswith('https://')
+                 and art['page'].startswith('https://'), 'credit_art')
+        # 一条声库或作品署名不足以确认画面身份，需发布版本、动画和原画三方的具体证据。
+        roles = {p['role']: p for p in proofs}
+        _require(len(proofs) == len(roles) == len({p['url'] for p in proofs})
+                 and {'animation', 'drawing', 'version'} <= roles.keys() <= {
+                     'animation', 'drawing', 'version', 'release', 'design'}
+                 and all(p['artist'].strip() and SHA.fullmatch(p['sha256']) and _source(p['url'])
+                         and p['url'] != post for p in proofs)
+                 and roles['animation']['artist'] != roles['drawing']['artist']
+                 and roles['version']['artist'] == event['artist'], 'credit_proofs')
+        if event['platform'] == 'TikTok':
+            from .open_discovery import stamp
+            version = roles['version']['url']
+            _require(POST['X'].fullmatch(version) and
+                     version.split('/')[3].casefold() == post.split('/')[3][1:].casefold()
+                     and stamp('x', version.rsplit('/', 1)[1]).date().isoformat() == event['published'],
+                     'credit_owner')
+        _check_version_frame(credit, roles['version']['url'])
+        rows.append(dict(card=credit, event=event, anchor=slug+'--'+sha256(post.encode()).hexdigest()[:12]))
+    _require(set(works) == {v['post'] for v in events.values()}, 'credit_unlinked')
+    return rows
+
+
+@lru_cache(maxsize=1)
+def appearances():
+    """按新到旧加载作品出演记录，独立于建档清单，不改动旧档案的核验指纹。"""
+    result = {}
+    for path in sorted(ROOT.glob('credits-????-??-??.json'), reverse=True):
+        bundle = json.loads(path.read_bytes())
+        _require(path.stem == 'credits-'+bundle['end'], 'credit_date')
+        edition = json.loads(path.with_name(bundle['end']+'.json').read_bytes())
+        for row in validate_appearances(bundle, edition):
+            result.setdefault(row['card']['slug'], []).append(row)
+    return result
+
+
+def appearances_for(entry):
+    """校验原档案的主体、主图、来源及公开状态。相似名称、变更主图或撤回后不展示。"""
+    if entry.status not in ('basic', 'published') or entry.owner_id is not None or entry.kind != 'character':
+        return []
+    hero = (entry.details or {}).get('catalog_hero') or {}
+    result = []
+    for row in appearances().get(entry.slug, ()):
+        art = row['card']['art']
+        if ((entry.names or {}).get('en') == row['card']['name']
+                and hero.get('src') == art['image'] and hero.get('url') == art['page']
+                and hero.get('reviewed_media_sha256') == art['sha256']):
+            result.append(row)
+    return result
+
+
 def _verify_bytes(art, fetch):
     """下载一张、解码一张，确保图片实际字节与已审图一致，拒绝动态替换。"""
     raw, mime = fetch(art['image'], 4000000)
@@ -298,10 +407,21 @@ def stage(*, fetch=_bounded_get):
 
 @click.command('creator-intake')
 @click.option('--apply', is_flag=True, help='提交已核验的基础档案。默认只验收并回滚。')
+@click.option('--check-frames', is_flag=True, help='单独逐张核对出演记录中的静帧，不建档。')
 @with_appcontext
-def creator_intake_command(apply):
+def creator_intake_command(apply, check_frames):
     """校验所有来源，单笔事务写入基础档案和视觉检索特征。"""
     try:
+        if check_frames:
+            if apply:
+                raise click.UsageError('静帧校验不能与写入同时执行')
+            count = 0
+            for rows in appearances().values():
+                for row in rows:
+                    _verify_bytes(row['card']['frame'], _bounded_get)
+                    count += 1
+            click.echo(json.dumps(dict(applied=False, verified_frames=count)))
+            return
         outcome = stage()
         if apply:
             db.session.commit()

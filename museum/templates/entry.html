@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
 {% block title %}{% if animation_record %}{{title}} · {{animation_record.card.work}} · Meme Museum{% else %}{{super()}}{% endif %}{% endblock %}
-{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14c">{% endif %}{% endblock %}
+{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14c">{% endif %}{% if animation_appearances %}<link rel="stylesheet" href="/memes/static/animation.css?v=2">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
 <header class="collection-hero{% if hero.origin %} verified-portrait{% endif %}">
@@ -31,6 +31,33 @@
     {% set signal=detail.discovery %}
     <p class="source-reading"><a href="{{signal.url}}" rel="noreferrer">{{signal.title}}{% if signal.board=='meta' %} · UTC{% elif signal.rank %} · #{{signal.rank}}{% else %} · {{'{:,}'.format(signal.views)}} {{L('views','次阅读','visitas','visitas','vues','閲覧','조회')}}{% endif %} ↗</a><br>{% if signal.start %}{{signal.start}} – {% endif %}{{signal.date}}{% if not detail.intake_id or signal.sample %} UTC{% endif %}</p>
     {% endif %}
+    {% for credit in animation_appearances %}
+    {% set event=credit.event %}
+    {% set roles={
+      'version': L('Version','对应画面','Versión','Versão','Version','該当シーン','해당 장면'),
+      'animation': L('Animation','动画','Animación','Animação','Animation','作画','애니메이션'),
+      'drawing': L('Key frames','原画','Dibujos clave','Quadros-chave','Dessins clés','原画','원화'),
+      'design': L('Design','设计','Diseño','Design','Création','デザイン','디자인'),
+      'release': L('Release','作品','Estreno','Lançamento','Sortie','作品','작품')
+    } %}
+    <section class="animation-credit">
+    {% set frame=credit.card.frame %}
+    <a href="{{frame.page}}" rel="noreferrer"><img width="{{frame.size[0]}}" height="{{frame.size[1]}}" loading="lazy" referrerpolicy="no-referrer" src="{{frame.image}}" alt="{{local(frame.caption,lang)}}"></a>
+    <div>
+    <strong>{{local(frame.caption,lang)}}</strong>
+    <p class="source-reading">
+      <a href="/memes/{{lang}}/rankings/animation/#{{credit.anchor}}">{{credit.card.work}}</a><br>
+      <a href="{{event.post}}" rel="noreferrer">{{event.artist}} · {{event.platform}} ↗</a> · {{event.published}}<br>
+      {{L('Post in sample','原帖样本排名','Puesto en la muestra','Posição na amostra','Rang dans l’échantillon','投稿の標本内順位','표본 내 게시물 순위')}} <b>#{{event.rank}} / {{event.total}}</b> · {{'{:,}'.format(event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}
+    </p>
+    <details><summary>{{L('Animation credits','动画署名','Créditos de animación','Créditos da animação','Crédits de l’animation','アニメーション制作','애니메이션 제작진')}}</summary>
+      {% for proof in credit.card.proofs %}
+      <a href="{{proof.url}}" rel="noreferrer">{{roles[proof.role]}} · {{proof.artist}} ↗</a><br>
+      {% endfor %}
+    </details>
+    </div>
+    </section>
+    {% endfor %}
     {% if example %}
     <section class="meme-reference"><h2>{{local(example.title,lang)}}</h2>
     <p>{{local(example.text,lang)}}</p>

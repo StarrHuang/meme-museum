@@ -39,7 +39,12 @@
   <ol>{% for platform,posts in issue.platforms.items() %}{% for post in posts[:2] %}
     {% set obj=post.characters[0] %}
     <li><a href="/memes/{{lang}}/wiki/{{obj.slug}}/">
+      {% set frame=post.frames.get(obj.slug) %}
+      {% if frame %}
+      <img src="{{frame.image}}" alt="{{local(frame.caption,lang)}}" loading="lazy" referrerpolicy="no-referrer">
+      {% else %}
       <img src="{{cover_for(obj)}}" alt="" style="object-position:{{obj.details.catalog_hero.focal_x or 50}}% 43%" loading="lazy" referrerpolicy="no-referrer">
+      {% endif %}
       <span>{{display_name(obj)}}<small>{{platform}} · {{'{:,}'.format(post.event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}</small></span>
     </a></li>
   {% endfor %}{% endfor %}</ol>

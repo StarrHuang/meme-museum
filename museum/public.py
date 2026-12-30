@@ -10,7 +10,7 @@ from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
 from .studio import _eligible_source
 from .models import Entry, Work, User, db
-from .creator_intake import approved_image, catalogue as creator_catalogue, record_for
+from .creator_intake import approved_image, catalogue as creator_catalogue, record_for, appearances, appearances_for
 from .regions import RegionDay, REGIONS
 from .trends import Trend, WeeklyBaseline, weekly_rankings, available_weeks
 
@@ -192,13 +192,17 @@ def _animation_groups(entries):
     """同周同平台先按原帖合并，再按原帖的样本排名排序。单独展示往期和关系发现。"""
     works = {}
     for obj in entries:
-        row = record_for(obj)
-        if row:
+        primary = record_for(obj)
+        for row in ([primary] if primary else []) + appearances_for(obj):
             ev = row['event']
-            works.setdefault(ev['post'], dict(event=ev, work=row['card']['work'],
-                                               characters=[]))['characters'].append(obj)
+            group = works.setdefault(ev['post'], dict(event=ev, work=row['card']['work'],
+                                                       characters=[], anchors={}, frames={}))
+            group['characters'].append(obj)
+            group['anchors'][obj.slug] = row.get('anchor', obj.slug)
+            if 'frame' in row['card']:
+                group['frames'][obj.slug] = row['card']['frame']
     weeks = {}
-    order = {key: i for i, key in enumerate(creator_catalogue())}
+    order = {key: i for i, key in enumerate(dict.fromkeys([*creator_catalogue(), *appearances()]))}
     for item in works.values():
         event = item['event']
         group = weeks.setdefault(event['end'], dict(start=event['start'], end=event['end'],
@@ -222,7 +226,7 @@ def _animation_groups(entries):
 @bp.get("/<lang>/rankings/animation/")
 def animation_chart(lang):
     """只列能直接追溯角色和图源的作品，保留所有原始位置及分母。"""
-    items = public_entries().filter(Entry.slug.in_(creator_catalogue().keys())).all()
+    items = public_entries().filter(Entry.slug.in_(creator_catalogue().keys() | appearances().keys())).all()
     groups = _animation_groups(items)
     if not groups:
         abort(404)
@@ -345,6 +349,10 @@ def entry(lang,slug):
         exhibit=dict(visible_relation_slugs=visible,gallery=gallery(),remix_work=public_works().filter(Work.slug==PIXEL_WORK).first())
     description=public_summary(e,lang)
     references=[s["url"] for s in e.sources if s.get("url")]
+    exhibit['animation_appearances'] = appearances_for(e)
+    for credit in exhibit['animation_appearances']:
+        references.append(credit['event']['post'])
+        references.extend(p['url'] for p in credit['card']['proofs'])
     if slug in EXHIBITS and e.status=="published":
         data=exhibition(slug)
         targets=[row["target"] for row in data["relations"] if row.get("target")]
@@ -423,7 +431,8 @@ def _sitemap_paths():
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
     from .atlas import public_tails
     tails.extend(public_tails())
-    if any(record_for(obj) for obj in public_entries().filter(Entry.slug.in_(creator_catalogue().keys()))):
+    if any(record_for(obj) or appearances_for(obj) for obj in
+           public_entries().filter(Entry.slug.in_(creator_catalogue().keys() | appearances().keys()))):
         tails.append('rankings/animation/')
     from .signals import live_ranking
     from .english import current as english_chart
