@@ -130,6 +130,11 @@ def test_visible_sources_and_sitemap(local):
         assert schema['temporalCoverage'] == '2026-12-23/2026-12-29'
         assert sum(len(n['itemListElement']) for n in schema['mainEntity']) == 16
         assert raw.count('id="post-t061"') == 1 and 'id="watch"' in raw
+        for label in ('hat','lamia','yellow','kimi'):
+            assert raw.count(f'data-post-share="track-{label}"') == 1
+        assert 'TikTok · <time>2026-12-27</time>' in raw
+        assert 'TikTok · <time>2026-12-29</time>' in raw
+        assert 'X · <time>2026-11-26</time>' in raw and 'Bluesky ↗' in raw
         assert 'id="post-x108"' not in raw
         assert 'https://x.com/a2ndsense/status/2135762758323073345' in raw
         home = client.get(base).get_data(as_text=True)

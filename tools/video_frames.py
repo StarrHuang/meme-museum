@@ -322,6 +322,15 @@ async def read_x(page, job, folder, row):
     await frame.wait_for_function("""s=>[...document.querySelectorAll(s)].some(i=>
         i.complete && i.naturalWidth>=120 && i.naturalHeight>=96 && i.clientWidth>=96)""",
                                   arg=photos, timeout=25000)
+    # 首个加载完成的是漫画中哪一格并不固定。等可见的同帖图集，逐图留存原链接。
+    thumbs = []
+    if await frame.locator(photos).count() > 1:
+        try:
+            await frame.wait_for_function("""s=>[...document.querySelectorAll(s)].slice(0,8)
+                .every(i=>i.complete || i.clientWidth<96)""", arg=photos, timeout=6000)
+        except Exception as exc:
+            if reason(exc) != 'timeout':
+                raise
     for img in (await frame.locator(photos).all())[:8]:
         info = await img.evaluate("""i=>[i.closest('a')?.href.split('?')[0], i.complete,
              i.naturalWidth,i.naturalHeight,i.clientWidth,i.clientHeight,i.currentSrc]""")
@@ -340,12 +349,15 @@ async def read_x(page, job, folder, row):
             if await img.evaluate("i=>[i.currentSrc,i.closest('a')?.href.split('?')[0]]") != [url, link]:
                 continue
             await check_binding(frame, row)
-            store_frame(folder, row, raw, 0, [])
-            row.update(bound=True, image_source=link, display_checked=True)
-            return
-        except ValueError as exc:
-            if reason(exc) not in ('bad_size', 'blank'):
+            store_frame(folder, row, raw, 0, thumbs, photo=link)
+        except Exception as exc:
+            if reason(exc) not in ('bad_size', 'blank', 'duplicate_content', 'timeout'):
                 raise
+            row.setdefault('dropped', []).append(reason(exc))
+    if row['frames']:
+        await check_binding(frame, row)
+        row.update(bound=True, image_source=row['frames'][0]['photo'], display_checked=True)
+        return
     raise ValueError('no_decoded_photo')
 
 

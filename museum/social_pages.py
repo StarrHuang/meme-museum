@@ -1,13 +1,28 @@
 """把已签收的社交原帖与当前可见的馆藏相交，页面与结构化数据从同一组记录生成。"""
+from urllib.parse import urlsplit
+
 from flask import current_app, g
 
 from . import translate as L
+from .meta_visuals import _observation_permalink
+from .open_discovery import stamp
 from .social_edition import EDITIONS, PLATFORMS, catalogue, edition, matches
 
 
 def url(period, anchor=''):
     """用期末日期和原帖编号固定链接。"""
     return f'/memes/{g.lang}/rankings/social/{period}/' + (f'#{anchor}' if anchor else '')
+
+
+def related_source(link):
+    """注明追查资料的平台和可复算的日期。采集先后不等于作品发布先后。"""
+    parsed = _observation_permalink(link)
+    if parsed:
+        platform, code, _ = parsed
+        day = stamp(platform, code).date().isoformat() if platform in ('x', 'tiktok') else None
+        return dict(url=link, platform=PLATFORMS[platform], day=day)
+    host = urlsplit(link).hostname
+    return dict(url=link, platform='Bluesky' if host == 'bsky.app' else host, day=None)
 
 
 def edition_for(entries, period=None):
@@ -42,7 +57,8 @@ def edition_for(entries, period=None):
             continue
         for posts in watch.values():
             posts.sort(key=lambda r:r['rank'])
-        return dict(**data, groups=groups, watch=watch, featured=featured, url=url(current),
+        related = {k:[related_source(v) for v in links] for k,links in data['previous'].items()}
+        return dict(**data, groups=groups, watch=watch, related=related, featured=featured, url=url(current),
                     years=[s for s in public_periods(visible.values()) if s != current])
     return None
 

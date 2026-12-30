@@ -76,7 +76,7 @@ def public_frames(folder, selected=None):
                 indexed[name]['post'] = data['post']
                 if 'version' in data and data.get('observed_at'):
                     indexed[name]['recovery'] = dict(route=data['route'], observed_at=data['observed_at'],
-                                                     source=data.get('image_source') or data['post'])
+                                                     source=frame.get('photo') or data.get('image_source') or data['post'])
     return indexed
 
 

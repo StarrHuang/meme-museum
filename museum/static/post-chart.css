@@ -55,9 +55,12 @@
 .post-actions button svg{width:21px;height:21px}
 .post-watch{border-top:2px solid var(--ink);padding:25px 0 40px}
 .post-watch article{display:grid;grid-template-columns:minmax(150px,25%) 1fr;padding:14px 0;gap:5px;border-top:1px solid var(--line)}
-.post-watch h3{font:720 20px/1.2 var(--display);margin:6px 0}
+.post-watch article>header{display:flex;align-items:center;align-self:start;gap:10px;justify-content:space-between;margin-right:22px}
+.post-watch article>header button{width:44px;height:44px;cursor:pointer;border-radius:50%}
+.post-watch h3{font:720 20px/1.2 var(--display);margin:6px 0;overflow-wrap:anywhere}
 .post-watch article div>a{display:block;padding-block:8px;overflow-wrap:anywhere}
-.post-watch small a{display:inline-block;padding:8px}
+.post-watch small{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;color:var(--muted)}
+.post-watch small a{display:inline-block;padding-block:12px;white-space:nowrap;color:var(--ink)}
 .post-watch article p{font-size:15px;line-height:1.5;margin:4px 0;color:var(--muted);max-width:49ch}
 .post-watch article,.post-platform,#watch,.post-row,#pixel-reply{scroll-margin-top:105px}
 .room .frog-studio-invite .frog-studio-poster{flex:0 0 clamp(102px,27%,168px)}
@@ -98,6 +101,7 @@
  .post-portraits:has(>a:nth-child(3)) a:first-child{grid-column:1/3}
  .post-portraits a,.post-portraits img{min-height:0}
  .post-watch article{grid-template-columns:1fr}.post-watch article a{font-size:14px}
+ .post-watch article>header{margin-right:0}
  .from-posts .sectionhead{gap:7px}.from-posts .sectionhead>a{font-size:14px;max-width:46%;text-align:right}
  .from-posts .sectionhead h2{font-size:22px}.pick-head a{font-size:14px}.pick-head span{font-size:11px}
  .post-dateline{font-size:12px}.post-credit p{font-size:15px}.entry-signal{font-size:15px}

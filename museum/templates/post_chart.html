@@ -63,25 +63,33 @@
                    'lamia':L('Snake woman','蛇女','Mujer serpiente','Mulher serpente','Femme serpent','蛇の女性','뱀 여인'),
                    'yellow':L('Yellow cat ears','黄发猫耳','Orejas de gato amarillas','Orelhas amarelas de gato','Oreilles de chat jaunes','黄色い猫耳','노란 고양이 귀'),'kimi':'Kimi'} %}
     {% for key in ['hat','lamia','yellow','kimi'] if key in posts.watch %}
-      <article id="track-{{key}}"><h3>{{labels[key]}}</h3><div>
+      <article id="track-{{key}}">
+        <header>
+          <h3>{{labels[key]}}</h3>
+          <button type="button" class="mm-icon-btn" data-post-share="track-{{key}}" aria-label="{{t('share')}} · {{labels[key]}}">{{icon('share')}}</button>
+        </header>
+        <div>
       {% if key=='hat' %}<p>{{L(
-        'Two figures wear black hats. The artist has yet to confirm their names in the posts we checked.',
-        '画面里有两位戴黑礼帽的人物。查到的作者原帖还不能确认各自的名字。',
-        'Dos figuras llevan sombreros negros. En los posts revisados no se confirman sus nombres.',
-        'Duas figuras usam chapéus pretos. Os posts consultados não confirmam seus nomes.',
-        'Deux personnages portent un chapeau noir. Les publications consultées ne confirment pas leurs noms.',
-        '黒い帽子をかぶった人物が2人います。確認した作者の投稿では名前を特定できません。',
-        '검은 모자를 쓴 인물이 둘입니다. 확인한 작가의 게시물에서는 이름을 알 수 없습니다.')}}</p>
+        'Two figures wear black hats. Look for grey coats and eyes under the brims in the other clips. Neither name is confirmed.',
+        '两位人物都戴黑礼帽。对照另外两条动画，可以留意灰外套和帽檐下露出的眼睛。两人的名字都还没查到。',
+        'Dos figuras llevan sombreros negros. Fíjate en los abrigos grises y los ojos bajo el ala en otros vídeos. Sus nombres siguen sin confirmarse.',
+        'Duas figuras usam chapéus pretos. Repare nos casacos cinza e nos olhos sob a aba nos outros vídeos. Os nomes continuam sem confirmação.',
+        'Deux personnages portent un chapeau noir. Dans les autres vidéos, regardez les vestes grises et les yeux sous le bord du chapeau. Leurs noms restent inconnus.',
+        '黒い帽子の人物が2人います。別の動画でもグレーの上着と帽子のつばの下の目に注目。2人の名前は未確認です。',
+        '검은 모자를 쓴 인물이 둘입니다. 다른 영상에서도 회색 외투와 챙 밑의 눈을 살펴보세요. 둘 다 이름은 확인되지 않았습니다.')}}</p>
       {% elif key=='lamia' %}<p>{{L(
-        'The artist uses “Lamia gf” in the comic titles. A personal name is still unconfirmed.',
-        '作者在漫画标题中用了「Lamia gf」。尚未找到角色本名。',
-        '“Lamia gf” figura en los títulos del cómic. Su nombre propio sigue sin confirmarse.',
-        '“Lamia gf” aparece nos títulos dos quadrinhos. Ainda não há confirmação do nome da personagem.',
-        '« Lamia gf » figure dans les titres de la BD. Son prénom reste à confirmer.',
-        '「Lamia gf」は漫画のタイトルに使われています。固有名は未確認です。',
-        '작가가 만화 제목에 “Lamia gf”를 썼습니다. 캐릭터의 고유 이름은 아직 확인되지 않았습니다.')}}</p>{% endif %}
+        'Look for pale hair, glasses and a purple tail in the comic. The artist uses “Lamia gf” in the titles. Her name is unconfirmed.',
+        '翻看漫画，能找到浅发、眼镜和紫色蛇尾。作者在标题中用了「Lamia gf」，角色本名尚未确认。',
+        'En las viñetas se ven el pelo claro, las gafas y la cola morada. «Lamia gf» aparece en los títulos. Su nombre sigue sin confirmarse.',
+        'Nos quadrinhos, procure o cabelo claro, os óculos e a cauda roxa. “Lamia gf” aparece nos títulos. O nome dela ainda é desconhecido.',
+        'Les cases montrent ses cheveux clairs, ses lunettes et sa queue violette. « Lamia gf » figure dans les titres. Son nom reste inconnu.',
+        '明るい髪、眼鏡、紫の尾が手がかりです。「Lamia gf」は漫画のタイトルに使われ、名前は未確認です。',
+        '밝은 머리색과 안경, 보라색 뱀 꼬리가 단서입니다. 「Lamia gf」는 제목에 쓰인 표현입니다. 이름은 아직 확인되지 않았습니다.')}}</p>{% endif %}
       {% for obs in posts.watch[key] %}<a href="{{obs.post}}" rel="noreferrer">{{obs.network}} #{{obs.rank}} / {{obs.total}} · {{obs.label}} {{likes}} · {{obs.account}} ↗</a>{% endfor %}
-      {% if posts.previous.get(key) %}<small>{{L('Earlier evidence','往期线索','Antecedentes','Anteriores','Archives','過去の投稿','이전 단서')}} {% for ref in posts.previous[key] %}<a href="{{ref}}" rel="noreferrer">[{{loop.index}}] ↗</a>{% endfor %}</small>{% endif %}</div>
+      {% if posts.related.get(key) %}
+        <small>{{L('Related posts','对照原帖','Otras publicaciones','Outros posts','Voir aussi','関連投稿','관련 원글')}}
+        {% for ref in posts.related[key] %}<a href="{{ref.url}}" rel="noreferrer">{{ref.platform}}{% if ref.day %} · <time>{{ref.day}}</time>{% endif %} ↗</a>{% endfor %}</small>
+      {% endif %}</div>
       </article>
     {% endfor %}
   </section>

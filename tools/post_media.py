@@ -121,7 +121,7 @@ def different(left, right):
 
 
 def qualified(kind, frames):
-    """图帖取一张，视频取 2 至 5 个不同的实际时间戳并至少跨一秒。"""
+    """图集逐图核对静图序号，视频仍须取不同时间戳且至少跨一秒。"""
     if not isinstance(frames, list) or not all(isinstance(f, dict) for f in frames):
         return False
     times = [f.get('time') for f in frames]
@@ -131,8 +131,14 @@ def qualified(kind, frames):
             or len(set(hashes)) != len(frames)):
         return False
     if kind == 'IMG':
-        return times == [0]
-    return (kind == 'VIDEO' and 2 <= len(times) <= 5 and times == sorted(set(times))
+        if len(frames) == 1 and 'photo' not in frames[0]:
+            return times == [0]  # 兼容已签收的单图回执
+        links = [f.get('photo') for f in frames]
+        return (1 <= len(frames) <= 8 and not any(times)
+                and all(isinstance(link, str) and X_PHOTO.fullmatch(link) for link in links)
+                and len({link.rsplit('/', 1)[1] for link in links}) == len(links))
+    return (kind == 'VIDEO' and all('photo' not in f for f in frames)
+            and 2 <= len(times) <= 5 and times == sorted(set(times))
             and times[-1]-times[0] >= 1)
 
 
@@ -159,7 +165,9 @@ def bound_media(row):
         if row.get('route') != 'x_widget' or not X_POST.fullmatch(post) or url != post:
             return False
         if row['kind'] == 'IMG':
-            return own_photo(post, row.get('image_source'))
+            first = row.get('image_source')
+            return (own_photo(post, first) and row['frames'][0].get('photo', first) == first
+                    and all(own_photo(post, f.get('photo', first)) for f in row['frames']))
     elif row.get('platform') == 'tiktok':
         player, direct = PLAYER.fullmatch(url), TIKTOK.fullmatch(post)
         if (not player or row.get('route') not in ('tt_post', 'tt_player')
@@ -173,13 +181,19 @@ def bound_media(row):
             and row['frames'][-1]['time'] <= length)
 
 
-def store_frame(folder, row, raw, stamp, thumbs):
+def store_frame(folder, row, raw, stamp, thumbs, *, photo=None):
     """每次只保留一张原始屏幕切片和几张微型特征，按内容摘要命名。"""
     thumb = fingerprint(raw)
     if not math.isfinite(stamp) or not 0 <= stamp <= 3600:
         raise ValueError('invalid_time')
     stamp = round(stamp, 3)
-    if row['frames'] and row['frames'][-1]['time'] >= stamp:
+    if photo is not None:
+        if (row.get('kind') != 'IMG' or row.get('platform') != 'x' or stamp != 0
+                or not own_photo(row.get('post'), photo) or len(row['frames']) >= 8):
+            raise ValueError('wrong_photo')
+        if any(f.get('photo','').rsplit('/',1)[-1] == photo.rsplit('/',1)[-1] for f in row['frames']):
+            raise ValueError('duplicate_content')
+    elif row['frames'] and row['frames'][-1]['time'] >= stamp:
         raise ValueError('clock_reset')
     same = [i for i, other in enumerate(thumbs) if not different(other, thumb)]
     # 短片末尾常有定格。相邻两帧相似时只留较晚的一张，不能替换首帧或重复计数。
@@ -199,6 +213,8 @@ def store_frame(folder, row, raw, stamp, thumbs):
         with path.open('xb') as output:
             output.write(raw)
     record = dict(time=stamp, file=name, sha256=digest)
+    if photo is not None:
+        record['photo'] = photo
     if extend:
         row['frames'][-1], thumbs[-1] = record, thumb
         row['later_keyframe'] = True
@@ -266,4 +282,6 @@ def audit(jobs, folder):
             stats['frames'] += len(row['frames'])
             item.update(result='usable', kind=row['kind'], frames=len(row['frames']),
                         paid_label=row.get('paid_label'), image_source=row.get('image_source'))
+            if row['kind'] == 'IMG':
+                item['image_sources'] = [f.get('photo', row['image_source']) for f in row['frames']]
     return dict(quality_only=True, platforms=platforms, results=results)
