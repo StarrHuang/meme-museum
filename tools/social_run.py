@@ -165,13 +165,36 @@ def followups(rows, end):
     return watch
 
 
+def route_reach(routes, rows):
+    """按首次进入的原帖统计各入口实绩。只遍历摘要，不加载图像，不改赞数和排名。"""
+    counts = {r['key']: dict(sample=0, ranked=0, visual=0, popular=0, popular_visual=0,
+                             popular_unflagged=0, days={}) for r in routes}
+    for row in rows:
+        item = counts[row['source']]
+        day = row['date'][:10]
+        visible = bool(row['hashes'])
+        popular = row['value'] is not None and row['value'] >= 1000
+        item['days'][day] = item['days'].get(day, 0) + 1
+        item['sample'] += 1
+        item['ranked'] += row['value'] is not None
+        item['visual'] += visible
+        item['popular'] += popular
+        item['popular_visual'] += popular and visible
+        item['popular_unflagged'] += popular and visible and not row['promo']
+    for route in routes:
+        if route.get('included', 0) != counts[route['key']]['sample']:
+            raise ValueError('route_count:'+route['key'])
+    return counts
+
+
 def run(root, end, *, online=False):
     """所有名次仅来自固定配置。独立作者溯源无权改变分子、分母或人物身份。"""
     source = freeze(root, end)
     if online:
         collect(source, root)
     rows = audit(source, root)
-    return dict(source, posts=rows, statistics=statistics(rows), followups=followups(rows, end))
+    return dict(source, posts=rows, statistics=statistics(rows), followups=followups(rows, end),
+                route_reach=route_reach(source['routes'], rows))
 
 
 def main():

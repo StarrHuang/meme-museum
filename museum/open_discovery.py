@@ -37,6 +37,17 @@ def community_gateways(end):
     }
 
 
+def social_extensions():
+    """已对照的通用社区。顺序决定重复帖的首次来源，不追随特定人物或创作者。"""
+    return {
+        **{'threads-'+code: 'https://www.threads.com/search?'+urlencode(dict(q=topic, serp_type='default'))
+           for code, topic in (('anime', '動漫'), ('comicsearch', '漫畫'),
+                               ('stickers', '表情包'), ('derivative', '二創'))},
+        **{'instagram-'+topic: 'https://www.instagram.com/explore/search/keyword/?q=%23'+topic
+           for topic in ('digitalart', 'fanart', 'memesdaily')},
+    }
+
+
 def social_gateways(end):
     """固定四站通用内容词、媒体分区和日期。先取完整结果，再以原帖时间裁到同一七天窗口。"""
     start = end - timedelta(days=6)
@@ -65,14 +76,18 @@ def social_gateways(end):
                                      ('jpcomic', '創作漫画', ''), ('animation', 'animation meme', ''),
                                      ('weekvideo', 'animation meme', 'video'), ('jpimage', 'イラスト', 'image'),
                                      ('fanimage', 'fanart', 'image'), ('memeimage', 'meme', 'image'))},
+        # 已发布的日期永远只重放当期入口，后续来源不能重写历史名次。
+        **(social_extensions() if end >= date(2026, 12, 30) else {}),
     }
 
 
 def gateways(end):
     """按日期生成固定类别入口。外部传参只接受日期，不注入对象名或账号。"""
     span=f'since:{end-timedelta(days=6)} until:{end+timedelta(days=1)}'
+    extensions = social_extensions()
     return {
-        **{key.replace('-', '-sample-', 1): value for key, value in social_gateways(end).items()},
+        **{key.replace('-', '-sample-', 1): value for key, value in social_gateways(end).items()
+           if key not in extensions},
         **community_gateways(end),
         'instagram-animation':'https://www.instagram.com/explore/search/keyword/?q=%23animationmeme',
         'threads-fanart':'https://www.threads.com/search?q=fanart&serp_type=default',

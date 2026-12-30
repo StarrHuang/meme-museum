@@ -21,12 +21,18 @@ def route_matches(source, expected):
     if not isinstance(source, str) or len(source) > 2400:
         return False
     a, b = urlsplit(source), urlsplit(expected)
-    if (a.scheme, a.netloc, a.path, a.fragment) != (b.scheme, b.netloc, b.path, ''):
+    if (a.scheme, a.netloc, a.fragment) != (b.scheme, b.netloc, ''):
         return False
     pairs = parse_qsl(a.query, keep_blank_values=True)
     current, target = dict(pairs), dict(parse_qsl(b.query))
     if len(pairs) != len(current):
         return False
+    if a.path != b.path:
+        # 仅有这两个同名主题在平台上直接进入标签页。拒绝额外的账号、标签号和重复参数。
+        topic = target.get('q')
+        return (b.netloc == 'www.threads.com' and b.path == '/search' and a.path == '/search/'
+                and topic in ('動漫', '漫畫') and target == {'q': topic, 'serp_type': 'default'}
+                and current == {'q': topic, 'serp_type': 'tags'})
     key = 'lookback_min_unixtime'
     if key in target:
         value = current.pop(key, '')

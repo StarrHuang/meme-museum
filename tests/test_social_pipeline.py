@@ -183,3 +183,60 @@ def test_local_snapshot_and_bounded_chunks(tmp_path,monkeypatch):
     assert calls[-1]==1
     with pytest.raises(ValueError,match='changed_snapshot'):
         social_run.collect(dict(source,posts=[]),tmp_path)
+
+
+def test_expansion_keeps_the_certified_edition(tmp_path):
+    """旧榜重放不新增分母。跨入口重复只归给第一条命中，后续广告标记仍回写。"""
+    next_end = date(2026, 12, 30)
+    past, future = social_gateways(END), social_gateways(next_end)
+    added = ['threads-anime', 'threads-comicsearch', 'threads-stickers', 'threads-derivative',
+             'instagram-digitalart', 'instagram-fanart', 'instagram-memesdaily']
+    assert list(future) == list(past) + added
+    assert len(set(future.values())) == 27
+    assert all('@' not in url for url in future.values())
+    for key, url in future.items():
+        items = []
+        if key in ('threads-anime', 'threads-comicsearch'):
+            url = url.replace('/search?', '/search/?').replace('serp_type=default', 'serp_type=tags')
+            items = [dict(url=H, kind='photo', promo=key == 'threads-comicsearch', likes='1.7K')]
+        if key == 'instagram-fanart':
+            items = [dict(url=I, kind='Reel')]
+        social_run._write(tmp_path/(key+'.json'), dict(
+            key=key, source=url, at='2026-12-31T01:30:00Z', list=items))
+    data = social_scan.freeze(tmp_path, next_end)
+    assert data['unique'] == {'threads': 1, 'instagram': 1}
+    assert [r['tag'] for r in data['posts']] == ['H001', 'I001']
+    assert data['posts'][0]['promo']
+    assert data['routes'][21]['repeat'] == 1
+
+
+@pytest.mark.parametrize('key', ['threads-comicsearch', 'threads-anime'])
+def test_narrow_community_redirect(key):
+    """只接受平台对同一主题的原生重定向，不放开任意标签、账号或附加条件。"""
+    expected = social_gateways(date(2026, 12, 30))[key]
+    seen = expected.replace('/search?', '/search/?').replace('serp_type=default', 'serp_type=tags')
+    assert social_scan.route_matches(seen, expected)
+    for value in (seen+'&q=other', seen+'&from=account', seen+'&tag_id=1',
+                  seen.replace('www.threads.com', 'www.threads.com.example'),
+                  seen.replace('q=', 'q=another'), seen+'#other'):
+        assert not social_scan.route_matches(value, expected)
+    other = social_gateways(END)['threads-tw']
+    assert not social_scan.route_matches(other.replace('/search?', '/search/?')
+                                         .replace('serp_type=default', 'serp_type=tags'), other)
+
+
+def test_reach_keeps_unranked_and_empty_routes():
+    """千赞有图、缺赞、只有预览、跨入口重复分开。新统计不修改初次排名。"""
+    routes = [dict(key='threads-anime', raw=6, included=4, outside=1, repeat=1),
+              dict(key='x-latest', raw=0)]
+    data = [dict(source='threads-anime', date='2026-12-29', value=n, hashes=h, promo=p)
+            for n, h, p in [(1000, ['a', 'b'], False), (None, ['c'], False),
+                            (1700, [], False), (4000, ['d'], True)]]
+    before = json.dumps(data)
+    stats = social_run.route_reach(routes, data)
+    assert stats['threads-anime'] == dict(sample=4, ranked=3, visual=3, popular=3,
+                                         popular_visual=2, popular_unflagged=1, days={'2026-12-29': 4})
+    assert stats['x-latest']['sample'] == 0 and not stats['x-latest']['days']
+    assert json.dumps(data) == before
+    with pytest.raises(ValueError, match='route_count'):
+        social_run.route_reach(routes, data[:3])
