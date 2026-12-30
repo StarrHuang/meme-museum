@@ -2619,4 +2619,30 @@
     }
   }
 }
+,"illustrations":{
+  "q3244512": {
+    "art": {
+      "image": "https://pbs.twimg.com/media/HajgHxAbgAAydhz.jpg",
+      "size": [
+        1200,
+        1092
+      ],
+      "bytes": 153974,
+      "sha256": "6998a8b49e8b0c8a0dc0a117c2242f013871e66e445dfe7d815c4b076682ef48"
+    },
+    "tag": "X108",
+    "review": "social",
+    "panel": "D",
+    "sheet": "9ead33008a6a59908580c8a5b0cebeec35b2f11c5fa917b6736919bc81868485",
+    "summary": {
+      "en": "In this fan drawing, Harry is on the right with an owl on his arm. Hermione stands in the middle and Ron waves on the left.",
+      "zh": "这张同人图里，右边戴圆眼镜、手臂上停着猫头鹰的是哈利。赫敏站在中间，罗恩在左边挥手。",
+      "es": "En este dibujo de fans, Harry aparece a la derecha con una lechuza en el brazo. Hermione está en el centro y Ron saluda a la izquierda.",
+      "pt": "Nesta ilustração de fã, Harry aparece à direita com uma coruja no braço. Hermione está no centro e Ron acena à esquerda.",
+      "fr": "Sur ce dessin de fan, Harry est à droite avec une chouette sur le bras. Hermione est au centre et Ron salue de la main à gauche.",
+      "ja": "このファンアートでは、右側で腕にフクロウを乗せているのがハリー。中央にハーマイオニー、左に手を振るロンがいます。",
+      "ko": "이 팬아트에서 오른쪽에 부엉이를 팔에 올린 인물이 해리입니다. 가운데에는 헤르미온느가 있고 왼쪽에서 론이 손을 흔듭니다."
+    }
+  }
+}
 }

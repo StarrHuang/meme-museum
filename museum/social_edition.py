@@ -19,7 +19,7 @@ from .reference_leads import _bounded_get
 
 ROOT = Path(__file__).parent / 'data' / 'social'
 # 限定逐项审核过的日期与内容。外部原帖、用户上传和未签收草稿均不能自行进入名单。
-EDITIONS = {'2026-12-29': '2ae685125a1037bac07ea846edcc036e0f4987aa7c56643041ca9896deec4b02'}
+EDITIONS = {'2026-12-29': 'dca2ab4183530512723b1fe98e792ae829583fc35979a409ec75c153d4abf8cc'}
 PLATFORMS = {'tiktok': 'TikTok', 'x': 'X', 'instagram': 'Instagram', 'threads': 'Threads'}
 CODES = {'T': 'tiktok', 'X': 'x', 'I': 'instagram', 'H': 'threads'}
 MEDIA = {'photo', 'body_photo', 'motion'}
@@ -162,9 +162,22 @@ def validate(bundle):
         for other in rec['card']['links']:
             _require(other != slug and (other == 'monika-ddlc' or
                      other in profiles and slug in profiles[other]['card']['links']), 'relation')
+    art_notes = {}
+    for slug, note in bundle.get('illustrations', {}).items():
+        event, art = events.get(note['tag']), note['art']
+        _require(event and event['role']=='fan' and event['platform']=='x' and slug in KNOWN
+                 and event['subjects']==[slug] and note['review'] in bundle['checks']
+                 and note['review'] not in ('field','blind-a','blind-b') and SHA.fullmatch(note['sheet'])
+                 and re.fullmatch('[A-Z][0-9]{0,2}',note['panel']), 'fan_source')
+        _require(re.fullmatch(r'https://pbs\.twimg\.com/media/[a-zA-Z0-9_-]+\.(?:jpg|png)',art['image'])
+                 and SHA.fullmatch(art['sha256']) and art['sha256'] not in images and 0 < art['bytes'] <= 4000000
+                 and len(art['size'])==2 and min(art['size'])>=144 and max(art['size'])<=4096
+                 and set(note['summary'])==set(LOCALES) and all(note['summary'].values()), 'fan_picture')
+        images.add(art['sha256'])
+        art_notes[slug] = dict(**note, post=event['post'], account=event['account'])
     return dict(period=bundle['period'], start=(date.fromisoformat(bundle['period'])-timedelta(days=6)).isoformat(),
                 collected=bundle['collected'], stats=bundle['stats'], previous=bundle['previous'],
-                profiles=profiles, events=events, samples=len(measured), routes=len(bundle['routes']))
+                profiles=profiles, events=events, illustrations=art_notes, samples=len(measured), routes=len(bundle['routes']))
 
 
 @lru_cache(maxsize=8)
@@ -186,9 +199,26 @@ def catalogue():
     return out
 
 
+@lru_cache(maxsize=1)
+def illustrations():
+    """旧档案的同人插画单独署名。不能计作新档、官方美术或角色检索参考图。"""
+    return {key:note for period in sorted(EDITIONS) for key,note in edition(period)['illustrations'].items()}
+
+
+def illustration(entry):
+    """已有主图、撤稿、仅链接或身份改变时不使用同人插画。"""
+    note = illustrations().get(entry.slug)
+    if not note or not matches(entry) or any((entry.details or {}).get(k) for k in (
+            'catalog_hero','source_only','media_path','model_sheet','depicts_real_people')):
+        return None
+    row = _hero(dict(art=note['art'],credit=note['account'],page=note['post'],summaries=note['summary']))
+    return dict(row, origin='fan', version=note['summary'])
+
+
 def approved(src):
     """封面巡检和分享只放行登记的完整地址，禁止扩展到整个域名。"""
-    return any(src == row['card']['art']['image'] for row in catalogue().values())
+    return (any(src == row['card']['art']['image'] for row in catalogue().values())
+            or any(src == item['art']['image'] for item in illustrations().values()))
 
 
 def matches(entry):
@@ -230,6 +260,10 @@ def stage(*, fetch=_bounded_get):
     """逐图限量验真，整批入库。既有档案和非本批来源保持原状，冲突时由调用方回滚。"""
     from .similarity import ImageSample, enroll_verified
     old = {entry.slug:entry for entry in Entry.query.all()}
+    if catalogue().keys() - old.keys():
+        for slug, note in illustrations().items():
+            if slug in old and illustration(old[slug]):
+                _verify_bytes(note['art'], fetch)
     occupied = {((e.details or {}).get('catalog_hero') or {}).get('reviewed_media_sha256') for e in old.values()}
     created, retained = [], 0
     for slug, row in catalogue().items():

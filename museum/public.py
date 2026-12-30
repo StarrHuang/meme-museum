@@ -375,6 +375,10 @@ def entry(lang,slug):
     e=public_entries().filter_by(slug=slug).first_or_404()
     works=public_works().filter(Work.entry_slug==slug).all()
     detail=e.details or {}
+    from .social_edition import illustration
+    drawing = illustration(e)
+    if drawing:
+        detail = dict(detail, catalog_hero=drawing)
     related=[]
     for rel in detail.get("relations",detail.get("related",[])):
         key=(rel.get("slug") or rel.get("target") or rel.get("entry_slug")) if isinstance(rel,dict) else rel
@@ -408,6 +412,10 @@ def entry(lang,slug):
     image=cover_for(e)
     exhibit["social_image"]=image
     metadata={"image":absolute_image(image)} if image else {}
+    if drawing:
+        description = local(drawing['version'],lang)
+        metadata["creditText"] = drawing["credit"]
+        references = list(dict.fromkeys([drawing['url'], *references]))
     if detail.get("discovery") and e.kind == "character" and e.slug == str(detail.get("qid")).lower():
         example = examples().get(detail["qid"])
         if example:

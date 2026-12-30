@@ -216,3 +216,31 @@ def test_exact_fallback_only(local,monkeypatch):
     assert equivalent_week('global', dict(live,fallback=False)) is None
     assert equivalent_week('global', dict(live,rows=rows[::-1])) is None
     assert equivalent_week('global', dict(live,rows=[rows[0],dict(rows[1],value=301)])) is None
+
+
+def test_existing_archive_with_and_without_art(local):
+    """没有签收主图的旧档案也显示榜单出处。群像单独标为同人图，不能冒充官方图。"""
+    for slug, name in dossier.KNOWN.items():
+        db.session.add(Entry(slug=slug,status='basic',kind='character',details={},names={'en':name},
+                             summaries={'en':name},sources=[]))
+    db.session.commit()
+    client = local.test_client()
+    assert b'/rankings/social/' not in client.get('/memes/zh/wiki/q3244512/').data
+    populate()
+    for slug in dossier.KNOWN:
+        html = client.get('/memes/zh/wiki/'+slug+'/').get_data(as_text=True)
+        assert '/rankings/social/'+END+'/#post-' in html
+        assert 'class="remix-now"' not in html
+        if slug=='q3244512':
+            assert '同人图' in html and '查看官方原图' not in html and '猫头鹰' in html
+            assert metadata(html)['image']==dossier.illustrations()[slug]['art']['image']
+    chart = client.get('/memes/zh/rankings/social/'+END+'/').get_data(as_text=True)
+    assert 'src="None"' not in chart and 'src=""' not in chart
+    item = db.session.get(Entry,'q3244512')
+    assert not item.details and dossier.illustration(item)
+    item.details={'source_only':True}
+    assert dossier.illustration(item) is None
+    current = bundle()
+    current['illustrations']['q3244512']['tag']='X113'
+    with pytest.raises(ValueError,match='fan_source'):
+        dossier.validate(current)

@@ -51,7 +51,11 @@ def cover_for(entry):
     if entry.status in {"basic", "published"} and detail.get("catalog_hero"):
         return detail["catalog_hero"]["src"]
     if entry.status == "published":
-        return detail.get("media_path") or detail.get("model_sheet")
+        if media := detail.get("media_path") or detail.get("model_sheet"):
+            return media
+    from .social_edition import illustration
+    if drawing := illustration(entry):
+        return drawing['src']
     return None
 
 

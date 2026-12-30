@@ -40,7 +40,7 @@
         <div class="sample-rank">#{{row.rank}}<small> / {{row.total}}</small></div>
         <div class="post-portraits">
         {% for obj in row.items_shown %}
-          <a href="/memes/{{lang}}/wiki/{{obj.slug}}/"><img src="{{cover_for(obj)}}" alt="{{display_name(obj)}}" loading="{{'eager' if group.key=='tiktok' and row.rank<=12 else 'lazy'}}" width="130" height="144" referrerpolicy="no-referrer"></a>
+          <a href="/memes/{{lang}}/wiki/{{obj.slug}}/">{% if cover_for(obj) %}<img src="{{cover_for(obj)}}" alt="{{display_name(obj)}}" loading="{{'eager' if group.key=='tiktok' and row.rank<=12 else 'lazy'}}" width="130" height="144" referrerpolicy="no-referrer">{% else %}{{display_name(obj)}}{% endif %}</a>
         {% endfor %}
         </div>
         <div class="post-byline">
