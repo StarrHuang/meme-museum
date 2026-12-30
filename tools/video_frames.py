@@ -38,15 +38,49 @@ def reason(exc):
     return 'timeout' if type(exc).__name__ == 'TimeoutError' else 'browser_error'
 
 
-async def visible_likes(page):
-    """只读目标帖赞数，保留缩写。未显示的赞数不回填。"""
-    button = page.locator('a[aria-label="Like this post on TikTok"], '
-                          'article#one-column-item-0 strong[data-e2e="like-count"]')
-    if await button.count() == 1 and await button.is_visible():
+async def visible_likes(page, row):
+    """兼容帖内按钮、独立浮层和官方嵌入；核对当前画面、作者、赞数与无障碍文本。"""
+    route, post = row['route'], row['post']
+    if route not in ('tt_post', 'tt_player') or row.get('error') in TERMINAL:
+        return None
+    await check_binding(page, row)
+    if route == 'tt_player':
+        button = page.locator('a[aria-label="Like this post on TikTok"]:visible')
+        if await button.count() != 1:
+            return None
         raw = (await button.inner_text(timeout=1500)).strip()
-        if re.fullmatch(r'[0-9][0-9,.]*(?:[KMB])?', raw, re.I):
-            return raw
-    return None
+    else:
+        raw = await page.evaluate(r"""([post,sel])=>{
+            const visible=e=>{
+                const r=e.getBoundingClientRect();
+                return !!(r.width && r.height && r.bottom>0 && r.top<innerHeight &&
+                    r.right>0 && r.left<innerWidth && getComputedStyle(e).visibility==='visible');
+            };
+            const clip=document.querySelector(sel);
+            if (!clip || !visible(clip)) return null;
+            const b=clip.getBoundingClientRect();
+            if (b.top+b.height/2<=0 || b.top+b.height/2>=innerHeight) return null;
+            const home=clip.closest('article');
+            const owner=new URL(post).pathname.split('/')[1];
+            const column=clip.closest('[data-e2e="anchoring-player-column"]');
+            const host=column?.querySelector('[data-e2e="anchoring-chrome-host"]');
+            const same=host && [...host.querySelectorAll('a[href]')].some(a=>
+                a.origin===location.origin && a.pathname==='/'+owner && visible(a));
+            const take=(e)=>e?.innerText?.trim();
+            const counts=[...home.querySelectorAll('strong[data-e2e="like-count"]')].filter(visible).map(take);
+            if (same) {
+                const buttons=[...host.querySelectorAll('[data-e2e="like-icon"]')].filter(visible);
+                if (buttons.length!==1) return null;
+                const button=buttons[0];
+                const label=(button.getAttribute('aria-label')||'').match(/^Like video\s+([\d,.]+[KMB]?)\s+likes?$/i);
+                const shown=take(button.querySelector('strong[data-e2e="like-count"]'));
+                if (!label || label[1]!==shown) return null;
+                counts.push(shown);
+            }
+            return counts.length && new Set(counts).size===1 ? counts[0] : null;
+        }""", [post, TT_VIDEO])
+    await check_binding(page, row)
+    return raw if isinstance(raw, str) and re.fullmatch(r'[0-9][0-9,.]*[KMB]?', raw, re.I) else None
 
 
 async def x_likes(frame):
@@ -339,8 +373,13 @@ async def read_tiktok(page, job, folder, row):
         await page.wait_for_function('''()=> {
             const first=document.querySelector('article#one-column-item-0');
             return first?.querySelector('[data-e2e="like-count"], button[aria-label="Pause"]')
+                || first?.closest('[data-e2e="anchoring-player-column"]')?.querySelector(
+                    '[data-e2e="anchoring-chrome-host"] [data-e2e="like-count"]')
                 || first?.querySelector('video')?.currentTime>=1 || document.querySelector('[role="dialog"]');
         }''', timeout=4500)
+        host = page.locator('[data-e2e="anchoring-chrome-host"]:visible')
+        if await host.count() == 1:
+            row['paid_label'] |= bool(DISCLOSED.search(await host.inner_text(timeout=1500)))
     await read_video(page, page, TT_VIDEO if direct else 'video', folder, row)
     if direct:
         row['guide_checked'] = True
@@ -375,7 +414,7 @@ async def collect(browser, job, folder, widget_context=None):
         finally:
             if job['platform'] == 'tiktok':
                 try:
-                    row['likes'] = await visible_likes(page)
+                    row['likes'] = await visible_likes(page, row)
                 except Exception:
                     row['likes'] = None
             await page.close()

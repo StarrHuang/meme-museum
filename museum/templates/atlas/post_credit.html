@@ -1,0 +1,13 @@
+<div class="post-credit">
+  {% if post_card and post_card.origin != post_card.page %}
+    <p><a href="{{post_card.origin}}" rel="noreferrer">{{L('Original work','原作','Obra original','Obra original','Œuvre originale','原作','원작')}} · {{post_card.author or post_card.credit}} ↗</a></p>
+  {% endif %}
+  {% for r in post_links %}
+  <div class="entry-signal">
+    <a class="first-post" href="{{r.post}}" rel="noreferrer">{{L('Open post','看原帖','Ver publicación','Ver post','Voir le post','元投稿','원글 보기')}} ↗</a>
+    <div><a href="{{r.link}}">{{r.network}} <b>#{{r.rank}} / {{r.total}}</b> · {{r.label}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}</a>
+      <small>{{r.account}} · {{'≈ ' if r.platform=='instagram'}}{{r.published}}</small></div>
+  </div>
+  {% endfor %}
+  <small>{{L('Posts sampled','原帖样本','Muestra','Amostra','Échantillon','投稿期間','표본')}} {{post_links[0].start}} – {{post_links[0].end}} · {{L('collected','采集于','recogida','coleta','relevé','集計','수집')}} {{post_links[0].collected}} UTC</small>
+</div>

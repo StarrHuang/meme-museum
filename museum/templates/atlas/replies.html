@@ -1,0 +1,5 @@
+{% if replies and remix_work %}
+<nav class="reply-options" aria-label="{{L('Start with a line','带这句话做同款','Usar una frase','Usar uma frase','Choisir une phrase','セリフを選ぶ','문구 선택')}}">
+  {% for key,line in replies.items() %}<a href="/memes/{{lang}}/studio/?work={{remix_work.slug}}&amp;reply={{key}}">{{line}} ↗</a>{% endfor %}
+</nav>
+{% endif %}

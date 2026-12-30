@@ -242,7 +242,8 @@ def catalogue():
 
 def approved_image(src):
     """精确匹配与审核指纹一起发布的原图，仅为这些图开放巡检与分享。"""
-    return any(art and src == art['image'] for art in (rec['card']['art'] for rec in catalogue().values()))
+    from .social_edition import approved
+    return approved(src) or any(art and src == art['image'] for art in (rec['card']['art'] for rec in catalogue().values()))
 
 
 def record_for(entry):

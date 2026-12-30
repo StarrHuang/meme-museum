@@ -283,12 +283,12 @@ def public_tails():
         tails.extend(section+"/"+g["key"]+"/" for g in groups(section))
     tails.extend(f"wiki/{key}/versions/" for key, in public_entries().join(VisualEdition,VisualEdition.entry_slug==Entry.slug).filter(VisualEdition.state=="visible").with_entities(Entry.slug).group_by(Entry.slug).having(func.count()>1))
     from .dimension import SIGNAL_MOTH_SHEET
-    from .radar import RadarRankingSnapshot
+    from .radar import RadarRankingSnapshot, equivalent_week
     moth=public_entries().filter_by(slug="signal-moth",status="published").first()
     if moth and (moth.details or {}).get("model_sheet")==SIGNAL_MOTH_SHEET:
         tails.append("wiki/signal-moth/model/")
     for snap in RadarRankingSnapshot.query.all():
-        if snap.result.get("indexable"):
+        if snap.result.get("indexable") and not equivalent_week(snap.board, snap.result):
             tails.append(f"rankings/{snap.board}/{snap.week_start.isoformat()}/")
     return tails
 

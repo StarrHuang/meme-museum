@@ -1,7 +1,7 @@
 # Meme Museum
 
 七种语言的角色档案馆、文化热榜、meme 仓库与创作工厂。所有公共页面位于 `/memes/`。可在自己的域名运行。
-[探索与开发接口](docs/atlas.md) · [周榜与图源运维](docs/radar-operations.md) · [审核和修订](docs/community-workflows.md) · [3D 展柜](frontend-model/README.md)
+[探索与开发接口](docs/atlas.md) · [四平台原帖榜与追踪](docs/social-edition.md) · [周榜与图源运维](docs/radar-operations.md) · [审核和修订](docs/community-workflows.md) · [3D 展柜](frontend-model/README.md)
 
 
 ## 本地运行

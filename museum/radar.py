@@ -702,6 +702,22 @@ def publish_weekly_rankings():
     return published
 
 
+def equivalent_week(board, data):
+    """核实本期只使用阅读量且每一名的档案与数值均相同，才与同语言周榜共用规范网址。"""
+    if board != 'global' or not data.get('fallback') or not data.get('week_start') or not data.get('rows'):
+        return None
+    from .trends import weekly_rankings
+    from .public import public_entries
+    week = str(data['week_start'])
+    results = weekly_rankings(week_start=week)['rankings']
+    public = {slug for slug, in public_entries().with_entities(Entry.slug)}
+    frozen = [(row['slug'],row.get('value')) for row in data['rows'] if row['slug'] in public]
+    expected = [(row['slug'],row['views']) for row in results if row['slug'] in public]
+    if frozen and frozen == expected:
+        return week
+    return None
+
+
 def _published_ranking_data(board, week_arg=None):
     """优先读取冻结榜单；尚无快照时返回不索引的实时预览。"""
     week, periods = _latest_week(week_arg)
@@ -1155,7 +1171,20 @@ def ranking_page(lang, board, week=None):
     }
     from .social import current
     social = current(data["entries"].values()) if board=="live" and not week else None
-    return page("rankings.html", names[board], desc, social=social,
+    weekly = equivalent_week(board, data)
+    target = f"/memes/{lang}/charts/all/{weekly}/" if weekly else None
+    if board == 'global' and data.get('fallback'):
+        names[board] = _t(lang, "Weekly Wikimedia views", "Wikimedia 周阅读榜", "Visitas semanales en Wikimedia",
+                          "Visualizações semanais na Wikimedia", "Consultations hebdomadaires sur Wikimedia",
+                          "Wikimedia 週間閲覧数", "위키미디어 주간 조회수") + (" · "+week if week else "")
+        desc = data['fallback_reason']
+        data['method'] = _t(lang, "This week totals article views across tracked language editions.",
+              "本期按已覆盖语言版的条目周阅读量之和排序。",
+              "Esta semana se suman las visitas de las ediciones seguidas.",
+              "Esta semana soma as visualizações das edições acompanhadas.",
+              "Le classement additionne les consultations des éditions suivies.",
+              "対象言語版の記事の週間閲覧数を合算しています。", "이번 주 집계 대상 언어판의 문서 조회수를 합산했습니다.")
+    return page("rankings.html", names[board], desc, social=social, weekly_target=target, canonical_path=target,
                 index=data["indexable"] and (data.get("published", False) or board == "live"), board=board,
                 board_name=names[board], board_names=names, data=data, rows=data["rows"], entries=data["entries"],
                 periods=data["periods"], dimension_labels=dimension_labels,

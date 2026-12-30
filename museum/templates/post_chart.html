@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% from 'atlas/macros.html' import rank_tabs,icon with context %}
+{% block head %}<link rel="stylesheet" href="/memes/static/discovery.css">{% endblock %}
+{% block content %}
+{% set likes=L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요') %}
+{% set open_label=L('Open post','看原帖','Ver publicación','Ver post','Voir le post','元投稿','원글 보기') %}
+{% set roles={'creator':L('Creator post','作者发布','Autoría','Autor','Création','作者の投稿','작가 게시물'),'fan':L('Fan work','同人作品','Fan art','Arte de fã','Création de fan','ファン作品','팬 작품'),'repost':L('Repost','转发','Repost','Republicação','Reprise','再投稿','재게시')} %}
+<div class="post-index">
+  {{rank_tabs()}}
+  <header class="post-issue"><h1>{{headline}}</h1>
+    <p><time>{{posts.start}}</time> – <time>{{posts.period}}</time> UTC · {{L('Collected','采集于','Recogida','Coleta','Relevé','集計','수집')}} <time>{{posts.collected}}</time></p>
+    <nav>{% for group in posts.groups %}<a href="#{{group.key}}">{{group.name}}</a>{% endfor %}{% if posts.watch %}<a href="#watch">{{L('Following','追踪中','En seguimiento','Acompanhando','À suivre','追跡中','추적 중')}}</a>{% endif %}</nav>
+  </header>
+  <details class="post-method">
+    <summary>{{posts.samples}} {{L('sampled posts','条样本','publicaciones','posts','publications','件の投稿','개 게시물')}} · {{L('How ranks work','排名怎么算','Cómo se calcula','Como funciona','Méthode','集計方法','순위 산정')}}</summary>
+    <p>{{L('We sampled public posts using generic animation, comics and meme searches. X included minimum-like filters. Each platform ranks posts by visible total likes when collected, before content review. Ties share a rank. Hidden counts are omitted. Gaps are posts not shown here. A rank describes this sample only.',
+    '用动画、漫画和表情包等通用词采样，X 入口另设最低赞数。先按采集时可见的累计赞数在各平台内排序，再筛选展示内容。相同赞数并列，未显示赞数的帖子不参与排序。名次有空缺，排名范围仅限本期样本。',
+    'Muestra de búsquedas de animación, cómics y memes. X aplicó un mínimo de Me gusta. Los totales visibles de cada plataforma se ordenaron antes de la revisión. Los empates comparten puesto y se excluyen los recuentos ocultos. Solo se muestran las publicaciones verificadas.',
+    'A busca usou termos de animação, quadrinhos e memes. No X houve um mínimo de curtidas. A posição na amostra usa o total visível na coleta por plataforma, antes da revisão. Empates têm a mesma posição. Totais ocultos ficam de fora.',
+    'Échantillon de recherches sur les animations, les BD et les mèmes. Un minimum de mentions J’aime a été appliqué sur X. Le rang utilise le total visible au relevé par plateforme avant vérification. Les ex æquo partagent un rang. Les totaux masqués sont exclus.',
+    'アニメ、漫画、ミームの一般語で抽出。X は最低いいね数の条件付き。掲載審査前に確認できた累計いいね数でサービス別に順位を付けます。同数は同順位、非公開数は対象外。順位は今回の標本内に限ります。',
+    '애니메이션, 만화, 밈 일반 검색어로 수집했습니다. X에는 최소 좋아요 조건이 있습니다. 검토 전 플랫폼별로 수집 당시 공개된 누적 좋아요 수로 순위를 매겼습니다. 동수는 공동 순위이고 비공개 값은 제외합니다. 이번 표본에만 해당합니다.')}}</p>
+    <p>{{L('A usable visual is a verified post image or at least two distinct video frames. ≈ marks an Instagram date inferred from the post ID.',
+    '有效画面须有原帖图片，或至少两张不同的视频帧。≈ 表示由 Instagram 帖号推算的日期。',
+    'Se exige una imagen verificada o dos fotogramas distintos. ≈ indica fecha estimada de Instagram.',
+    'Vale uma imagem verificada ou dois quadros distintos. ≈ indica data estimada no Instagram.',
+    'Il faut une image vérifiée ou deux images vidéo distinctes. ≈ indique une date estimée sur Instagram.',
+    '画像は投稿との対応が必要で、動画は異なる2フレーム以上。≈ は Instagram の推定日。',
+    '확인된 원본 사진이나 서로 다른 영상 프레임 두 장 이상이 필요합니다. ≈ 는 Instagram 추정 날짜입니다.')}}</p>
+  </details>
+  {% for group in posts.groups %}
+  <section id="{{group.key}}" class="post-platform pick-{{group.key}}">
+    <div class="post-stat"><h2>{{group.name}}</h2>
+      <div><span>{{L('Sample','样本','Muestra','Amostra','Échantillon','標本','표본')}} <b>{{group.stats.sample}}</b></span>
+      <span>{{L('Ranked','参与排名','Con puesto','Com posição','Classés','順位あり','순위 집계')}} <b>{{group.stats.ranked}}</b></span>
+      <span>{{L('Usable visuals','有效画面','Imagen válida','Imagem válida','Visuels vérifiés','画像あり','유효 화면')}} <b>{{group.stats.valid}}</b></span></div>
+    </div>
+    <ol class="post-rows">{% for row in group.rows %}
+      <li value="{{row.rank}}" id="{{row.anchor}}" class="post-row">
+        <div class="sample-rank">#{{row.rank}}<small> / {{row.total}}</small></div>
+        <div class="post-portraits">
+        {% for obj in row.items_shown %}
+          <a href="/memes/{{lang}}/wiki/{{obj.slug}}/"><img src="{{cover_for(obj)}}" alt="{{display_name(obj)}}" loading="{{'eager' if group.key=='tiktok' and row.rank<=12 else 'lazy'}}" width="130" height="144" referrerpolicy="no-referrer"></a>
+        {% endfor %}
+        </div>
+        <div class="post-byline">
+          <h3>{% for obj in row.items_shown %}<a href="/memes/{{lang}}/wiki/{{obj.slug}}/">{{display_name(obj)}}</a>{% if not loop.last %} · {% endif %}{% endfor %}</h3>
+          <p>{{roles[row.role]}} · {{row.account}} · {{'≈ ' if group.key=='instagram'}}<time>{{row.published}}</time></p>
+          <div class="post-actions">
+            <strong>{{row.label}} {{likes}}</strong>
+            <a href="{{row.post}}" rel="noreferrer">{{open_label}} ↗</a>
+            <button type="button" data-post-share="{{row.anchor}}" aria-label="{{t('share')}} · {{row.account}}">{{icon('share')}}</button>
+          </div>
+        </div>
+      </li>
+    {% endfor %}</ol>
+  </section>
+  {% endfor %}
+  {% if posts.watch %}
+  <section id="watch" class="post-watch"><h2>{{L('Following the trail','线索追踪','En seguimiento','Em acompanhamento','À suivre','手がかり','추적 중')}}</h2>
+    <p>{{L('Working descriptions only. These posts have no new character profile.','暂用外观或原帖称呼，以下线索尚未建档。','Descripciones provisionales, sin ficha nueva.','Descrições provisórias, sem ficha nova.','Désignations provisoires, sans nouvelle fiche.','仮の呼び名で追跡中。未収録。','임시 명칭이며 아직 등록되지 않았습니다.')}}</p>
+    {% set labels={'hat':L('Black top hat','黑礼帽','Sombrero negro','Cartola preta','Haut-de-forme noir','黒いシルクハット','검은 실크해트'),
+                   'lamia':L('Snake woman','蛇女','Mujer serpiente','Mulher serpente','Femme serpent','蛇の女性','뱀 여인'),
+                   'yellow':L('Yellow cat ears','黄发猫耳','Orejas de gato amarillas','Orelhas amarelas de gato','Oreilles de chat jaunes','黄色い猫耳','노란 고양이 귀'),'kimi':'Kimi'} %}
+    {% for key in ['hat','lamia','yellow','kimi'] if key in posts.watch %}
+      <article id="track-{{key}}"><h3>{{labels[key]}}</h3><div>
+      {% if key=='hat' %}<p>{{L(
+        'Two figures wear black hats. The artist has yet to confirm their names in the posts we checked.',
+        '画面里有两位戴黑礼帽的人物。查到的作者原帖还不能确认各自的名字。',
+        'Dos figuras llevan sombreros negros. En los posts revisados no se confirman sus nombres.',
+        'Duas figuras usam chapéus pretos. Os posts consultados não confirmam seus nomes.',
+        'Deux personnages portent un chapeau noir. Les publications consultées ne confirment pas leurs noms.',
+        '黒い帽子をかぶった人物が2人います。確認した作者の投稿では名前を特定できません。',
+        '검은 모자를 쓴 인물이 둘입니다. 확인한 작가의 게시물에서는 이름을 알 수 없습니다.')}}</p>
+      {% elif key=='lamia' %}<p>{{L(
+        'The artist uses “Lamia gf” in the comic titles. A personal name is still unconfirmed.',
+        '作者在漫画标题中用了「Lamia gf」。尚未找到角色本名。',
+        '“Lamia gf” figura en los títulos del cómic. Su nombre propio sigue sin confirmarse.',
+        '“Lamia gf” aparece nos títulos dos quadrinhos. Ainda não há confirmação do nome da personagem.',
+        '« Lamia gf » figure dans les titres de la BD. Son prénom reste à confirmer.',
+        '「Lamia gf」は漫画のタイトルに使われています。固有名は未確認です。',
+        '작가가 만화 제목에 “Lamia gf”를 썼습니다. 캐릭터의 고유 이름은 아직 확인되지 않았습니다.')}}</p>{% endif %}
+      {% for obs in posts.watch[key] %}<a href="{{obs.post}}" rel="noreferrer">{{obs.network}} #{{obs.rank}} / {{obs.total}} · {{obs.label}} {{likes}} · {{obs.account}} ↗</a>{% endfor %}
+      {% if posts.previous.get(key) %}<small>{{L('Earlier evidence','往期线索','Antecedentes','Anteriores','Archives','過去の投稿','이전 단서')}} {% for ref in posts.previous[key] %}<a href="{{ref}}" rel="noreferrer">[{{loop.index}}] ↗</a>{% endfor %}</small>{% endif %}</div>
+      </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

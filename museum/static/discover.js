@@ -31,7 +31,7 @@
     clearTimeout(timer); timer=setTimeout(()=>{el.hidden=true},2800)
   }
   document.addEventListener('click',async event=>{
-    const b=event.target.closest('button[data-save],button[data-share]')
+    const b=event.target.closest('button[data-save],button[data-share],button[data-post-share]')
     if(!b)return
     if(b.dataset.save){
       const id=b.dataset.save
@@ -39,12 +39,18 @@
       else {favorites.add(id);count('save',id)}
       persist(key,[...favorites]); refresh()
     }else{
+      const anchor=b.dataset.postShare
+      const url=location.origin+location.pathname+(anchor?'#'+encodeURIComponent(anchor):'')
+      const name=anchor && document.getElementById(anchor)?.querySelector('h3')?.textContent
       try{
-        const url=location.origin+location.pathname
-        if(navigator.share)await navigator.share({url,title:document.title})
-        else {await navigator.clipboard.writeText(url);toast(labels.copied)}
-        count('share',b.dataset.share)
-      }catch(error){if(error.name!=='AbortError')toast(location.href)}
+        if(navigator.share){
+          await navigator.share({url,title:name||document.title})
+          if(b.dataset.share)count('share',b.dataset.share)
+          return
+        }
+      }catch(error){if(error.name==='AbortError')return}
+      try{await navigator.clipboard.writeText(url);toast(labels.copied)}
+      catch{window.prompt(name||document.title,url)}
     }
   })
   refresh()
@@ -179,6 +185,8 @@ document.querySelectorAll('[data-compare]').forEach(select=>{
         !image.isConnected || image.srcset || !image.src.startsWith('https://') ||
         new URL(image.src).origin === location.origin) return
     const url = image.src
+    const portrait = image.closest('[data-portrait-link]')
+    if (portrait) portrait.classList.add('temporarily-missing')
     const previous = failed.get(image)
     const state = previous?.url === url ? previous : {url, attempts: 0, pending: false}
     if (state.pending || state.attempts >= 3) return
@@ -192,5 +200,10 @@ document.querySelectorAll('[data-compare]').forEach(select=>{
     }, [800, 2600, 6500][state.attempts])
   }
   document.addEventListener('error', event => retryPortrait(event.target), true)
+  document.addEventListener('load', event => {
+    if (event.target instanceof HTMLImageElement && event.target.naturalWidth){
+      event.target.closest('[data-portrait-link]')?.classList.remove('temporarily-missing')
+    }
+  },true)
   for (const image of document.images) retryPortrait(image)
 })()

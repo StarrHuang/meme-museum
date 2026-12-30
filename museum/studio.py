@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from .exhibitions import depicts_real_people
-from .frog import work_text, PIXEL_WORK, PIXEL_ROOT
+from .frog import work_text, PIXEL_WORK, PIXEL_ROOT, pixel_replies
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, send_file
 from werkzeug.security import generate_password_hash
 from .models import Entry as MuseumEntry, Work as MuseumWork
@@ -133,8 +133,12 @@ def studio(lang: str):
     reviewer_ready = callable(current_app.config.get("STUDIO_AI_PREFLIGHT")) or http_ai_ready
     ai_configured = provider_ready and reviewer_ready
     selected_source = works[selected]
+    replies = pixel_replies() if selected == PIXEL_WORK else {}
+    example = request.args.get('reply', '')
+    if example not in replies:
+        example = ''
     ai_allowed = bool(selected_source.get("allow_ai"))
-    meta={"title":copy["title"]}
+    meta={"title":copy["title"], "replies":replies, "example":example}
     if not request.args:
         origin=current_app.config["PUBLIC_ORIGIN"].rstrip("/")
         canonical=origin+request.path

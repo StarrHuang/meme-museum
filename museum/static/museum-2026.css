@@ -152,6 +152,6 @@ main.wrap{overflow-wrap:anywhere}input,textarea,select{max-width:100%}
  .orbit-tools{position:relative;top:auto;right:auto;padding:9px 14px}.orbit-scroll{max-height:56svh}.satellite{font-size:13px;max-width:115px}.satellite img,.satellite b{width:61px;height:61px}
  .orbit-caption{gap:5px 11px;padding:12px 14px}
 }
-@media(max-width:368px){.brand{font-size:19px}.utilities{gap:8px}.login{max-width:63px}.global{gap:18px}.index-title h1,.discovery-heading h1{font-size:31px}.camera-pick span{display:none}.chart-period time{font-size:10px}.chart-dates{font-size:10px}.podium-copy strong{font-size:15px}}
+@media(max-width:368px){.brand{font-size:19px}.utilities{gap:8px}.login{max-width:103px}.global{gap:18px}.index-title h1,.discovery-heading h1{font-size:31px}.camera-pick span{display:none}.chart-period time{font-size:10px}.chart-dates{font-size:10px}.podium-copy strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.specimen-link img,.podium-link>img,.show img{transition:none}}
 .pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair figure{margin:0;background:#edede4;padding:clamp(9px,2vw,24px);border-radius:16px;text-align:center}.pair select{font:inherit;padding:9px 4px;border:0;background:#fff;border-radius:8px;width:100%;text-align:center}.pair figure img{height:min(54vh,43vw);margin:20px 0}.pair figcaption{font-size:13px}.room-links a{font-size:14px}

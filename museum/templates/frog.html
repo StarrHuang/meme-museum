@@ -20,6 +20,7 @@
         <a class="frog-primary" href="#memes">{{ memes_label }} <span aria-hidden="true">↓</span></a>
         <a href="#design">{{ design_label }}</a>
         <a href="#lineage">{{ lineage_label }}</a>
+        {% if remix_work %}<a href="#pixel-reply">{{ L('Pick a caption','选一句配字','Elige un texto','Escolha uma frase','Choisir une phrase','セリフを選ぶ','문구 선택') }}</a>{% endif %}
       </nav>
     </div>
     <figure class="frog-portrait">
@@ -45,10 +46,11 @@
       {% endfor %}
     </div>
     {% if remix_work %}
-    <div class="frog-studio-invite">
+    <div class="frog-studio-invite" id="pixel-reply">
       <a class="frog-studio-poster" href="/memes/{{ lang }}/works/{{ remix_work.slug }}/"><img src="/memes/static/pixel-frog/poster.png" alt="{{ L('Pixel Milky Frog laughing','捧腹大笑的像素奶蛙','Milky Frog riendo en píxeles','Milky Frog rindo em pixel art','Milky Frog riant en pixel art','腹を抱えて笑うドット絵の奶蛙','배를 잡고 웃는 픽셀 밀키 프로그') }}" loading="lazy"></a>
       <div><h3><a href="/memes/{{ lang }}/works/{{ remix_work.slug }}/">{{ L('Pixel Milky Frog','像素奶蛙','Milky Frog en píxeles','Milky Frog em pixel art','Milky Frog en pixel art','ドット絵の奶蛙','픽셀 밀키 프로그') }}</a></h3>
       <p><a href="https://github.com/Maple498/nai-wa-codex-pet">Maple498 ↗</a> · CC BY 4.0</p>
+      {% include 'atlas/replies.html' %}
       <a class="frog-remix" href="/memes/{{ lang }}/studio/?work={{ remix_work.slug }}">{{ L('Remix this meme','做同款','Remezclar','Remixar','Remixer','アレンジする','리믹스') }} ↗</a></div>
     </div>
     {% endif %}

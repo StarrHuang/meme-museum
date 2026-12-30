@@ -22,7 +22,7 @@ from .collections import youtube_cover_id
 
 # 此摘要绑定经复核的 slug、来源、原图摘要及全部公开向量。更新前先离线复建并验收。
 _REFERENCE_INDEX_SHA256 = "5779de0165fd05f8f5d95d3efe13192e4394d8657e4f75ef5170f8fc287933fe"
-_FEATURE_INDEX_SHA256 = "6f3958d5f7e0aa0fbe1b90c45346bca48f54d2f02ffadc1975753e330634bda7"
+_FEATURE_INDEX_SHA256 = "44108a4c72879a1cfc4c1c46dc9e96275a1f61981577d5ef947b550fbefd421f"
 _SUBJECT_INDEX_SHA256 = "1f6b471cde3fc13a3e496997f89e75f11e30de91016105ffb4c306862237f2dd"
 
 
@@ -148,8 +148,10 @@ def scan():
     checked=deferred=0
     from .editions import catalogue
     from .creator_intake import catalogue as creator_records
+    from .social_edition import catalogue as social_records
     enrolled={row["src"] for row in catalogue()} | {item["hero"]["src"] for item in editions().values()}
     enrolled.update(row['card']['art']['image'] for row in creator_records().values() if row['card']['art'])
+    enrolled.update(row['card']['art']['image'] for row in social_records().values())
     for e in public_entries():
         if (e.details or {}).get('source_only'):
             continue

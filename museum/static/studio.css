@@ -6,3 +6,46 @@
 @media(max-width:720px){.atelier{padding:22px 13px 60px}.atelier-head{align-items:flex-start;flex-direction:column;padding-bottom:18px;gap:16px}.atelier h1{font-size:clamp(36px,11vw,52px)}.atelier-dek{font-size:13px}.atelier-links{width:100%}.atelier-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:14px}.workbench{display:flex;flex-direction:column}.canvas-toolbar{order:0}.canvas-wrap{order:1}.workbench-foot{order:2}.timeline-panel{order:3;margin-top:4px}.editor-panel{order:4;padding:4px 14px 14px}.canvas-toolbar{position:sticky;top:4px;z-index:3;background:var(--paper);padding:4px 0}.tool-group{gap:5px}.atelier button,.button-like{padding:9px 9px;font-size:10px}.workbench-foot{align-items:flex-start}.workbench-foot a{font-size:10px}.timeline-panel{padding:13px}.timeline-track{gap:4px}.frame-tab{min-height:46px;padding:6px}.gallery{padding-top:30px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:390px){.atelier{padding-left:10px;padding-right:10px}.tool-group{gap:4px}.atelier button,.button-like{padding:8px 7px;font-size:9px}.editor-panel{padding-left:11px;padding-right:11px}.timeline-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ai-demo-link{background:#e8f3d6;border-color:#c9dca2;font-weight:700}.assist-scope,.assist-dek{color:var(--muted);font-size:10px;line-height:1.55;margin:7px 0}.local-assist{border:1px solid #dce7b6;border-radius:10px;background:linear-gradient(145deg,#fbfdf3,#f6f8ed);padding:14px;margin:10px -8px}.local-assist[hidden]{display:none}.local-assist .section-heading{margin-bottom:8px}.assist-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}.assist-controls span{color:var(--muted);font-size:10px;line-height:1.4;flex:1}.assist-results{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.assist-results[hidden]{display:none}.assist-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--muted);font-size:10px}.assist-meta strong{color:var(--ink)}.assist-results fieldset{border:0;margin:7px 0;padding:0}.assist-results legend{color:var(--muted);font-size:10px;margin-bottom:6px}.assist-options{display:grid;gap:5px}.assist-option{display:flex;align-items:flex-start;gap:7px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:11px;line-height:1.45}.assist-option:has(input:checked){border-color:#9cae49;background:#f5f8e8}.assist-option input{accent-color:#667e1d;margin:1px 0 0}.assist-status-error{color:#8a3a2a!important}.assist-status-ok{color:#52651e!important}
+/* 常用的换字和导出紧邻画布，进阶编辑保留图层与时间轴。 */
+.atelier .instant-remix{display:grid;gap:10px;margin:16px auto;width:100%;max-width:760px}
+.instant-remix .caption-controls,.instant-actions,.reply-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.instant-remix .caption-controls{justify-content:space-between;font-weight:650;font-size:14px}
+.instant-remix .caption-controls label{display:flex;align-items:center;gap:5px;margin:0}
+.instant-remix .caption-controls input{width:18px;height:18px;accent-color:#304727;margin:0}
+.atelier .instant-remix #caption-input{font:600 17px/1.4 var(--display);min-height:46px;color:#15231e;border-radius:12px;border:1px solid #acb6ae;background:white;padding:10px 14px;width:100%;min-width:0}
+.instant-remix #caption-input:focus-visible{outline:3px solid #94b946}
+.atelier .instant-actions button{border-radius:22px;min-height:44px;padding-inline:17px}
+.atelier .instant-actions #send-file{color:white;background:#172334}
+.atelier .instant-actions :is(#copy-template,#copy-credit){border:none;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:6px}
+.atelier .reply-buttons button{border-radius:13px;font-size:14px;min-height:38px}
+.atelier [data-reply][aria-pressed="true"]{background:#e7f7ae;border-color:#84994e}
+.instant-remix #output-state:empty{display:none}
+.atelier .more-tools{border:1px solid var(--line);border-radius:15px;background:white}
+.atelier .more-tools summary{cursor:pointer;padding:17px;font-weight:750}
+.atelier .more-tools .panel-block{border:none;border-top:1px solid var(--line);border-radius:0}
+.atelier .more-tools .panel-block:last-child{border-radius:0 0 15px 15px}
+.atelier .section-kicker{display:none}
+.atelier .atelier-heading h1{font:780 clamp(27px,3.4vw,49px)/1.07 var(--display);letter-spacing:-.04em}
+.atelier .canvas-wrap{max-height:70svh;max-width:70svh;margin:auto}
+.atelier .canvas-wrap canvas{aspect-ratio:1;display:block;max-height:70svh;width:100%;height:auto}
+@media(max-width:720px){
+  .atelier{padding:0 0 35px}
+  .atelier .atelier-head{padding:0 0 10px;gap:10px}
+  .atelier .atelier-links{gap:6px}
+  .atelier .atelier-links a{font-size:13px;padding:6px 9px;min-height:30px}
+  .atelier .atelier-grid{padding-top:9px;gap:16px}
+  .atelier .canvas-toolbar{margin-bottom:6px;gap:4px;flex-wrap:wrap}
+  .atelier .canvas-toolbar .button-like,.atelier .canvas-toolbar button{min-height:36px;padding:7px 9px;font-size:12px}
+  .atelier .canvas-wrap{max-width:min(100%,38svh);width:100%}
+  .atelier .instant-remix{order:2;gap:7px;margin:12px 0 7px}
+  .atelier .instant-actions,.atelier .reply-buttons{gap:6px}
+  .atelier .reply-buttons button{padding:6px 10px;min-height:36px;font-size:13px}
+  .atelier .instant-actions button{font-size:14px;padding-inline:14px}
+  .atelier[data-quick="1"] .canvas-toolbar{order:3;margin:10px 0}
+  .atelier[data-quick="1"] .instant-actions{display:grid;grid-template-columns:repeat(3, minmax(0,1fr))}
+  .atelier[data-quick="1"] .instant-actions button{padding:5px 4px}
+  .atelier[data-quick="1"] .instant-actions #copy-template{grid-column:1/3}
+  .atelier[data-quick="1"] .instant-actions #export-gif:has(+[hidden]){grid-column:2/4}
+  .atelier .workbench-foot{order:3;margin-top:0}
+  .atelier .timeline-panel{order:4}
+}

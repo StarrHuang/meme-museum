@@ -6,6 +6,7 @@
   <h1>{{ L('Culture charts','文化趋势榜','Tendencias culturales','Tendências culturais','Tendances culturelles','カルチャーランキング','문화 트렌드 차트') }}</h1>
   {{look()}}</header>
 {{rank_tabs()}}
+{% if front and posts %}{% include 'atlas/post_strip.html' %}{% endif %}
 {% macro english_cards() %}{% if front and english.rows %}
 <section class="web-now">
   <div class="sectionhead"><h2>{{ L('English social charts','英文社交热榜','Tendencias en inglés','Tendências em inglês','Tendances anglophones','英語圏SNSランキング','영어권 소셜 순위') }}</h2>
@@ -48,6 +49,7 @@
       <span>{{display_name(obj)}}<small>{{platform}} · {{'{:,}'.format(post.event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}</small></span>
     </a></li>
   {% endfor %}{% endfor %}</ol>
+  <div class="web-period">{{issue.start}} – {{issue.end}} UTC</div>
 </section>
 {% endif %}
 {% if front and live.rows %}

@@ -1,0 +1,20 @@
+<section class="from-posts" aria-labelledby="this-week-posts">
+  <div class="sectionhead"><h2 id="this-week-posts">{{ L('New to the museum','本周新入馆','Novedades del museo','Novidades do museu','Nouveautés du musée','今週の新着','이번 주 신규 등록') }}</h2>
+    <a href="{{posts.url}}">{{ L('Posts & ranks','看原帖榜','Ver publicaciones','Ver posts','Voir le classement','投稿と順位','원글과 순위') }} ↗</a>
+  </div>
+  <div class="platform-picks">
+  {% for row in posts.featured %}
+    <article class="pick pick-{{row.platform}}">
+      <div class="pick-head"><a href="{{posts.url}}#{{row.anchor}}">{{row.network}} <b>#{{row.rank}}</b><span> / {{row.total}}</span></a></div>
+      <div class="pick-portraits">
+      {% for obj in row.items_shown %}
+        <a href="/memes/{{lang}}/wiki/{{obj.slug}}/"><img src="{{cover_for(obj)}}" alt="{{display_name(obj)}}" referrerpolicy="no-referrer" {% if loop.first %}fetchpriority="high"{% endif %} loading="eager" width="260" height="226"></a>
+      {% endfor %}
+      </div>
+      <h3>{% for obj in row.items_shown %}<a href="/memes/{{lang}}/wiki/{{obj.slug}}/">{{display_name(obj)}}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</h3>
+      <a href="{{row.post}}" class="pick-source" rel="noreferrer">{{row.label}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}} · {{L('Open post','看原帖','Ver original','Ver original','Voir le post','元投稿','원글 보기')}} ↗</a>
+    </article>
+  {% endfor %}
+  </div>
+  <div class="post-dateline"><time>{{posts.start}}</time> – <time>{{posts.period}}</time> UTC · {{L('Rank among posts with visible likes on each platform','按各平台可读赞数的原帖样本排名','Puesto entre publicaciones con Me gusta visibles de cada plataforma','Posição entre posts com curtidas visíveis por plataforma','Rang parmi les publications aux mentions J’aime visibles par plateforme','各サービスでいいね数を確認できた投稿の中での順位','플랫폼별 좋아요 공개 게시물 표본 내 순위')}}</div>
+</section>

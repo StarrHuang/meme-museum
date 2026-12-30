@@ -1,0 +1,2622 @@
+{
+"period":"2026-12-29"
+,"collected":"2026-12-30"
+,"sample":[
+["X001","bd9c974e74a4af9aef5954ea3df7e68f15de92695411543899852c41d07812db","2026-12-26","x-top","4290","motion",false],
+["X002","f7b2e5ea4431f8c95bbc4da9a51fc8aad5a3f089a6311fa958be84b619b739f9","2026-12-23","x-top","2501","missing",false],
+["X003","d6fb2a6186ed056642684df7b4136a1c0129952484c698bfc6fbca3c3ed6e9ed","2026-12-26","x-top","3000","motion",false],
+["X004","dd2c829d799dadca88b4676eec915856d0928959aa0aafa1151304fbcc7d5d50","2026-12-25","x-top","3187","photo",false],
+["X005","9cc68881bd06bc0872bb67da9225db64f0de430297423ebd6539e926b5ca12bf","2026-12-25","x-top","1247","motion",false],
+["X006","6c19aa56ddd6f3285e0cbee2ec6b6f4b093fbde5563f88a00d3cb1de0babb8ba","2026-12-27","x-top","1142","photo",false],
+["X007","54327a7bdddec2ac8d607080c20f9424a3daa9fc892197d764580c10c3f7dfee","2026-12-27","x-top","6886","motion",false],
+["X008","64adda84162d72f9bc7fa8e1d7f2d2d12ba66c329c2eca176d6f3e87fbafd9c1","2026-12-29","x-top","2541","motion",false],
+["X009","93c2706de52c01da87e23b9e5ac502929ce2b4da594512db03f82e43a555374a","2026-12-25","x-top","2736","motion",false],
+["X010","5f9b79ce149c17eddf7bc219a85e54b4a9689b6350f7b4fd370c97e9d5007542","2026-12-29","x-top","2751","photo",false],
+["X011","10774e2b247393faf96013de3f97c3e21b2fecb82df7572c565d270aeec3a429","2026-12-29","x-top","3533","motion",false],
+["X012","e002ea2303ca0e216c0174ce5e68d010454f8f5a390169cebb485c98aff00e3b","2026-12-26","x-top","1337","photo",false],
+["X013","61bf184438bf1ccd09d247ac0db062e0e2bbf6cb24deb54703c39ed51163d3e4","2026-12-27","x-top","2571","motion",false],
+["X014","04e2ce7b76b18f39b320b68fe9d20b749dfc29a0347d2ce8a8a623dc8fa1a208","2026-12-28","x-top","1467","missing",false],
+["X015","105837ce13521853b22b79614c7ebc245dc025e2483c8aff22c498abdbb374dc","2026-12-24","x-top","1416","photo",false],
+["X016","f7d2c89f7e31ea9e711453b40f5577c8219400542c4906ddbb7f391cd50dd985","2026-12-29","x-top","7799","photo",false],
+["X017","858bac41176281560452c1d5a252e74971f184c206d70b04d25508ccffcab7e8","2026-12-25","x-top","1701","photo",false],
+["X018","d41e04c6cd1f5a4b82c50ce5e4c29ffc6af25ccf750726ba6722daf6003ee954","2026-12-28","x-top","1510","photo",false],
+["X019","8d709b359c9a721e0577ed85f23cb428f593660b3e3c171fd59efb0c16fb2444","2026-12-26","x-top","1655","photo",false],
+["X020","dff26205220746814c362c1941c01e7b584f507f80e82ff06d4b450ab09f8a94","2026-12-25","x-top","1690","photo",false],
+["X021","c8b1a6f20e74e09880bf990618c27e096aca36a09e5f08c41324a06131b6f216","2026-12-26","x-top","1328","motion",false],
+["X022","b228f954fb0d528a3f53b01b7ba6d04b0edb17426cbef6b0022f03ba941e71a5","2026-12-25","x-top","4828","photo",false],
+["X023","cf38a3e9fe0092c7cb3358bb58c77c7bc204833dc720d921ec95471e03d4d267","2026-12-25","x-top","4389","photo",false],
+["X024","23ce19ade7c221360e6ba1854383a61c9e874588ad439ea3afe0250637eff50c","2026-12-29","x-top","1016","motion",false],
+["X025","471784c7190340e56d183dc41f8abd937b226f1f6c37348357508bf5ce67fbaf","2026-12-24","x-top","1940","photo",false],
+["X026","140d75dec79abb7d8d25a766fd0e76c7c44212da0e4c28bee47f82d9995b5177","2026-12-24","x-top","1526","photo",false],
+["X027","059e1f638170d6da8169f95a4fc1306699366d698fb5a66c13e744ac638c4f8d","2026-12-25","x-top","1242","photo",false],
+["X028","49c239113dff1b9997b659c1d5b3a3eb3e618dd809a1a5b1dcdd6edd6a96768e","2026-12-23","x-top","5609","photo",false],
+["X029","876b04de9d0665a45196d4a6f6034cabb9b1f9df0d4d0388b8c8c700470a481e","2026-12-28","x-top","2167","motion",false],
+["X030","1544df59f6543444d4d971ffb8b282acbd7e9150880cd99e9436d99d318b3891","2026-12-25","x-top","1522","photo",false],
+["X031","93e63e0ef177e036f05649fdab2f3b690db1b2eff5aafbf6c7c76c43b8d656e5","2026-12-29","x-top","3163","photo",false],
+["X032","569f958876cd2bb8634fd9213411c12b844c779c790ba5dd16e10a213697757e","2026-12-23","x-top","1194","photo",false],
+["X033","7b2b5849b44b3916e050df1121df6640db138578264c06fe1d845981498a2961","2026-12-25","x-top","1128","photo",false],
+["X034","db80a701b9ea86547a671f19656b4cdb39fe165e1bd92e7e2a01ae6e03266594","2026-12-23","x-top","2129","photo",false],
+["X035","c3a79038b506a677c95bd6ace06a7ef13bc88d3dfe5ab7ec407ff9f9bd224cf8","2026-12-23","x-top","4144","photo",false],
+["X036","be999989326b65f5b3f3d05643c0616ee4d6aa3a3d5f391806122b82eab70c07","2026-12-23","x-top","1046","photo",false],
+["X037","30a93887271df5dcbe19a9c50329d49e0b5db26ed96804b02a4d4805cc0b1d11","2026-12-28","x-top","1073","photo",false],
+["X038","9575c80ca324f5ce1b3393a7b8d389d34b0d71b6c94e988626dad6000b5d7ba3","2026-12-28","x-top","1746","photo",false],
+["X039","a2d3d9028cbd3c6e8f24ef255648384f0584da2bb13b8031c2a25e90887fd368","2026-12-23","x-top","1848","photo",false],
+["X040","6270022084184dbef1494d4853ac7df231b0078f6e4243ace2e681cc8f114889","2026-12-29","x-top","1021","photo",false],
+["X041","ba32be8becef571f10ae35f852f8b0643ab7719c0b90c67a301bfb1c6363f667","2026-12-27","x-top","1524","photo",false],
+["X042","0551a24eb47acbb498363de217738d9e17cdf189fffce235e498a9c0d0454d28","2026-12-29","x-top","2627","motion",false],
+["X043","f856cab034b1b6397f3ee3d0136629389625b5ee51d4bdd4ffefe2af047b025a","2026-12-27","x-top","7697","motion",false],
+["X044","d626e25ee7af34c17ac197e20cc9e08c22e3865319625b8908a7105adeb39c45","2026-12-28","x-top","1828","motion",false],
+["X045","c0df045064a04d3c69078bf2bfc9585a9cb060e5a42f8de7522f30bde44f868d","2026-12-24","x-top","1741","photo",false],
+["X046","6af43755d3a1b35fe5f91ec41473cffd4a90a175cb8622be7056e93106606b50","2026-12-25","x-top","1245","photo",false],
+["X047","4d487e50139a37d9b78f2fc52888b717bd158ff764a31b302c1c92b0ce2a4c02","2026-12-26","x-top","28927","photo",false],
+["X048","be973e88511d8df7e237d5d45ef1b17f2e08f9ddac90b69ceb5f7abdd01b3b00","2026-12-25","x-top","8383","photo",false],
+["X049","446bd9e20ccdf1b098db5e61bf580bf6a7c890d34f941bef21e35e709e6ae886","2026-12-26","x-top","15310","photo",false],
+["X050","c86e47e23b2b10628e6364583340c02f0dae9eb39300e831943e93452880ad95","2026-12-25","x-top","12427","motion",false],
+["X051","d2be37c919854d56954190010ccabad771da716917def8a41f324a365b951d86","2026-12-23","x-top","6164","photo",false],
+["X052","88cf5c8d82135d41e2baaffc964f92a977ce2cb4373fa6e14a18cf5b0143d18a","2026-12-27","x-top","4830","photo",false],
+["X053","83ad65869fadeb85d73bad45bce97e8346d0315129718c8f19842cf65f47db61","2026-12-29","x-top","2052","missing",false],
+["X054","cda9f7b3e45e6029ed253afff9e7032e976c88bb61afa93fe0c9f1cf040177c5","2026-12-25","x-top","1142","photo",false],
+["X055","619fa6cc349214d076e4e19395b1802af1d89e774532ce5022b17c879c62f11a","2026-12-29","x-top","1012","photo",false],
+["X056","36c62f6e34b617d552aad74a0acbc7abde989c577f8409b314ea0faf522548f2","2026-12-26","x-top","1026","motion",false],
+["X057","3ed476297e2c4a1e9601609b56bc8b661d3c0256ba3479f362c12251156c9c70","2026-12-25","x-top","2495","motion",false],
+["X058","266d73ad3f305028715f8da5f39396fce790be1022f9e9fdcb7fecd554a2bd6a","2026-12-26","x-top","11893","photo",false],
+["X059","9e318ee2bb769ab7539d706148fcd66097161c31a0e729f47f7573d7ad34983f","2026-12-25","x-top","1331","motion",false],
+["X060","4e00d96c53341f85eb5f63758f492322c0d5830bb6d5ad1f3bef4bd65f12058d","2026-12-26","x-top","2798","photo",false],
+["X061","63458497d67cbec98c87fc899a9afae44e60f9a41045c4cfc5dbbb02d80c1d91","2026-12-23","x-top","2021","photo",false],
+["X062","b247acd909731c29636ee7ec4aeccbbabc833c87714aab59cdbfc1c2126db33a","2026-12-25","x-top","24634","photo",false],
+["X063","1a211398a97101a4eb165d603c92384b5d5b7d625f91348f964d2a5dbee0e03f","2026-12-27","x-top","998","photo",false],
+["X064","a537bd6c881a6fd6496fccbb009308872efefcb3f8791e59e511a5b394243640","2026-12-23","x-top","2198","photo",false],
+["X065","61e9231e2d25d27dcc78fb97572da7b35496b67daf9217a2e74cb6b393e16659","2026-12-28","x-top","3589","photo",false],
+["X066","5aabad12da7886d7a426a84102baac0a81cf3d0e7eae7375e4171de6a78778eb","2026-12-27","x-top","3925","photo",false],
+["X067","c99dafffdf9453fad78d10efe3743b8cff9c8e0b32b374639d0ce083a374f8b6","2026-12-27","x-top","1116","photo",false],
+["X068","a0b88d141cc71f5bc9b6b0cc66578085d1fce4b0f50fbe0669d6907e462d55a2","2026-12-29","x-top","1179","photo",false],
+["X069","ceba6106ba775c497527056ebd378971844164aaae36e6798fba47d8371bc1ac","2026-12-25","x-top","3243","photo",false],
+["X070","8f85117f5f4000c8a831401a1de7ca8eb48fa67e495cf0d296a214bb0356b15c","2026-12-25","x-top","5722","photo",false],
+["X071","cc63f161d537228be031acf64c77da93c5d494be023249112c772fc5e4577e6b","2026-12-24","x-top","7214","photo",false],
+["X072","8b4c50d84208501ecb969ae727142aa6fd11ae7d7fc1f5113a1884d49b16cc9d","2026-12-24","x-top","2012","photo",false],
+["X073","619a10a12eb9f717e839fccd8e813f6c193f367889944e706d1a75c7c9e98efe","2026-12-28","x-top","1346","photo",false],
+["X074","a7df50b9c22c4bbfd18724b144a99fa0e9e1982bf6349e9c24773a9b173abfaa","2026-12-27","x-top","3097","photo",false],
+["X075","5af98fbdbdaefc673af16cfd2a526b5a732817c92b4c7fd05617221e175e3788","2026-12-24","x-top","3293","photo",false],
+["X076","a4792c33835053dc961157ccaf7b28bffc31511c4f69905f227d18872abcf7f1","2026-12-24","x-top","3125","photo",false],
+["X077","91b7490419a90279690489f3303523b339c6a11f255df18fa2158e3e1ff65ef4","2026-12-27","x-top","1791","motion",false],
+["X078","975c4e6738090422a5e05c316d7303d2dd11025bf280c294ef2f27a03d9207df","2026-12-23","x-top","3297","photo",false],
+["X079","d0a30f4b78b65d76dc5da4b9acb3c71782729432dc61eb862d48854b4a595337","2026-12-26","x-top","2426","photo",false],
+["X080","20f007bf1d9ed93f2f37affa819f07eaf036e996af20a3289cf88212ce59fe7b","2026-12-25","x-top","1060","photo",false],
+["X081","c2132d4479f3d476d22c4f34b93a851b5286229a732a3ad6fd5cc5d079e9b172","2026-12-24","x-top","1105","photo",false],
+["X082","7a9f285a8812909416883513ccae54f6f616baf166586f7156c40220481973ee","2026-12-28","x-top","1119","photo",false],
+["X083","649e14a07eb2745f96754a27e89b443e51c799283be5f1e0e7055bf0a7a6f8bc","2026-12-24","x-top","2309","missing",false],
+["X084","724c36faba0e516d60f7c9dfe88ec7d8f59a570620d295122e700a55d4f0b49f","2026-12-28","x-top","1171","photo",false],
+["X085","6b6d982f4e1e1aa911b268703d55b298cba424aa16fe517519ea489beb3a6cc7","2026-12-29","x-top","5915","photo",false],
+["X086","998880690d7e78bb24d2509c3ff8a134c65a58b25c88dd660ccae3a84b5bc4f9","2026-12-25","x-top","3738","photo",true],
+["X087","fa8471d1bb9bff8f42fbfcd051105a2c91c97b5c1514f53813de21a4b1389729","2026-12-29","x-top","1925","photo",false],
+["X088","b5a657ba53a5455c2eeac5b58118679985ba18f54ca555115392540568056620","2026-12-28","x-top","1019","photo",false],
+["X089","d4f9f60fe1e5ae5652daf217612e347cdeb3d8fd229b0c82b564d2d45d91567a","2026-12-28","x-top","6793","photo",false],
+["X090","84b7d493d5825866fd0b8aec992398c2ce2e093c788861f3d11870b679b7dd6d","2026-12-29","x-top","2710","photo",false],
+["X091","b9a355caa9f4902d7257efade2f0fbb791912ed2da6e6542b6fa768a29a2b374","2026-12-29","x-top","1037","photo",false],
+["X092","2ac459e0cea1b5b1ab0d9115bc6155e64a0631b98c980e1437aa7deed6bae835","2026-12-29","x-top","1082","photo",false],
+["X093","0a642434d1d8dd99bd8d850d11f53bd89289e3a425f8e6ed885a3b18d261e308","2026-12-27","x-top","2784","photo",false],
+["X094","81299cb8c97272bfb130469de8f65aa9de61bffeedcc4d051e16b63a83a7db63","2026-12-24","x-top","7202","photo",false],
+["X095","8df3ba6e8bbec98e2caf754852c933fcd1ea604bb90b0cfa0d1963acb3547faa","2026-12-25","x-top","1764","photo",false],
+["X096","65191f9dabcf161190e6b61626fab5bc2d649aff18915cbe17f59c0bb383ba4b","2026-12-27","x-top","2979","photo",false],
+["X097","95ec7f55fa130677d926cb9228edabe0b0915a0b134f64d48679309b6f2e8a11","2026-12-25","x-top","4014","photo",false],
+["X098","8b00cd169ab271a4fc6ee33d253c69ba2b59f4c851af12e0b821cdb5f2eaf1fc","2026-12-24","x-top","1459","photo",false],
+["X099","340b45b7814e9faa3870a218f2fcb79000dcd6605a015f4e6ad92f113908789a","2026-12-29","x-top","1184","photo",false],
+["X100","d458fd11a715f22e00473ee696da2572d65025d50f7029acc451973f51b404cd","2026-12-25","x-top","1286","photo",false],
+["X101","e3c8fb6f274dafc6b69f5307d95f147b749ba48cb03d296c3c6650a9853d6317","2026-12-28","x-top","1373","photo",false],
+["X102","9bd692698cccd42104ae84051e6d1b11f3c3b34456352e4cd380a3b57d5848b0","2026-12-27","x-top","2975","photo",false],
+["X103","026a5629380021a45728a54d2834b84887d0188e0dcac7f042b75211b6d7023c","2026-12-28","x-top","3114","photo",false],
+["X104","d44e0f5ee689f0048886c764c391bbd0e706a49cb1819afd941aff848a5708d9","2026-12-23","x-popular","12207","photo",false],
+["X105","a3b6fe803233350836268aaee48361b3af67f761773d4e0f9aff03005c242c9d","2026-12-23","x-popular","10964","photo",false],
+["X106","062f3953b11b306308817c28969aace1551ddc52128ecca4ba963564329ddfb3","2026-12-25","x-popular","10974","photo",false],
+["X107","fc4cb0c7ac041103ce5c13f25338f6f3ee7f06f1f738da08f7814559c483e63e","2026-12-24","x-popular","11088","photo",false],
+["X108","9cf43d55d61c376bf58aa061c910273e03056aef338e8691dd0be5e040040895","2026-12-27","x-popular","12397","photo",false],
+["X109","f9019928e8cb85d07d49989719c9b0075d668d420d51218e94f97f299bed0a55","2026-12-24","x-popular","14603","photo",false],
+["X110","8afe047430b046bbd9167453d6cdee99f0fd668209bf94e15bdb1cde7316d56c","2026-12-27","x-popular","19055","photo",false],
+["X111","71597016b5558f0f8b2b78b8bfec1c3f09411250ae1f410d105284367dfc50f8","2026-12-28","x-popular","18716","photo",false],
+["X112","ce6c1e24090db8638b03b1bf2c972d68803c12b58a933ddc6d9db3cd722c0885","2026-12-25","x-popular","10730","photo",false],
+["X113","0d44d3182ca374742e6f8a2175b98932d5c892859e46d6c4338b3c4260cbb10c","2026-12-28","x-popular","10269","photo",false],
+["X114","abcacf6a1402d90bfe4335f20abe2aa56aeebe73af5f294691528281415cd976","2026-12-23","x-popular","14533","photo",false],
+["X115","a54c7bc0ecc6d0416e492bc5389cea1475068ee01576de82d974b6f03ee18bdc","2026-12-26","x-popular","11830","photo",false],
+["X116","f15b0b1d1dc6538c9ab16b46c50f89cdf623fd7fec99d6bf7e74281aa802e725","2026-12-24","x-popular","13590","photo",false],
+["X117","4bcc86b8d861a59816d683526a05608ccfcbac11ab38d7774ae6342b76457d20","2026-12-29","x-popular","10136","photo",false],
+["X118","4e2924ecee4f4eebb14adfaef22ba07002111e71cfac07d7934a5e37e156f9e5","2026-12-25","x-popular","11249","photo",false],
+["X119","5403dafb9323d6177c66e99dc630882d8cca926e88e07efa2f7b4b189441a20b","2026-12-25","x-popular","26300","photo",false],
+["X120","d1ec3ee213bc2efcf7fdf8a4b4fea053182b9fac7e25caf0a33ce1b7ab0b9c51","2026-12-29","x-popular","10771","photo",false],
+["X121","3352745449bc3ba4665eeb8cf79b4829d874b99ec23e0543de9f5051601b0d17","2026-12-26","x-popular","19709","photo",false],
+["X122","53aa4aa83826e4805beca6e7448d684edcce642a9391c7bbb6f29aa63fc618ac","2026-12-28","x-popular","13412","photo",false],
+["X123","24b217f66832811525cb8e5b25a495bf6f2840cdb79bfe1d868b6b7013eb2ed6","2026-12-28","x-popular","10953","missing",false],
+["X124","4563a5868edeaa4c5c7996d25e5af34a1cfebda850f4b6aa4505e6e7dd3eb0b4","2026-12-23","x-popular","10972","photo",false],
+["X125","52a4843bd431e26226b8bc3bade7571cf4be96112766b7bdcebd10b79b3615c8","2026-12-27","x-popular","10108","photo",false],
+["X126","54ca93e89294bbfcffd8882c35d5ee68f456763c9559ad506dc0d8ed1c54f801","2026-12-23","x-popular","26288","photo",false],
+["X127","b542b2e1b4daebfa5a38d189c01247d2f92346b98ae6b652df8b5d0502a4ef76","2026-12-27","x-popular","10160","photo",false],
+["X128","d513db88ada5b76b941148f90d5ba4340596d8678633b932591338117a4ff007","2026-12-25","x-popular","15994","photo",false],
+["X129","f3c628723899be2b8c00505256fefd078c45493ccb7e49d311ebab3abd7c5b8d","2026-12-26","x-popular","13407","photo",false],
+["X130","249f4a1900463acf8a6ee6b7c6842e5a3f59330e1e1ee16d7728f29e49e88384","2026-12-25","x-popular","23912","photo",false],
+["X131","49cba9ed32e1d44254364e9bc810a6e148d09a503d3f5816ac080d07c35db44d","2026-12-28","x-popular","13667","photo",false],
+["X132","e3e7191f199f1e51997b9ff4e90521b125f4dc5731b92327b44dce68eefc7d64","2026-12-25","x-popular","17626","photo",false],
+["X133","e0b9604fa6c62f783f808ce06249ad3d686b12f6c5938e2055b0201a36b5ea10","2026-12-27","x-popular","12944","photo",false],
+["X134","fbd4d8798eeee7dd15ae989cb610f9aae0a0a220598ae6b8cadd24ca19658df0","2026-12-25","x-popular","13006","photo",false],
+["X135","a8a73cbc3ca15a18ea47c00fa3448111980c258dc93df4fd818b9bdb4c89edae","2026-12-24","x-popular","25243","photo",false],
+["X136","c55f8360cda3ac424132bf44c5bed47b07348cb331fca2b98e25460ce852825d","2026-12-26","x-popular","17660","photo",false],
+["X137","3b99f9d75b1f2a176eb0f81f8a5d97e1e2731fa63c0e480a10b4dd96a181616e","2026-12-24","x-popular","40404","photo",false],
+["X138","413108247b4a59c59e2ac85a27de1587240e76f63e4adee0f0a0aedaf487d39d","2026-12-24","x-popular","14619","photo",false],
+["X139","063467c6b52befaa948a66149b5b8371aa5b8a3241f2ffb8b31d93aaf4f6c064","2026-12-26","x-popular","47280","photo",false],
+["T001","1fef2c968f6eecbc607253de1af67a2111d68de443c05e0b911cfab510ef7b3b","2026-12-24","tiktok-top",null,"missing",false],
+["T002","229978f1d8b2b47f51f2dd70bfe21ccd4bfb094d26d661ebb45e98305f1f3a2a","2026-12-28","tiktok-top","56.2K","motion",false],
+["T003","b28d94db61707bf5f4224a893a30be3f8f7d8f26ed9ea9c474cd8e99d4792822","2026-12-26","tiktok-top","29.6K","motion",false],
+["T004","34a25d04b12a5194a013be54640a93de5a79be92cc51fad2b430ea50625709e1","2026-12-24","tiktok-top","403.9K","motion",false],
+["T005","516e41b55623441d88b18047b8d85f20c3607c6269797c6a389a0d01eb366ea8","2026-12-27","tiktok-top","5535","motion",false],
+["T006","d0dd391d0f5fdaf4b00f2107f0f87fd8dbe2ce6ba26f8675c10f2e63ebd072d0","2026-12-24","tiktok-top","930.3K","motion",false],
+["T007","4308609c6ecce95628820ad34c77b8dcd7126b2172403a48c08ff0c67f0b393a","2026-12-28","tiktok-top","235.4K","motion",false],
+["T008","73ecbb2bbee53391eacd91378004e6c96e5ffc6043403db1bb07010cf0d8a04c","2026-12-29","tiktok-top","1421","motion",false],
+["T009","7b0ec493267be8ecac0e95f93b96de9c964a8550cb4080b0b369943dc67b44bd","2026-12-28","tiktok-top","130.5K","motion",false],
+["T010","04145f471a438508e545aaf52f7d81ae38b492ca4814847ecad1176e86c6b69a","2026-12-27","tiktok-top","137.7K","motion",false],
+["T011","e30a763daafe0ac10d05eb320d05a9b44aa801de7999f509e859c1600da77b92","2026-12-24","tiktok-top",null,"missing",false],
+["T012","153dfa017af9f4f6bed4530fbbbe2685dbfeb96b837f88e84391550bf66f61c2","2026-12-29","tiktok-top","5262","motion",false],
+["T013","1509023ba813ed6e6aeb53ecbdefacc6a318ff0ac4652ed93734ed6cf1242fbe","2026-12-25","tiktok-top","64.1K","motion",false],
+["T014","427ac004898a1b240b648c1913771cc4689a019fa87365f6586e99cc848dfab5","2026-12-28","tiktok-top","159.3K","motion",false],
+["T015","fbd4bc460124006cb5336e1864d7a5be860b049eeb973b8c5f13f568e1a7bd8a","2026-12-29","tiktok-top","1116","motion",false],
+["T016","fd374883ad6333b0c36e6feb3775ac0b55cfcf546295b7ed4509fbd07834365a","2026-12-27","tiktok-top","49K","motion",false],
+["T017","4bf029a19b08bf75feebb866d07378ddf963525782b3e79f38e96500a1cb0cc3","2026-12-29","tiktok-top",null,"missing",false],
+["T018","8e73fc72732a4c02644ccd7f98c9270d6cd1f59381f2ebdc3597ef41e8fec7d4","2026-12-28","tiktok-top","117K","motion",false],
+["T019","0a15fa87c7e916d15f4bbfc7985c576634cf1c9910c2e7b5c33dfe5df8cfe9fb","2026-12-29","tiktok-top","1452","motion",false],
+["T020","4b43899e66361bea0cc43ca7c1a4703370f8a780d708178c70d729cc11587524","2026-12-24","tiktok-top","77.8K","motion",false],
+["T021","71ad12e0283531cd00189b97d05ec9c00f1a0f0f238ea875ed4b604b98ba5e0d","2026-12-23","tiktok-top","36.1K","motion",false],
+["T022","34acc64583bedd27a723ecf6885ebe2dc325ec6e24f9ceb3f090cb558d4d454e","2026-12-26","tiktok-top","4976","motion",false],
+["T023","4c736c4d29b83a0c902e1875847a99bb7b4c77a56c6f74d3507fe6cebaee7801","2026-12-29","tiktok-top","162","motion",false],
+["T024","884c988e08b256ab2f77e8f9683b6436e6b749248428f3eb47e951264c40d07a","2026-12-29","tiktok-top","218","motion",false],
+["T025","895ccce9388755c56458a0488c05299fea690caa9cb9306bfbe938de2a713876","2026-12-29","tiktok-top","376","motion",false],
+["T026","d6e4616400a7baffb8ad252e72229efcab6e45e6c6565c316f6dba7693b4b9b7","2026-12-29","tiktok-top",null,"missing",false],
+["T027","4592ead9cf099b170f2c49aa7aa46eeb44df3f2b147d37b2e428f4211b579e9e","2026-12-26","tiktok-top","169.9K","motion",false],
+["T028","0229fbf5f70748f0229b61b141846c7c9f92ed53a102cdfa833a4dadc267d8e3","2026-12-25","tiktok-top","50.9K","motion",false],
+["T029","513ce28abae6d8beb0b273c2f794cf13d359aeab70e5bc51f8ad239d9d55aa0b","2026-12-29","tiktok-top","766","motion",false],
+["T030","4da35cc8610b585962d562ac6e8c4aff8ac0fbd99b5eb43412a95e979c6795cd","2026-12-29","tiktok-top","62","motion",false],
+["T031","ce166248d98e01c5eaa62b79abc08a2792f1fd1a8c9e5854b2aee81d6fed6b52","2026-12-29","tiktok-top","69.6K","motion",false],
+["T032","416780e428c7e19a57fd9d45e47956f5b612adf3a59e15a90cb175a5509186c8","2026-12-29","tiktok-top","115","motion",false],
+["T033","4d9e910b0a5774ebc0c2b984fbef7b5f548a91502e49f92c68ab7574cea2c731","2026-12-29","tiktok-top","32","motion",false],
+["T034","3dc1745f42c84ec1795068734585a6fa82a0390e070379653483a0fa98fd072b","2026-12-28","tiktok-top",null,"missing",false],
+["T035","c6a7978f3c185edf985c393563720d43b6491f919743b3c1160f20ca6dd68ad9","2026-12-26","tiktok-top","11.2K","motion",false],
+["T036","eb5bc0b8cf9c1df0e22c38c95bfc301ea671f324cde08e98ad6987531e53a8e0","2026-12-27","tiktok-top","52.1K","motion",false],
+["T037","89f4cde29ea3539e7e6e4a29b1acce94fa75339b61ee5fc6fb3cf2f626c92026","2026-12-25","tiktok-top","4842","motion",false],
+["T038","7411bfe7678d5e5660886f133be913af23166b818eb82bf1772b9c9edcdb6699","2026-12-28","tiktok-top","7345","motion",false],
+["T039","912f339a95e15b5406b398baecb88c4b89e8e6fd1b4c6112203f47782159cf07","2026-12-29","tiktok-top","44","motion",false],
+["T040","174db205a8425e85cc8b6d601db767004230bc7a6eaa6f48dd0332aecb8194e5","2026-12-25","tiktok-videos","58.1K","motion",false],
+["T041","140ebce13f1868369d4b02037058d7ca2979494a40dfdb1095054e57bf417141","2026-12-23","tiktok-videos","799","motion",false],
+["T042","6fe6204760fd6c15f6f06ce1d5346b5f4f39b8686d23e92b5085b055abb2851b","2026-12-27","tiktok-videos","2332","motion",false],
+["T043","547c5600f4a59333ed77e7896b33384e1e5c7e5feb69bb1e25e585146132a781","2026-12-26","tiktok-videos","5102","motion",false],
+["T044","bdc9c13449eea0ceb878dcfbf4b297f21b43b9be2ecf5ec482511f8edce00545","2026-12-29","tiktok-videos","226","motion",false],
+["T045","11b7a0f226194331742d2e7f00b3c9abdc9cff35b1392bbfefb60451041b6edd","2026-12-29","tiktok-videos","1979","motion",false],
+["T046","72ac1f7f6ecc6153af0d8b23b443abf7668132524334eddad4982f325d9fd4c8","2026-12-25","tiktok-videos","12.4K","motion",false],
+["T047","5585486520a1bd370c850435b4e44e0cfc4ca21751d683cd6600561831a11e1e","2026-12-25","tiktok-videos","2837","motion",false],
+["T048","95a6f4231abedb71df61cfe4b9bd624e421c7a23a1981eee62d344de09a58373","2026-12-27","tiktok-videos","4580","motion",false],
+["T049","38f76f36ca60c4115669af73db7566ac7a8d6d46305c8613c88141d02f72ff3d","2026-12-26","tiktok-videos","67.7K","motion",false],
+["T050","3cc2226dbc33c10d4b74fe2aa2c48aa48cb7ef0bb867f60054c6391e5fb64f46","2026-12-27","tiktok-videos","49.5K","motion",false],
+["T051","023d94916cd45f55c9cea420fc0ef8b742c8664e72fa6e947645658f0c8a7b38","2026-12-23","tiktok-videos","187.2K","motion",false],
+["T052","824c7dd5c03a56550558e798254fad1c8ca08efbb98983b3879951d73258ef0c","2026-12-29","tiktok-videos","20.5K","motion",false],
+["T053","e48c5abe1f7a2aefe33ac12fe44b507ac630f98ab8f42f86a4a39e3f90437bcc","2026-12-29","tiktok-videos","87","motion",false],
+["T054","e4a0aeba44dae02ed2fac797e02df0732618b35b282384852ff4789fc667b303","2026-12-29","tiktok-videos","2083","motion",false],
+["T055","fea964642bfa964216031201100480eb37a8180f1679499b0f57e335a6c12d2e","2026-12-29","tiktok-videos","114","motion",false],
+["T056","871b5479fb9cdee80749ae5c27ea3e3853bbf1224f124b7c771d3ded6b7958c9","2026-12-29","tiktok-videos","12","motion",false],
+["T057","110e76e24df21b71174595f7a3e0262b85f11ceb65407c9b81f4df73d6f01b8d","2026-12-29","tiktok-videos","93","motion",false],
+["T058","9f5205ea15a9c45b9c1f5cad1c78819129991da3942195a5d37873c4398bc1c4","2026-12-29","tiktok-videos","30","motion",false],
+["T059","cbcfbfd385645fbd1e5e29ec758a22388ba70a40ddafe960eb9872915567dee5","2026-12-24","tiktok-videos","154.8K","motion",false],
+["T060","7a3d7ebd81035db791d01afcbe56ee3383971beecae218e6d77582bb1c04ceca","2026-12-26","tiktok-videos","99","motion",false],
+["T061","39a31c09b59eb2eaadc4979dee9d18916eeed2852276b71034ddc7f430295f32","2026-12-27","tiktok-videos","131.1K","motion",false],
+["T062","4992d01b8e920c0f9f0cd45fd51dade3e6e2953f89c2e0f3415e0631275d197e","2026-12-24","tiktok-videos","67.1K","motion",false],
+["T063","afa9e293f25789f84ae7f7b1a707e7dacb468badcd0c97e97a543dee7066f768","2026-12-29","tiktok-videos","16.1K","motion",false],
+["T064","146a5ec19c4ea35ea5dc4357d70154b6946ceaeb75812780c3d9195160109e42","2026-12-28","tiktok-videos","38.4K","motion",false],
+["T065","f20da8da017e20fc701dfd134642277e570dba7ccc25664cab4f15ab58df6367","2026-12-28","tiktok-videos","197","motion",false],
+["T066","2cc61910911ef655a47930db913b0279ec30f6c035bd11f8b4740acbde62ef6d","2026-12-25","tiktok-videos","8535","motion",false],
+["T067","ab0d602f95ef20ea7e220854f6cc74a61307f2ef8796d578972959d5e593ce96","2026-12-23","tiktok-oc","10.4K","motion",false],
+["T068","5d213b4f14ae3820f43870a956a6e1ac5856943fbc3090260d16e7fd17ca3a35","2026-12-29","tiktok-oc","24.1K","motion",false],
+["T069","34c2fb74aeb7430659654230e3ed83116f4e6b1f25a3b14537b3566efdba5c96","2026-12-27","tiktok-oc","142.9K","motion",false],
+["T070","59918edb95f9f5e11e5338d5c2776bd5ffd7df658b5ac6e5713840f1d8dd00f4","2026-12-24","tiktok-oc","70.9K","motion",false],
+["T071","16e0a3422b2e35bb749b3e5d4ad3d779c4779a8282275dcd6f54734a277784ee","2026-12-23","tiktok-oc","21.4K","motion",false],
+["T072","dff3948bac13713925c5c87af71f9652eef61a86a70b2ccabb8724e6f9d4ad0c","2026-12-25","tiktok-oc","1567","motion",false],
+["T073","fe525653f731fb29993c7cc153e91cd96ae1fa75780e26ab125afc6f1d6351e9","2026-12-23","tiktok-oc","198.1K","motion",false],
+["T074","aeb9b4e10a1834cbdb64afd6cce28fb4867111c311d38b170b120115b349869e","2026-12-29","tiktok-oc","1493","motion",false],
+["T075","7410fc2725201c6e0381aae4d953b7e96d9650d5b4d1445242cdb82c297463bc","2026-12-24","tiktok-oc","147.4K","motion",false],
+["T076","ac47387d1e591e3d4ea6312c8bb704816d4a43574b1b352f0b019cde59fb6d16","2026-12-29","tiktok-oc","73","motion",false],
+["T077","30fcd6bb238de88c23c13ff1d096c8d3e592455d8a51894ccdefc66819c3f2bf","2026-12-29","tiktok-oc","161","motion",false],
+["T078","24b7eb9a3b35e112a5d3bb159ce56c55a7fcf815bf45d89e7fef8fc55a05e6cb","2026-12-23","tiktok-oc","4239","motion",false],
+["T079","3d4314df21909046c9438c3b88a2ec93b015c60081d6b405a1b73940c3f193ee","2026-12-25","tiktok-oc","27.4K","motion",false],
+["T080","543fe14873deee07b18715488fb77dd8b775168e7c4e8651a01d952ee0614493","2026-12-29","tiktok-oc","1446","motion",false],
+["T081","ecf70b7d3f65d1dcdc2988157efb0f17d272e7e9a9342b8ee44b8d24b94ef365","2026-12-25","tiktok-oc","168","motion",false],
+["T082","d61c6172548e8a85e3cb2aa9f8b37bd70add1444f19a6e4f9bcf2f375bb9469f","2026-12-29","tiktok-oc","154","motion",false],
+["T083","878593dfde14ac3266d6aec2179982109352e26add201a10c0ff9d6501b54931","2026-12-29","tiktok-oc","182","motion",false],
+["T084","7abbb3b0394a8f2b95dfa2ebc3265756331f9a6c7d45c2532a5b24ea3f2f0d92","2026-12-23","tiktok-oc","28.5K","motion",false],
+["T085","baa4348f2c99deed6fced66a3bb64eba204a734b6658d79103a4ea922402b205","2026-12-29","tiktok-oc","247","motion",false],
+["T086","d7aa68c5d92d29a1fac93cc3babc8f45cb5e1d6677713b461b3f03d279b8d3b5","2026-12-29","tiktok-oc","362","motion",false],
+["T087","643cd681d9cfeb0f476fbbf0afa2fe1991b71ea6ed14a013427b13a2eb009634","2026-12-29","tiktok-oc","179","motion",false],
+["T088","260cf27497f291855daadacdd3f3e0a3df4fc175c35e14e45792f4388a4b8a29","2026-12-29","tiktok-oc","56","motion",false],
+["T089","82d9d70f5f2a1647e88a70153f96ba77555bfb0e6d47cc54ab96843769d84661","2026-12-29","tiktok-oc","7765","motion",false],
+["T090","011523662d27374671cd06d03c9f7d91f7fb23d0660ce48ea7d114b06139f575","2026-12-29","tiktok-oc","117","motion",false],
+["T091","d107b577298ac0301e5c6db92ad047152a275916d2000eda1d34b19c6a5741e7","2026-12-29","tiktok-oc","798","motion",false],
+["T092","9ec2e9e97b464c545f8160602bd77493d6fd8db87954eeef937a7d37f3e7fda6","2026-12-29","tiktok-oc","7755","motion",false],
+["T093","3d50e3a7f0c5a268468f8e5fbbaf34a6d33418fc1433b06f67309a35a7af1526","2026-12-28","tiktok-oc","5902","motion",false],
+["T094","60ecb8bda7b69cc2de22d44f1fba3aced67e69e015014855945b5e7a51890753","2026-12-29","tiktok-oc","42","motion",false],
+["T095","41b52edf2bc0509fe5df9c5875be82b96b25d09ed0ca6f552e1bb55df2e172c8","2026-12-25","tiktok-oc","5805","motion",false],
+["T096","486a287cbaf0e962e87e81a59d1a8ed56012b98386db382ba0b705fb5de730fd","2026-12-26","tiktok-oc","4529","motion",false],
+["T097","16eb3329b6c88f15b0f87e3bd99aa630ea98c0f10e388af4c0dc55ad5aca91f4","2026-12-28","tiktok-oc","3829","motion",false],
+["T098","e31a485d4c918b3d8a0f2eeb6a3aff8a2457e233b1883151040b87430d96d716","2026-12-29","tiktok-oc","296","motion",false],
+["T099","a4aa8039a5029f3b760f1ca8765be5f4fbec10640300fb5b889d436a65d86702","2026-12-29","tiktok-oc","1202","motion",false],
+["T100","0276272e9067e6d8d116115380d3a2e41fdb726903b13544757db6fd74ff68f2","2026-12-28","tiktok-oc","30.1K","motion",false],
+["T101","7c1e5369c494d2286e11fc04fc87f41388b05596ac7f841ed3ce462a06f773d0","2026-12-23","tiktok-oc","134","motion",false],
+["T102","cedbb720d1c01f96ac2064790dd8e5ff415f27dccbd2e27bb7a2b3afc06bb3f0","2026-12-29","tiktok-oc","977","motion",false],
+["T103","33152583e98f5a99f34d67556f59e342031df41f696d7b18d9e5fa2501d93e4b","2026-12-29","tiktok-oc","12","motion",false],
+["T104","799a7a26d0b82c947bf6411dfffc1986d86b7893b7115373388c65358deb8e4b","2026-12-26","tiktok-oc","3900","motion",false],
+["T105","44124d16be40e10cc0463141b9a2036370ae22272dd29e1a7681887e8493b91b","2026-12-29","tiktok-oc","125","motion",false],
+["T106","178b7d1e7528de1dd47246f7147967e569ba63272a1de1c838a808656e243012","2026-12-28","tiktok-oc",null,"missing",false],
+["T107","ebfdec7c41b2ac600800ff834807a1ec5aa7c23b934b15aa2cdb46bc41675eeb","2026-12-29","tiktok-oc","35","motion",false],
+["T108","b3538148d05257a4e0f056d56d0f102633ad5f0b92d5b810f5e5cc008ea3068b","2026-12-29","tiktok-oc","103","motion",false],
+["T109","36f4b4b5bae02f4684b399c67d7a164c5ed4d434b9104802eecce04a907cd2fd","2026-12-29","tiktok-oc","40","motion",false],
+["T110","ad63a9c070b8c5a47f559d473bf01f9c1b5394f17b0b61561e0e2ad8b26c1b27","2026-12-29","tiktok-oc","84","motion",false],
+["T111","243af18e7c8252fb5e132fbe1fb5415a25596b84510a34f3508b60db7da1b50a","2026-12-29","tiktok-oc","1494","motion",false],
+["T112","b6339ef31b37fc9737fb8f0a8f95f7c18088e060758c5ee3c1f3fb3564ad7383","2026-12-29","tiktok-oc","59","motion",false],
+["T113","8209dd65e3c62d420c941bf5bb82d521161f45529ab11faad5c4ef8d2d4580a9","2026-12-28","tiktok-oc","14","motion",false],
+["T114","951cd30a85614c68d59cfc86a4c9cb6cd86f1dcd1bbed1ff45ee457957d24b58","2026-12-27","tiktok-oc","25.2K","motion",false],
+["T115","0ad1614928cda5e3d74262a922fb0af3ae33220806877c6ce53fcbf06e48baf4","2026-12-27","tiktok-oc","9","motion",false],
+["T116","97c69ddc90d69e0c39e52dcbc8317989c468e73725888208cf1daa423384f8e8","2026-12-29","tiktok-oc","31","motion",false],
+["T117","c3f9af3319d76eadbd10901f0ac81af0dcdad77cb2c38432248eea14f1f33037","2026-12-29","tiktok-oc-top","87","motion",false],
+["T118","56346e23bd3d0de2f6fc990fc5c7cecd116aecb995a22d8823a9cca2db273cf0","2026-12-29","tiktok-oc-top","452","motion",false],
+["T119","c4cdafa78abc81a87eef505d47244e40f3e1f973af7787340ed09e09d0a8b985","2026-12-29","tiktok-oc-top","137","motion",false],
+["T120","02fc4aa5394aaf72b872d9e6699b2da0a191f49969a88fc402d90fa2410314b7","2026-12-27","tiktok-oc-top","1012","motion",false],
+["T121","1cef73bba0b028bc87c22754bbd70bdb5c627dfb271ff7d8cde6a5ce1982bc28","2026-12-29","tiktok-oc-top","77","motion",false],
+["T122","bcaff84e445ff1c7ce25f9fad192ff50dabd1e73bfc9b69847477e3d1dae16f9","2026-12-29","tiktok-oc-top","185","motion",false],
+["T123","033b0d1203e39745c21979f51bf0fd4a94225cce2ec4441c96bfd8b01714c1b3","2026-12-27","tiktok-oc-top","685","motion",false],
+["T124","7fe7802d7bb4af376f9c1f286f82fbda6add1f081ceeec2a76e5ae75749b88a2","2026-12-29","tiktok-oc-top","65","motion",false],
+["T125","7ff294a931e3790922f2ed964a7bde1227940755daf533a90106f64a03b0b8e0","2026-12-25","tiktok-oc-top",null,"missing",false],
+["T126","880f5a03c3ee81d26f7088c1264308248de32ce1fc5bf9c85e1a8ba41dc2ff1f","2026-12-26","tiktok-oc-top","166","motion",false],
+["T127","018e0517ea8ed115be2aeb16180b1ddef3133a6151351a36bddc324f8b98af55","2026-12-24","tiktok-oc-top","102.9K","motion",false],
+["T128","4d1a7e484a423225ba53475d6c0791f8f4ca460e07f6455640aee74ce673033c","2026-12-28","tiktok-oc-top","85","motion",false],
+["T129","015fb2568094192ab6779d5622f42b125d2c8e0d8d3293522591830dd29786c7","2026-12-29","tiktok-oc-top","94","motion",false],
+["T130","e9b91e05e34776261ad79b00691681d432550840ae5911707c94d273ba1b914d","2026-12-27","tiktok-oc-top","13","motion",false],
+["T131","4deeba54327aa4fe4b445dd4b82fe9fb5b7d8d3b9b61782561a6e254013f17e5","2026-12-28","tiktok-oc-top","21","missing",false],
+["T132","18025f6eb45317d175f13b8e8a29ccb1beb6f440651affa8ffd74f966885afeb","2026-12-29","tiktok-oc-top","158","motion",false],
+["I001","e05afc4343103e3853ca5ba35f96af0560c59fb667a058e6fbfe02c35a5b27f2","2026-12-28","instagram-animationmeme","15K","motion",false],
+["I002","51f4ad0b3936dcdf0d7268b20705ee735c85d6c4d60ba5603e376b3b863cc164","2026-12-29","instagram-animationmeme","8,468","motion",false],
+["I003","c0a0bce6a044b19afebf66468c437832005d60776022ec54931ba75b1766503f","2026-12-27","instagram-animationmeme","252K","motion",false],
+["I004","d69e7922a90f8ea483cb95c589685f892f4fd882fd93b3b5cf81676f182db303","2026-12-25","instagram-animationmeme","11K","motion",false],
+["I005","9986108032a50fb877bf4e0c050ec4e4651e679c4d6c5ff6340f60f8fc07fa9c","2026-12-29","instagram-animationmeme","300","motion",false],
+["I006","e67bc75f57e8d820999ca2412bc8695900fe7a7eeb09aaab6b7fad799b8d06df","2026-12-29","instagram-animationmeme","361","photo",false],
+["I007","aee13190b4fd10dee5cdd7db1e9f78b59f086b8c9f949431f47d27b5569cc2ab","2026-12-27","instagram-animationmeme","94K","motion",false],
+["I008","af7974fa38e1e2a1a990fffcc679c9d1bbea0bb200581969e89fa206daba1683","2026-12-29","instagram-animationmeme",null,"motion",false],
+["I009","d9087a55099db4723baa6f98dbecf767f54117521cbd041b7ffed93219c2709b","2026-12-28","instagram-animationmeme",null,"motion",false],
+["I010","48ffe57babf965663b5bf9b468b65a1459a5266794bef3e018ca1469b39ef276","2026-12-25","instagram-animationmeme",null,"motion",false],
+["I011","c1c00a6a18bf82cc15e416744e0179fcaff1d373c4268ae61aae1bbe33e649c1","2026-12-27","instagram-animationmeme","497","motion",false],
+["I012","3d69c61c0778782545c87049e97ce65cfefde2adca2859d6d5abc5cffec0bf24","2026-12-27","instagram-animationmeme","169","motion",false],
+["I013","80813f07c4f492d71c13342055ddc3963fd1332eee6b90488cc5b15a84c3654e","2026-12-24","instagram-animationmeme","14K","motion",false],
+["I014","2cb26232c31ec1da90899da3ee876c6d0c8d36071d879bb9beea9d5d7aed353a","2026-12-27","instagram-animationmeme","148","motion",false],
+["I015","d1c337813a21b7952a87bec246774b6bfc547566642ce2af287e62cf4b4311c9","2026-12-29","instagram-animationmeme","265","motion",false],
+["I016","95806859d771c977ae08534da7af81b95873d6f2f4b116d30f097ca64ac252a7","2026-12-29","instagram-animationmeme","213","motion",false],
+["I017","056502f6865b1617fbcf9540a6373520139b0e00fda141106c2b37837ecafba3","2026-12-24","instagram-animationmeme","5,604","motion",false],
+["I018","c190ad78502ff4b4b0a7ccc61426824ba8b4217537159de05b751243d2f1b7c0","2026-12-27","instagram-animationmeme","2,614","motion",false],
+["I019","ab907fe4e04227b088bd3a37f02de0a98aa70f0a883f9e46bdecfdbacfea64e5","2026-12-24","instagram-animationmeme","28K","motion",false],
+["I020","7eab20106776434ca2b67d3be55bd6b691e685fe5cb44640d2b9f91735611011","2026-12-23","instagram-animationmeme","4,276","motion",false],
+["I021","77bc1704264e24db701e2f236e645efa41800a5e8643b6ac8485f9cbed2fb488","2026-12-25","instagram-animationmeme","319","motion",false],
+["I022","7941fb6440cf15ac9a8c6e9d574da63f0f35e595bda85c5cb1e4dd70830bbf27","2026-12-28","instagram-animationmeme","137","motion",false],
+["I023","a1dbb111d5a77d37263401f8a82c38a6431189bbbb4e38ae20484f5d53841025","2026-12-24","instagram-animationmeme","1,273","motion",false],
+["I024","191e2cb186c959f970f6f4e537425601a9a7ea1dd4c90be2a555b2af51d289d4","2026-12-25","instagram-animationmeme","356","motion",false],
+["I025","81a7c22184fa9345a58721d904df68618f9e7fb2672dbdbb38602075912db97f","2026-12-28","instagram-animationmeme",null,"photo",false],
+["I026","a165d02c6f3d83634eabfb7e05f54c2dfc5ef24a87546e5524124a3f1b7ea416","2026-12-28","instagram-originalcharacter","15K","motion",false],
+["I027","d75550248cd6273e111d2b92d79406d7c14aef1eaa40df253c5f40f1702af859","2026-12-29","instagram-originalcharacter","20K","motion",false],
+["I028","5a957debda099e515f5cae2eea0776674018a0c62d8f6c73131a1ed4d24866e2","2026-12-25","instagram-originalcharacter","68K","motion",false],
+["I029","8f9cc700911edb1f9d487e6db4e7a39baa6c761014429da00796daa6200f1c9f","2026-12-25","instagram-originalcharacter","11K","motion",false],
+["I030","776462694aa781002b11dd045c238c031f38f2f656a33d9d7f153ef939400636","2026-12-24","instagram-originalcharacter","17K","motion",false],
+["I031","bf650d5ff42bf76522b2742a272449d94686b71275060e7c668059dbb284adcc","2026-12-27","instagram-originalcharacter","6,146","photo",false],
+["I032","d9225b32dfa057cfc4d86511967f76ce96eb16c2758c0b3951fa1c2b419016fc","2026-12-25","instagram-originalcharacter","17K","photo",false],
+["I033","d99797330ac5a03591e7718a94e1710931d2089ecb538c9188cd7d213c133546","2026-12-24","instagram-originalcharacter","2,556","photo",false],
+["I034","e83b9c28e0f2b0d9838ec2453db825951cccf61f118b2d270bb9e2235dd93558","2026-12-29","instagram-originalcharacter",null,"motion",false],
+["I035","5728a70553c5fc46157593f78bd7c6aeff57514b0f0ab1dfbf79a033ed524573","2026-12-27","instagram-originalcharacter","2,597","photo",false],
+["I036","621ad754e70c68956f0fb269f56da8a8fbbb0eab09a992737d383020e12c8f0e","2026-12-25","instagram-originalcharacter","541","photo",false],
+["I037","abf71c2e4b57af5e5d29654d695e35d91f8b420e3c729e848a12c935e7b125fd","2026-12-24","instagram-originalcharacter","28K","motion",false],
+["I038","d7dd6df701b19399463f50811d60a2b0eb91359a089fc268afc133b67782decf","2026-12-29","instagram-originalcharacter","963","photo",false],
+["I039","976007a0fc4e94ac48fa473849ac869d86dd06364276550582643c501fd72725","2026-12-26","instagram-originalcharacter","63K","photo",false],
+["I040","3b410d20f43cbc52286ded24928590ca58ca7bc427e0f9bb6217c981bc63ff7f","2026-12-25","instagram-originalcharacter","28K","photo",false],
+["I041","99c8dac90b49d8b050e3012a2c94d01a29e742d3bbe13318d1edb7b101fb3f8e","2026-12-29","instagram-originalcharacter","598","photo",false],
+["I042","7bffd412c085f55295f9c19bbb3c8664d40e4c8170ddbeb424d0e737e6eaead1","2026-12-26","instagram-originalcharacter","3,407","photo",false],
+["I043","cb23a711a38022657c404c3ccb1450e3308a646b46fe6c2789c2ed42db906858","2026-12-28","instagram-originalcharacter","415","photo",false],
+["I044","053962382889247fa3f470388d624d76c84668b32f23e01fbda7f1f00aecd948","2026-12-27","instagram-originalcharacter","1,178","photo",false],
+["I045","d494a1440f6a049ab6074402eac3d323fef46809f958b49727d76e9e583d9c47","2026-12-28","instagram-originalcharacter","727","photo",false],
+["I046","f039cdb86f2206f5eaf0751ce3b856a272b7c043d3b22514c970f0d947453deb","2026-12-24","instagram-originalcharacter","2,103","photo",false],
+["I047","eb068df29e7ae26eaef335d6c30627955fa5681b3b2a52f98074973b5a794f52","2026-12-24","instagram-originalcharacter",null,"photo",false],
+["I048","bb2f2b5065d61465b5baaca7a296bf2253d50f216b81618f9546147f4bd3bd8f","2026-12-23","instagram-originalcharacter","511","photo",false],
+["I049","5488541dc24dde3b8bf501ddb9dd4a7fa1d8d23ffed5616f7c5c6f73a34ebb9c","2026-12-27","instagram-originalcharacter",null,"photo",false],
+["I050","81b108eb1687dffc50a4392c0bbb664af6e99c652c1b987503fb778cff0826cb","2026-12-23","instagram-originalcharacter",null,"photo",false],
+["I051","59a84e08d96d11359c711732aaf1b62b73821e23d994e987e8e723c1ba156011","2026-12-26","instagram-originalcharacter","527","photo",false],
+["I052","b45c80d1b24356cc86035ae8e4ee964cd49cf1d13234c9df598ad7d941443a2c","2026-12-26","instagram-originalcharacter","1,040","photo",false],
+["I053","a98a93f6ffbdc0ef3f37e3b29b3f0260e5582aaef3962c8fe1db3908f21a93a3","2026-12-26","instagram-originalcharacter","472","photo",false],
+["I054","b1b2876fa02d8828dae757204e65e509009ef671fb86ac3e6449a99fd6f2287e","2026-12-24","instagram-originalcharacter","178","photo",false],
+["I055","752e2f46ad8c544a23c22f8c89ab4e4cd44a806bceb6067e266ce1ef95c1bfb9","2026-12-27","instagram-originalcharacter",null,"motion",false],
+["I056","28c2da3ae9aa712e42910599af3edcac29667d9926bbbb77bfc867d572f0b371","2026-12-24","instagram-originalcharacter","1,245","photo",false],
+["I057","5c623e6e3feb50544fb2a0e8a618fdf168af78f9c6ffce36043439e3d409030e","2026-12-24","instagram-originalcharacter","154","photo",false],
+["I058","43017cc330f8062e87de85b5a517321993c414b0e2164e26e4dfda75904de673","2026-12-24","instagram-originalcharacter","1,008","photo",false],
+["I059","604d0e3cac321561d0bdf5743cfc4abaee0a775851b2f73a4146646edfe5badb","2026-12-27","instagram-originalcharacter","9","photo",false],
+["I060","89e4f71df306cd0f80087aaa9cd207b52c0c0e693a1a4e42ebc4c84973f2ebf1","2026-12-24","instagram-originalcharacter","150","photo",false],
+["I061","7cd0d5c88fd661d575f96e96bbdfb1241e8cda7e3d7462c9675bffaa8125b82a","2026-12-26","instagram-originalcharacter",null,"photo",false],
+["I062","97a9ae7469a3c13bbc2ed6f1b8edef6b17d1039527a41a14ed0898ab50747da1","2026-12-24","instagram-originalcharacter",null,"photo",false],
+["I063","77952470c8b6f4388f5767023014c59603942f338cf4c1081af3ff3e5a61d1fd","2026-12-24","instagram-originalcharacter","1,912","photo",false],
+["I064","275abc8cda0a92dca46a52ab411280b60a60536e80f1254ee8d5d712c0488758","2026-12-27","instagram-originalcharacter",null,"photo",false],
+["I065","4a4ae852e129c5b08a959892f7c8020cddac5b58407cc9543c783d8fe5224beb","2026-12-25","instagram-originalcharacter","18K","photo",false],
+["I066","6863cfce87f55ee88da31741c6c2c064c401be0de63ebf1eebe73ac59d872cd0","2026-12-28","instagram-originalcharacterart","2,101","photo",false],
+["I067","69a1daafe8db2e1e57d03850697e90c6b03e22dffc8acf14b32d06378a629fed","2026-12-28","instagram-originalcharacterart","1,438","photo",false],
+["I068","6cabc5b1a47ff3d0cecd6d71a02fef0519642616d1d6d9e2bb56691b20ecc977","2026-12-29","instagram-originalcharacterart","2,180","photo",false],
+["I069","6e07e52b2e2ba8012c85b29664cbb8061508463d88cb41dee97640b09a294e58","2026-12-28","instagram-originalcharacterart","946","photo",false],
+["I070","2c6918255c38cf5909486472ac6ba866052606780c5b1b98c68ce94bcd48292f","2026-12-29","instagram-originalcharacterart","63","photo",false],
+["I071","fcd83fab4cfb797ceada332768b5c34265c85bd1c15e691bae44b8080ae523a5","2026-12-28","instagram-originalcharacterart",null,"motion",false],
+["I072","a50e4c69d6e89cc6a60b48eeb4b51e1d322a5582f4937f202bf096ee64de35c0","2026-12-27","instagram-originalcharacterart","126","motion",false],
+["I073","3e76ef617c58c9870e2a20d26274d4178014655e9da03651a1fe35eb9f466011","2026-12-28","instagram-originalcharacterart","39","photo",false],
+["I074","7d7124024ece71c11d1efaca5c1f9c5ef4aae61c40c2fec3aa3a8ae45d67df55","2026-12-29","instagram-originalcharacterart","504","photo",false],
+["I075","7de89b10414e0521e4776b14143c9e0b7a834344ec2a591520ad97ecc9317521","2026-12-23","instagram-originalcharacterart","5,681","motion",false],
+["I076","91696a476b3b5f1066588f5e7a73818feba0c15cd3927fbb5c354bce29526217","2026-12-25","instagram-originalcharacterart","1,086","photo",false],
+["I077","546d3b9597faf47230059ee852fe1b2b7bfd45e1718889d90d15bfaf88988f1f","2026-12-29","instagram-originalcharacterart","162","motion",false],
+["I078","ad43f8bf94eb2e945ede267b3fc9a3d4a63b2572086e50109a7ed656c2cda5c1","2026-12-28","instagram-originalcharacterart","1,850","photo",false],
+["I079","efd46a2087b6a1b0aa12f4be666ce27d1613a322ca8219ebd707a88805199609","2026-12-24","instagram-originalcharacterart","3,468","photo",false],
+["I080","8f627321c65a8560e86f8164fdb48fe7277186d0685fd98208b83772aadb25b8","2026-12-23","instagram-originalcharacterart","1,281","photo",false],
+["I081","97de5f811e9a7325b42e512c4063cb7ce19f12240e275d674b6e77b1d021e641","2026-12-29","instagram-originalcharacterart","132","motion",false],
+["I082","61ee13c2c57eab36b72a0c8ed75963356704fb3f19889f5f166f4c985801f8c3","2026-12-26","instagram-originalcharacterart",null,"photo",false],
+["I083","cc0b35320765b1cbaa7432a6c79c5c9505e19e254db2b8095afbbe9f6e4c3d25","2026-12-25","instagram-originalcharacterart","271","motion",false],
+["I084","df40c2d7cf6c145cb3f6efcfd1995febf8cc8c19686c6cdc87e0ef333eb48c01","2026-12-25","instagram-originalcharacterart","1,176","photo",false],
+["I085","98c7228ab9063bd3b531dccecd35d56ca8e1ee21fe332fba3d0ac0c1dbae8708","2026-12-25","instagram-originalcharacterart","482","motion",false],
+["I086","571296746cc3fc3302e8fb53829cf7b8af58990762f2722eb1529d6a6515958d","2026-12-24","instagram-originalcharacterdesign","3,481","photo",false],
+["I087","18b7bf132291006939b242b4c7c0e13c8b362fe28d9f20278e5816e96f65123d","2026-12-24","instagram-originalcharacterdesign",null,"photo",false],
+["I088","1516f1bff1b70f40b53898b64d8993d79695627307ec77d687abe222c1ee233e","2026-12-26","instagram-originalcharacterdesign","652","photo",false],
+["I089","12b4f4b072d0031d2ee43bf69308966e08a56a3022ce219c21bcbc401d4b7b3f","2026-12-27","instagram-originalcharacterdesign","3,099","photo",false],
+["I090","34b938e4843d717400a9396cacb15bfa6e5c669a833a246d296d7905f63cce2d","2026-12-29","instagram-webcomic","140K","preview",false],
+["I091","fdf46b222579e7f27ffa770796b9e8e125fb386f31c8e3e9ecabe17da00e10ef","2026-12-29","instagram-webcomic","1,278","motion",false],
+["I092","4b89fb1062c3cb0c7b615959876a5179fc60d8718618143f328cdbdf751e1cae","2026-12-28","instagram-webcomic","70K","motion",false],
+["I093","b3076f0c3db07d468363ff2cd036c5faedcf1add41ccd6ed7715d2592456fdac","2026-12-25","instagram-webcomic","21K","photo",false],
+["I094","3ec5f0b11ff7c48b79780a60da4b7dad9a125df3125eedf177f08129f6e4cbc5","2026-12-29","instagram-webcomic","5,821","photo",false],
+["I095","c12f1afccc66b403d30a083b7eac70b337807f78984694a312befda0df713c9c","2026-12-28","instagram-webcomic","6,212","photo",false],
+["I096","d96198c29e4bd6f9097cf5164296b42f22f5101e06fac02520cb47ae6ba801e3","2026-12-28","instagram-webcomic","71K","photo",false],
+["I097","949e0639c0abb274d38dcf63f6c8548ffab27c91a0ca886ab34b15e8c2ff68c5","2026-12-28","instagram-webcomic","33K","photo",false],
+["I098","2e2cc66414a6c6d7c23661f7d7ac6cdb1c97dde7fbf8a5082112d21659bf5177","2026-12-27","instagram-webcomic","5,297","photo",false],
+["I099","814cb543c0e756d8e6ec21a584c6def2a4d1de387401903f0fcea87f9d86e742","2026-12-29","instagram-webcomic","1,392","photo",false],
+["I100","2d7f788c926f455144c2b2474eea86578b632773cab596d8bc2067aa1ec1783a","2026-12-27","instagram-webcomic","3,747","photo",false],
+["I101","84fac5b9a2f419c34339ed25504c59b1d3ed141a5580e4549980b2cbf82e38bf","2026-12-28","instagram-webcomic",null,"photo",false],
+["I102","aa170f03278f7dc6ca75a3e6c7e2a303d51f533b6b3f83fe1b57b5816e697a7a","2026-12-25","instagram-webcomic","21","photo",false],
+["I103","510342fe6ddc4e4543b671f8fb42f9b579627e2056c5c57d576f067960d8b3bb","2026-12-24","instagram-webcomic","755","photo",false],
+["I104","1973fa12b727c9f1302b8e23eaf2f683dd4e9178feccb91b7115efe5d90a638f","2026-12-26","instagram-webcomic","14K","photo",false],
+["I105","aeda5421e1fa17c17d8dd3eb318a41d0a5174c5befaf015c0b9191ce1c10890b","2026-12-25","instagram-webcomic","2,125","photo",false],
+["I106","382de8de72e6a8bf5ffad852c252835e85de6a422b2212241e7848a95103baa1","2026-12-24","instagram-webcomic","1,849","photo",false],
+["I107","e954ca9791549db6c0b994b88547b32da8a6dedb332472f2f00d3cdb5f0e9e3c","2026-12-26","instagram-webcomic","297","photo",false],
+["I108","9fb5a63df79b4165001de9d7adfb3e623eb4acb8ccbb8f9a5b596d9778fc7545","2026-12-25","instagram-webcomic","13","photo",false],
+["I109","e396f67e88d78de8d8874b97c2498ece9fa189d6e567b505a14da6dfc5ea7f4e","2026-12-26","instagram-webcomic","1,883","photo",false],
+["I110","3ae93b7f00bc9a49c0a39a6076ad9ebccac44fa94020ed40e53fe7b06a13e223","2026-12-25","instagram-webcomic","1,319","photo",false],
+["I111","a180aa19066d5fe1ded3f661f93b185cdafe7a048b609ff2d5fcfcba5b1be881","2026-12-23","instagram-webcomic","4,342","photo",false],
+["I112","ad615b8ff71f1098ad6e7275fc79a0a00403a53b34ced06e636c97ca13d77b87","2026-12-24","instagram-webcomic","47K","photo",false],
+["I113","d6a5b87cd2342b42f24074f93edb2052f65f6618b2baa158b97380f5580ea776","2026-12-27","instagram-webcomic","41","photo",false],
+["I114","99bf4dce64822082ee39de2f3d5d5571667e09bf92f633dd7af6c44be543acce","2026-12-26","instagram-webcomic","908","photo",false],
+["I115","c20e59a1edd7f69fe42e1ccda0dbe99e6e53c447c122c8fd49459dcf6888ac0d","2026-12-24","instagram-webcomic","43","photo",false],
+["I116","433c5fe2af39a9f7248981dadfb2620db76cce31ed60c2a3d74e01b943d969ef","2026-12-25","instagram-webcomic","130","photo",false],
+["I117","60d56910d3406da731f1919f89e26e99f0c513cc09b88c1d51b50bab4674e52c","2026-12-26","instagram-webcomic",null,"photo",false],
+["I118","dcba0e5e40e299a56d29c010fdf2f4de94da7b9c95aff63a30800fab8fd97085","2026-12-29","instagram-webcomic","845","photo",false],
+["I119","8822f36be1c6b1ee69a44bd7f30c7e67299e8af6d1d81aeb9c782194f3a041e9","2026-12-23","instagram-webcomic","4,059","photo",false],
+["I120","465b4c6b8857115a34f48ee62d7e5657a1f53bd917784464e92f68b04554a324","2026-12-29","instagram-webcomic","15K","photo",false],
+["I121","28f0a75abf8570bfc19118b11e07e185e0b0f19826ed8a3cf65939e88e6194e7","2026-12-29","instagram-webcomic","304","photo",false],
+["I122","7e299020158445951a614819176996c9dca216ca9cf9128daaa5c39a58591736","2026-12-25","instagram-webcomic","8,155","photo",false],
+["I123","8b413385acbcb138177bb0d9c5cf13e37f69a57cad64e2e03613ebab1c456b4b","2026-12-23","instagram-webcomic","83","photo",false],
+["I124","17d622d933669be6f2ecc4703d74199431a3bc9b587ad7e05fb94b96406510c8","2026-12-25","instagram-webcomic","958","photo",false],
+["I125","7949164a1319c5a9e28c30d5d083a2fdcf3ee99d4ac92dc722ee3f93ac4ac456","2026-12-26","instagram-webcomic","2,411","photo",false],
+["I126","9a27baaa808ba094902c68119836c1b2ac9dc84f398b3e1e33f3e51c1ca77db4","2026-12-28","instagram-webcomic","733","photo",false],
+["I127","1bf17185e0e566619f1ec75e9f4e8ec1c57a296d956168a72c169e55f6300161","2026-12-24","instagram-webcomic","47K","photo",false],
+["I128","292ae9490d01ed0ddb481ae00dfc59d61a384aaf873c2ad6e0ab8ad74e56c56d","2026-12-24","instagram-webcomic","3,405","photo",false],
+["I129","91c119727506b825958144ccf81a8402b726297edf82908474586e9cd93c5a5c","2026-12-24","instagram-webcomic","396","photo",false],
+["I130","153632e84f92e0ec546a0716e75ec4b71cf5337a2031c00e4af6005cc30ed3bd","2026-12-28","instagram-webcomic",null,"missing",false],
+["H001","c65e78f0bbf31983b71c274c783fe4c4bb2103e95ec51f5d022520925bf812e2","2026-12-29","threads-original",null,"photo",false],
+["H002","8bf435c08ad682646555aa0f9516b132317341f56a7ba07c6480ec3b64054944","2026-12-29","threads-original",null,"body_photo",false],
+["H003","995d118cda3a05fc998b181ed23f46560d9ba59d7fd7903ab4bc3034ba053506","2026-12-29","threads-original","6","photo",false],
+["H004","bc59347dad35bb1f287ac7e2be7ab4e14a00d580265e505e5ec3877c2c92e581","2026-12-24","threads-original","10","photo",false],
+["H005","b5ea5a9ccde4e3694bfa1eabfae888fb552acb61c0255d84b745a26595b1c714","2026-12-29","threads-original","3","photo",false],
+["H006","b278aaab82bf4913550092fac0bc55f8a597e1984a6956234c5623678a145a47","2026-12-29","threads-original","1","photo",false],
+["H007","26329a597f0787ff1adee7945300714eb9d2b1a76d8f180c4ac36472612cf611","2026-12-28","threads-original",null,"photo",false],
+["H008","c771802154b8702a701cef1c76296a0f78645b7161af3851c2269003df3d520c","2026-12-28","threads-original","1","photo",false],
+["H009","9d957a0e9a979fede6880d24a9314cccae30d805d3595f81b4b673ec60ad8e44","2026-12-29","threads-original","1","body_photo",false],
+["H010","65fc742c6a3ae0f234a9267023f6b1d0f5590791cdca8308c7b99632ecf0a4fb","2026-12-29","threads-original",null,"photo",false],
+["H011","a927659be9370e0ea958abb95b020ffe40e10d50227adaf55441c1bdf6df48ff","2026-12-29","threads-original","1","photo",false],
+["H012","b9d4c80090a3a2c0dc0481381e4fd927f9397ca574ed4ba2031dbd48412de59d","2026-12-29","threads-original","8","photo",false],
+["H013","6ce35a0a0b978f1c54a9fdbb51cb27fc23be4519aba4daa02e98113d6e2a5ff6","2026-12-28","threads-original","31","photo",false],
+["H014","1cf41dfe0084b49487dd8a9a2c5d09d902436396bbdf41dda8ffd68b96b3fe88","2026-12-29","threads-original","3","body_photo",false],
+["H015","2e600d1657f1ae9d0ee9d96fae75d2f924aed553cea9b6ecb018aa5d533533fb","2026-12-29","threads-original",null,"photo",false],
+["H016","3196782a45216d44dff8d1037776734f58f2906fa49bb81f418ed6990e2b0c3a","2026-12-29","threads-original","1","photo",false],
+["H017","1ba3790b72911ae6de64562a4147c31420725bfc611dbd526b1622ac35be1e39","2026-12-29","threads-original",null,"photo",false],
+["H018","6a87996942f26ac49e28f7b6cf36f979657e67c6f3d2cd1b3aa881dd47ce512b","2026-12-29","threads-original",null,"body_photo",false],
+["H019","c7bf68849d7f601932da987f3ddaa0751bc6f222ef48c758daeba5a6f91832ba","2026-12-29","threads-original",null,"photo",false],
+["H020","8042d160a9b883865bcb5aaa5985889dd9271d8f0d2e3632c4e8b805b9e55d87","2026-12-29","threads-original","1","photo",false],
+["H021","16f6522dc5e691176fbd04b9859e944386c48feaede53c001ca433c0b26b8bdd","2026-12-29","threads-original",null,"photo",false],
+["H022","0a5bfd769e5d5319bfb53526d64c9e3a5566f4f5373ccd05bcf9c5d060b9de2f","2026-12-23","threads-original","4","photo",false],
+["H023","882c047ae6a9f179cd7d2242531260dbf24a5b7143e52d0af91d49bde08bcdf2","2026-12-29","threads-original",null,"photo",false],
+["H024","e607843d6e1ffd7613b4a8261ff87a161592257538f2c8d65edc2d2e4bf225fb","2026-12-29","threads-original","2","photo",false],
+["H025","2d68b31225fe9061b80c1159dff43346ba0489aa04ec4467a4098ec3029b8bcb","2026-12-29","threads-original","1","photo",false],
+["H026","3387c5280c59cc46586cdec80e7025ae16f2bbab393070744ccfda4dd9e90133","2026-12-29","threads-original",null,"photo",false],
+["H027","bae25e3366a3f63bd8df55aee5a2112aa03a4d710a530d2ec9f8fc481a8c57f5","2026-12-29","threads-original",null,"body_photo",false],
+["H028","688b798092c790c6b2b388f72d1226084c4f840dbc72eda98983553c73fe750d","2026-12-29","threads-original","1","motion",false],
+["H029","e464ef681b5410ae666b54136ebb8770b88a6c34f2446b73af2db036a2eb563b","2026-12-29","threads-original",null,"photo",false],
+["H030","64e38728934962a27e2601e49ab54fa458d972cb4feca5b241270ad6ad1fe67f","2026-12-29","threads-original",null,"photo",false],
+["H031","338d5d2817db108c33d9b7d55f8f1e3f57f07e3e2ec77d7b23d43c16a393da62","2026-12-29","threads-original","15","photo",false],
+["H032","edc53f88dbf47a2777d8b55d4a70bd8e26a8f21b8c8f11f8e555e8219ff1d336","2026-12-29","threads-original","2","photo",false],
+["H033","8d13b5162b07202fff8095fb12aaa2390e4e2df3c0056086ec15ba8a42eaae03","2026-12-29","threads-original",null,"photo",false],
+["H034","2f46d430739e859a57b9d0dd47f58dfe321c705eb9da0eb89685466c6a8273d3","2026-12-29","threads-original",null,"photo",false],
+["H035","fdfa1d82d98b19031634df2bad3f6efe1302b91b192652fc7673dc4188aba16e","2026-12-29","threads-original","1","photo",false],
+["H036","6888929ffc3eed0d900035bb5fd822e2dd23a7f367746256eea2852fadbac142","2026-12-24","threads-original","13","photo",false],
+["H037","66afdb8735bbd802cf2eaf4965e29ed4163d46337291bb3fd666b6f0ab96872e","2026-12-29","threads-original","1","photo",false],
+["H038","338cca7786c5f043de9c070599d52a0ad66ff780c35390174909eb59b77dc779","2026-12-29","threads-original",null,"motion",false],
+["H039","7ab48976699dc75fe3cc80e0aeee6ce65406e9921cccd57fbb0124621e42f877","2026-12-29","threads-original",null,"photo",false],
+["H040","0cd59bac519ecd7018f13011463b02597ebf06ce8cdce492de6236165d9fc5fb","2026-12-23","threads-original","1","body_photo",false],
+["H041","5e9cd712115c8e8609ada12430724f434840b40471e530d07949dc4c0a3f338c","2026-12-29","threads-original",null,"photo",false],
+["H042","97c48544dc8f62708d7c6a51ab98dc7dc0e4fa88195d97f6a5fb42b15e4d1709","2026-12-29","threads-original",null,"photo",false],
+["H043","44690613e129424faaaa65625845efd4ee0ab2a30b641a9b189231f655483665","2026-12-29","threads-original",null,"photo",false],
+["H044","288105d1fedfd93c2914c8b5974c8c3ec103cc737df73a30a77982ead5be2185","2026-12-29","threads-original",null,"motion",false],
+["H045","7455484008696a17377fb2b05a2681e8f82087a3c37d4e352eaa41adb42d3ae6","2026-12-29","threads-original",null,"photo",false],
+["H046","c17c5d5358509e100af129dfb8b62a2a79fcae602d32426a77edddea26db5b42","2026-12-29","threads-original",null,"preview",false],
+["H047","6ed13f295583a35ec44ee6bc3ab9e7464aa007f5cc2a7e188f22503a6677dcd2","2026-12-29","threads-original","1","photo",false],
+["H048","1de9b1d39fb6c620bc71c38e139e8ec8f146c0aac3df413cfd7bc665cea03a9a","2026-12-29","threads-original","1","photo",false],
+["H049","73923478c3d7f704498836213b0c45f84ebd4ce29b823dec53474288ed076261","2026-12-29","threads-original",null,"preview",false],
+["H050","f27bacc5655dbbc4c7581b0c0ee773e4cd2f058ed86620c7422ce6ab6cbb81a8","2026-12-29","threads-original",null,"motion",false],
+["H051","95b9d3c1714c2aaa3db04046f890e6892f1033eb3c462b3a0cbc46a3462a61b6","2026-12-29","threads-original","6","photo",false],
+["H052","0dd929bff5c104541d72c844daa886c1ced8edca64f8308e274a449e75f43485","2026-12-29","threads-original","1","photo",false],
+["H053","84aa4e6a0b20982a441b8fc4c254b7d234d86ae94cd55f7bb11aec80a1e80ff8","2026-12-29","threads-original",null,"photo",false],
+["H054","d1ecc8017252ef13f1be6a440571bb385c375d86ae0f96ab8a6fc42892665045","2026-12-29","threads-original",null,"photo",false],
+["H055","b6182c143479b161bfaee1fabb006823d69ef66d975490b4a4bd123475a7ce45","2026-12-28","threads-original","30","photo",false],
+["H056","dfa7e07c8131ddf3527efd44b70b02a990dafff83ec7c474dee47873f5bd1dbb","2026-12-26","threads-original","46","photo",false],
+["H057","d66188f211a1d9560e1bcf29ff0aab27225d5bcbb79bc61e44fd97d5d7729238","2026-12-29","threads-original","1","motion",false],
+["H058","d9850a6708793bd61bf1ad73f0806597aff39c0812eb8a85ee4bfaf60aec4be7","2026-12-27","threads-original","29","photo",false],
+["H059","ba75ece38700fad83e2c0da68ac0019fe13b27a53ab1608c92dd0c563518dcf0","2026-12-25","threads-original","27","photo",false],
+["H060","d7bc067d8b94fd46fa2026edf0c26c8d5ef2d8a6ceb1d9538d9fe8aef4d3344a","2026-12-29","threads-original","4","body_photo",false],
+["H061","6de5474f6172f48eafb99f66f414efd19b85c736ff386bd856f43344c73198a1","2026-12-29","threads-original","2","body_photo",false],
+["H062","e25626bb48776bf733c471a5c5a2d3f3d121b310fdb34fb6a41d77cb6513d093","2026-12-27","threads-original","14","body_photo",false],
+["H063","0b740758b9c6a85f10a06bf8f76643c2213c9bea97f5465737ff925b6c456aab","2026-12-29","threads-original",null,"body_photo",false],
+["H064","52b202761e9e2fba5f85856029bba63163fbc4171615bfdf1e21b181405b02ca","2026-12-29","threads-original","5","photo",false],
+["H065","1cb7492079b69fbb879b09fbf1865d8e7f3fcb29e932cc3b52fcaeaaaa44d36c","2026-12-29","threads-original","1","photo",false],
+["H066","eb33160bf4833ed72d59a255772940e23e3bcb2fb6c4444379e14f2fc90932dc","2026-12-29","threads-original","98","photo",false],
+["H067","8881597298dfbac02ec8b09f7d186180827adaac1be632fb2602ca790e46888f","2026-12-29","threads-original","5","photo",false],
+["H068","0aa069d771a4cf011edd540e7f1bfe6596003fd9f424ba2cee0a8b7974c3e051","2026-12-28","threads-original","203","photo",false],
+["H069","31769b5c8e5370ecc28abeae3fb706175187e2b6d52d906d53211478b722835a","2026-12-28","threads-original","60","photo",false],
+["H070","64ffdfc405b50ba356f27f4ff04c060ee110e67da0c4794f92d43a5876116ea7","2026-12-29","threads-original","4","photo",false],
+["H071","a78b3b3064c125521b97186f4a2200b2f458cea62b6754fe6e1cb90ab53d6e1d","2026-12-24","threads-original","117","body_photo",false],
+["H072","0e23b62dcfc6459870e3416d663ef4e38c392653eaf6fa586af30d6ff6e3e69a","2026-12-29","threads-original","2","photo",false],
+["H073","9559081548d0336c3a0d8f75b1c25946da1842c35ec458d9087ec0c06a9798fa","2026-12-29","threads-original",null,"photo",false],
+["H074","0424b5f9ad5206e4d4c836d18aca28d48521f9e25fe8f13cacb1a28b3c125d6f","2026-12-23","threads-tw","3.1K","photo",false],
+["H075","66e4535b18f089a833b1d54d14d8611680fd0566779505361f65519ce54a9e05","2026-12-29","threads-tw",null,"photo",false],
+["H076","9c401f5c5f636b2357781d4c9850ff0b8e74823e2f37c559b84297b6a686e579","2026-12-29","threads-tw",null,"missing",false],
+["H077","1042005e9b9767514dd45b40cfacc31eefe9623f9ce1f89fa69495566d84113b","2026-12-28","threads-tw","12","photo",false],
+["H078","f28bf333ada5dcbba9be33d4c48a012aa76c875db156a07ce2d11943b0ffb0b3","2026-12-29","threads-tw","4","photo",false],
+["H079","08176457a5572b511497f7172f7882f74edf26dc679adf8ae914481490913e3f","2026-12-29","threads-tw","2","photo",false],
+["H080","1371525b33f9541dce29eeaf1065266e474cf9faaa8cd521a231d119d212496a","2026-12-29","threads-tw","1","photo",false],
+["H081","926d0f51f14feea83bc54057520b6aeab268cfabaa945e0bfa5e8ee4ba9ba9f0","2026-12-28","threads-tw","20","photo",false],
+["H082","e352a5d49e8f4e5405c0acc120a1211ca0ce06bbecf7c97de2840058f9df4c1a","2026-12-29","threads-tw","4","photo",false],
+["H083","c721a59ed27c5af4ccb2b6c68bfbf0e5324f11cd074bdc0333ad08d57c8c26bd","2026-12-29","threads-tw","1","photo",false],
+["H084","fb2b11600cd28ef424a7fac1e969fb19eb012c67f6643462cdd2e076a607573f","2026-12-29","threads-tw","3","photo",false],
+["H085","2f56c3b85a4aca02f65d13f91074bc4b2f1eb8e42b3ed6910bab673c1bd50d8b","2026-12-23","threads-tw","4","photo",false],
+["H086","e6256a05a4041df57efd94ab9228a22f8749b46f3197a63bf0f77a5f6fb407ca","2026-12-29","threads-tw","36","photo",false],
+["H087","73f89232635d23bfe6d7dc4e96a8c45d9339547e9d9a0023bb9667338bb638fd","2026-12-29","threads-tw","1","photo",false],
+["H088","dbe815790439b6d37661857db294a0b4d7e5178adeba85b0f9be3d9f5e7cb890","2026-12-29","threads-tw","12","photo",false],
+["H089","3fe86f67804293168154e3e43bbaa8424322fe3782ae21fea0284509c89f57a6","2026-12-28","threads-tw","17","photo",false],
+["H090","fac753902887c5c12f1d8761910cecdc4baaed9312e8f11bac756c34fe76bff8","2026-12-29","threads-tw",null,"photo",false],
+["H091","170ee0d024f169965c8df7fbf61a6f335b90aeb6a7554ea4425ad789bcc8c22d","2026-12-29","threads-tw",null,"photo",false],
+["H092","01e1be58667f1ddb843eabb3d31da8107c85c16e0fcadc1aa9529cfdc3d1a450","2026-12-29","threads-tw","23","photo",false],
+["H093","c5645724f3d66222856ccf066803f08026daeb480f131df91ac7aedf3ee56448","2026-12-29","threads-tw","7","photo",false],
+["H094","14ccc2846466e185bf10919f200777b3b9e4dc26dceb674d802a8ab145acbf75","2026-12-29","threads-tw","72","photo",false],
+["H095","f8975f861208a4a8f8ae155feb52fc21aa1bdf7ef4632159a2a4ecdfde6c9a49","2026-12-29","threads-tw",null,"photo",false],
+["H096","9e4b41770d661cdda238eb2b531f5ec11d794257f6213eff1c5ab042256ebc73","2026-12-29","threads-tw","1","photo",false],
+["H097","8c8716d5ab1717519c824cfb4cbc2ee8ece70cd088f115fadd975ad32b6999ea","2026-12-29","threads-tw",null,"photo",false],
+["H098","50e66b504aa0d273f9eba70ae794b7ac1dd9a16ba956e342cecec378e6ec75a1","2026-12-29","threads-tw","10","photo",false],
+["H099","b8e34ba763a58a200d320f44cdd39014e4ca9427aedb170040dc95677b4d19c8","2026-12-29","threads-tw","1","photo",false],
+["H100","599c33e7a71237ddeceef3de834fbaa1a47bdf7a7bea234ebb54190197255005","2026-12-29","threads-tw","2","photo",false],
+["H101","bfa1c4deb3ac2b718b98e37ca6035caf369ce160eed70ae44ac4d7e37db7a12a","2026-12-29","threads-tw","4","photo",false],
+["H102","d17ad7db93979fd7ddc2a892bf98c16abc4b183da90f5c4e2cffcfc39d7e5cbc","2026-12-29","threads-tw","202","photo",false],
+["H103","c0320bfc8657f24dc1bc0ececbb18714130c45243972d3faf027198ab65e1776","2026-12-29","threads-tw",null,"photo",false],
+["H104","3a33f13e1080a71e964d0769f9382bf901648857c7503df52adea9571d135891","2026-12-27","threads-tw","32","photo",false],
+["H105","61e3d35c2221c0cb0955810380cbe0cb137fe068f5fb674b54047d811fea439a","2026-12-28","threads-tw","18","photo",false],
+["H106","deb982d0c3542567b06ddfbbdb49ac6c6f19eb2d3c692775b71d64f6973c59d8","2026-12-29","threads-tw","398","missing",false],
+["H107","133c9479b777f4c63349d959faaa02cb6eb4cffa695e174d21598e6840fdc964","2026-12-29","threads-tw","16","photo",false],
+["H108","b8ba06696558453626f1f1efbde25ff0a1ab8f52d0083fb6b2baf0d4ffd54501","2026-12-29","threads-tw","16","body_photo",false],
+["H109","872127524f27fdebd82d07d10fef6444ef994906955f9b53a8aff5e29b57bafd","2026-12-29","threads-jpcomic",null,"photo",false],
+["H110","9a033a821c8777ff3e6d4c62f41ae25b836eeedad03a8ac706ecab8c03a3baeb","2026-12-29","threads-jpcomic",null,"photo",false],
+["H111","fee77e7a8c4098c1021d2113f7c33156ddec6302732b14b3cbe36830b1ab5118","2026-12-29","threads-jpcomic","8","text",false],
+["H112","9685b746b213ca07458ead78eb5d801adc84fc241bc129d75ee0212d27d31e00","2026-12-29","threads-jpcomic","2","photo",false],
+["H113","dd97ac2037e68e3ef216a149ccfe54e510894c4b22bf1b945e099ba71220c09a","2026-12-27","threads-jpcomic",null,"photo",false],
+["H114","efd2379d695885efe0b3be4885a5a751be1e6b510779e0f7e3ab71d19a1e3ac3","2026-12-29","threads-jpcomic","1","text",false],
+["H115","0eb1b137b05aecdb57f250b6688ce0a52a9fed6f969ebd3a5feb08817067c003","2026-12-28","threads-jpcomic","47","photo",false],
+["H116","c9255b10e48112a90c8eac89d3ffddd43297295f3c7314ab8a30df5f4972668c","2026-12-24","threads-jpcomic","8","photo",false],
+["H117","01ea12ff848899e07c3f6771f5cd5b673f8a6357cabd4041d9168ace095118ab","2026-12-29","threads-jpcomic","2","text",false],
+["H118","c8cacda80782ca8b3d0fdabfec7cad0b0d08e0d39bdcd5d4392f3eddc322e85f","2026-12-29","threads-jpcomic","3","text",false],
+["H119","22ae878a60701de31bce648033b28cdfb070a6c95173fe56e326f475fefcc97c","2026-12-29","threads-jpcomic","1","text",false],
+["H120","4f7c884dfb8bbba99c5198164910d40cf526b88521330f8200f6dc3736266d21","2026-12-29","threads-jpcomic","5","text",false],
+["H121","06fac82d1e64b66ff8a77d5ae79348825d133fdde458aef56fe70f3eb39cb604","2026-12-29","threads-jpcomic",null,"photo",false],
+["H122","1c3ecf3eb229dd584156c810418464d6f9a66095ac1749803ca1cbe440f19488","2026-12-24","threads-jpcomic","4","photo",false],
+["H123","45a50024b8ec4c3204d39cd387cc89795db7cec39084979bf9eb5d10e4f99d65","2026-12-25","threads-jpcomic","3","photo",false],
+["H124","ca09fa65d9414fc83a64fc5bcc0ed154a272e6adfc3be94209cb629e766be341","2026-12-29","threads-jpcomic",null,"photo",false],
+["H125","4082adfab00460c9eaf686beb4d02c397c2ea0c538dc36b6147de54bd83a5956","2026-12-26","threads-jpcomic","1","photo",false],
+["H126","9105a3cbe6ac024b8cbf7486608019f5aca63d310280fd1789992dce11ba5356","2026-12-28","threads-jpcomic","1","photo",false],
+["H127","b3193f716b297629f75f6b9a59dcc70538318749e1d0fb54c9339663b4c48def","2026-12-27","threads-jpcomic","6","photo",false],
+["H128","9cd7a219fed6ec5e3054cc853960d81677143ca78d96c0a33723d140045c1416","2026-12-29","threads-jpcomic","1","photo",false],
+["H129","38819ba393d7b42aab658cf63f29739410f1616376d9ec1e0b8758d51f014255","2026-12-29","threads-jpcomic","2","photo",false],
+["H130","9736c059eac5c4099ce86c1ee56d693ffba4ced405885bb564ceea3bccf8f3c7","2026-12-24","threads-jpcomic","3","photo",false],
+["H131","9f9957986440de48bfd341bf2c50f2d529f00b78a60c7ce9e85e5f64b5ae645d","2026-12-29","threads-jpcomic",null,"photo",false],
+["H132","113edcb94e8ab6d4dbcace0f02f7d26865fc2fb4d3a341d4bbb2900b31f79851","2026-12-29","threads-jpcomic","10","photo",false],
+["H133","b9244acfab713a2a2f5f50489d33b3e15949df68b1b949230e0943da640ef77a","2026-12-29","threads-jpcomic","1","photo",false],
+["H134","30eb0bf98a74dd67049ab71c0602cd2990357828a67889a27d8b5e5db248dbe9","2026-12-28","threads-jpcomic","487","motion",false],
+["H135","edf6333658f1c01a7d09e432595a8ee0c787dd283b2ca2698573dcc43911c967","2026-12-26","threads-jpcomic","25","photo",false],
+["H136","219ac660a6a62e9f3f89b0b8d84abe581f7e88c7e31361bd0af585756c0e5764","2026-12-29","threads-jpcomic","3","photo",false],
+["H137","416e5ba79334a297114cf322c2d57f84a46f126d64747ba21c257987291929e2","2026-12-29","threads-jpcomic",null,"photo",false],
+["H138","ea509f4226e7fbe54e418d87a296b369a996e2927b8b3b609c58101f3a3c474a","2026-12-28","threads-jpcomic","1","photo",false],
+["H139","721ea3538b9122b3a8fc6809b8daa2185d415b2a0525632ff65ea587b464d393","2026-12-29","threads-jpcomic",null,"motion",false],
+["H140","f4f3581309f4222c4a44a5b5995abf7c8bef6dcadfda888507f36cf98a2073b4","2026-12-29","threads-jpcomic",null,"photo",false],
+["H141","fb044f31476a1d7c31b5c8094b3d3acaff4b8082f0ebf5498ec08f422c38f790","2026-12-26","threads-jpcomic","10","photo",false],
+["H142","5e18a3ced9b8b0a45c3e80281efca67b30346dd23d869aea069f6f07500a4935","2026-12-29","threads-jpcomic",null,"photo",false],
+["H143","c5433c5661165f00bb0ca91b25c2e75da78d08cd6978cd4955ac805604f84856","2026-12-29","threads-jpcomic","8","motion",false],
+["H144","86767024d9dcd4e16162d3ee792c58a9c50e0e0dc63e9205a9f34d83b5f3d38c","2026-12-29","threads-jpcomic",null,"photo",false],
+["H145","549379e08f0a01ab6adeab1800de46fb3c11e2673e4ed72d094ae4efe382a9ea","2026-12-27","threads-jpcomic","4","photo",false],
+["H146","8c8e6d6d53d9173f202e7ecb504cf140e310fbad8f044bae98c2b15b2f2a7ad4","2026-12-29","threads-animation",null,"motion",false],
+["H147","b9ed45ab55719ad1254632a5271de4afd94c14ec08342cc22dc05f3e0384eb33","2026-12-29","threads-animation","1","motion",false],
+["H148","9d63c06de9a66859512eb0df6a157a84a0aad6d151636ca8f9baaf6751c28fb5","2026-12-28","threads-animation","15","preview",false],
+["H149","204c0b9eb39e5f0ab068a77c41c9efa3ac7d04d859662e956de89233c6c81579","2026-12-29","threads-animation","51.4K","motion",false],
+["H150","1d7081010d268b950248bb7fe66f4775706a3718f7a6189a4cc0e986e20524d0","2026-12-23","threads-animation","3","motion",false],
+["H151","73e7db518a9c6fc4847f796571d03cee072b1e4a92e9e88579b7aad7ca88ec85","2026-12-23","threads-animation",null,"preview",false],
+["H152","2a71e2df14ae7105cf4bfbf058bffed8f4a1e266f6fc2fac9e072e2a17942d90","2026-12-29","threads-animation","3","text",false],
+["H153","de9df0f2da7837e90a21d1969b05247adc8ab9e9b3a2a6f6a9c4441df8a3e2a7","2026-12-29","threads-animation","2","photo",false],
+["H154","3a4214ad3d4752a7df6b337f7332c0a41143643087a409e64698272760ad8409","2026-12-29","threads-animation","88","motion",false],
+["H155","16860d240e3dd55ca8774d47730566ed4b1536376628d341334d693d1b2bf3be","2026-12-28","threads-animation","37","photo",false],
+["H156","c39b36bf937442b91f3fb958132fd65306bf26724f7ba2ba14d76e3fc1a8edb4","2026-12-29","threads-animation",null,"motion",false],
+["H157","a0a6b53e68d587aa93db49c9e41ba50a339d035bbfaed0bfd55dd83ace5224e5","2026-12-23","threads-animation","1","missing",false],
+["H158","a0a599fc5afc93108dd1db7a954c04ea9e74caf534c9b69ed3a35875444fb71d","2026-12-29","threads-weekvideo",null,"motion",false],
+["H159","7c5013de47bafb2ce0c11413705cbbcabb262d99f727a36fa255b8f57e7b99c7","2026-12-29","threads-weekvideo",null,"motion",false],
+["H160","671cf92f13bc0ee66250af8ae135551866247dc77b8b296a417f0915f023ca4a","2026-12-29","threads-weekvideo",null,"motion",false],
+["H161","ac6fa4b067bd20dc9f458485f43fcadc38755747e46b4696bdab2e03d4819e58","2026-12-29","threads-weekvideo","1","motion",false],
+["H162","b15d3aeac1c654161891c68b2a523d15b526d01801f4fc6bd20f8c25db838264","2026-12-24","threads-weekvideo",null,"motion",false],
+["H163","b2eedfa9a55ca81708c6fc78b1cf714e694312030dd95935719991a9bdfd148b","2026-12-29","threads-weekvideo",null,"motion",false],
+["H164","70cdcad2aea5ba040262021a689429ce6b922757694e8a671d513aba6c6ad5e6","2026-12-29","threads-weekvideo",null,"motion",false],
+["H165","70d1b0474cc3c11202273a6798a46497a497780c4cc9daccdcb24d820810f30e","2026-12-29","threads-weekvideo",null,"motion",false],
+["H166","909dc8461eae0fa8241ee3960a60051dd3d8f10d92f838e73a9a4d9103c80664","2026-12-28","threads-weekvideo",null,"motion",false],
+["H167","54872eda5518da3dd538097e38001e78f74c171eaf5d3099c2d6b2b202b223c1","2026-12-29","threads-weekvideo",null,"motion",false],
+["H168","53d69b05b444898e3dd9b8981aa0833782108762c08f8100e01eec63b806d1ae","2026-12-28","threads-weekvideo",null,"motion",false],
+["H169","b02585ef061cca9817488a9150a8ead2b4c2ffe48c953204cad94a1cf550e694","2026-12-26","threads-weekvideo",null,"motion",false],
+["H170","cdd6129b52d7a93fb34205e0b0b1a2b9e1c03a2cecbebcd14c35a2220a60edce","2026-12-29","threads-weekvideo",null,"motion",false],
+["H171","5d3f4c3d9083c91c5b2389dc81708650574907b3fe5cd74a26727be63c0524eb","2026-12-28","threads-weekvideo",null,"motion",false],
+["H172","502d3c42d82f8d98ab86ef5512f3441f1c7f9f5d264a12b00bba120cf1fda990","2026-12-29","threads-weekvideo",null,"motion",false],
+["H173","abc4db7ebdc7931fbc92d3f831cd64a61ae15ce6bd84607481eabee0fdc43ba5","2026-12-28","threads-weekvideo",null,"motion",false],
+["H174","415d48e971b931d43ddc7d351c98a91b40cd899638e7f8be82f9f66b558f50fb","2026-12-29","threads-weekvideo","2","motion",false],
+["H175","3025ac12313ea64e8b5c0326ca73892d4911b2a13754defbfb271f8aeba2206a","2026-12-29","threads-weekvideo",null,"motion",false],
+["H176","5386258fcd9fde481a63ca2c100c70a1abc88db621742838f0242c59e9ac0d22","2026-12-29","threads-weekvideo",null,"motion",false],
+["H177","12b2332e4a2ab433358cfc1bff0f4d6d2232fa201d69fa111fd41a51e2b96f62","2026-12-29","threads-weekvideo",null,"motion",false],
+["H178","a2fc84ae39fa36710967e3fb808525cefcf2176d98845e883cd3263d2b4a6743","2026-12-28","threads-weekvideo","2","motion",false],
+["H179","fe6c50d5b1ebb17ebd2eaa95acb74e4278b5cb0543e2f1fc0935cbc2c1ad3bc3","2026-12-29","threads-weekvideo",null,"motion",false],
+["H180","d622412b6e47b38ff7cd46fec26fbec55ba642b11ad993496e842eba5c1c3d9e","2026-12-29","threads-weekvideo","2","motion",false],
+["H181","1459be8297e37f0d908d7a9b5c895948ff411ee00a24e59bb12e90ef7ea8bc94","2026-12-29","threads-weekvideo",null,"motion",false],
+["H182","33daa189d1401a6722c78cd681e06848701d1a644d0ece5a422b95a9f153921e","2026-12-29","threads-weekvideo","2","motion",false],
+["H183","1483761ba5ceda4db9c6f5b3d2cc9b4b4de9602b4bf7cd2f8316f90a048d8267","2026-12-29","threads-weekvideo","1","motion",false],
+["H184","f760314838ddb1d58aadbfe1af9d46a9d121c808e13452482cb80a9d1c3f5bae","2026-12-29","threads-weekvideo",null,"motion",false],
+["H185","9c8b308acbc8391487d4a8d441e99d50d7d8a39c6b9fcada963fa2b7b08472bd","2026-12-29","threads-weekvideo","1","motion",false],
+["H186","a308580899a888c9b5cbb8585f56bd4194b121cec395b28f1ca90a4af2a28e09","2026-12-29","threads-weekvideo",null,"motion",false],
+["H187","4e8b0f988df61d0da15c059697b6b0693436be7b77dc4a1602cdc2e6b327eb2c","2026-12-25","threads-weekvideo","1","motion",false],
+["H188","8126f538903183a26349ad27969ccd7910021dd4fcb880757ad55b9ac7f533bb","2026-12-28","threads-weekvideo","2","motion",false],
+["H189","cfce51bd5ca67162a9fedada2fe1bb383b0d0e22120eb57d80e6e842c4a4c377","2026-12-29","threads-weekvideo",null,"motion",false],
+["H190","d08815e6fb68939b2647ddf61f9727087560dd95335a147325a94d81d4b5b9d2","2026-12-29","threads-weekvideo",null,"motion",false],
+["H191","c9026c129d4e5a0834e53d2fdec805707d1a749fba9bc169dd66da8aac118dd9","2026-12-29","threads-weekvideo",null,"motion",false],
+["H192","124bee2de8ff30a71509bd8be4afecf985a9fb4a28693e1d2bacbfd746fad247","2026-12-29","threads-weekvideo","2","motion",false],
+["H193","0dd54b46d643b3faf95272bc22a0d4979e38b3b2cd64ea40c28ccb9e6c763dcd","2026-12-29","threads-weekvideo","6","preview",false],
+["H194","ed29a941868b22062b9037fbbe32807356c76a9954796d8a7367e0562e3bd84a","2026-12-29","threads-weekvideo","2","preview",false],
+["H195","6b24870a0fb385fd965f5d31d263c56e84c32d82ebc76fe28cfe7789d3fb9143","2026-12-26","threads-weekvideo",null,"motion",false],
+["H196","fb9bc0cd19cd1863003b4d7b8a10adf9c3d32edab58f7cee32e4a1173fcbc7f6","2026-12-25","threads-weekvideo",null,"motion",false],
+["H197","33b23e273ee9182f3dd4da8ab8b22c0af4f4feba2c8118d0eb3edd811549abe6","2026-12-29","threads-weekvideo",null,"motion",false],
+["H198","1713cc2ca63235848e1361c3a2bbc12827177c4d7eafeb7b463cbd5aa9fb078f","2026-12-29","threads-weekvideo",null,"motion",false],
+["H199","72dba8ded56340ae3b2b3b0e8229ba8963a6b21913303d7886dd337d2c382389","2026-12-29","threads-weekvideo",null,"motion",false],
+["H200","cbd49fd2fe4d00cc2ddc23f48711ee308f27223a6531a3b6598388bc05b2b465","2026-12-29","threads-jpimage","5","photo",false],
+["H201","53a47957f602c6c12e63a6a7caa822bd6f9e7e01b6b46a4e38e35166d0762882","2026-12-28","threads-jpimage","41","photo",false],
+["H202","fde5517a76e148295b055261fc8db0c4697c59738b6f458477cbfe3d779785f4","2026-12-29","threads-jpimage","69","photo",false],
+["H203","1b7ead82b54dc1a05719c38758bb5b3f0056888427931cd9c75ce76194f21138","2026-12-29","threads-jpimage","4","body_photo",false],
+["H204","2e544159b34a2269ea769f1d675d0cc8c121e0cc8f27dab42d5fd60437493682","2026-12-29","threads-jpimage","1","photo",false],
+["H205","c387a72d1cc9c24b03d9409410a06839c28abd782108888000f17f461d3334d0","2026-12-28","threads-jpimage","15","body_photo",false],
+["H206","dc942b17e6ba22b453a6346725e9d41075c4c2954af62cc822780a764d5f5909","2026-12-29","threads-jpimage","21","photo",false],
+["H207","948c51450decbc07bffdd64031090e234578f9d7ac3ad3c094f19d316f71f48e","2026-12-29","threads-jpimage","1","photo",false],
+["H208","41b15cc3d2143c86fe348657d211d2649773ec3ce2cd9429c8e665275b4598e6","2026-12-29","threads-jpimage",null,"body_photo",false],
+["H209","fe87cf805bc6e1639add53880ea68909f4da9214bdfbc532910d9ea335e307a3","2026-12-29","threads-jpimage","24","photo",false],
+["H210","700f887f3a245282fba9f7d137e4d2a246e1fc88100467f1a868fa9a508f36ce","2026-12-29","threads-jpimage","1","photo",false],
+["H211","647edda6d352befee54d929c1678718503594b69faec43e3f93f9d8251bc649e","2026-12-29","threads-jpimage","5","photo",false],
+["H212","c0880d6d05b57b34f86775a9e674f1c23ae09944a15d5797e8fda01d7c3906fb","2026-12-29","threads-jpimage",null,"photo",false],
+["H213","60c0e32ad700ee841688dd77cc4bdc369a6ba4ba00a7b1b9f03374e8ed42061f","2026-12-27","threads-jpimage","8","body_photo",false],
+["H214","298019d1bda1a27d4274821cd08af032d5666fa863caeee6824b3b31107df9c3","2026-12-29","threads-jpimage","2","photo",false],
+["H215","836f6feefa18b9b5af5c1a4a8f9cbf14c77102f60ebf6d205c213686e01d2130","2026-12-29","threads-jpimage","2","photo",false],
+["H216","82249c4900695ad59ccd68be05e7428113485813c9bb2a1da408818b4781b4e1","2026-12-29","threads-jpimage","2","photo",false],
+["H217","4991353fdef30be6ceea3f9a7402f475d2ba7d453edd3b5cc65fe69afc848b1c","2026-12-29","threads-jpimage",null,"photo",false],
+["H218","58a46e23e729bc3dcb1dfab54119ecc864cdebd603602905d5759c79cdef1d6d","2026-12-29","threads-jpimage","16","photo",false],
+["H219","4b6a8918e6e69b3739704fb1c340c6075bf9c3908977ac06310d613bc40db93b","2026-12-29","threads-jpimage","5","photo",false],
+["H220","6a688afc5ef64a1e4880a258a2ec610cade58ecf80ae7d6ac4385c45472fb2f2","2026-12-29","threads-jpimage","5","photo",false],
+["H221","d29aecb75e390d8b9bc14b47bdb9ad7466035bd244f8b2918f957ae6fb864b29","2026-12-29","threads-jpimage","32","photo",false],
+["H222","f3a82634280da86fa64880b6e73e0fb0e15b5b7e6a79a87057cd86bb1c9b53e9","2026-12-29","threads-jpimage","5","body_photo",false],
+["H223","06184b3e1c14a32d3486af2cfdf45a6822e88ebfe5949627385aa8e4edbf9c23","2026-12-28","threads-jpimage","1","photo",false],
+["H224","8529b2636bdcc0099c7f8e10af15ba5de75fc640b22471c96b4531732041f8ee","2026-12-29","threads-jpimage","8","photo",false],
+["H225","6f8fa1052db10d5f223fd6a52409d47744da62da009b1c72e43eacb1c921eec3","2026-12-25","threads-jpimage","8","body_photo",false],
+["H226","fac09ace02b8ecfc0367af7ff5839929da3195c25a5babdfa5a5221bdcefeab8","2026-12-29","threads-jpimage","9","photo",false],
+["H227","11b61a231f05254e76918219090626f514ea288b3f454011b2db96ca142bceb5","2026-12-29","threads-jpimage",null,"photo",false],
+["H228","68a3c333d8b13cf4141d06dfdf485d70e51e9014ed717f94b7f0b1ffe1bedf47","2026-12-29","threads-jpimage",null,"body_photo",false],
+["H229","e120a2e241b038670ce8810c11d101316713c3d2c0afa6455de733c68660c539","2026-12-26","threads-fanimage","17","photo",false],
+["H230","714b2d0560dddd67afba27a041d4c09b8695b3f5114207eee5e95fa9fc332d96","2026-12-29","threads-fanimage","1","body_photo",false],
+["H231","2bfe0134ec51706a6a23c5eefa48c6e2458da186a089e5b8fb9a0c2e851de9ce","2026-12-29","threads-fanimage",null,"photo",false],
+["H232","60690699adb674c11ea0d124aad491b7b663ca7be05d3ede70204cb6f9f01c18","2026-12-29","threads-fanimage","2","photo",false],
+["H233","d4caef2334ae2399c00469a34a0bca95dd8e65ece4e8c7f6be4a72ae62e627c5","2026-12-28","threads-fanimage","10","photo",false],
+["H234","59d03388b09c3cbe82a36d356586e3b18b8034b394a1200b106319436fd8695c","2026-12-29","threads-fanimage","15","photo",false],
+["H235","02d73a9a6c534a64683d152bdef01a9e65d263aa9b2c362bba1e1de38c5c1ccf","2026-12-29","threads-fanimage","1","photo",false],
+["H236","e947b1d374b4be613f0c5e6d0a43a79b706e8265eeb8ab9528f4627695a3613f","2026-12-28","threads-fanimage","4","photo",false],
+["H237","c3d8e370dd19c1fbc3f24b4cb1d70ea1f5847428913b2d2c85caeff977c85eb1","2026-12-29","threads-fanimage","16","photo",false],
+["H238","443221ffec770254d44c2df7b96245955b171a9897ef9981ee6fbf8c9b056522","2026-12-29","threads-fanimage","15","body_photo",false],
+["H239","48ac5290109264a1ea98c10e78ec067e34fc1b2f33853d6f66a3ff781601fde3","2026-12-28","threads-fanimage","1","body_photo",false],
+["H240","07fc448e956146153118753205c8dad42b149caf49403892abd565d0e1c3ab54","2026-12-23","threads-fanimage","23","photo",false],
+["H241","00d590dd6365225ce6848ba7dc759996975a10bead021ab89a893468eb9936b4","2026-12-26","threads-fanimage",null,"body_photo",false],
+["H242","74f6ebfa1a214d8bd6696d7a06f144d0883f53f21f60d949c5fdd0bdc9e34740","2026-12-28","threads-fanimage","2K","body_photo",false],
+["H243","ef785155f8d22c96259f3c590395933e2b2fbcc308e2ef826ed71d620a59a230","2026-12-27","threads-fanimage","6","photo",false],
+["H244","a2a589521507c456740a4d3fa8dec2cefaec195b0116a8bc18fcf0243a3b5af3","2026-12-29","threads-fanimage","14","photo",false],
+["H245","cb6c396a699f51ad51b2c533681e382d6c6232dbec5d1961693f986cf77d8f5b","2026-12-29","threads-fanimage","4","body_photo",false],
+["H246","a1f111c828f844a22b55daae028c6fda421178ce0f4ac9d546d0d284ba78e821","2026-12-28","threads-fanimage",null,"photo",false],
+["H247","13485f8066ca02b027ff811083f53544d31f634f50f53865cf4a8e83a4618f5a","2026-12-27","threads-fanimage","5","photo",false],
+["H248","d6503fbf4c283a2a19c45e31a71d7262c73c664c176bbe521185e9c0135596ee","2026-12-29","threads-fanimage",null,"photo",false],
+["H249","10081980202a19ac502aa61d84a2fe033f29f31111f107b69ddcf6fb1b9dea87","2026-12-29","threads-fanimage",null,"photo",false],
+["H250","36fa53bfb3ac8dcdf3f61e0822d4f8b0e30a83f3b4f469013c33ff6d0b6d6a12","2026-12-29","threads-fanimage","6","photo",false],
+["H251","725de0bb1341f4e09797b69a9142da4bc704422ae07c742bbdf915533f960672","2026-12-29","threads-fanimage","2","photo",false],
+["H252","dccc8db0fe9562f5ab1a4b294c6542520de15e3a3a197c0bda9e1a1f13cda795","2026-12-29","threads-fanimage","3","photo",false],
+["H253","87d33b13c53b203fa3b72479e8b06c62bde8a58e15e8c8c9dc6c0324a6aa4035","2026-12-29","threads-fanimage",null,"photo",false],
+["H254","f60d967dd8fd3453ec6b75cd8f6524191cf43762f88c1fea154d04e91079781f","2026-12-24","threads-fanimage","2","body_photo",false],
+["H255","f60cf2f8c20bd3bde6bc4b029bf3184af216449990989831440d70375b4646b3","2026-12-23","threads-fanimage","9","photo",false],
+["H256","743b7388f4d305062a0b0700a35ee613222cf99db6afd2362c6e629e886c7ace","2026-12-28","threads-fanimage","75","body_photo",false],
+["H257","8e171aeef0e7e36e0df0c45f82d7e2de3085d914dbd2d21639ebdbb7278c54d8","2026-12-27","threads-fanimage",null,"photo",true],
+["H258","f4d214a840ed74bb0ca30d42609a08de510d5d92f60854f1a7dddd8f4409da81","2026-12-23","threads-fanimage",null,"photo",false],
+["H259","3d573e2d5e258fbc7dcd56511e082a9bb67995c3ffcbddd629b81e4826fcf1b6","2026-12-24","threads-fanimage","6","body_photo",false],
+["H260","9d1a371f34710771c45d86b4928404c6e2280e680c44c90787744e0791f8fafc","2026-12-28","threads-fanimage","9","photo",false],
+["H261","c76e6d66d0f5074c0d5cef23271f8d95a2440baee6bc5012b10d46f130555196","2026-12-28","threads-fanimage",null,"photo",false],
+["H262","8ecadda2362809208d1834e7ed12ef08c1c87fcf18e5b577859cc21c56ccef2a","2026-12-25","threads-fanimage","14","photo",false],
+["H263","9fcc2b897063e362fb526684955c895ea293b85ee04d4ec7bb93197331bec3a8","2026-12-23","threads-fanimage","6","body_photo",false],
+["H264","39fcbfed40583e7157450aa53cf2016f669cefd58b668a45add344d619d53e3a","2026-12-29","threads-fanimage","3","body_photo",false],
+["H265","01b1dbb43159809bace809e41f6d1cb6a47d4b7cbd16922ad9f36f31c4275681","2026-12-25","threads-fanimage","7","photo",false],
+["H266","12236384714ce572a71b4d0621c7c891b4b41c0c10de07e8bfe74fcebcba2dd2","2026-12-24","threads-fanimage","6","body_photo",false],
+["H267","d6308a25e1925cfe5694ed4bc0d65769caae0e0f254d8251c79ef3e1483db8f4","2026-12-25","threads-fanimage","6","body_photo",false],
+["H268","8339723225f6bffe907c064c2a015d7b6d478489fc27506f638692fa6b3822c5","2026-12-28","threads-fanimage","3","photo",false],
+["H269","3d59141cfd9c5ece8b3991fd6b52d45906d9b34b34527d07f6f4ad626c8f1cb3","2026-12-26","threads-fanimage",null,"body_photo",false],
+["H270","a200315b8d03ef6b56b5a023283ca0521eeee00dad6b4b55576c01dbfb0a0ec6","2026-12-28","threads-fanimage","2","body_photo",false],
+["H271","971a92eb6fd050a4e7c1454350240f4a1ab29e56bc89c08f4b509f6ad15593e9","2026-12-27","threads-fanimage",null,"body_photo",false],
+["H272","9efbd8625fe2beb7c393db67d82a8076412ff8019194d3cb9cd50865f3d4b48d","2026-12-28","threads-fanimage","1","photo",false],
+["H273","ee3cd38d487cef369f5b2b40b1021b0d8a4860fb58926f280cee2e30c65340eb","2026-12-28","threads-fanimage","1","photo",false],
+["H274","dced54f4fc221a1ab563af143637d82dd4e788b834d964d6f1a4767aa13bb07e","2026-12-29","threads-fanimage","17","body_photo",false],
+["H275","e084d66abd9c0744792b1a010ce2b47ad2ba0e650e52f60f3ff27f1d1e866b97","2026-12-25","threads-fanimage",null,"photo",false],
+["H276","4b5660abdda1eeb1ab72f2ad3b32f8dc8de915ef10d8f96774c96ee0cdd7b7c2","2026-12-28","threads-fanimage","2","photo",false],
+["H277","f08f4f15b2e6b092a021b1d898f5f8104fd616b9f1c01ca41ffe22202dd2a786","2026-12-29","threads-fanimage","2","photo",false],
+["H278","6b151f548db74fdca7ccef7120463546a0663139a9aec302e20e41bdc359788e","2026-12-26","threads-fanimage","3","photo",false],
+["H279","12233441c2c962c4b04fba1391e172f31b2ec098a21a15d63b0d4d363f397d1d","2026-12-28","threads-fanimage","2","photo",false],
+["H280","065d1774d72297cb84db369deb4489de116396258e5cbbcf19e83f53f3f33fb5","2026-12-25","threads-fanimage",null,"photo",false],
+["H281","ae76027f029f4985fb366e75934e490d145bd79ebbf797ede013e02aba1c54f9","2026-12-23","threads-fanimage",null,"photo",false],
+["H282","5b666fb5603a99babc967a9e9f0a7fecccf107580f9308b4951be53943b9d6e7","2026-12-25","threads-fanimage",null,"body_photo",false],
+["H283","68f1282cf53902a469b1fd85a9634cefe331cc203c9c4b95a382947e2a9012fc","2026-12-28","threads-fanimage","2","photo",false],
+["H284","499b9d4024daeeb194b9c2df2e59ce558636df12b761105a8e480cbbd2d1637c","2026-12-23","threads-fanimage","2","photo",false],
+["H285","b1d3ba28ce417c613f6be29d562e9bd499820b0f5f66594a577d29998b3e4b62","2026-12-27","threads-fanimage","1","photo",false],
+["H286","0b32b30b6a14f24090e686b1a9ea56d3b156ffe0d77c81d82b0c407e0bf15d46","2026-12-28","threads-fanimage","1","photo",false],
+["H287","478cce3b9b67fcd3f0789aa18f54694e7f9fdb41b03ffb4958fb8126aecd57eb","2026-12-29","threads-fanimage",null,"photo",false],
+["H288","ddc860b3fce97e1235ad90f21b0853ba2fa3ddd1797dfad49779824084af2ecb","2026-12-28","threads-fanimage","7","photo",false],
+["H289","9d87159c093fdee5346e03f06648f50e92e7ff6b78a9ad12526b7024934beb22","2026-12-23","threads-fanimage","63","photo",false],
+["H290","87998b3eef8ec458b21a1aeccd7eba7bc1531a62d8f53e25f2ece2eaeb92f2fb","2026-12-29","threads-fanimage","2","photo",false],
+["H291","9f490a019c87c1573efbca7f2479c843822bc26c2168646291df384bca5bb823","2026-12-28","threads-fanimage","16","body_photo",false],
+["H292","5ff7289592331373399ada50c792247c1fb511f32570346a3d752db19969d284","2026-12-29","threads-fanimage",null,"photo",false],
+["H293","1143bf4e220b4d646f9200d1ad07d9c94f953ee2aec1107b2328c2d22c7ca358","2026-12-23","threads-fanimage","26","body_photo",false],
+["H294","d93b7a2977b7a62a407498e402a8d2c326929b3d16a8ba1c24919a5513f8beec","2026-12-28","threads-fanimage",null,"photo",false],
+["H295","3200d9478709914693f203d5f0aac05e6961dbe3246a1cf510910242ba5b09f2","2026-12-27","threads-fanimage","1","photo",false],
+["H296","e41623714e05a8ad5840505fcdc610c7333ae68b35618a8c42c9261c764f9b4f","2026-12-28","threads-fanimage","1","photo",false],
+["H297","935c8607e98230769cd568e6b0a06fd2dc2e3a557619bb0c6e4fcaba44aca60f","2026-12-27","threads-fanimage",null,"photo",false],
+["H298","2a8f148f5c4ac3def52958db22439d8ad649488a5570207e2bd7c5e97ddaf3f1","2026-12-28","threads-fanimage","15","photo",false],
+["H299","ace2afc5f122566512371e469934cba3bb5b81f7ceb27cffba86bd2d37fa9291","2026-12-23","threads-fanimage","9","photo",false],
+["H300","a0c536f94b39a3a4d1e2c86cbd83d473c6169d5e636d1b2578edefc3e0f133ad","2026-12-27","threads-fanimage","10","photo",false],
+["H301","df32ae2a353531076b1f728d078c1a21967da1311f72cb978b5cfaf35517a246","2026-12-24","threads-fanimage","3","body_photo",false],
+["H302","bd031898b1dd2124fd30806bcbadc9ec986ac9feac903dd55b23297fcd544b0f","2026-12-27","threads-fanimage","3","photo",false],
+["H303","c2977c3deb608a4a28710b58e0c20b1ae6a556ab7c5f9cd41d5a6f0ad86e23d9","2026-12-23","threads-fanimage","170","photo",false],
+["H304","6dd2569bff9e98325277b7a6f1205c7c2125de65d60bed996391ff3a96a48b15","2026-12-24","threads-fanimage","10","photo",false],
+["H305","0020a6191abc6d4c53a9f9df4cbf334316491c53c12cad6f5162eb9e2fc94df1","2026-12-28","threads-fanimage","133","photo",false],
+["H306","8dd336f0e9e0f4c6fe3ffeafec1a2de2ac3c683f23a0603f0f0eb686f50cc678","2026-12-28","threads-fanimage","3","photo",false],
+["H307","a0485f23ac1c956ca529033e69952a7456ec39fc84b247ec9d849756b751421e","2026-12-23","threads-fanimage","2","photo",false],
+["H308","ff63d90499275f4e65d1d9fadb861eda3c6946e93299bd4783780e86083fac7d","2026-12-25","threads-fanimage","11","body_photo",false],
+["H309","cc89dd99acccf6e5e09cf66711a30d10def919af72d41b2ed93ce973c44d63c3","2026-12-29","threads-memeimage","1","photo",false],
+["H310","bb8f4d36e892bf37c87e5b908b91371fd674e03aef06de64f020ba649632ced4","2026-12-25","threads-memeimage","7.5K","photo",false],
+["H311","1410bc920ac8f562d636f976c8beb27fa250e8d88c74e0733b341465bb8f0f89","2026-12-29","threads-memeimage","2","photo",false],
+["H312","e0fbbd90e7203fecf577cb5448edd39e55f934c61660178acb64bc38ab50d4f1","2026-12-28","threads-memeimage","335","photo",false],
+["H313","1cf299f8adea26a62016ec84511d8e5492f2b8be93c67107159ff3d124a662ef","2026-12-23","threads-memeimage","4","body_photo",false],
+["H314","8e139c10421ad8d41676d3729581167a725b080437c0999a8d7b1f93aa76d859","2026-12-23","threads-memeimage","1.6K","photo",false],
+["H315","943dc7ddb0adde51a942a8a30550659c64fcad39ced9175cfdde66f7ddf2367a","2026-12-29","threads-memeimage",null,"photo",false],
+["H316","5235dd25947c484a8bb3ea931ed8faf730cfe344838d45fb0a5048e393a136d9","2026-12-29","threads-memeimage",null,"body_photo",false],
+["H317","0213e5f53141df88815e3d0222e276c8c67959f1ef1276e0066e0d68204d4cda","2026-12-24","threads-memeimage","19","photo",false],
+["H318","df98e8d9b7794b484419c42d6858210c6807d9d12b9de714f85abc9f5c5a3ada","2026-12-29","threads-memeimage","14","photo",false],
+["H319","640f1e0a19f84ceecfe06a82f9635e76c8ec717ecf3a9e139ab21b16ca548764","2026-12-29","threads-memeimage","1.6K","text",false],
+["H320","2a120379ad2f24bdf1cfcb48bf5a54e2b5d5d03d5e5075512679b8b1ea299b42","2026-12-29","threads-memeimage","9","photo",false],
+["H321","4c56f83a501dcfb3036199f295f859b12353dde361c9ce35ce752a5ebcc8e633","2026-12-26","threads-memeimage","1.3K","photo",false],
+["H322","be5828bfd1d2d7b90adf0634f476002da97df2959a5a97aae74f158077ea2fbe","2026-12-26","threads-memeimage","7.4K","photo",false],
+["H323","0acf65410b76bcd6b7f2122f28f353913d729829b16f34d2cf0393ac54a6fdd5","2026-12-29","threads-memeimage","329","text",false],
+["H324","3e5a96ec5c3eb11e7b4c016ec1c53187b15aa8912de6f857ad5b999b7d315cd5","2026-12-29","threads-memeimage",null,"photo",false],
+["H325","502e56ad96f976db16c778cdcbd206e2cfa66a89319af4f12e107d4aee5fccc3","2026-12-29","threads-memeimage",null,"photo",false],
+["H326","ae6321f1dde8a5c937430a65bbd96c8a4a07884097da2bf7037c66092f794bfb","2026-12-29","threads-memeimage",null,"photo",false],
+["H327","9cf07233be0220e96731fc0164de82fc1fa34e61df5081244af92f84b7914190","2026-12-23","threads-memeimage","168","body_photo",false],
+["H328","b66d3c0a2eee765d22c916136296ebaee36f8091b065192e07228341d53e5cf1","2026-12-24","threads-memeimage","30","photo",false],
+["H329","cad8f05043124a016c82c2cf2a77d32def75c42fce2a14b7db3e3da8e5f1a59b","2026-12-29","threads-memeimage","1","photo",false],
+["H330","1d4492bc76090d2a6a845413cdd92f0944d7fc69b2cb11a3e36b07dc0f78e25a","2026-12-28","threads-memeimage",null,"photo",false],
+["H331","7842171806580db801c506d5069e4da3264ce26216e7d95628f18f6fb99158dc","2026-12-29","threads-memeimage",null,"photo",false],
+["H332","1f7253847d201504742e2d5850cf6cf0068cec1ddf1b8a85d823c928d6365b32","2026-12-24","threads-memeimage","124","photo",false],
+["H333","37f39fbd864e3d0ff217373bc751fbe3dedd99cb5ee13097a71860c0923f952c","2026-12-28","threads-memeimage","16","photo",false],
+["H334","8932e8f4d02a57220fd2ce22778e83e282ba058ba6ebe00a59dac02d56e8e228","2026-12-27","threads-memeimage","19","missing",false],
+["H335","2450c5fc8b7753e464782c199b57c48c4d686572ea8fc5b98ecc57b5aba7d0ad","2026-12-29","threads-memeimage",null,"photo",false],
+["H336","ff7e3d3d59aec18f186c08d35e9d6ab095e06c20ea0383acaf741926765c128c","2026-12-23","threads-memeimage",null,"photo",false],
+["H337","6a101699ff3fbcc352e6fe65af0e254995344f1b57dcb320e021addd4d0f27ac","2026-12-29","threads-memeimage",null,"photo",false],
+["H338","5718e566dfb5d45a33481fa0a64cd03cce3c485818f0a14f5415e61b8f297592","2026-12-29","threads-memeimage",null,"photo",false],
+["H339","180b2013cbe667f712f004ad32dd233510aeb3fe025e20f5998e7dd3e5418529","2026-12-25","threads-memeimage","20","photo",false],
+["H340","c0438bec665ead0f94f34ae38188576f948b108c58524a2245fe44fb4fe84754","2026-12-25","threads-memeimage","2","body_photo",false],
+["H341","88f482f95e2f2fcae6ab1ce34549ce0f2495f5348e40a5cb63bb12e9537664b8","2026-12-29","threads-memeimage",null,"photo",false],
+["H342","9caf9f6fd3598e2def7b09f7c00f648894848b6cdf5e1d438fba70ad650b116a","2026-12-28","threads-memeimage",null,"body_photo",false],
+["H343","7b28ab6dda6f276c69f9f526c4e7fbd81ed6affafd34b3ee97c028c783cfc6f8","2026-12-27","threads-memeimage","9","body_photo",false],
+["H344","459ad0f45c8824c7d3b75561ac2a36b44429a974d9b5035eec96d56b4feecfc1","2026-12-23","threads-memeimage",null,"photo",false],
+["H345","727a37692af80cb12d350251798fd5be273aa6c8323de19ffc0549ed041bc65c","2026-12-26","threads-memeimage",null,"photo",false],
+["H346","f18ef92e0240a5a6ac63b13f39f77e03430596b40f59e50964bb49b64c7fe8b0","2026-12-24","threads-memeimage","17.2K","photo",false],
+["H347","a37341ecc5ac11f9b6e3394f1fa4bd7501300ab69a6f944465caac249bd9b83e","2026-12-26","threads-memeimage",null,"photo",false],
+["H348","358d5b591f4897186f1b41bfbd1f3a8eb880e2208df3b7f7dcb92784e3f4e290","2026-12-24","threads-memeimage","164","photo",false],
+["H349","2629c86c190c0a482481c7be74385f511a91ff6f68cee0d9dfe55eb09705da35","2026-12-23","threads-memeimage","1","photo",false],
+["H350","2bb12a5c1ecb3752baa3cc64a26b1991b9db80176335df348244a284f551de32","2026-12-27","threads-memeimage","8","photo",false],
+["H351","fd79958134c96599b444d88c144e1bed003177f09f0f5ce358b363db8a0d45fb","2026-12-29","threads-memeimage","19","photo",false],
+["H352","03da44efa0dd575830d561f6baeac7ff662753b8b0e9cc90199733312a2519e0","2026-12-24","threads-memeimage","32","photo",false],
+["H353","99450b5a8602ff07636dda69459d28c5079bc229337d9b96f91622233d4372fd","2026-12-25","threads-memeimage","1.2K","photo",false],
+["H354","3d145d3768258f278e6fdb44654225343612c89c6940dc68e2811c6179bb7b7e","2026-12-29","threads-memeimage","846","photo",false],
+["H355","6e25cf5456a253e58a0552f6f8bd47476c148c22df75ecfdc83b594539faa341","2026-12-27","threads-memeimage","257","photo",false],
+["H356","95d0df648ff1112fa14d13b0a5dc898d87a8abfd305edf75841cd50249bfd24c","2026-12-24","threads-memeimage","107","body_photo",false],
+["H357","a576883404d8322fc4800f5957b66f12e8c6452dc3cf7d2bed738e6399c54bb7","2026-12-28","threads-memeimage","11","photo",false],
+["H358","0e49a844ec6577f0b235cbdec55cf2434dd112a90e15f46adbecdae49faf7cd4","2026-12-27","threads-memeimage","16","photo",false],
+["H359","3e84cab50c1ef3afbdb2485561df97e2e11c05ac3d8615d1c0daec975c3388f9","2026-12-29","threads-memeimage","9","photo",false],
+["H360","887f8fbe2895c1f7c18a2e7f4e008bb3eca29c0f7ca4bbfba83882c1b150bd19","2026-12-25","threads-memeimage",null,"photo",false]
+]
+,"unique":{
+  "x": 141,
+  "tiktok": 479,
+  "instagram": 682,
+  "threads": 669
+}
+,"routes":[
+  {
+    "captured": "2026-12-30T07:09:42.915Z",
+    "key": "x-top",
+    "sha256": "5386c25ec2f9bc938d6a3991eb602c2adc915e451eee59b769de1eedf89f5f3f",
+    "raw": 106,
+    "outside": 1,
+    "included": 103,
+    "nested": 2
+  },
+  {
+    "captured": "2026-12-30T07:35:31.494Z",
+    "key": "x-popular",
+    "sha256": "3052949037dbcad97f43f8b2c219ac8b32faef497966950257592ed2ffe348c5",
+    "raw": 38,
+    "included": 36,
+    "nested": 1,
+    "outside": 1
+  },
+  {
+    "captured": "2026-12-30T07:36:08.283Z",
+    "key": "x-latest",
+    "sha256": "318005dc3366403355d8053f34d308d85251d30a53b670e317025e876d91becd",
+    "raw": 36,
+    "repeat": 35,
+    "nested": 1
+  },
+  {
+    "captured": "2026-12-30T07:12:08.065Z",
+    "key": "tiktok-top",
+    "sha256": "2e1866bc17b8497f42d2d922d0c2caf7910807804811c5fc5b0bc8b398c9f0f5",
+    "raw": 160,
+    "outside": 121,
+    "included": 39
+  },
+  {
+    "captured": "2026-12-30T07:14:46.883Z",
+    "key": "tiktok-videos",
+    "sha256": "be457981d353a0eb16b0d6c4034eeae1207e9bd0f77ce0625eb421b75562bbf5",
+    "raw": 125,
+    "outside": 48,
+    "included": 27,
+    "repeat": 50
+  },
+  {
+    "captured": "2026-12-30T07:16:12.367Z",
+    "key": "tiktok-oc",
+    "sha256": "5ccd35f9a5ece76594f6f893e5e3a103bd9730d4288c2fd251eac065ebb7209b",
+    "raw": 175,
+    "outside": 115,
+    "repeat": 10,
+    "included": 50
+  },
+  {
+    "captured": "2026-12-30T07:16:48.273Z",
+    "key": "tiktok-oc-top",
+    "sha256": "cde11c36bce003eb69fff9db89cc059537877c887e0c9d9853610f663bd3f48b",
+    "raw": 183,
+    "outside": 63,
+    "repeat": 104,
+    "included": 16
+  },
+  {
+    "captured": "2026-12-30T07:18:35.102Z",
+    "key": "instagram-animationmeme",
+    "sha256": "7cfce950d53a37e83f703be6e76af261941e803c853da3269b640605f4b055c3",
+    "raw": 216,
+    "included": 25,
+    "outside": 191
+  },
+  {
+    "captured": "2026-12-30T07:21:35.935Z",
+    "key": "instagram-originalcharacter",
+    "sha256": "a5ab1d3fa976931688d6b5e62ee32232c188cc4a7402c279781c3ef3fb185d76",
+    "raw": 144,
+    "included": 40,
+    "outside": 104
+  },
+  {
+    "captured": "2026-12-30T07:22:00.253Z",
+    "key": "instagram-originalcharacterart",
+    "sha256": "54fd1ed2f13b52aa35dfff74303c9ec0c4ca11df74881105ac12686a1763ceda",
+    "raw": 144,
+    "outside": 89,
+    "included": 20,
+    "repeat": 35
+  },
+  {
+    "captured": "2026-12-30T07:22:20.917Z",
+    "key": "instagram-originalcharacterdesign",
+    "sha256": "0a38603b76963ac26edb93799051349f3e3b748aa7117fee2ea729d27b74151f",
+    "raw": 120,
+    "repeat": 50,
+    "outside": 66,
+    "included": 4
+  },
+  {
+    "captured": "2026-12-30T07:23:14.686Z",
+    "key": "instagram-webcomic",
+    "sha256": "5d258d6cf85e2ab3550be8640263404eaa521d9031c204f60ecfc5ca65f313e3",
+    "raw": 144,
+    "included": 41,
+    "outside": 102,
+    "repeat": 1
+  },
+  {
+    "captured": "2026-12-30T07:24:02.073Z",
+    "key": "threads-original",
+    "sha256": "ac827d9b98dbcb8c9b07580c347a815157d7267a95922a0ec0d092114ac8cf12",
+    "raw": 112,
+    "included": 73,
+    "outside": 39
+  },
+  {
+    "captured": "2026-12-30T07:25:55.785Z",
+    "key": "threads-tw",
+    "sha256": "4ffebae9c77411e5a0bee8f7dc684e012dffdaaada26e2d4ddfde712a55f4312",
+    "raw": 120,
+    "outside": 85,
+    "included": 35
+  },
+  {
+    "captured": "2026-12-30T07:26:37.163Z",
+    "key": "threads-jpcomic",
+    "sha256": "841a610b8361227368b492e736f58c72878248f1dabb87d3c2de24fce307f816",
+    "raw": 90,
+    "outside": 53,
+    "included": 37
+  },
+  {
+    "captured": "2026-12-30T07:28:58.954Z",
+    "key": "threads-animation",
+    "sha256": "2fe387ebc508a430a1d8865e2d1b177f44eef394429de199f7df8d48d6dd43c3",
+    "raw": 58,
+    "outside": 46,
+    "included": 12
+  },
+  {
+    "captured": "2026-12-30T07:30:09.080Z",
+    "key": "threads-weekvideo",
+    "sha256": "7ce173b9a0d78e6da95b1009db09bbb878dd89b341c0f83cf7ae290f2e96b06b",
+    "raw": 57,
+    "included": 42,
+    "repeat": 5,
+    "outside": 10
+  },
+  {
+    "captured": "2026-12-30T07:31:42.442Z",
+    "key": "threads-jpimage",
+    "sha256": "55fff4d6fb89e109d7a5f72260a682f9be7337bff713fc4be9dd2a0476c18032",
+    "raw": 80,
+    "outside": 51,
+    "included": 29
+  },
+  {
+    "captured": "2026-12-30T07:32:10.212Z",
+    "key": "threads-fanimage",
+    "sha256": "d98fe131390ee751fe16db75f29a47a5a43623d2e4c4867920e1f75d250fda02",
+    "raw": 99,
+    "outside": 19,
+    "included": 80
+  },
+  {
+    "captured": "2026-12-30T07:34:17.300Z",
+    "key": "threads-memeimage",
+    "sha256": "0dc6e761928d3ad83178c0c6f21c88a7a01016909ab032312cb30d4ed8e3b91b",
+    "raw": 58,
+    "outside": 6,
+    "included": 52
+  }
+]
+,"stats":{
+  "x": {
+    "sample": 139,
+    "ranked": 139,
+    "popular": 138,
+    "valid": 134,
+    "status": {
+      "motion": 19,
+      "missing": 5,
+      "photo": 115
+    }
+  },
+  "tiktok": {
+    "sample": 132,
+    "ranked": 125,
+    "popular": 70,
+    "valid": 124,
+    "status": {
+      "missing": 8,
+      "motion": 124
+    }
+  },
+  "instagram": {
+    "sample": 130,
+    "ranked": 112,
+    "popular": 66,
+    "valid": 128,
+    "status": {
+      "motion": 40,
+      "photo": 88,
+      "preview": 1,
+      "missing": 1
+    }
+  },
+  "threads": {
+    "sample": 360,
+    "ranked": 238,
+    "popular": 10,
+    "valid": 341,
+    "status": {
+      "photo": 239,
+      "body_photo": 48,
+      "motion": 54,
+      "preview": 6,
+      "missing": 4,
+      "text": 9
+    }
+  }
+}
+,"signals":[
+  {
+    "tag": "X010",
+    "post": "https://x.com/jazzy__jynx/status/2137768425099567482",
+    "account": "@jazzy__jynx",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "creator",
+    "frames": [
+      "4fdc3af899429a0b8e1ee9af8cd8ae5c5e295aa51cf65e7b405809b2cb4278e6"
+    ],
+    "subjects": [
+      "glimm-lantern"
+    ]
+  },
+  {
+    "tag": "X033",
+    "post": "https://x.com/doofazoid/status/2136571444054147535",
+    "account": "@doofazoid",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "creator",
+    "frames": [
+      "9c25014e9451fcef0cc84a6d39cd70a4e5b43dbc5f6dbf0814822b77de209ca4"
+    ],
+    "subjects": [
+      "captain-porpek"
+    ]
+  },
+  {
+    "tag": "X093",
+    "post": "https://x.com/pinklily_art/status/2137235216460816681",
+    "account": "@pinklily_art",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "creator",
+    "frames": [
+      "ab5b90eb0eb2c2745641dc2a9b539bf3da7d5f25171c2416ac07649adf705275"
+    ],
+    "subjects": [
+      "betsy-banana",
+      "lucille-lemon"
+    ]
+  },
+  {
+    "tag": "X046",
+    "post": "https://x.com/RatQueenRoutine/status/2136522365140128024",
+    "account": "@RatQueenRoutine",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "creator",
+    "frames": [
+      "dbb771ebf208b676674491bc332d90d1fdd03564b946d720535ba843fa717aad"
+    ],
+    "subjects": [
+      "rica-rat-queen-routine"
+    ]
+  },
+  {
+    "tag": "X088",
+    "post": "https://x.com/StarHellen26828/status/2137580451506352568",
+    "account": "@StarHellen26828",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "fan",
+    "frames": [
+      "794d7d2ec81a8eb0637cc20fb81ba3d51b1a199c713f32aebe04f0b9071ec4e2"
+    ],
+    "subjects": [
+      "rouge-the-bat"
+    ]
+  },
+  {
+    "tag": "T040",
+    "post": "https://www.tiktok.com/@mel146_/video/7723077132552801557",
+    "account": "@mel146_",
+    "observed": "2026-12-30T07:51:10.346121+00:00",
+    "role": "fan",
+    "frames": [
+      "65672290c6f9663f3da74ed60d62c653a0bb35ef8d598c9cb1c988ae420b3146",
+      "ad97fc8804867cc6b5d3a8e5212db14a831e100d47360a0109646246e063e0ac",
+      "06e8e573184f8490f0a1cde962874b9ddf88eb6c4deee50107eced17ea5d333a",
+      "0c3dd441b714724c75652bd59965f43b85f761a149126db81e33552131ed07c6"
+    ],
+    "subjects": [
+      "rex-silver-palace"
+    ]
+  },
+  {
+    "tag": "T061",
+    "post": "https://www.tiktok.com/@amikowoof/video/7723989430121352470",
+    "account": "@amikowoof",
+    "observed": "2026-12-30T07:53:10.416189+00:00",
+    "role": "fan",
+    "frames": [
+      "79f06984ed356a0fbedbe9ea804aeeaf0e030a4637c654239b0677e8d319d39d",
+      "50f0d85d58051ff57a1d52eecdb6fd3994aa3727d90a91c3003a3bcb47fb3a76",
+      "825e04d31e6df688402247e984e9efd2ab4d46b71ed0904b69ad5ae8d2b4aa7e",
+      "f755afbb9ff0c4a194cfdb9cf899a7d5cf832f177cd4892c4a154581b501b97c"
+    ],
+    "subjects": [
+      "espeon",
+      "glaceon",
+      "leafeon"
+    ]
+  },
+  {
+    "tag": "I046",
+    "post": "https://www.instagram.com/owlelight/p/DhWYTOJh3Ri/",
+    "account": "@owlelight",
+    "observed": "2026-12-30T07:23:39.571454+00:00",
+    "role": "creator",
+    "frames": [
+      "e12bc268b6174ab17d11644dd6365d27e30970767c27c96aeae593feab3bc345"
+    ],
+    "subjects": [
+      "rowan-owlelight"
+    ]
+  },
+  {
+    "tag": "H346",
+    "post": "https://www.threads.com/@carnage4life/post/DhVvB11pNQx/",
+    "account": "@carnage4life",
+    "observed": "2026-12-30T07:34:17.300Z",
+    "role": "repost",
+    "frames": [
+      "2e6d3d4232408969c9e92f770b305d46a56845301312f3fbfa1efea3adddc4ef"
+    ],
+    "subjects": [
+      "say-i-am-alive"
+    ]
+  },
+  {
+    "tag": "T027",
+    "post": "https://www.tiktok.com/@megumicomp/video/7723586015813848338",
+    "account": "@megumicomp",
+    "observed": "2026-12-30T08:02:02.078336+00:00",
+    "role": "fan",
+    "frames": [
+      "8f5bb613fb9231eeccd8e5980747bfaf89f7f361d057e430b1fa00e082ab7579",
+      "6e4e35561415d723b4f134dc87e6e44acf8eaa9fead081094a544aade4d1aa71",
+      "caa1e5ed3fb8812a2d765e3e5dcaf3e5c9e3b508d965fe8d8619eb98e0206ace",
+      "6fa9c311a3b238d8c4dca76772624fbbf6befe145ce737c53de53cf9ea9c1df3"
+    ],
+    "subjects": [
+      "yuri-ddlc"
+    ]
+  },
+  {
+    "tag": "T036",
+    "post": "https://www.tiktok.com/@megumicomp/video/7724013883253345544",
+    "account": "@megumicomp",
+    "observed": "2026-12-30T08:02:38.585253+00:00",
+    "role": "fan",
+    "frames": [
+      "c097b2695230c5765b575c05ca3c5d5f73e586dffe1d0604f8e83fd80f8f1864",
+      "e636ff7c8e575caae580a763df0b1d53ba286ba9abc41ee4bcb7a094988ca71d",
+      "43bba4e6c3206fd7e61dddc0d2e6b6d8293145d3496166ff39ee02685b10db39",
+      "fab0d4f52893324375d529a8120315ab1256704a98232da8dd55000d6b32ec92"
+    ],
+    "subjects": [
+      "yuri-ddlc"
+    ]
+  },
+  {
+    "tag": "I096",
+    "post": "https://www.instagram.com/boldjuncomics/p/Dhfq9WnCKi2/",
+    "account": "@boldjuncomics",
+    "observed": "2026-12-30T07:25:51.319050+00:00",
+    "role": "fan",
+    "frames": [
+      "18309c355395bb7b5cf736ca058432dfb778b39e9615561c42c09e05aec9ff5a"
+    ],
+    "subjects": [
+      "dr-eggman"
+    ]
+  },
+  {
+    "tag": "I007",
+    "post": "https://www.instagram.com/dillybydally/reel/Dhbu3lGKG-s/",
+    "account": "@dillybydally",
+    "observed": "2026-12-30T07:21:33.099175+00:00",
+    "role": "creator",
+    "frames": [
+      "8688b6a981431a48387aa8609111fa9038b6775dc7c352c270b724a66741c528",
+      "683f397ae940abb182977c740c84fc1a374d72c796eb0a181024f0929f1f7ebd"
+    ],
+    "subjects": [
+      "billy-the-poultry"
+    ]
+  },
+  {
+    "tag": "T007",
+    "post": "https://www.tiktok.com/@yvanix_/video/7724198417135717665",
+    "account": "@yvanix_",
+    "observed": "2026-12-30T08:13:37.707131+00:00",
+    "role": "fan",
+    "frames": [
+      "31a8f820722479c8457c76c0708a333ae86cf2d34f626e31dc431b79ed0e722b",
+      "0c4e32684130e3b41fc814e7b2bbb1c1f7137886d3ef13a3036326f667b65444",
+      "05798c2217bc58be51e79de57b9653f8e2ae07734669e0f74b52db8638fade67",
+      "8fddb85c8fae0292e81e20ca86a16be7dee9935269873de05925584c1f2af95d",
+      "f8246e5e711232a6956ad880f0f92461cd55d201dea50201f4556aa989e37288",
+      "138de76ab6b69fbc8f8bee75059c61bd45ffd66fc3b163b3ab627275b99b9325",
+      "2f6cd5d3d91f2499d85c7a506f8ee07ca07d3fe23be694c888bb507dc94914e7",
+      "209c7a67e94c2151da95efda2a61c7bf0288d1028f6a733a5d7c18f67ac61773"
+    ],
+    "subjects": [
+      "hikaru-the-summer-hikaru-died",
+      "yoshiki-tsujinaka"
+    ]
+  },
+  {
+    "tag": "T018",
+    "post": "https://www.tiktok.com/@v1ntner/video/7724458920437239060",
+    "account": "@v1ntner",
+    "observed": "2026-12-30T08:14:06.198804+00:00",
+    "role": "fan",
+    "frames": [
+      "751131649782c79a7273c9072e967e7f3ac378edad5e417ec31d13a252c066ff",
+      "d449134428d59391b66f1ac0bc4335bf5fe17b64af655d9bdf2c9e98bb8241cc",
+      "52a5827dfc87ab377135e36edbbde09f250dac537d7685f458a9053e917fba6e",
+      "f0e761dc3a39e55559e0086ee7037b9815ef3abf33f01e714c5a80ea93084b09",
+      "d32343310c0359dd5fd51f02388cf4c9e4ba9a09c0b4f388208051e8ec92433a",
+      "e69eb38b7cd814ed728d9ba6c7e07483872f7850220736344ea72873018de0e2"
+    ],
+    "subjects": [
+      "dandy-dandys-world"
+    ]
+  },
+  {
+    "tag": "T010",
+    "post": "https://www.tiktok.com/@purefawndant/video/7724042666610085141",
+    "account": "@purefawndant",
+    "observed": "2026-12-30T08:13:42.656800+00:00",
+    "role": "fan",
+    "frames": [
+      "42dd365cf062988deb56ccc959be54e71d5bf79977f13681c812a97de75c3445",
+      "69372058428998d76b89acbf247fef1faa162558066a795adb71df666b5787fa",
+      "d4cfebdd4372d2db572281036b17474935e99bfd0fa21de3d877b0a2b14de8f3",
+      "8f5c450f6cb2c7e0a6ff63703744f4eeaec2c657a0239adcb3a9888107642542",
+      "0ac9dc9e9eab8f96d8a5aeae9358d760ad64b41faf54f18bc2e4d2e28c27f60f",
+      "f7898a22aa54f8d90fb034fa3dac22f6b2e3cab4b6b8b5933cc3e216df08ac5f"
+    ],
+    "subjects": [
+      "shelly-dandys-world"
+    ]
+  },
+  {
+    "tag": "X025",
+    "post": "https://x.com/Dsand000/status/2136090301488148661",
+    "account": "@Dsand000",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "creator",
+    "frames": [
+      "f823d2267d2abc81558448c644dfd781a88e68716fe5a28271cb5761e617912c"
+    ],
+    "subjects": [
+      "bob-my-ghost-friend",
+      "susie-my-ghost-friend"
+    ]
+  },
+  {
+    "tag": "X108",
+    "post": "https://x.com/WhiteWolfyzzz/status/2137204459365335096",
+    "account": "@WhiteWolfyzzz",
+    "observed": "2026-12-30T07:35:31.494Z",
+    "role": "fan",
+    "frames": [
+      "6b316d87a3187c75e4aa25090409667ee8b49f83a38c646f06dccd7adebd294e"
+    ],
+    "subjects": [
+      "q3244512"
+    ]
+  },
+  {
+    "tag": "X113",
+    "post": "https://x.com/kanna4044/status/2137575160970715626",
+    "account": "@kanna4044",
+    "observed": "2026-12-30T07:35:31.494Z",
+    "role": "fan",
+    "frames": [
+      "63bf18f1c3ebd6f23bb636ab6e7d69874adb82d9184f158f3db9be08c5b8461c"
+    ],
+    "subjects": [
+      "hatsune-miku"
+    ]
+  },
+  {
+    "tag": "T070",
+    "post": "https://www.tiktok.com/@gjws44/video/7722815191661940020",
+    "account": "@gjws44",
+    "observed": "2026-12-30T07:54:04.726653+00:00",
+    "role": "watch",
+    "frames": [
+      "c632c25200181187c8f5006445f2f4097b3988ea2dac0bf4d42bf961d8f205e3",
+      "fa12a301e7aeeac0bd4622b7a139ec7878b143e8007dac039b3020222354fe25",
+      "5369f93dbee3f6d7d4d88e852d8c7fe1f2de33a4b8ded17a6b01ad0cc19bc5a2",
+      "94979497cb9683dd4aaeaaa2fab8839df84026dd3a2390eeff7e90c9bf10c289"
+    ],
+    "subjects": [],
+    "watch": "hat"
+  },
+  {
+    "tag": "X078",
+    "post": "https://x.com/a2ndsense/status/2135762758323073345",
+    "account": "@a2ndsense",
+    "observed": "2026-12-30T07:09:42.915Z",
+    "role": "watch",
+    "frames": [
+      "1787ac55d974ed65de243c38ccff67581cdebc1275e253b089bed0f9f40055c7"
+    ],
+    "subjects": [],
+    "watch": "lamia"
+  },
+  {
+    "tag": "T004",
+    "post": "https://www.tiktok.com/@mie.mie.nya/video/7722762923608804615",
+    "account": "@mie.mie.nya",
+    "observed": "2026-12-30T08:13:24.020004+00:00",
+    "role": "watch",
+    "frames": [
+      "af8d7dec3758c17aeb16bf6ad188aeca9eddd522a18ad2be3a503bb7ae609e7d",
+      "48472eb92de32df107d2a681a9f21d350e0e721ae62b15817ef362eb7b978918",
+      "1d3a2757719f3101f9f40b3813176080f5a3a26f57e2d896a4db2418e7de1c7e",
+      "a4296047a010570fa9f00d8030bc38b2eb2ae2ec822826375a18a79dd156315c",
+      "60f27c3fd5b35fbc619ad7b6245b49d0566ee2cf650ed51c602605a9d82b7e92",
+      "39fcb5a20588f59eb61437ee0f37dee45d1e072c4c8bd510976b2fb08f88eb3d"
+    ],
+    "subjects": [],
+    "watch": "yellow"
+  },
+  {
+    "tag": "T009",
+    "post": "https://www.tiktok.com/@mie.mie.nya/video/7724223290729893138",
+    "account": "@mie.mie.nya",
+    "observed": "2026-12-30T08:00:12.375898+00:00",
+    "role": "watch",
+    "frames": [
+      "1d0bca30c284b7474e38c9f2fcf841a82a60a999e7df73b53ba87cc55ef9ea5d",
+      "3802987b3fbe66dfb53d4637f396b0cdc122268adc2dbcb6011c27d4383ef70e",
+      "f5cf0e06e5c8098e8cdc8d77d28c24395a416caffeb8a00b10c82dfb11a68025",
+      "5b531a93ca70e346f0bea873817cb2691909d3eea94f30654b363c961cb858a9",
+      "4415364d0219543aed7f69cd8a659f96ce08d4b023f88397c86ce4e47af3be94"
+    ],
+    "subjects": [],
+    "watch": "yellow"
+  },
+  {
+    "tag": "T049",
+    "post": "https://www.tiktok.com/@mie.mie.nya/video/7723540358046436615",
+    "account": "@mie.mie.nya",
+    "observed": "2026-12-30T07:52:01.602036+00:00",
+    "role": "watch",
+    "frames": [
+      "242cff25dd4a1523d42bd1926c5cecf7f4b830fbd444299e6a77d1d41d7c0480",
+      "60b5c14be445bf45b72960459a08f4030a3cfe69ca683e05265390900f090c23",
+      "ab1359bd3c2180b9b146c6c7a2b11c775b8e0d9526896d9dcb0fd49fc50b7df6",
+      "f19b0ffc6ff3b39bd3fc2b16e1eeac9fcb614da3948d06f6e038c27bf9da3cc6"
+    ],
+    "subjects": [],
+    "watch": "yellow"
+  },
+  {
+    "tag": "T084",
+    "post": "https://www.tiktok.com/@mie.mie.nya/video/7722640953999101202",
+    "account": "@mie.mie.nya",
+    "observed": "2026-12-30T07:55:35.777656+00:00",
+    "role": "watch",
+    "frames": [
+      "ea028f47bc90dcdc533b1ff1e3be346dfda019edbae4c42c7e4c20528831d74c",
+      "bc4541b21f5bcc6203436c3bc0403da4db83640fc83bd960df3e06c22554fe8b",
+      "b882f3d406ff8a6483d3490b0568e2d1eb139b34dda0c9ee3a80390cece198f4",
+      "dacb83d0f24bed3a9885eb179c3408cc031163688a07933a19af9e4a9f79077d"
+    ],
+    "subjects": [],
+    "watch": "yellow"
+  },
+  {
+    "tag": "I028",
+    "post": "https://www.instagram.com/daleiradesigns630/reel/DhXqIS1xnpF/",
+    "account": "@daleiradesigns630",
+    "observed": "2026-12-30T07:22:49.758777+00:00",
+    "role": "watch",
+    "frames": [
+      "10edc0910754ff2c7b3352909f88448be67b8d9816588f6e80d81a0f425fca61",
+      "c472b69f508b36b7632380894b111a8831f9c19e6784eed46ae48397c737859e"
+    ],
+    "subjects": [],
+    "watch": "kimi"
+  }
+]
+,"previous":{
+  "hat": [
+    "https://www.tiktok.com/@gjws44/video/7723972098154040584",
+    "https://www.tiktok.com/@gjws44/video/7724759914945465607"
+  ],
+  "lamia": [
+    "https://x.com/a2ndsense/status/2126096645125521426",
+    "https://bsky.app/profile/asecondsense.bsky.social/post/3n3atihk2722j"
+  ]
+}
+,"profiles":[
+  {
+    "slug": "glimm-lantern",
+    "kind": "character",
+    "names": {
+      "en": "Glimm",
+      "zh": "Glimm",
+      "es": "Glimm",
+      "pt": "Glimm",
+      "fr": "Glimm",
+      "ja": "Glimm",
+      "ko": "Glimm"
+    },
+    "work": "Glimm",
+    "summaries": {
+      "en": "Glimm is the lantern-carrying moth drawn by @jazzy__jynx. The glow lights the eye spots on her green wings.",
+      "zh": "@jazzy__jynx 给这只提灯的飞蛾取名 Glimm。灯光照亮了她绿色翅膀上的眼斑。",
+      "es": "Glimm es la polilla con farol de @jazzy__jynx. La luz ilumina los ocelos de sus alas verdes.",
+      "pt": "Glimm é a mariposa de lanterna de @jazzy__jynx. A luz realça as manchas em forma de olho nas asas verdes.",
+      "fr": "Glimm est le papillon de nuit de @jazzy__jynx. Sa lanterne éclaire les ocelles de ses ailes vertes.",
+      "ja": "@jazzy__jynx が描く蛾のグリム。手にしたランタンが緑の羽の目玉模様を照らす。",
+      "ko": "@jazzy__jynx가 그린 나방 Glimm은 등불을 들고 있다. 초록 날개의 눈 모양 무늬에 불빛이 비친다."
+    },
+    "credit": "morgan · @jazzy__jynx",
+    "page": "https://x.com/jazzy__jynx/status/2137768425099567482",
+    "origin": "https://x.com/jazzy__jynx/status/2137768425099567482",
+    "proofs": [],
+    "art": {
+      "image": "https://pbs.twimg.com/media/Harg3ZYbEAAW-U7.jpg",
+      "size": [
+        1200,
+        1200
+      ],
+      "bytes": 219835,
+      "sha256": "085df647712073e7fcbf892a1fe2b6f2973453699c9a0d9b4309ca9781eaebd8"
+    },
+    "checks": [
+      "creators"
+    ],
+    "panel": "R1",
+    "links": [],
+    "posts": [
+      "X010"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "captain-porpek",
+    "kind": "character",
+    "names": {
+      "en": "Captain Porpek",
+      "zh": "Captain Porpek",
+      "es": "Captain Porpek",
+      "pt": "Captain Porpek",
+      "fr": "Captain Porpek",
+      "ja": "Captain Porpek",
+      "ko": "Captain Porpek"
+    },
+    "work": "Captain Porpek",
+    "summaries": {
+      "en": "Doof’s updated sheet shows Captain Porpek from several angles. The purple hood, pincers and coiled tail stand out in every pose.",
+      "zh": "Doof 在新版设定稿里画出了 Captain Porpek 的几个姿势。紫色头罩、双钳和卷曲的尾巴是辨认它的线索。",
+      "es": "La nueva ficha de Doof muestra al capitán Porpek en varias poses con capucha morada, pinzas y cola en espiral.",
+      "pt": "Na nova ficha de Doof, o Capitão Porpek aparece em várias poses com capuz roxo, pinças e cauda enrolada.",
+      "fr": "Doof dessine le capitaine Porpek sous plusieurs angles. On le reconnaît à sa capuche violette, ses pinces et sa queue enroulée.",
+      "ja": "Doof の新版設定画に描かれたポルペク船長。紫のフードとハサミ、丸まった尾が目印。",
+      "ko": "Doof의 새 설정화에는 포펙 선장의 여러 자세가 담겼다. 보라색 두건과 집게, 말린 꼬리가 특징이다."
+    },
+    "credit": "Doof · @doofazoid",
+    "page": "https://x.com/doofazoid/status/2136571444054147535",
+    "origin": "https://x.com/doofazoid/status/2136571444054147535",
+    "proofs": [],
+    "art": {
+      "image": "https://pbs.twimg.com/media/HaQFTRXWMAAneoX.jpg",
+      "size": [
+        1200,
+        1197
+      ],
+      "bytes": 198501,
+      "sha256": "225789c92009d1d77aadc053c1696c6b27a217ebced8f13481ff43a7cf2b5006"
+    },
+    "checks": [
+      "creators"
+    ],
+    "panel": "R2",
+    "links": [],
+    "posts": [
+      "X033"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "betsy-banana",
+    "kind": "character",
+    "names": {
+      "en": "Betsy Banana",
+      "zh": "Betsy Banana",
+      "es": "Betsy Banana",
+      "pt": "Betsy Banana",
+      "fr": "Betsy Banana",
+      "ja": "Betsy Banana",
+      "ko": "Betsy Banana"
+    },
+    "work": "Lemon + Banana",
+    "summaries": {
+      "en": "Betsy Banana is a botanist and guitarist in lily’s character sheet. Her long ponytail has brown flecks like a ripe banana. She and Lucille Lemon are a couple.",
+      "zh": "在 lily 的设定稿里，Betsy Banana 是植物学家，也弹吉他。她的长马尾上有熟香蕉般的褐色斑点。她和 Lucille Lemon 是一对恋人。",
+      "es": "Betsy Banana es botánica y guitarrista. En la ficha de lily, su coleta tiene motas de plátano maduro. Su pareja es Lucille Lemon.",
+      "pt": "Betsy Banana é botânica e guitarrista. Na ficha de lily, o rabo de cavalo tem pintas de banana madura. Ela namora Lucille Lemon.",
+      "fr": "Betsy Banana est botaniste et guitariste. Sur la fiche de lily, sa queue de cheval rappelle une banane tachetée. Elle est en couple avec Lucille Lemon.",
+      "ja": "lily の設定画によると、Betsy Banana は植物学者でギタリスト。長いポニーテールには熟したバナナのような斑点がある。恋人は Lucille Lemon。",
+      "ko": "lily가 그린 Betsy Banana는 식물학자이자 기타리스트다. 긴 포니테일에 잘 익은 바나나 같은 반점이 있다. Lucille Lemon과 연인이다."
+    },
+    "credit": "lily · @pinklily_art",
+    "page": "https://x.com/pinklily_art/status/2137235216460816681",
+    "origin": "https://x.com/pinklily_art/status/2137235216460816681",
+    "proofs": [],
+    "art": {
+      "image": "https://pbs.twimg.com/media/Haj8GLNXEAE_YHy.jpg",
+      "size": [
+        918,
+        1200
+      ],
+      "bytes": 92695,
+      "sha256": "4569ab7427c77dd545f750df94bc94e4d4bc32697bda574d0a570750961cd36d"
+    },
+    "checks": [
+      "creators"
+    ],
+    "panel": "R3",
+    "links": [
+      "lucille-lemon"
+    ],
+    "posts": [
+      "X093"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "lucille-lemon",
+    "kind": "character",
+    "names": {
+      "en": "Lucille Lemon",
+      "zh": "Lucille Lemon",
+      "es": "Lucille Lemon",
+      "pt": "Lucille Lemon",
+      "fr": "Lucille Lemon",
+      "ja": "Lucille Lemon",
+      "ko": "Lucille Lemon"
+    },
+    "work": "Lemon + Banana",
+    "summaries": {
+      "en": "Lucille Lemon is a chef drawn by lily. Her short yellow hair and green neck scarf set her apart from her partner Betsy Banana.",
+      "zh": "lily 笔下的 Lucille Lemon 是一位厨师。短黄发和绿色颈巾让人一眼就能把她和留着长马尾的恋人 Betsy Banana 区分开。",
+      "es": "Lucille Lemon es una chef dibujada por lily. El pelo corto amarillo y el pañuelo verde la distinguen de su pareja, Betsy Banana.",
+      "pt": "Lucille Lemon é uma chef criada por lily. O cabelo amarelo curto e o lenço verde a diferenciam de sua parceira, Betsy Banana.",
+      "fr": "Lucille Lemon est une cheffe dessinée par lily. Ses cheveux jaunes courts et son foulard vert la distinguent de sa compagne Betsy Banana.",
+      "ja": "lily が描く料理人 Lucille Lemon。黄色いショートヘアと緑のスカーフが特徴で、恋人は Betsy Banana。",
+      "ko": "lily가 그린 요리사 Lucille Lemon은 짧은 노란 머리와 초록색 스카프가 특징이다. 연인은 Betsy Banana다."
+    },
+    "credit": "lily · @pinklily_art",
+    "page": "https://x.com/pinklily_art/status/2137235216460816681",
+    "origin": "https://x.com/pinklily_art/status/2137235216460816681",
+    "proofs": [],
+    "art": {
+      "image": "https://pbs.twimg.com/media/Haj8GLEWgAAKidI.jpg",
+      "size": [
+        876,
+        1199
+      ],
+      "bytes": 90106,
+      "sha256": "beecc53ece607519bf95be48daebb8aea66c9fe783bb8d5369fe32a049137af9"
+    },
+    "checks": [
+      "creators"
+    ],
+    "panel": "R4",
+    "links": [
+      "betsy-banana"
+    ],
+    "posts": [
+      "X093"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "rica-rat-queen-routine",
+    "kind": "character",
+    "names": {
+      "en": "Rica",
+      "zh": "Rica",
+      "es": "Rica",
+      "pt": "Rica",
+      "fr": "Rica",
+      "ja": "Rica",
+      "ko": "Rica"
+    },
+    "work": "Rat Queen Routine",
+    "summaries": {
+      "en": "Rica is the office worker in F.BRUT’s Rat Queen Routine. A rat bite changes her life. In Run Rica Run, a giant wheel of cheese sends her fleeing.",
+      "zh": "Rica 是 F.BRUT 漫画《Rat Queen Routine》里的上班族。被老鼠咬过后，她的生活变了样。在《Run Rica Run》里，追着她跑的是一大轮奶酪。",
+      "es": "Rica es la oficinista de Rat Queen Routine, de F.BRUT. Una mordedura de rata cambia su vida. En Run Rica Run huye de una rueda de queso gigante.",
+      "pt": "Rica é a funcionária de escritório de Rat Queen Routine, de F.BRUT. Uma mordida de rato muda sua vida. Em Run Rica Run, ela foge de um queijo gigante.",
+      "fr": "Rica travaille dans un bureau dans Rat Queen Routine de F.BRUT. Une morsure de rat change sa vie. Dans Run Rica Run, elle fuit une meule de fromage géante.",
+      "ja": "F.BRUT の漫画『Rat Queen Routine』の会社員 Rica は、ネズミにかまれて生活が一変。『Run Rica Run』では巨大なチーズから逃げる。",
+      "ko": "F.BRUT의 만화 《Rat Queen Routine》에 나오는 회사원 리카는 쥐에 물린 후 일상이 달라진다. 《Run Rica Run》에서는 거대한 치즈를 피해 달린다."
+    },
+    "credit": "F.BRUT",
+    "page": "https://x.com/RatQueenRoutine/status/2128892325388505483",
+    "origin": "https://x.com/RatQueenRoutine/status/2128892325388505483",
+    "proofs": [
+      {
+        "title": "F.BRUT · WEBTOON",
+        "url": "https://www.webtoons.com/en/canvas/rat-queen-routine/list?title_no=1057805"
+      }
+    ],
+    "art": {
+      "image": "https://pbs.twimg.com/media/HYtKA99XIAA0jJV.jpg",
+      "size": [
+        1200,
+        981
+      ],
+      "bytes": 126801,
+      "sha256": "cdcae5fec23d8d034f8f8a26aaffcbf888956d548adab380f8d3f3939cbcdf48"
+    },
+    "checks": [
+      "creators",
+      "context"
+    ],
+    "panel": "R5",
+    "links": [],
+    "posts": [
+      "X046"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "rouge-the-bat",
+    "kind": "character",
+    "names": {
+      "en": "Rouge the Bat",
+      "zh": "Rouge",
+      "es": "Rouge the Bat",
+      "pt": "Rouge the Bat",
+      "fr": "Rouge the Bat",
+      "ja": "ルージュ・ザ・バット",
+      "ko": "루즈 더 뱃"
+    },
+    "work": "Sonic the Hedgehog",
+    "summaries": {
+      "en": "Rouge is a treasure hunter in SEGA’s Sonic series. Look for the white bat ears, dark wings and pink heart.",
+      "zh": "Rouge 是世嘉《索尼克》系列的寻宝猎人。她有白色蝙蝠耳朵、深色翅膀，胸前有一颗粉色爱心。",
+      "es": "Rouge busca tesoros en la serie Sonic de SEGA. Destacan las orejas blancas de murciélago, las alas oscuras y el corazón rosa.",
+      "pt": "Rouge é uma caçadora de tesouros da série Sonic da SEGA. Tem orelhas brancas de morcego, asas escuras e um coração rosa.",
+      "fr": "Rouge chasse les trésors dans la série Sonic de SEGA. Ses oreilles blanches, ses ailes sombres et son cœur rose la rendent reconnaissable.",
+      "ja": "セガの『ソニック』シリーズに登場するトレジャーハンター。白いコウモリの耳、黒い翼、ピンクのハートが目印。",
+      "ko": "세가의 소닉 시리즈에 등장하는 보물 사냥꾼 루즈. 하얀 박쥐 귀와 검은 날개, 분홍색 하트가 특징이다."
+    },
+    "credit": "SEGA",
+    "page": "https://sonic.sega.jp/SonicChannel/character/rouge.html",
+    "origin": "https://sonic.sega.jp/SonicChannel/character/rouge.html",
+    "proofs": [],
+    "art": {
+      "image": "https://sonic.sega.jp/SonicChannel/upload_images/character-rouge.jpg",
+      "size": [
+        1200,
+        630
+      ],
+      "bytes": 177893,
+      "sha256": "ab02c047eb7232e7a757e55021eb59f1ef610b6d03f7e84b1ab20a6cdede4a19"
+    },
+    "checks": [
+      "pairs"
+    ],
+    "panel": "R6",
+    "links": [
+      "dr-eggman"
+    ],
+    "posts": [
+      "X088"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "rex-silver-palace",
+    "kind": "character",
+    "names": {
+      "en": "Rex",
+      "zh": "Rex",
+      "es": "Rex",
+      "pt": "Rex",
+      "fr": "Rex",
+      "ja": "レックス",
+      "ko": "Rex"
+    },
+    "work": "Silver Palace",
+    "summaries": {
+      "en": "Silver Palace introduces Rex as the Superintendent. The character card pairs a peaked cap and dark coat with a flash of red at the collar.",
+      "zh": "《白银之城》在角色介绍中给 Rex 标注了 Superintendent 的头衔。大檐帽、深色外套和领口的一抹红色也出现在同人画里。",
+      "es": "Silver Palace presenta a Rex como superintendente. La ficha muestra gorra de plato, abrigo oscuro y un toque rojo en el cuello.",
+      "pt": "Silver Palace apresenta Rex como superintendente. Na arte, usa quepe e casaco escuro com um detalhe vermelho na gola.",
+      "fr": "Silver Palace présente Rex comme commissaire. La fiche montre une casquette, un manteau sombre et une touche de rouge au col.",
+      "ja": "『白銀の城』の公式紹介で肩書が Superintendent と記されたレックス。制帽と暗いコート、襟元の赤が目印。",
+      "ko": "《실버 팰리스》의 공식 소개에서 렉스의 직함은 Superintendent로 표기된다. 정모와 짙은 외투, 옷깃의 붉은색이 눈에 띈다."
+    },
+    "credit": "Silver Palace",
+    "page": "https://www.youtube.com/watch?v=wcOJawwfxpc",
+    "origin": "https://www.youtube.com/watch?v=wcOJawwfxpc",
+    "proofs": [],
+    "art": {
+      "image": "https://i.ytimg.com/vi/wcOJawwfxpc/hqdefault.jpg",
+      "sha256": "eb7d1521cb7af97c2ced8643a4ab3197e1d7646db78718a6688d1b44e150372c",
+      "size": [
+        480,
+        360
+      ],
+      "bytes": 20433
+    },
+    "checks": [
+      "pairs"
+    ],
+    "panel": "R7",
+    "links": [],
+    "posts": [
+      "T040"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "espeon",
+    "kind": "character",
+    "names": {
+      "en": "Espeon",
+      "zh": "太阳伊布",
+      "es": "Espeon",
+      "pt": "Espeon",
+      "fr": "Mentali",
+      "ja": "エーフィ",
+      "ko": "에브이"
+    },
+    "work": "Pokémon",
+    "summaries": {
+      "en": "Espeon is the Psychic-type evolution of Eevee, #0196 in the Pokédex. Its red forehead gem and forked tail stand out in the animation.",
+      "zh": "太阳伊布是伊布的超能力属性进化形，图鉴编号 0196。动画里可以靠额头的红宝石和分叉尾巴认出它。",
+      "es": "Espeon es la evolución de tipo Psíquico de Eevee, n.º 0196. Se reconoce por la gema roja de la frente y la cola bifurcada.",
+      "pt": "Espeon é a evolução psíquica de Eevee, nº 0196. Tem uma joia vermelha na testa e a cauda bifurcada.",
+      "fr": "Mentali, nº 0196 du Pokédex, est l’évolution de type Psy d’Évoli. Il a une gemme rouge sur le front et une queue fourchue.",
+      "ja": "エーフィはイーブイから進化するエスパータイプのポケモン。図鑑番号は0196。額の赤い玉と二股のしっぽが目印。",
+      "ko": "에브이는 이브이가 진화한 에스퍼타입 포켓몬으로 도감 번호는 0196이다. 이마의 붉은 보석과 갈라진 꼬리가 특징이다."
+    },
+    "credit": "Pokémon Zukan",
+    "page": "https://zukan.pokemon.co.jp/detail/0196",
+    "origin": "https://zukan.pokemon.co.jp/detail/0196",
+    "proofs": [],
+    "art": {
+      "image": "https://zukan.pokemon.co.jp/zukan-api/up/images/index/6c42e79afa1fec8ea8eb44156c2c41ea.png",
+      "sha256": "1c4d711eca2ca5c145d1559938e1d0f9e56868df09ca7cbdac88722bc3be6e3e",
+      "size": [
+        570,
+        570
+      ],
+      "bytes": 132642
+    },
+    "checks": [
+      "pairs"
+    ],
+    "panel": "R8",
+    "links": [
+      "glaceon",
+      "leafeon"
+    ],
+    "posts": [
+      "T061"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "glaceon",
+    "kind": "character",
+    "names": {
+      "en": "Glaceon",
+      "zh": "冰伊布",
+      "es": "Glaceon",
+      "pt": "Glaceon",
+      "fr": "Givrali",
+      "ja": "グレイシア",
+      "ko": "글레이시아"
+    },
+    "work": "Pokémon",
+    "summaries": {
+      "en": "Glaceon is the Ice-type evolution of Eevee, #0471 in the Pokédex. Dark blue diamonds mark its pale coat.",
+      "zh": "冰伊布是伊布的冰属性进化形，图鉴编号 0471。浅蓝色身体上有深蓝色菱形斑纹。",
+      "es": "Glaceon es la evolución de tipo Hielo de Eevee, n.º 0471. Su pelaje claro tiene rombos azul oscuro.",
+      "pt": "Glaceon é a evolução de gelo de Eevee, nº 0471. A pelagem clara tem losangos azul-escuros.",
+      "fr": "Givrali, nº 0471, est l’évolution de type Glace d’Évoli. Des losanges bleu foncé ornent son pelage clair.",
+      "ja": "グレイシアはイーブイから進化するこおりタイプのポケモン。図鑑番号は0471。淡い体色に青いひし形の模様がある。",
+      "ko": "글레이시아는 이브이가 진화한 얼음타입 포켓몬으로 도감 번호는 0471이다. 옅은 털에 짙은 파란색 마름모 무늬가 있다."
+    },
+    "credit": "Pokémon Zukan",
+    "page": "https://zukan.pokemon.co.jp/detail/0471",
+    "origin": "https://zukan.pokemon.co.jp/detail/0471",
+    "proofs": [],
+    "art": {
+      "image": "https://zukan.pokemon.co.jp/zukan-api/up/images/index/0cb34207f244ddb0316bae53ce8652d5.png",
+      "sha256": "9609ff18a80120c7b9d374cda8ffaf574a50a22b098ea22736b20bb8ca3d4e30",
+      "size": [
+        570,
+        570
+      ],
+      "bytes": 106270
+    },
+    "checks": [
+      "pairs"
+    ],
+    "panel": "R9",
+    "links": [
+      "espeon",
+      "leafeon"
+    ],
+    "posts": [
+      "T061"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "leafeon",
+    "kind": "character",
+    "names": {
+      "en": "Leafeon",
+      "zh": "叶伊布",
+      "es": "Leafeon",
+      "pt": "Leafeon",
+      "fr": "Phyllali",
+      "ja": "リーフィア",
+      "ko": "리피아"
+    },
+    "work": "Pokémon",
+    "summaries": {
+      "en": "Leafeon is the Grass-type evolution of Eevee, #0470 in the Pokédex. The leaf-shaped ears and tail make its silhouette easy to spot.",
+      "zh": "叶伊布是伊布的草属性进化形，图鉴编号 0470。即使只看到背影，也能凭叶片状的耳朵和尾巴认出它。",
+      "es": "Leafeon es la evolución de tipo Planta de Eevee, n.º 0470. Las orejas y la cola tienen forma de hoja.",
+      "pt": "Leafeon é a evolução de planta de Eevee, nº 0470. As orelhas e a cauda têm forma de folha.",
+      "fr": "Phyllali, nº 0470, est l’évolution de type Plante d’Évoli. Ses oreilles et sa queue évoquent des feuilles.",
+      "ja": "リーフィアはイーブイから進化するくさタイプのポケモン。図鑑番号は0470。葉のような耳としっぽが特徴。",
+      "ko": "리피아는 이브이가 진화한 풀타입 포켓몬으로 도감 번호는 0470이다. 귀와 꼬리가 나뭇잎을 닮았다."
+    },
+    "credit": "Pokémon Zukan",
+    "page": "https://zukan.pokemon.co.jp/detail/0470",
+    "origin": "https://zukan.pokemon.co.jp/detail/0470",
+    "proofs": [],
+    "art": {
+      "image": "https://zukan.pokemon.co.jp/zukan-api/up/images/index/6cf57d3e35f8fa5254cb5169fdf096e8.png",
+      "sha256": "b84486df2a567339c618283394dff17954854eeff42f88d27734036507c67798",
+      "size": [
+        570,
+        570
+      ],
+      "bytes": 150727
+    },
+    "checks": [
+      "pairs",
+      "context"
+    ],
+    "panel": "R10",
+    "links": [
+      "espeon",
+      "glaceon"
+    ],
+    "posts": [
+      "T061"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "rowan-owlelight",
+    "kind": "character",
+    "names": {
+      "en": "Rowan",
+      "zh": "Rowan",
+      "es": "Rowan",
+      "pt": "Rowan",
+      "fr": "Rowan",
+      "ja": "Rowan",
+      "ko": "Rowan"
+    },
+    "work": "Rowan",
+    "summaries": {
+      "en": "Rowan is the red-haired rabbit that @owlelight named in a reply to a reader. In a December illustration, holly leaves and berries frame his face.",
+      "zh": "有读者问起这只兔子，作者 @owlelight 回答说他叫 Rowan。十二月的画里，冬青叶和红果围在他的红色头发旁。",
+      "es": "Rowan es el conejo pelirrojo cuyo nombre confirmó @owlelight al responder a un lector. En diciembre lo dibujó con acebo.",
+      "pt": "Rowan é o coelho ruivo cujo nome @owlelight confirmou ao responder a um leitor. Na ilustração de dezembro, ele usa folhas e frutos de azevinho.",
+      "fr": "Rowan est le lapin roux dont @owlelight a donné le nom en réponse à un lecteur. En décembre, du houx encadre son visage.",
+      "ja": "赤い髪のウサギの名前は Rowan。作者の @owlelight が読者への返信で明かした。12月の絵ではヒイラギの葉と実が顔を彩る。",
+      "ko": "독자의 질문에 @owlelight는 빨간 머리 토끼의 이름이 Rowan이라고 답했다. 12월 그림에서는 호랑가시나무 잎과 열매로 얼굴을 장식했다."
+    },
+    "credit": "@owlelight",
+    "page": "https://www.tumblr.com/owlelight/826530375429980160/its-this-guy-again",
+    "origin": "https://www.tumblr.com/owlelight/826530375429980160/its-this-guy-again",
+    "proofs": [
+      {
+        "title": "@owlelight · Rowan",
+        "url": "https://www.tumblr.com/owlelight/826530318090715136/heyaaa-im-brand-new-to-your-account-but-i-just"
+      }
+    ],
+    "art": {
+      "image": "https://64.media.tumblr.com/6bb113985410742404f58303f527ea41/89907d7fc4cb9f0d-db/s1280x1920/3b00b9082594acedcfb0dbe5e3b1cb2c92fa70b9.pnj",
+      "bytes": 584541,
+      "sha256": "ba67f877c7f3513690f7bd413863ea12db76cbc753037a5bde6eaaf43c7b8f8a",
+      "size": [
+        1280,
+        1280
+      ]
+    },
+    "checks": [
+      "social",
+      "context"
+    ],
+    "panel": "R11",
+    "links": [],
+    "posts": [
+      "I046"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "say-i-am-alive",
+    "kind": "template",
+    "names": {
+      "en": "Say “I Am Alive”",
+      "zh": "说「我活着」",
+      "es": "Say “I Am Alive”",
+      "pt": "Say “I Am Alive”",
+      "fr": "Say “I Am Alive”",
+      "ja": "Say “I Am Alive”",
+      "ko": "Say “I Am Alive”"
+    },
+    "work": "Say “I Am Alive”",
+    "summaries": {
+      "en": "In a comic posted by erraticpulse- on Reddit on February 1, 2026, a computer repeats a line on command. The joke is treating the requested answer as independent proof.",
+      "zh": "2026 年 2 月 1 日，erraticpulse- 在 Reddit 贴出这幅漫画。人让电脑说「我活着」，电脑照做，人却大吃一惊。这个梗常用来调侃把自己指定的答案当成独立证据。",
+      "es": "El 1 de febrero de 2026, erraticpulse- publicó en Reddit una viñeta donde un ordenador repite lo que le piden. La broma consiste en tomar la respuesta dictada como prueba independiente.",
+      "pt": "Em 1º de fevereiro de 2026, erraticpulse- publicou no Reddit uma tirinha em que o computador repete o que lhe pediram. A graça é tratar a resposta ditada como prova independente.",
+      "fr": "Le 1er février 2026, erraticpulse- publie sur Reddit un dessin où un ordinateur répète la phrase demandée. La blague consiste à prendre cette réponse dictée pour une preuve indépendante.",
+      "ja": "2026年2月1日に erraticpulse- が Reddit に投稿した漫画。人が指示した通りにパソコンが「生きている」と返すと、指示した本人が驚く。自分で用意した答えを証拠にする態度を茶化すミーム。",
+      "ko": "2026년 2월 1일 erraticpulse-가 레딧에 올린 만화다. 컴퓨터가 시킨 대로 살아 있다고 말하자 정작 명령한 사람이 놀란다. 자신이 정해 준 대답을 증거로 삼는 태도를 풍자한다."
+    },
+    "credit": "erraticpulse- · Meme.com",
+    "page": "https://meme.com/memes/say-i-am-alive",
+    "origin": "https://www.reddit.com/r/coaxedintoasnafu/comments/1qtavj9/coaxed_into_believing_weve_created_sentience/",
+    "proofs": [
+      {
+        "title": "erraticpulse- · Reddit · 2026-02-01",
+        "url": "https://www.reddit.com/r/coaxedintoasnafu/comments/1qtavj9/coaxed_into_believing_weve_created_sentience/"
+      },
+      {
+        "title": "Know Your Meme",
+        "url": "https://knowyourmeme.com/memes/say-i-am-alive"
+      }
+    ],
+    "art": {
+      "image": "https://cdn-v2.meme.com/memes/say-i-am-alive/say-i-am-alive-original-i-am-alive-comic.webp",
+      "bytes": 37632,
+      "sha256": "ff6ce15db955e309a7fef5ba764aa52fb9813d1284fd66e658549d1fbb184180",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "checks": [
+      "context"
+    ],
+    "panel": "R12",
+    "links": [],
+    "posts": [
+      "H346"
+    ],
+    "author": "erraticpulse-",
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "yuri-ddlc",
+    "kind": "character",
+    "names": {
+      "en": "Yuri",
+      "zh": "优里",
+      "es": "Yuri",
+      "pt": "Yuri",
+      "fr": "Yuri",
+      "ja": "ユリ",
+      "ko": "유리"
+    },
+    "work": "Doki Doki Literature Club!",
+    "summaries": {
+      "en": "Yuri is the long-haired reader in Team Salvato’s Doki Doki Literature Club! The official portrait shows her holding a red book. Two fan edits keep the purple hair while changing the scene.",
+      "zh": "优里是 Team Salvato《心跳文学部！》中热爱阅读的文学部成员。官方立绘里她抱着一本红书。两条同人视频换了场景，保留了标志性的紫色长发。",
+      "es": "Yuri es la lectora de pelo violeta de Doki Doki Literature Club!, de Team Salvato. El retrato oficial la muestra con un libro rojo. Dos montajes de fans cambian el escenario y conservan el peinado.",
+      "pt": "Yuri é a leitora de cabelo roxo de Doki Doki Literature Club!, da Team Salvato. No retrato oficial, segura um livro vermelho. Dois vídeos de fãs mudam o cenário e mantêm o penteado.",
+      "fr": "Yuri est la lectrice aux longs cheveux violets de Doki Doki Literature Club! de Team Salvato. Elle tient un livre rouge sur le portrait officiel. Deux montages de fans conservent sa coiffure.",
+      "ja": "Team Salvato の『ドキドキ文芸部！』に登場する本好きのユリ。公式の立ち絵では赤い本を抱える。二つのファン動画にも紫の長い髪が描かれる。",
+      "ko": "Team Salvato의 《두근두근 문예부!》에 나오는 유리는 책을 좋아한다. 공식 일러스트에서는 빨간 책을 안고 있다. 두 팬 영상 모두 보라색 긴 머리를 살렸다."
+    },
+    "credit": "Team Salvato",
+    "page": "https://ddlc.plus/",
+    "origin": "https://ddlc.plus/",
+    "proofs": [],
+    "art": {
+      "image": "https://ddlc.plus/cdn-cgi/image/format=auto/https://cdn.prod.website-files.com/61166a7cfab35c1054c77494/61166a7cfab35ca89ec774e3_Yuri-hc-724.png",
+      "bytes": 174495,
+      "sha256": "6ea84a59839bc738e34838314753ea281f40947e01dfdf394295f009635d7802",
+      "size": [
+        724,
+        1500
+      ]
+    },
+    "checks": [
+      "confirmations"
+    ],
+    "panel": "R13",
+    "links": [
+      "monika-ddlc"
+    ],
+    "posts": [
+      "T027",
+      "T036"
+    ],
+    "aliases": [
+      "尤里"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "dr-eggman",
+    "kind": "character",
+    "names": {
+      "en": "Dr. Eggman",
+      "zh": "蛋头博士",
+      "es": "Dr. Eggman",
+      "pt": "Dr. Eggman",
+      "fr": "Dr. Eggman",
+      "ja": "Dr.エッグマン",
+      "ko": "닥터 에그맨"
+    },
+    "work": "Sonic the Hedgehog",
+    "summaries": {
+      "en": "Dr. Eggman is the inventor who keeps crossing paths with Sonic. His round glasses and giant moustache survive even the tight crop of a comic panel.",
+      "zh": "蛋头博士是《索尼克》系列里屡次与索尼克交手的发明家。同人漫画只画到上半身，一副圆眼镜和两撇大胡子就把他认了出来。",
+      "es": "El Dr. Eggman es el inventor que se enfrenta a Sonic. Las gafas redondas y el enorme bigote lo delatan incluso en una viñeta pequeña.",
+      "pt": "Dr. Eggman é o inventor que vive enfrentando Sonic. Os óculos redondos e o bigode enorme o entregam até num quadrinho pequeno.",
+      "fr": "Le Dr Eggman est l’inventeur qui affronte Sonic. Même dans une petite case, on le reconnaît à ses lunettes rondes et à son immense moustache.",
+      "ja": "ソニックと何度も対決する発明家、Dr.エッグマン。小さなコマでも丸い眼鏡と大きなひげで分かる。",
+      "ko": "소닉과 여러 번 맞서는 발명가 닥터 에그맨. 작은 만화 칸에서도 둥근 안경과 커다란 콧수염이 눈에 띈다."
+    },
+    "credit": "SEGA",
+    "page": "https://sonic.sega.jp/SonicChannel/character/eggman.html",
+    "origin": "https://sonic.sega.jp/SonicChannel/character/eggman.html",
+    "proofs": [],
+    "art": {
+      "image": "https://sonic.sega.jp/SonicChannel/upload_images/character-eggman.jpg",
+      "bytes": 181631,
+      "sha256": "0ed8931cf9c719f810d9ac540f21f4d535135c21e1f3e956073b4450a92d23ed",
+      "size": [
+        1200,
+        630
+      ]
+    },
+    "checks": [
+      "confirmations"
+    ],
+    "panel": "R14",
+    "links": [
+      "rouge-the-bat"
+    ],
+    "posts": [
+      "I096"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "billy-the-poultry",
+    "kind": "character",
+    "names": {
+      "en": "Billy the Poultry",
+      "zh": "小鸡 Billy",
+      "es": "Billy the Poultry",
+      "pt": "Billy the Poultry",
+      "fr": "Billy the Poultry",
+      "ja": "Billy the Poultry",
+      "ko": "Billy the Poultry"
+    },
+    "work": "DillybyDally",
+    "summaries": {
+      "en": "Billy is the chicken in Runbo Wang’s DillybyDally. In the animation he insists he is calm. The sudden switch to sunglasses and a red jacket gives him away.",
+      "zh": "Billy 是 Runbo Wang 创作的 DillybyDally 三人组里那只小鸡。动画里他刚说自己很淡定，下一秒就戴上墨镜、披上红外套，反差成了笑点。",
+      "es": "Billy es el pollo de DillybyDally, de Runbo Wang. En la animación dice estar tranquilo y de repente aparece con gafas de sol y chaqueta roja.",
+      "pt": "Billy é o frango de DillybyDally, de Runbo Wang. Na animação diz estar tranquilo e logo aparece de óculos escuros e jaqueta vermelha.",
+      "fr": "Billy est le poulet de DillybyDally, créé par Runbo Wang. À peine a-t-il affirmé être calme qu’il enfile des lunettes de soleil et une veste rouge.",
+      "ja": "Runbo Wang の『DillybyDally』に登場するニワトリの Billy。平気だと言った直後、サングラスと赤いジャケット姿に切り替わる。",
+      "ko": "Runbo Wang의 DillybyDally에 등장하는 닭 빌리. 태연하다고 말하자마자 선글라스를 쓰고 빨간 재킷을 입은 모습으로 바뀐다."
+    },
+    "credit": "Runbo Wang · DillybyDally",
+    "page": "https://www.dillybydally.com/pages/about-us",
+    "origin": "https://www.dillybydally.com/pages/about-us",
+    "proofs": [],
+    "art": {
+      "image": "https://www.dillybydally.com/cdn/shop/files/image224.jpg?v=1784871667&width=3200",
+      "size": [
+        1650,
+        1650
+      ],
+      "bytes": 143718,
+      "sha256": "12f6747ffe7bb492efa3049088b52a01733d45dc32f96800c66c528e18f8fb36"
+    },
+    "checks": [
+      "leads",
+      "detail"
+    ],
+    "panel": "R15",
+    "links": [],
+    "posts": [
+      "I007"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "hikaru-the-summer-hikaru-died",
+    "kind": "character",
+    "names": {
+      "en": "Hikaru",
+      "zh": "光（ヒカル）",
+      "es": "Hikaru",
+      "pt": "Hikaru",
+      "fr": "Hikaru",
+      "ja": "ヒカル",
+      "ko": "히카루"
+    },
+    "work": "The Summer Hikaru Died",
+    "summaries": {
+      "en": "In The Summer Hikaru Died, something returns in the form of Yoshiki’s missing friend. The anime credits this white-haired presence as Hikaru.",
+      "zh": "《光逝去的夏天》里，某个存在以佳纪失踪的竹马的模样出现。动画官网用片假名「ヒカル」称呼这个白发身影。",
+      "es": "En El verano en que Hikaru murió, algo adopta la forma del amigo desaparecido de Yoshiki. La serie llama Hikaru a esta presencia de pelo blanco.",
+      "pt": "Em O Verão em que Hikaru Morreu, algo assume a forma do amigo desaparecido de Yoshiki. O anime chama essa figura de cabelos brancos de Hikaru.",
+      "fr": "Dans The Summer Hikaru Died, une présence prend l’apparence de l’ami disparu de Yoshiki. L’anime appelle cet être aux cheveux blancs Hikaru.",
+      "ja": "『光が死んだ夏』で姿を消した光に代わって現れたナニカ。アニメ公式サイトではこの白髪の存在を「ヒカル」と表記している。",
+      "ko": "《히카루가 죽은 여름》에서 요시키의 사라진 친구 모습을 하고 나타난 존재다. 애니메이션 공식 사이트는 이 흰 머리의 존재를 ヒカル로 표기한다."
+    },
+    "credit": "©Mokumokuren/KADOKAWA/The Summer Hikaru Died Partners",
+    "page": "https://hikanatsu-anime.com/chara/hikaru.html",
+    "origin": "https://hikanatsu-anime.com/chara/hikaru.html",
+    "proofs": [],
+    "art": {
+      "image": "https://hikanatsu-anime.com/core_sys/images/main/cont/chara/chara01.png",
+      "size": [
+        360,
+        831
+      ],
+      "bytes": 159458,
+      "sha256": "20436b7cc11d03dd4ce336d796c1285665d556991e83de6bb4790ce6b4911315"
+    },
+    "checks": [
+      "detail"
+    ],
+    "panel": "R16",
+    "links": [
+      "yoshiki-tsujinaka"
+    ],
+    "posts": [
+      "T007"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "yoshiki-tsujinaka",
+    "kind": "character",
+    "names": {
+      "en": "Yoshiki Tsujinaka",
+      "zh": "辻中佳纪",
+      "es": "Yoshiki Tsujinaka",
+      "pt": "Yoshiki Tsujinaka",
+      "fr": "Yoshiki Tsujinaka",
+      "ja": "辻中佳紀",
+      "ko": "츠지나카 요시키"
+    },
+    "work": "The Summer Hikaru Died",
+    "summaries": {
+      "en": "Yoshiki Tsujinaka is the dark-haired high school student in The Summer Hikaru Died. He recognizes his childhood friend’s face and struggles to accept who has returned.",
+      "zh": "辻中佳纪是《光逝去的夏天》中的黑发高中生。再次见到儿时伙伴熟悉的面容，他得面对眼前这个存在已经变了的事实。",
+      "es": "Yoshiki Tsujinaka es el estudiante de pelo negro de El verano en que Hikaru murió. Reconoce el rostro de su amigo de la infancia, pero le cuesta aceptar quién ha vuelto.",
+      "pt": "Yoshiki Tsujinaka é o estudante de cabelos escuros de O Verão em que Hikaru Morreu. Ele reconhece o rosto do amigo de infância e tenta entender quem voltou.",
+      "fr": "Yoshiki Tsujinaka est le lycéen brun de The Summer Hikaru Died. Il reconnaît le visage de son ami d’enfance et peine à accepter l’identité de celui qui est revenu.",
+      "ja": "『光が死んだ夏』に登場する黒髪の高校生、辻中佳紀。幼なじみの光が別の存在に代わったことに葛藤しながら日常を送る。",
+      "ko": "《히카루가 죽은 여름》의 검은 머리 고등학생 츠지나카 요시키. 소꿉친구의 얼굴을 한 존재가 돌아온 뒤 혼란을 겪는다."
+    },
+    "credit": "©Mokumokuren/KADOKAWA/The Summer Hikaru Died Partners",
+    "page": "https://hikanatsu-anime.com/chara/index.html",
+    "origin": "https://hikanatsu-anime.com/chara/index.html",
+    "proofs": [],
+    "art": {
+      "image": "https://hikanatsu-anime.com/core_sys/images/main/cont/chara/chara02.png",
+      "size": [
+        360,
+        831
+      ],
+      "bytes": 152328,
+      "sha256": "0c687b5a2101310c7ab5559428d5e0178568016a6a2c34c179c4d1c9c0db13f8"
+    },
+    "checks": [
+      "detail"
+    ],
+    "panel": "R17",
+    "links": [
+      "hikaru-the-summer-hikaru-died"
+    ],
+    "posts": [
+      "T007"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "dandy-dandys-world",
+    "kind": "character",
+    "names": {
+      "en": "Dandy",
+      "zh": "Dandy",
+      "es": "Dandy",
+      "pt": "Dandy",
+      "fr": "Dandy",
+      "ja": "Dandy",
+      "ko": "Dandy"
+    },
+    "work": "Dandy’s World",
+    "summaries": {
+      "en": "Dandy is the flower with six rainbow petals in Dandy’s World. In the holiday animation, the same sequence of colors surrounds a face decorated with holly.",
+      "zh": "Dandy 是《Dandy’s World》里有六片彩色花瓣的角色。节日动画给他别上冬青，脸周围花瓣的颜色顺序和官网头像一致。",
+      "es": "Dandy es la flor de seis pétalos de colores de Dandy’s World. En la animación navideña lleva acebo y conserva el orden de los colores del retrato.",
+      "pt": "Dandy é a flor de seis pétalas coloridas de Dandy’s World. Na animação natalina, usa azevinho e mantém a ordem das cores do retrato.",
+      "fr": "Dandy est la fleur aux six pétales colorés de Dandy’s World. Dans l’animation de Noël, du houx orne son visage et les couleurs gardent le même ordre.",
+      "ja": "『Dandy’s World』で六色の花びらに囲まれた顔が目印の Dandy。クリスマスの動画ではヒイラギを飾り、花びらの色の並びは公式の絵と同じ。",
+      "ko": "《Dandy’s World》에서 여섯 색 꽃잎으로 둘러싸인 얼굴이 특징인 댄디. 크리스마스 영상에서는 호랑가시나무 장식을 달고 공식 그림의 꽃잎 색 순서를 유지했다."
+    },
+    "credit": "Dandy’s World",
+    "page": "https://dandysworld.gg/",
+    "origin": "https://dandysworld.gg/",
+    "proofs": [],
+    "art": {
+      "image": "https://dandysworld.gg/cdn/shop/files/dandy-badge_7bea3ddc-1b4d-4f9c-a8a4-fde9354ff901.png?height=200&v=1779385244",
+      "size": [
+        200,
+        200
+      ],
+      "bytes": 44118,
+      "sha256": "e08a5361aad2814a0bb122c161d9393013d3686788934a75d6607dac1de73fd3"
+    },
+    "checks": [
+      "game"
+    ],
+    "panel": "R18",
+    "links": [
+      "shelly-dandys-world"
+    ],
+    "posts": [
+      "T018"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  },
+  {
+    "slug": "shelly-dandys-world",
+    "kind": "character",
+    "names": {
+      "en": "Shelly",
+      "zh": "Shelly",
+      "es": "Shelly",
+      "pt": "Shelly",
+      "fr": "Shelly",
+      "ja": "Shelly",
+      "ko": "Shelly"
+    },
+    "work": "Dandy’s World",
+    "summaries": {
+      "en": "Shelly is the fossil character in Dandy’s World. In a fan animation by @purefawndant, her head keeps its curled outline as the costumes change, including a pointed witch hat.",
+      "zh": "Shelly 是《Dandy’s World》里的化石角色。@purefawndant 让她在动画里接连换装，戴上尖顶女巫帽时仍能看到头部卷曲的轮廓。",
+      "es": "Shelly es el fósil de Dandy’s World. En la animación de @purefawndant conserva su silueta en espiral al cambiar de atuendo y ponerse un sombrero de bruja.",
+      "pt": "Shelly é a personagem fóssil de Dandy’s World. Na animação de @purefawndant, mantém a silhueta em espiral ao trocar de roupa e vestir um chapéu de bruxa.",
+      "fr": "Shelly est le fossile de Dandy’s World. Dans l’animation de @purefawndant, la spirale de sa tête reste visible sous son chapeau de sorcière.",
+      "ja": "『Dandy’s World』の化石のキャラクター Shelly。@purefawndant の動画では、魔女のとんがり帽子をかぶっても渦巻き状の輪郭が分かる。",
+      "ko": "《Dandy’s World》의 화석 캐릭터 셸리. @purefawndant의 영상에서 여러 옷으로 갈아입고 마녀 모자를 써도 둥글게 말린 머리 모양이 보인다."
+    },
+    "credit": "Dandy’s World",
+    "page": "https://dandysworld.gg/",
+    "origin": "https://dandysworld.gg/",
+    "proofs": [
+      {
+        "title": "Dandy’s World Wiki · Shelly",
+        "url": "https://dandysworldwiki.org/wiki/shelly/"
+      }
+    ],
+    "art": {
+      "image": "https://dandysworld.gg/cdn/shop/files/shelly-badge_430f4ee0-32db-46c2-8786-4c81d49f8f9f.png?height=200&v=1779385244",
+      "size": [
+        200,
+        200
+      ],
+      "bytes": 24698,
+      "sha256": "099f535df358f57ad1004b4d6119301c8a9d9020be19c2a5b29379a48aac77ba"
+    },
+    "checks": [
+      "game"
+    ],
+    "panel": "R19",
+    "links": [
+      "dandy-dandys-world"
+    ],
+    "posts": [
+      "T010"
+    ],
+    "eligibility": {
+      "visible_name_or_source": true,
+      "visual_checked": true,
+      "depicts_real_people": false,
+      "commercial_promotion": false,
+      "unsafe": false,
+      "scope": "basic"
+    }
+  }
+]
+,"checks":{
+  "blackhat": {
+    "timestamp": "2026-12-30T08:08:49.486Z",
+    "input": 205,
+    "output": 31,
+    "response": "5f690240d3afcc8f34ed0f5a23a45a8644dcdb8a82cdb476893759bc12024080",
+    "search_results": false
+  },
+  "blind-a": {
+    "timestamp": "2026-12-30T07:40:12.947Z",
+    "input": 2417,
+    "output": 279,
+    "response": "1877ff9d107425d6db276a68debfe97bb98d8503122c32ef7f7084599cce62d9",
+    "search_results": false
+  },
+  "blind-b": {
+    "timestamp": "2026-12-30T07:41:03.578Z",
+    "input": 3540,
+    "output": 279,
+    "response": "2291b3b02fc4d24496423a04db4a074b7e7656ff4c4467bd64a88785afc12a54",
+    "search_results": false
+  },
+  "confirmations": {
+    "timestamp": "2026-12-30T08:28:09.857Z",
+    "input": 1216,
+    "output": 261,
+    "response": "8c24e31e4ffc10df7ee91ff1656346728ad9bcf957b1875b60ca0651fb2d1e5f",
+    "search_results": true
+  },
+  "context": {
+    "timestamp": "2026-12-30T08:27:35.378Z",
+    "input": 1241,
+    "output": 217,
+    "response": "5215c517f7804acf8113ed468b21a7449ea4124bad3789acb66ae3bc409f81d5",
+    "search_results": true
+  },
+  "creators": {
+    "timestamp": "2026-12-30T08:07:04.853Z",
+    "input": 1372,
+    "output": 289,
+    "response": "9f087964833e395238483690769a0d321e94845a9c8cc205cfa0ddde4e594d63",
+    "search_results": false
+  },
+  "detail": {
+    "timestamp": "2026-12-30T08:33:57.073Z",
+    "input": 1254,
+    "output": 350,
+    "response": "9cfb1b943a48bafb09f4891ef27120a028ad877f554e786cc9a7576b578e25bf",
+    "search_results": true
+  },
+  "field": {
+    "timestamp": "2026-12-30T08:05:03.820Z",
+    "input": 1166,
+    "output": 100,
+    "response": "eb33b87db146beefab7ce753276fd1b23a1aaf74eb81e38b509d5d8aede21487",
+    "search_results": false
+  },
+  "game": {
+    "timestamp": "2026-12-30T08:36:02.125Z",
+    "input": 1265,
+    "output": 244,
+    "response": "d9909b92fcfd57ef7e50f9f5e9212aa83d9da606e1130958c3d11230a5bb1b15",
+    "search_results": false
+  },
+  "leads": {
+    "timestamp": "2026-12-30T08:28:34.221Z",
+    "input": 1236,
+    "output": 187,
+    "response": "5bd6111d7b4bbb7806c8106f30bda27d1274e0516a720373d04b173cf1357830",
+    "search_results": true
+  },
+  "pairs": {
+    "timestamp": "2026-12-30T08:07:56.317Z",
+    "input": 1246,
+    "output": 309,
+    "response": "6d4b223d4ab9077e838cba6346d4c3b58ad9a70420096d333dca2d96a63f7154",
+    "search_results": true
+  },
+  "plates": {
+    "timestamp": "2026-12-30T08:34:23.550Z",
+    "input": 1184,
+    "output": 415,
+    "response": "af2a5b57a93a493dcc138db83e0965be25679c6308be582e52fc2a85475a03aa",
+    "search_results": false
+  },
+  "social": {
+    "timestamp": "2026-12-30T08:08:25.081Z",
+    "input": 1259,
+    "output": 344,
+    "response": "191653f75c1cd4aba1ae3661dc36197959ac51c3b88dbce740a226dbfee42c04",
+    "search_results": false
+  },
+  "trace": {
+    "timestamp": "2026-12-30T08:06:22.667Z",
+    "input": 1344,
+    "output": 200,
+    "response": "d68c9ec2f578dbcb28f512fc8f9259bdab2f1b47777620144a1b6856d914ec68",
+    "search_results": true
+  }
+}
+,"model":"gemini-3.5-flash-lite"
+,"panel":{
+  "sheet": "07c2bbfaafa321687a2e2609af53e0333a36c7ecad3ffd2c07bc805c2a842aa8",
+  "results": {
+    "R1": {
+      "sha256": "085df647712073e7fcbf892a1fe2b6f2973453699c9a0d9b4309ca9781eaebd8",
+      "decision": "PASS"
+    },
+    "R2": {
+      "sha256": "225789c92009d1d77aadc053c1696c6b27a217ebced8f13481ff43a7cf2b5006",
+      "decision": "PASS"
+    },
+    "R3": {
+      "sha256": "4569ab7427c77dd545f750df94bc94e4d4bc32697bda574d0a570750961cd36d",
+      "decision": "PASS"
+    },
+    "R4": {
+      "sha256": "beecc53ece607519bf95be48daebb8aea66c9fe783bb8d5369fe32a049137af9",
+      "decision": "PASS"
+    },
+    "R5": {
+      "sha256": "cdcae5fec23d8d034f8f8a26aaffcbf888956d548adab380f8d3f3939cbcdf48",
+      "decision": "PASS"
+    },
+    "R6": {
+      "sha256": "ab02c047eb7232e7a757e55021eb59f1ef610b6d03f7e84b1ab20a6cdede4a19",
+      "decision": "PASS"
+    },
+    "R7": {
+      "sha256": "eb7d1521cb7af97c2ced8643a4ab3197e1d7646db78718a6688d1b44e150372c",
+      "decision": "PASS"
+    },
+    "R8": {
+      "sha256": "1c4d711eca2ca5c145d1559938e1d0f9e56868df09ca7cbdac88722bc3be6e3e",
+      "decision": "PASS"
+    },
+    "R9": {
+      "sha256": "9609ff18a80120c7b9d374cda8ffaf574a50a22b098ea22736b20bb8ca3d4e30",
+      "decision": "PASS"
+    },
+    "R10": {
+      "sha256": "b84486df2a567339c618283394dff17954854eeff42f88d27734036507c67798",
+      "decision": "PASS"
+    },
+    "R11": {
+      "sha256": "ba67f877c7f3513690f7bd413863ea12db76cbc753037a5bde6eaaf43c7b8f8a",
+      "decision": "PASS"
+    },
+    "R12": {
+      "sha256": "ff6ce15db955e309a7fef5ba764aa52fb9813d1284fd66e658549d1fbb184180",
+      "decision": "PASS"
+    },
+    "R13": {
+      "sha256": "6ea84a59839bc738e34838314753ea281f40947e01dfdf394295f009635d7802",
+      "decision": "PASS"
+    },
+    "R14": {
+      "sha256": "0ed8931cf9c719f810d9ac540f21f4d535135c21e1f3e956073b4450a92d23ed",
+      "decision": "PASS"
+    },
+    "R15": {
+      "sha256": "12f6747ffe7bb492efa3049088b52a01733d45dc32f96800c66c528e18f8fb36",
+      "decision": "PASS"
+    },
+    "R16": {
+      "sha256": "20436b7cc11d03dd4ce336d796c1285665d556991e83de6bb4790ce6b4911315",
+      "decision": "PASS"
+    },
+    "R17": {
+      "sha256": "0c687b5a2101310c7ab5559428d5e0178568016a6a2c34c179c4d1c9c0db13f8",
+      "decision": "PASS"
+    },
+    "R18": {
+      "sha256": "e08a5361aad2814a0bb122c161d9393013d3686788934a75d6607dac1de73fd3",
+      "decision": "PASS"
+    },
+    "R19": {
+      "sha256": "099f535df358f57ad1004b4d6119301c8a9d9020be19c2a5b29379a48aac77ba",
+      "decision": "PASS"
+    }
+  }
+}
+}

@@ -14,6 +14,19 @@ REVISION = "8a7f6853f4e9e46bb83ab1304da1217e3f328060"
 PIXEL_LICENSE = f"{REPO}/blob/{REVISION}/ASSET-LICENSE.md"
 
 
+def pixel_replies():
+    """只传递公开例句编号，不把用户自填的话写入分享链接或日志。"""
+    from . import translate as L
+    return {
+        'laugh': L('Give me five minutes to laugh', '先让我笑五分钟', 'Dame cinco minutos para reírme',
+                   'Me dá cinco minutos pra rir', 'Laisse-moi rire cinq minutes', 'ちょっと5分笑わせて', '잠깐만 5분만 웃을게'),
+        'serious': L('Wait, you’re serious?', '啊？你认真的？', '¿En serio?', 'Peraí, é sério?',
+                     'Attends, t’es sérieux ?', 'え、本気？', '잠깐, 진심이야?'),
+        'go-on': L('Go on, I’m listening', '你接着说，我在听', 'Sigue, te escucho', 'Continua, tô ouvindo',
+                   'Vas-y, je t’écoute', '続けて、聞いてるよ', '계속해, 듣고 있어'),
+    }
+
+
 @lru_cache(maxsize=1)
 def gallery():
     """加载当前版本核实过的馆藏快照。"""

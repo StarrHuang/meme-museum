@@ -7,9 +7,11 @@ from . import LOCALES, translate as L
 from .covers import cover_aliases, examples
 from .collections import FEATURED, alias_matches, youtube_cover_id
 from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
-from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
+from .frog import PIXEL_ENTRY, PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text, pixel_replies
 from .studio import _eligible_source
 from .models import Entry, Work, User, db
+from . import social_pages
+from .social_edition import catalogue as post_catalogue
 from .creator_intake import approved_image, catalogue as creator_catalogue, record_for, appearances, appearances_for
 from .regions import RegionDay, REGIONS
 from .trends import Trend, WeeklyBaseline, weekly_rankings, available_weeks
@@ -98,7 +100,7 @@ def page(template,title,description,typ="CollectionPage",index=True,**values):
     """生成对人和爬虫一致的页面元数据及结构化内容。"""
     lang=g.lang
     origin=current_app.config["PUBLIC_ORIGIN"]
-    path=request.path
+    path=values.pop("canonical_path",None) or request.path
     canonical=origin+path
     alternates={code:origin+path.replace(f"/memes/{lang}/",f"/memes/{code}/",1) for code in LOCALES}
     extra=values.pop("structured",{})
@@ -172,13 +174,52 @@ def chart(lang,edition="all",week=None):
     if live and live.get("window_end"):
         live["through"] = (date.fromisoformat(live["window_end"][:10])-timedelta(days=1)).isoformat()
     animation = _animation_groups(entries.values()) if front else []
-    return page("chart.html",title,desc,front=front,english=english,live=live,social=social,animation=animation,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
-        structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
+    posts = social_pages.edition_for(entries.values()) if front else None
+    structured = {"mainEntity":{"@type":"ItemList","name":"Wikimedia · "+str(result.get("week_start") or title),
+        "itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}}
+    if front:
+        title=L("Trending memes and fictional characters","热门表情包与虚拟角色榜","Memes y personajes en tendencia",
+                "Memes e personagens em alta","Mèmes et personnages populaires","人気ミームとキャラクターランキング","인기 밈과 캐릭터 순위")
+        if posts:
+            image = cover_for(posts['featured'][0]['items_shown'][0])
+        parts = social_pages.home_lists(posts, entries, display_name, social, english, live, animation)
+        if parts:
+            structured["hasPart"] = parts
+    return page("chart.html",title,desc,front=front,english=english,live=live,social=social,posts=posts,animation=animation,
+                scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,
+                index=bool(rows or posts) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,
+                weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,structured=structured)
 
 @bp.get("/<lang>/")
 def home(lang):
     """展示最新可核验的跨语言文化数据。"""
     return chart(lang)
+
+
+@bp.get("/<lang>/rankings/social/")
+@bp.get("/<lang>/rankings/social/<period>/")
+def social_posts(lang, period=None):
+    """固定日期页可直接引用，短地址指向有真实可见记录的最近一期。"""
+    entries = public_entries().all()
+    posts = social_pages.edition_for(entries, period)
+    if not posts:
+        abort(404)
+    if not period:
+        return redirect(posts['url'], 302)
+    dates = posts['start']+' – '+period
+    desc = L("Explore posts by likes in each platform sample, with source art and credits.",
+             "按各平台样本内的累计赞数查看角色和表情包，追到原帖、作者与主图出处。",
+             "Consulta publicaciones por Me gusta en cada muestra, con ilustraciones y créditos.",
+             "Veja posts por curtidas em cada amostra com arte e créditos.",
+             "Retrouvez les publications par mentions J’aime dans chaque échantillon, avec images et crédits.",
+             "各サービスの標本内でのいいね数と、投稿・原画・作者を確認できます。",
+             "플랫폼 표본별 좋아요 순위와 함께 원글과 그림 출처를 확인하세요.")
+    headline = social_pages.title()
+    schema = dict(mainEntity=social_pages.lists(posts, display_name),
+                  dateModified=posts['collected'], temporalCoverage=posts['start']+'/'+period)
+    return page('post_chart.html',headline+' · '+dates,dates+' · TikTok, X, Instagram, Threads. '+desc,
+                headline=headline,posts=posts,animation=_animation_groups(entries), structured=schema,
+                social_image=cover_for(posts['featured'][0]['items_shown'][0]))
 
 @bp.get("/<lang>/charts/<edition>/")
 @bp.get("/<lang>/charts/<edition>/<week>/")
@@ -230,8 +271,9 @@ def animation_chart(lang):
     groups = _animation_groups(items)
     if not groups:
         abort(404)
-    title = L('Original animation','原创动画榜','Animación original','Animação original',
-              'Animation originale','オリジナルアニメ','오리지널 애니메이션')
+    title = L('Original animation charts and character credits','原创动画榜与角色出处','Animación original y créditos de personajes',
+              'Animação original e créditos de personagens','Animation originale et crédits des personnages',
+              'オリジナルアニメの投稿とキャラクターの出典','오리지널 애니메이션 순위와 캐릭터 출처')
     desc = L('Posts from the week rank by total likes at collection within each platform sample. Only verified characters are shown. Newgrounds uses its own weekly chart.',
              '各平台当周发布的原帖按采集时的累计赞数排名。只展示已核实角色的作品，保留原帖在样本中的名次。Newgrounds 沿用平台周选。',
              'Las publicaciones de la semana se ordenan por los «Me gusta» acumulados al recoger cada muestra. Solo se muestran personajes verificados. Newgrounds usa su propia lista semanal.',
@@ -256,7 +298,9 @@ def animation_chart(lang):
                              'position':event['rank'],'name':row['work'],'url':event['post']}]})
     first = groups[0]
     rows = next(iter(first['platforms'].values()), None) or first['native'] or first['additional']
+    social_weeks = social_pages.public_periods(public_entries())
     return page('animation.html',title,desc,animation=groups,structured={'mainEntity':listings},
+                current_posts_url=social_pages.url(social_weeks[0]) if social_weeks else '',
                 social_image=cover_for(rows[0]['characters'][0]))
 
 
@@ -369,7 +413,26 @@ def entry(lang,slug):
         if example:
             exhibit["example"] = example
             references.append(example["url"])
+    if slug in ('milky-frog', PIXEL_ENTRY) and e.status == 'published':
+        pixel = public_works().filter(Work.slug==PIXEL_WORK, Work.entry_slug==PIXEL_ENTRY).first()
+        exhibit['remix_work'] = pixel if _eligible_source(pixel) else None
+        if exhibit['remix_work']:
+            exhibit['replies'] = pixel_replies()
     exhibit["interest"] = _interest(e, observations)
+    periods = None
+    if social_pages.matches(e) and e.slug not in post_catalogue():
+        periods = social_pages.public_periods(public_entries().filter(Entry.slug.in_(post_catalogue())).all())
+    exhibit["post_links"] = social_pages.entry_posts(e, periods)
+    if exhibit["post_links"]:
+        row = post_catalogue().get(e.slug)
+        exhibit["post_card"] = row["card"] if row else None
+        metadata["mentions"] = [{"@type":"SocialMediaPosting","url":r["post"],"creditText":r["account"]}
+                                for r in exhibit["post_links"]]
+        references.extend(current_app.config["PUBLIC_ORIGIN"]+r["link"] for r in exhibit["post_links"])
+        references.extend(r['post'] for r in exhibit["post_links"] if r['post'] not in references)
+        if row:
+            metadata["creditText"] = row['card']['credit']
+            metadata["isBasedOn"] = row['card']['origin']
     if exhibit["interest"]:
         references.extend(row.source_url for row in exhibit["interest"]["editions"])
     aliases = sorted(set(e.names.values()) | set(detail.get("aliases", [])))
@@ -431,6 +494,7 @@ def _sitemap_paths():
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
     from .atlas import public_tails
     tails.extend(public_tails())
+    tails.extend("rankings/social/"+end+"/" for end in social_pages.public_periods(public_entries()))
     if any(record_for(obj) or appearances_for(obj) for obj in
            public_entries().filter(Entry.slug.in_(creator_catalogue().keys() | appearances().keys()))):
         tails.append('rankings/animation/')

@@ -37,10 +37,42 @@ def community_gateways(end):
     }
 
 
+def social_gateways(end):
+    """固定四站通用内容词、媒体分区和日期。先取完整结果，再以原帖时间裁到同一七天窗口。"""
+    start = end - timedelta(days=6)
+    span = f' since:{start} until:{end+timedelta(days=1)} -filter:replies'
+    earliest = int(datetime.combine(start, datetime.min.time(), timezone.utc).timestamp())
+    original = ('(#ocart OR #originalcharacter OR #ocanimation OR #indieanimation OR #animationmeme '
+                'OR #自主制作アニメ OR #創作漫画 OR #原创动画 OR #animationloop OR #webcomic) '
+                'filter:media min_faves:1000' + span)
+    popular = ('(#meme OR #memes OR #fanart OR #comics OR #イラスト OR #二次創作 OR #表情包) '
+               'filter:images min_faves:10000' + span)
+    return {
+        'x-top': 'https://x.com/search?' + urlencode(dict(q=original, src='typed_query', f='top')),
+        'x-popular': 'https://x.com/search?' + urlencode(dict(q=popular, src='typed_query')),
+        'x-latest': 'https://x.com/search?' + urlencode(dict(q=popular, src='typed_query', f='live')),
+        **{'tiktok-'+key: 'https://www.tiktok.com/search'+path+'?'+urlencode(dict(q=topic))
+           for key, topic, path in (('top', 'animation meme', ''), ('videos', 'animation meme', '/video'),
+                                    ('oc', 'original character animation', '/video'),
+                                    ('oc-top', 'original character animation', ''))},
+        **{'instagram-'+key: 'https://www.instagram.com/explore/search/keyword/?q=%23'+key
+           for key in ('animationmeme', 'originalcharacter', 'originalcharacterart',
+                       'originalcharacterdesign', 'webcomic')},
+        **{'threads-'+key: 'https://www.threads.com/search?'+urlencode(dict(
+            q=topic, serp_type='default', **(dict(lookback_min_unixtime=earliest, media_type=media)
+                                             if media else {})))
+           for key, topic, media in (('original', 'original character', ''), ('tw', '梗圖', ''),
+                                     ('jpcomic', '創作漫画', ''), ('animation', 'animation meme', ''),
+                                     ('weekvideo', 'animation meme', 'video'), ('jpimage', 'イラスト', 'image'),
+                                     ('fanimage', 'fanart', 'image'), ('memeimage', 'meme', 'image'))},
+    }
+
+
 def gateways(end):
     """按日期生成固定类别入口。外部传参只接受日期，不注入对象名或账号。"""
     span=f'since:{end-timedelta(days=6)} until:{end+timedelta(days=1)}'
     return {
+        **{key.replace('-', '-sample-', 1): value for key, value in social_gateways(end).items()},
         **community_gateways(end),
         'instagram-animation':'https://www.instagram.com/explore/search/keyword/?q=%23animationmeme',
         'threads-fanart':'https://www.threads.com/search?q=fanart&serp_type=default',

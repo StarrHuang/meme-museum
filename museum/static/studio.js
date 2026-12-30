@@ -18,21 +18,36 @@
   let saveTimer = null;
   let databasePromise = null;
   let sourceSlug = root.dataset.selected;
+  const panel = root.querySelector('.instant-remix');
+  const caption = document.getElementById('caption-input');
+  const feedback = document.getElementById('output-state');
+  const share = document.getElementById('send-file');
+  const png = document.getElementById('download-png');
+  const gif = document.getElementById('export-gif');
+  const suggestions = [...panel.querySelectorAll('[data-reply]')];
+  let latestGif = null;
+  let revision = 0;
+  let ready = false;
+  const hasShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && typeof File === 'function';
   const artSrc = document.querySelector(`[data-work="${root.dataset.selected}"]`)?.dataset.imageUrl;
   const image = new Image();
   image.crossOrigin = 'anonymous';
-  image.onload = () => {
+  image.onload = async () => {
     sourceImage = image;
     poses.forEach((pose, index) => { if (!pose) poses[index] = captureSnapshot(); });
     draw();
     renderLayers();
-    restoreDraft(false);
+    await restoreDraft(false);
+    ready = true;
+    png.disabled = gif.disabled = false;
+    share.hidden = !hasShare;
+    resetOutput();
   };
   if (artSrc) image.src = artSrc;
 
   const status = (message) => { document.getElementById('canvas-status').textContent = message; };
   const emitExport = () => document.dispatchEvent(new CustomEvent('museum:export', { detail: root.dataset.selected }));
-  const projectKey = `museum:studio:${root.dataset.lang}:${root.dataset.entrySlug}:${root.dataset.selected}`;
+  const projectKey = ['museum','studio',root.dataset.lang,root.dataset.entrySlug,root.dataset.selected,panel.dataset.example].filter(Boolean).join(':');
   const cloneLayer = (item) => ({ ...item, src: item.type === 'image' ? (item.image?.src || item.src || '') : undefined, image: undefined });
   const captureSnapshot = () => ({
     objects: objects.map(cloneLayer),
@@ -40,7 +55,7 @@
     title: document.getElementById('work-title').value,
     selectedId: selected?.id || null
   });
-  const setPose = () => { poses[currentFrame] = captureSnapshot(); updateTimeline(); scheduleSave(); };
+  const setPose = () => { poses[currentFrame] = captureSnapshot(); updateTimeline(); resetOutput(); scheduleSave(); };
   const displayName = (item, index) => item.type === 'text' ? (item.text || ui.text_layer).slice(0, 36) : `${ui.image_layer} ${index + 1}`;
 
   function draw(pulse = 0, frame = sourceImage, guides = true, layers = objects, captionValue = document.getElementById('caption-input').value.trim()) {
@@ -157,11 +172,27 @@
     document.getElementById('caption-input').value = snapshot.caption || '';
     document.getElementById('work-title').value = snapshot.title || '';
     selected = objects.find(item => item.id === snapshot.selectedId) || objects.at(-1) || null;
-    syncSelected(); draw();
+    syncSelected(); draw(); resetOutput();
+  }
+
+  /** 保存帧的引用和当前编辑位置。帧内容变动时替换对象，历史不重复解码图片。 */
+  function checkpoint() {
+    const frames=poses.slice();
+    frames[currentFrame]=captureSnapshot();
+    return {frames, currentFrame, all:document.getElementById('apply-to-all').checked};
+  }
+
+  /** 撤销和重做覆盖所有帧的配字，同时恢复用户停留的关键帧。 */
+  async function resumeCheckpoint(state) {
+    currentFrame=state.currentFrame;
+    poses.splice(0, poses.length, ...state.frames);
+    document.getElementById('apply-to-all').checked=state.all;
+    await applySnapshot(poses[currentFrame]);
+    setPose();
   }
 
   function recordHistory() {
-    history.push(captureSnapshot());
+    history.push(checkpoint());
     if (history.length > 40) history.shift();
     future = [];
     document.getElementById('undo-action').disabled = false;
@@ -170,16 +201,16 @@
 
   async function undo() {
     if (!history.length) return;
-    future.push(captureSnapshot());
-    await applySnapshot(history.pop()); setPose();
+    future.push(checkpoint());
+    await resumeCheckpoint(history.pop());
     document.getElementById('undo-action').disabled = !history.length;
     document.getElementById('redo-action').disabled = false;
   }
 
   async function redo() {
     if (!future.length) return;
-    history.push(captureSnapshot());
-    await applySnapshot(future.pop()); setPose();
+    history.push(checkpoint());
+    await resumeCheckpoint(future.pop());
     document.getElementById('undo-action').disabled = !history.length;
     document.getElementById('redo-action').disabled = !future.length;
   }
@@ -254,7 +285,11 @@
   canvas.addEventListener('pointermove', (event) => { if (!drag) return; const p = point(event); drag.item.x = p.x - drag.dx; drag.item.y = p.y - drag.dy; draw(); });
   canvas.addEventListener('pointerup', () => { if (drag) setPose(); drag = null; });
   canvas.addEventListener('pointercancel', () => { if (drag) setPose(); drag = null; });
-  document.getElementById('add-text').addEventListener('click', addText);
+  document.getElementById('add-text').addEventListener('click', () => {
+    root.querySelector('.more-tools').open = true;
+    addText();
+    document.getElementById('item-text').focus();
+  });
   document.getElementById('item-text').addEventListener('input', (event) => { if (selected?.type === 'text') { selected.text = event.target.value; draw(); setPose(); } });
   document.getElementById('item-text').addEventListener('focus', recordHistory);
   document.getElementById('item-size').addEventListener('pointerdown', recordHistory);
@@ -274,7 +309,24 @@
     const index = objects.indexOf(selected); if (index <= 0) return; recordHistory(); [objects[index], objects[index - 1]] = [objects[index - 1], objects[index]]; syncSelected(); draw(); setPose();
   });
   document.getElementById('toggle-layer').addEventListener('click', () => { if (!selected) return; recordHistory(); selected.visible = selected.visible === false; syncSelected(); draw(); setPose(); });
-  document.getElementById('caption-input').addEventListener('input', () => { draw(); setPose(); });
+  /** 只有明确勾选时统一写入各帧。 */
+  function writeCaption() {
+    if(document.getElementById('apply-to-all').checked) {
+      poses.forEach((pose,i)=>{if(pose)poses[i]={...pose,caption:caption.value}});
+    }
+    draw(); setPose();
+  }
+  caption.addEventListener('beforeinput',event=>{
+    if(!event.isComposing && !event.inputType?.startsWith('history'))recordHistory();
+  });
+  caption.addEventListener('compositionstart',recordHistory);
+  caption.addEventListener('input',writeCaption);
+  document.getElementById('apply-to-all').addEventListener('change',event=>{
+    if(event.target.checked){recordHistory();history.at(-1).all=false;writeCaption()}
+  });
+  for (const choice of suggestions) choice.addEventListener('click', () => {
+    recordHistory(); caption.value=choice.textContent; writeCaption();
+  });
   document.getElementById('work-title').addEventListener('input', setPose);
   document.getElementById('save-pose').addEventListener('click', () => { setPose(); status(ui.keyframe); });
   document.getElementById('undo-action').addEventListener('click', undo);
@@ -308,8 +360,68 @@
     } catch { status(labels.preflight_failed); } finally { event.target.value = ''; }
   });
 
-  document.getElementById('download-png').addEventListener('click', () => {
-    draw(0, sourceImage, false); const link = document.createElement('a'); link.download = 'meme-studio-remix.png'; link.href = canvas.toDataURL('image/png'); link.click(); emitExport(); draw();
+  /** 编辑发生后丢弃上一个 GIF，避免分享旧画面。 */
+  function resetOutput() {
+    revision++;
+    latestGif = null;
+    share.querySelector('span').textContent='PNG';
+    feedback.textContent='';
+    for (const choice of suggestions) choice.setAttribute('aria-pressed', String(choice.textContent===caption.value));
+  }
+
+  /** 只分享授权模板和可公开例句编号，私人配字和本地项目留在设备上。 */
+  function templateLink() {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('work',root.dataset.selected);
+    const preset=suggestions.find(button=>button.textContent===caption.value);
+    if(preset)url.searchParams.set('reply',preset.dataset.reply);
+    return url.href;
+  }
+  /** 只复制现成的公开地址或原作者署名。设备拒绝剪贴板权限时允许手动复制。 */
+  async function copyPublic(value) {
+    try{await navigator.clipboard.writeText(value);feedback.textContent=panel.dataset.copied}
+    catch{window.prompt(root.dataset.workTitle,value)}
+  }
+  document.getElementById('copy-template').addEventListener('click',()=>copyPublic(templateLink()));
+  document.getElementById('copy-credit')?.addEventListener('click',()=>{
+    const source=root.querySelector('.atelier-links a.source-link').href;
+    copyPublic([root.dataset.exportCredit,source].join('\n'));
+  });
+
+  /** 画布快照去掉选中框，保留作品署名。使用 Blob 避免多存一份大字符串。 */
+  function still() {
+    draw(0,sourceImage,false);
+    try{return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error(labels.image_size)),'image/png'))}
+    finally{draw()}
+  }
+  png.addEventListener('click',async () => {
+    if(!ready)return;
+    try{
+      const file=await still();
+      resetOutput();
+      downloadBlob(file,'meme-studio-remix.png');
+      emitExport();
+    }catch(error){feedback.textContent=error.message}
+  });
+  share.addEventListener('click',async () => {
+    if(!ready || share.disabled)return;
+    share.disabled=true;
+    const type=latestGif?'gif':'png';
+    const name='meme-studio-remix.'+type;
+    let blob;
+    try{
+      const link=templateLink();
+      blob=latestGif||await still();
+      const files=[new File([blob],name,{type:blob.type})];
+      if(!navigator.canShare({files}))throw new Error();
+      const text=[root.dataset.exportCredit||root.dataset.workTitle,link].join('\n');
+      await navigator.share({files,title:root.dataset.workTitle,text});
+    }catch(error){
+      if(error.name!=='AbortError'){
+        if(blob){downloadBlob(blob,name);emitExport();feedback.textContent=panel.dataset.fallback}
+        else feedback.textContent=error.message;
+      }
+    }finally{share.disabled=false}
   });
   document.getElementById('save-project').addEventListener('click', () => persistDraft(true));
   document.getElementById('restore-project').addEventListener('click', () => restoreDraft(true));
@@ -326,6 +438,9 @@
 
   document.getElementById('export-gif').addEventListener('click', async (event) => {
     const button = event.currentTarget; button.disabled = true; status(labels.gif_wait);
+    const started=revision;
+    png.disabled=share.disabled=true;
+    feedback.textContent=labels.gif_wait;
     try {
       const sourceFrames = JSON.parse(root.dataset.frames || '[]');
       const animation = await Promise.all(sourceFrames.map(async (url) => { const frame = new Image(); frame.src = url; await frame.decode(); return frame; }));
@@ -335,13 +450,20 @@
         const layers = await hydrateItems(pose.objects);
         const frame = animation[index % animation.length] || sourceImage;
         draw(animation.length ? 0 : (Math.sin(index * Math.PI / 3) + 1) / 2, frame, false, layers, pose.caption || '');
+        if (started !== revision) {feedback.textContent=panel.dataset.retry;status(feedback.textContent);return}
         frames.push(canvas.toDataURL('image/png'));
       }
       const response = await fetch(root.dataset.gifUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': root.dataset.csrf }, body: JSON.stringify({ frames }) });
       if (!response.ok) throw new Error((await response.json()).error || 'GIF export failed.');
-      downloadBlob(await response.blob(), 'meme-studio-remix.gif'); emitExport(); status(labels.gif_saved);
-    } catch (error) { status(error.message); }
-    finally { button.disabled = false; draw(); }
+      const output = await response.blob();
+      if(started!==revision){feedback.textContent=panel.dataset.retry;status(feedback.textContent);return}
+      if(output.type!=='image/gif')throw new Error('GIF export failed.');
+      latestGif=output;
+      share.querySelector('span').textContent='GIF';
+      downloadBlob(output,'meme-studio-remix.gif'); emitExport(); status(labels.gif_saved);
+      feedback.textContent=labels.gif_saved;
+    } catch (error) { feedback.textContent=error.message; status(error.message); }
+    finally { button.disabled = png.disabled = share.disabled = false; draw(); }
   });
 
   const allowAi = document.getElementById('allow-ai');
