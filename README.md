@@ -229,16 +229,30 @@ python -m tools.animation_community work/round2 --end 2026-12-27 --previous work
 
 确认非真人、无广告和安全后，再按上节的清单格式给每幅图标号。起始帖清单只列自然发现时冻结的匿名编号。作者追溯阶段可以加入原作者的往期图、公开选角表和独立发行资料。同账号只说明值得比较，不能证明同一角色。
 
+原帖交接时保留整批清单，包含未取得有效画面和被拦下的行。每行在原有字段之外填写以下三项。系统不读取自由文本备注做筛选，也不把模型调用编号当成已知身份。
+
+| 字段 | 取值及含义 |
+| --- | --- |
+| `bound` | 布尔值，作者和原帖是否核实 |
+| `identity` | `open` 待核名，`known` 已有身份依据，其他值搁置 |
+| `access` | `visual` 可分析画面，`links_only` 仅核署名出处，`hold` 暂不处理。后两者须用空数组 `frames` |
+
+在独立目录保存每次分流结果。`decisions.json` 逐帖记录去向。`links-only.json` 只保留原帖与匿名编号，用于查作者公开的角色表和署名。仅文字记录使用作者同一账号的作品、角色表、署名帖和文字初审摘要，禁用图片引用、特征提取和二创。后续核实了新身份或发现广告，更新新清单再跑一次，保留前一次的原件。
+
+```sh
+python -m tools.creator_queue work/seeds-manifest.json work/queue
+```
+
 用下列命令为最多 25 条匿名起始帖找同作者的往作。默认离线，复用此前的观测，YouTube 需在清单里保留经核实的频道编号 `channel_id`。补充文件也可用已采得的原帖链接对象组成的数组，每项只需 `url`。加上 `--public` 后，如果对照不足，再按原帖的署名读取一页 Bluesky 公开动态、TikTok 公开主页或 X 的公开链接索引（teapaw.org）。仅采集链接。页面被限制时停止访问该平台。
 
 ```sh
-python -m tools.creator_context work/seeds-manifest.json --seeds work/seeds.json --extra work/round2/observations.json --output work/links.json --public
+python -m tools.creator_context work/seeds-manifest.json --seeds work/queue/seeds-001.json --extra work/round2/observations.json --output work/links.json --public
 ```
 
 所有线索先回原站核实作者和作品编号，再取静帧并审核。将合格的对照图加入原清单，得到 `contexts.json`。待核链接没有名次，不在未复核的情况下用作图库或建档依据。
 
 ```sh
-python -m tools.visual_clusters work/contexts.json --seeds work/seeds.json --output work/authors.json
+python -m tools.visual_clusters work/contexts.json --seeds work/queue/seeds-001.json --output work/authors.json
 python -m tools.visual_clusters work/subjects.json --compare work/pairs.json --source-decisions work/votes.json --output work/checked.json
 ```
 

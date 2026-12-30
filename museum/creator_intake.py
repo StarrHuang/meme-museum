@@ -139,6 +139,26 @@ def observations(bundle):
     return events
 
 
+def _text_only(card, event, verdict, call):
+    """作者只允许链接时，将中文初审原文绑定至角色表和同一作者的署名帖。没有图像入口。"""
+    keys = {'slug','name','work','credit','source','page','proofs','summaries','art','screen',
+            'checks','eligibility','access','part'}
+    _require(set(card) == keys and card['access'] == 'links_only' and card['art'] is None
+             and set(card['part']) == set(LOCALES) and all(v.strip() for v in card['part'].values())
+             and event['platform'] == 'X' and event['scope'] == 'week', 'link_scope')
+    links = [event['post'], card['page'], *(p['url'] for p in card['proofs'])]
+    _require(len(set(links)) == len(links) >= 3 and all(POST['X'].fullmatch(u)
+             and u.split('/')[3].casefold() == event['post'].split('/')[3].casefold() for u in links)
+             and all(set(p) == {'title','url'} for p in card['proofs']), 'link_author')
+    digest = sha256(card['summaries']['zh'].encode()).hexdigest()
+    _require(card['checks'] == [verdict['call']] and call.get('kind') == 'text'
+             and call['grounded'] is False and call['boards'].get(card['screen']) == digest
+             and card['name'] in card['summaries']['zh'] and event['artist'] in card['summaries']['zh']
+             and card['work'] in card['summaries']['zh']
+             and verdict == dict(id=card['screen'], slug=card['slug'], text_sha256=digest,
+                                 verdict='PASS', call=verdict['call']), 'link_review')
+
+
 def validate(bundle):
     """逐一核验模型回执、实名出处、作品关联和读数，拒绝把相似度当作身份。"""
     events = observations(bundle)
@@ -148,7 +168,9 @@ def validate(bundle):
     calls = review['calls']
     _require([sum(c[k] for c in calls.values()) for k in ('prompt','output','thoughts','total')]
              == review['totals'], 'usage_mismatch')
-    _require('S1' in calls and all(c['total'] == c['prompt']+c['output']+c['thoughts']
+    _require('S1' in calls and all(c.get('model',review['model']).startswith('gemini-')
+             and all(type(c[n]) is int and c[n] >= 0 for n in ('prompt','output','thoughts'))
+             and c['prompt'] and c['output'] and c['total'] == c['prompt']+c['output']+c['thoughts']
              and c['boards'] and all(SHA.fullmatch(h) for h in c['boards'].values())
              for c in calls.values()), 'screen_receipt')
     verdicts = {v['id']: v for v in review['screen']}
@@ -157,36 +179,46 @@ def validate(bundle):
     for card in bundle['entries']:
         slug, art = card['slug'], card['art']
         _require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) and slug not in slugs
-                 and art['sha256'] not in images, 'duplicate')
+                 and (art is None or art['sha256'] not in images), 'duplicate')
         _require(card['name'].strip() and card['credit'].strip() and card['work'].strip()
                  and set(card['summaries']) == set(LOCALES)
                  and all(v.strip() for v in card['summaries'].values()), 'localization')
         _require(type(card.get('focal_x', 50)) is int and 0 <= card.get('focal_x', 50) <= 100,
                  'image_position')
-        _picture(card)
-        if ART['x'].fullmatch(art['image']):
-            event = events.get(card['source'], {})
-            _require(event.get('platform') == 'X'
-                     and card['page'].split('/')[3].casefold() == event['post'].split('/')[3].casefold(),
-                     'artist_mismatch')
         _require(card['source'] in events and card['proofs'] and all(
             _source(p['url']) and p['title'].strip() for p in card['proofs'])
             and any(p['url'] != card['page'] for p in card['proofs']), 'identity_sources')
         verdict = verdicts[card['screen']]
         _require(verdict['call'].startswith('S') and verdict['call'] in calls
-                 and verdict == dict(id=card['screen'], slug=slug, sha256=art['sha256'],
-                                     verdict='PASS', call=verdict['call'])
-                 and all(k in calls for k in card['checks'])
-                 and any(calls[k]['grounded'] is True for k in card['checks']), 'unscreened')
+                 and all(k in calls for k in card['checks']), 'unscreened')
+        call = calls[verdict['call']]
+        event = events[card['source']]
+        if art is None:
+            _text_only(card, event, verdict, call)
+        else:
+            _require(card.get('access', 'visual') == 'visual', 'image_scope')
+            _picture(card)
+            if ART['x'].fullmatch(art['image']):
+                _require(event['platform'] == 'X'
+                         and card['page'].split('/')[3].casefold() == event['post'].split('/')[3].casefold(),
+                         'artist_mismatch')
+            _require(call.get('kind','image') == 'image'
+                     and verdict == dict(id=card['screen'], slug=slug, sha256=art['sha256'],
+                                         verdict='PASS', call=verdict['call'])
+                     and any(calls[k]['grounded'] is True for k in card['checks']), 'unscreened')
+            if call.get('originals'):
+                _require(call['boards'].get(card['screen']) == art['sha256']
+                         and len(set(call['boards'].values())) >= 2 and call.get('pair') == 'SAME'
+                         and call.get('safety') == dict.fromkeys(call['boards'], 'PASS'), 'original_receipt')
+            images.add(art['sha256'])
         gate = card.get('eligibility', {})
         _require(all(gate.get(k) is False for k in ('paid_label','product','depicts_real_people'))
                  and all(gate.get(k) is True for k in ('artist_verified','identity_verified','source_checked'))
-                 and gate.get('published_art_sha256') == art['sha256']
+                 and 'published_art_sha256' in gate and gate['published_art_sha256'] == (art and art['sha256'])
                  and not any(card.get(k) for k in ('depicts_real_people','paid_label','product','advertisement')),
                  'ineligible')
         used.add(card['source'])
         slugs.add(slug)
-        images.add(art['sha256'])
     _require(used == set(events), 'unlinked')
     return events
 
@@ -210,7 +242,7 @@ def catalogue():
 
 def approved_image(src):
     """精确匹配与审核指纹一起发布的原图，仅为这些图开放巡检与分享。"""
-    return any(src == rec['card']['art']['image'] for rec in catalogue().values())
+    return any(art and src == art['image'] for art in (rec['card']['art'] for rec in catalogue().values()))
 
 
 def record_for(entry):
@@ -218,6 +250,10 @@ def record_for(entry):
     row = catalogue().get(entry.slug)
     if (row and entry.owner_id is None and entry.status in ('basic', 'published')
             and (entry.details or {}).get('creator_evidence') == row['identity']):
+        if row['card']['art'] is None:
+            expected = dict(page=row['card']['page'], part=row['card']['part'])
+            if entry.details.get('source_only') != expected or entry.details.get('catalog_hero'):
+                return None
         return row
     return None
 
@@ -341,13 +377,10 @@ def _verify_bytes(art, fetch):
     return raw
 
 
-def build_record(row):
-    """从作品署名和单独核验的角色卡生成基础档案，保留同作品双向链接。"""
-    card, event = row['card'], row['event']
+def _hero(card):
+    """只为通过逐图审核的角色生成主图。"""
     art = card['art']
     width, height = art['size']
-    names = dict.fromkeys(LOCALES, card['name'])
-    names['zh'] = card.get('chinese', card['name'])
     hero = dict(src=art['image'], credit=card['credit'], url=card['page'], alt=card['summaries'],
                 width=width, height=height, origin='publisher', reviewed_media_sha256=art['sha256'],
                 focal_x=card.get('focal_x', 50),
@@ -356,17 +389,30 @@ def build_record(row):
         hero['video_id'] = video
     else:
         hero['original_url'] = art['image']
+    return hero
+
+
+def build_record(row):
+    """从作品署名和单独核验的角色卡生成基础档案，保留同作品双向链接。"""
+    card, event = row['card'], row['event']
+    names = dict.fromkeys(LOCALES, card['name'])
+    names['zh'] = card.get('chinese', card['name'])
     sources = [dict(title=card['credit'], url=card['page']), *card['proofs'],
                dict(title=event['artist']+' · '+event['platform']+' · '+(event['published'] or event['board']),
                     url=event['post'])]
     if event.get('board_url'):
         sources.append(dict(title=event['platform']+' · '+event['board'], url=event['board_url']))
     unique = {s['url']: s for s in reversed(sources)}
-    relations = [dict(slug=key, label=card['work'], source_urls=[card['page'], other['card']['page']])
+    relations = [dict(slug=key, label=card['work'],
+                      source_urls=list(dict.fromkeys([card['page'], other['card']['page']])))
                  for key, other in catalogue().items()
                  if key != card['slug'] and other['card']['work'] == card['work']]
-    details = dict(creator_evidence=row['identity'], catalog_hero=hero, depicts_real_people=False,
+    details = dict(creator_evidence=row['identity'], depicts_real_people=False,
                    allow_ai=False, allow_remix=False, allow_story=False, relations=relations)
+    if card['art'] is not None:
+        details['catalog_hero'] = _hero(card)
+    else:
+        details['source_only'] = dict(page=card['page'], part=card['part'])
     return Entry(slug=card['slug'], names=names, summaries=card['summaries'], kind='character',
                  status='basic', sources=list(reversed(list(unique.values()))), details=details)
 
@@ -388,11 +434,15 @@ def stage(*, fetch=_bounded_get):
             _require(record_for(obj) and obj.kind == 'character', 'slug_conflict:'+slug)
             skipped.append(slug)
             continue
-        _require(art['sha256'] not in occupied and not db.session.get(ImageSample, art['sha256']),
-                 'art_conflict:'+slug)
         _require(not any(any(s.get('url') == row['card']['page'] for s in (e.sources or []))
                          and row['card']['name'].casefold() == (e.names.get('en') or '').casefold()
                          for e in old), 'name_conflict:'+slug)
+        if art is None:
+            db.session.add(build_record(row))
+            created.append(slug)
+            continue
+        _require(art['sha256'] not in occupied and not db.session.get(ImageSample, art['sha256']),
+                 'art_conflict:'+slug)
         raw = _verify_bytes(art, fetch)
         db.session.add(build_record(row))
         db.session.flush()

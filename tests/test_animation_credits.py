@@ -39,7 +39,8 @@ def test_existing_subject_source_and_ranking():
     assert event['published'] == '2026-12-26' and event['collected'] == '2026-12-28'
     entries = [ci.build_record(row) for row in ci.catalogue().values()]
     board, = _animation_groups([*entries, entry])
-    assert len(board['platforms']['X']) == 4
+    assert [r['event']['rank'] for r in board['platforms']['X']] == [2,3,5,8,9,11]
+    assert len(board['platforms']['X'][3]['characters']) == 2
     assert board['platforms']['TikTok'][0]['characters'] == [entry]
     assert len(board['native']) == 1 and len(board['additional']) == 5
     assert credit['anchor'].startswith(entry.slug+'--')

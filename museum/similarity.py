@@ -22,7 +22,7 @@ from .collections import youtube_cover_id
 
 # 此摘要绑定经复核的 slug、来源、原图摘要及全部公开向量。更新前先离线复建并验收。
 _REFERENCE_INDEX_SHA256 = "5779de0165fd05f8f5d95d3efe13192e4394d8657e4f75ef5170f8fc287933fe"
-_FEATURE_INDEX_SHA256 = "df39fd19c92fd920c419456ee42b8f567e1ddd72fda723374e78a3eadd6d683c"
+_FEATURE_INDEX_SHA256 = "6f3958d5f7e0aa0fbe1b90c45346bca48f54d2f02ffadc1975753e330634bda7"
 _SUBJECT_INDEX_SHA256 = "1f6b471cde3fc13a3e496997f89e75f11e30de91016105ffb4c306862237f2dd"
 
 
@@ -96,7 +96,7 @@ def append_subjects(item, entry, candidate):
     if not views or not (row := record_for(entry)):
         return
     art = row['card']['art']
-    if art['image'] != candidate.src or art['sha256'] != candidate.digest:
+    if not art or art['image'] != candidate.src or art['sha256'] != candidate.digest:
         return
     # 独立分配数组，避免修改其他请求复用的参考库。
     item['references'] = [*item.get('references', ()), *(v for v, _ in views)]
@@ -149,8 +149,10 @@ def scan():
     from .editions import catalogue
     from .creator_intake import catalogue as creator_records
     enrolled={row["src"] for row in catalogue()} | {item["hero"]["src"] for item in editions().values()}
-    enrolled.update(row['card']['art']['image'] for row in creator_records().values())
+    enrolled.update(row['card']['art']['image'] for row in creator_records().values() if row['card']['art'])
     for e in public_entries():
+        if (e.details or {}).get('source_only'):
+            continue
         hero=(e.details or {}).get("catalog_hero") or {}
         key=hero.get("reviewed_media_sha256")
         src=hero.get("src","")
@@ -179,6 +181,8 @@ def visual_index(lang):
     for items in (public_entries().limit(1500),public_works().filter(Work.media_path.isnot(None)).limit(1500)):
         for obj in items:
             if isinstance(obj, Entry):
+                if (obj.details or {}).get('source_only'):
+                    continue
                 src=cover_for(obj)
                 if obj.slug=="signal-moth":
                     src="/memes/static/exhibits/signal-moth-night-post.png"
@@ -217,6 +221,8 @@ def enroll_verified(slug, url, digest, raw):
     """复用巡检刚读过的字节。角色、来源和获准指纹须同时命中，不再额外请求网络。"""
     obj=db.session.get(Entry,slug) if slug else None
     if not obj or obj.status not in ("basic","published") or db.session.get(ImageSample,digest):
+        return False
+    if (obj.details or {}).get('source_only'):
         return False
     hero=(obj.details or {}).get("catalog_hero") or {}
     if hero.get("src")!=url or digest!=hero.get("reviewed_media_sha256") or sha256(raw).hexdigest()!=digest:

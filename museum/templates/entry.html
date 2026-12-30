@@ -1,9 +1,10 @@
-{% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
-{% block title %}{% if animation_record %}{{title}} · {{animation_record.card.work}} · Meme Museum{% else %}{{super()}}{% endif %}{% endblock %}
-{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14c">{% endif %}{% if animation_appearances %}<link rel="stylesheet" href="/memes/static/animation.css?v=2">{% endif %}{% endblock %}
+{% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero if not detail.source_only else none %}
+{% block title %}{% if animation_record and title!=animation_record.card.work %}{{title}} · {{animation_record.card.work}} · Meme Museum{% else %}{{super()}}{% endif %}{% endblock %}
+{% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections or animation_record %}<link rel="stylesheet" href="/memes/static/collection.css?v=14c">{% endif %}{% if animation_appearances or detail.source_only %}<link rel="stylesheet" href="/memes/static/animation.css?v=3">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
-{% if hero %}
-<header class="collection-hero{% if hero.origin %} verified-portrait{% endif %}">
+{% if hero or (animation_record and detail.source_only) %}
+<header class="collection-hero{% if detail.source_only %} sheet-entry{% elif hero.origin %} verified-portrait{% endif %}">
+  {% if hero %}
   <figure>{% if hero.video_id %}
     {% set watch = L('Watch original video','看原片','Ver el vídeo original','Ver o vídeo original','Voir la vidéo originale','元の動画を見る','원본 영상 보기') %}
     <a class="collection-film" href="{{hero.url}}" data-video-id="{{hero.video_id}}">
@@ -17,10 +18,14 @@
     {% else %}<img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">{% endif %}
     <figcaption><span>{{caption(hero)}}</span>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}" rel="noreferrer">{% if animation_record %}{{ L('View original image','查看原图','Ver imagen original','Ver imagem original','Voir l’image originale','原画を見る','원본 이미지 보기') }}{% else %}{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% endif %}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</figcaption>
   </figure>
+  {% endif %}
   <div><h1>{{title}}</h1>
-    {% if hero.version %}<p class="intro">{{local(hero.version,lang)}}</p>{% if hero.origin=="publisher" and description %}<p>{{description}}</p>{% endif %}{% else %}<p class="intro">{{description}}</p>{% endif %}
+    {% if hero and hero.version %}<p class="intro">{{local(hero.version,lang)}}</p>{% if hero.origin=="publisher" and description %}<p>{{description}}</p>{% endif %}{% else %}<p class="intro">{{description}}</p>{% endif %}
     {% if animation_record %}
     {% set event=animation_record.event %}
+    {% if detail.source_only %}
+    <a class="sheet-link" href="{{animation_record.card.page}}" rel="noreferrer">{{L('Character sheet by','角色设定稿','Ficha de personajes de','Ficha de personagens de','Planche des personnages de','キャラクター設定画','캐릭터 설정표')}} · {{event.artist}} ↗</a>
+    {% endif %}
     <p class="source-reading">
       <a href="/memes/{{lang}}/rankings/animation/#{{item.slug}}">{{animation_record.card.work}}</a><br>
       <a href="{{event.post}}" rel="noreferrer">{{event.artist}} · {{event.platform}} ↗</a>{% if event.published %} · {{event.published}}{% endif %}

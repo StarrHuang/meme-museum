@@ -12,7 +12,7 @@ import requests
 
 from museum import animation_feeds as sky, animation_sources as yt
 from tools.animation_community import load_locked, write_once
-from tools.visual_clusters import _post_key, author_key, read_manifest
+from tools.visual_clusters import _post_key, author_key, read_manifest, visual_allowed
 
 
 class AuthorLinks(HTMLParser):
@@ -100,8 +100,7 @@ def propose(rows, seeds, extra=(), *, live=False, limit=12, delay=2):
             or not all(isinstance(i,str) and i in by_id for i in seeds)
             or len(set(seeds)) != len(seeds) or len(extra) > 5000):
         raise ValueError('seed_list')
-    blocked = {_post_key(r['url']) for r in rows if r['safe'] is not True or any(
-        r[k] is not False for k in ('product','real_person','promotion'))}
+    blocked = {_post_key(r['url']) for r in rows if not visual_allowed(r)}
     existing = {_post_key(by_id[key]['url']) for key in seeds}
     local, cache, paused, result = defaultdict(dict), {}, set(), []
     for r in extra:
@@ -110,7 +109,8 @@ def propose(rows, seeds, extra=(), *, live=False, limit=12, delay=2):
         url = r['url']
         owner = author_key(r)
         # 补充清单也只接受原站正链，不发起任何来自输入 URL 的任意请求。
-        if not owner or _post_key(url) in blocked or r.get('error') or r.get('disclosure'):
+        if (not owner or _post_key(url) in blocked or r.get('error') or r.get('disclosure')
+                or r.get('access', 'visual') != 'visual' or r.get('bound', True) is not True):
             continue
         kind, handle = owner
         if kind == 'youtube':

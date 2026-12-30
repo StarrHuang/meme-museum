@@ -13,7 +13,9 @@
     "bluesky-final.json": "393ac3ce9d68dd01a55cf685becb590320de4c7da077029e6421323868ac7741",
     "round5.json": "6c3ebf90ce1d6dcd5d45c8db832f0273f50d2d9536e8813b719b3f3fd9fa03ad",
     "subjects-results.json": "7aef4768d9599279eb605bb94d247a543f2b056f794dc50728d6ffc0ec08c39b",
-    "original-ten.json": "5d770709fc7502dd60c709a785c2ea89d15448740ef03cbb2f9a4d77ac6900df"
+    "original-ten.json": "5d770709fc7502dd60c709a785c2ea89d15448740ef03cbb2f9a4d77ac6900df",
+    "handoff-decisions.json": "0072fabd4ebcbfe15c158ffd15e27338fb2149fdfeac4876ecdd78a9b9efd9e6",
+    "handoff-expanded-contexts.json": "3d8e031884a0561cf9afd5949353c0451ca43b82a27824332ad8eb348eb19274"
   },
   "samples": {
     "X": {
@@ -493,6 +495,20 @@
       "published": "2026-10-26",
       "scope": "archive",
       "artist": "Nyan"
+    },
+    "N80": {
+      "platform": "X",
+      "post": "https://x.com/monsuta_shado/status/2136604718184997222",
+      "artist": "Monsutā Shadō",
+      "scope": "week",
+      "published": "2026-12-25"
+    },
+    "N83": {
+      "platform": "X",
+      "post": "https://x.com/137syou/status/2136794360893300850",
+      "artist": "鯨蛸",
+      "scope": "week",
+      "published": "2026-12-26"
     }
   },
   "entries": [
@@ -1405,6 +1421,154 @@
         "source_checked": true,
         "published_art_sha256": "4a0de7d79615d4995a31c224ca832a93a885562211a8a5cb3926c1011e1ce038"
       }
+    },
+    {
+      "slug": "temictli-atl",
+      "name": "Temictli Atl",
+      "work": "Temictli Atl",
+      "credit": "Monsutā Shadō · Temictli Atl",
+      "source": "N80",
+      "page": "https://x.com/monsuta_shado/status/2136604718184997222",
+      "proofs": [
+        {
+          "title": "Monsutā Shadō · Temictli",
+          "url": "https://x.com/monsuta_shado/status/2136934918198325538"
+        }
+      ],
+      "summaries": {
+        "en": "Monsutā Shadō designed Temictli Atl as a surgeon. The character sheet shows one long braid, a teal coat edged in gold and fan-shaped earrings.",
+        "zh": "Temictli Atl 是 Monsutā Shadō 设计的外科医生角色。设定图中，Temictli 留着一条长辫，披着金边青绿色外套，戴着扇形耳坠。",
+        "es": "Monsutā Shadō creó a Temictli Atl como especialista en cirugía. En la ficha se ven una trenza larga, un abrigo verde azulado con ribetes dorados y pendientes en forma de abanico.",
+        "pt": "Monsutā Shadō criou Temictli Atl, especialista em cirurgia. A ficha mostra uma trança longa, um casaco verde-azulado com bordas douradas e brincos em forma de leque.",
+        "fr": "Monsutā Shadō a imaginé Temictli Atl pour le rôle de chirurgien. Sur la fiche du personnage, on voit une longue tresse, un manteau bleu-vert bordé d’or et des boucles d’oreilles en éventail.",
+        "ja": "Monsutā Shadō が生み出した外科医、Temictli Atl。設定画では長い髪を一本の三つ編みにし、金の縁取りのある青緑のコートを羽織り、扇形の耳飾りを着けている。",
+        "ko": "Monsutā Shadō가 만든 외과 의사 캐릭터 Temictli Atl. 설정화에는 길게 땋은 머리와 금색 테두리를 두른 청록색 코트, 부채꼴 귀걸이가 보인다."
+      },
+      "art": {
+        "image": "https://pbs.twimg.com/media/Haa-qkQXIAItsVe.jpg",
+        "bytes": 229080,
+        "size": [
+          944,
+          1200
+        ],
+        "sha256": "f36f53c2aed7e78167ecb933ab4cb61652b13b8d51203c80c218e43c38de2e27"
+      },
+      "screen": "H19",
+      "checks": [
+        "S5"
+      ],
+      "focal_x": 74,
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "f36f53c2aed7e78167ecb933ab4cb61652b13b8d51203c80c218e43c38de2e27"
+      }
+    },
+    {
+      "slug": "nancy-animation-spiral",
+      "name": "Nancy",
+      "work": "Animation Spiral 2026",
+      "credit": "鯨蛸 · キャラクターデザイン",
+      "source": "N83",
+      "page": "https://x.com/137syou/status/2136810275647205418",
+      "proofs": [
+        {
+          "title": "鯨蛸 · Nancy & Vivi",
+          "url": "https://x.com/137syou/status/2137158141745983928"
+        },
+        {
+          "title": "鯨蛸 · Animation Spiral 2026",
+          "url": "https://x.com/137syou/status/2136794363380564366"
+        }
+      ],
+      "summaries": {
+        "en": "Nancy is the fan in 鯨蛸’s short for Animation Spiral 2026. On the character sheet she wears a blue dress and holds a record.",
+        "zh": "Nancy 是鯨蛸为 Animation Spiral 2026 短片绘制的歌迷。角色表里，她穿蓝裙，手里捧着唱片。",
+        "es": "Nancy es la admiradora del corto de 鯨蛸 para Animation Spiral 2026. En la ficha lleva un vestido azul y sostiene un disco.",
+        "pt": "Nancy é a fã do curta de 鯨蛸 para Animation Spiral 2026. Na ficha da personagem, ela usa um vestido azul e segura um disco.",
+        "fr": "Nancy est la fan du court métrage de 鯨蛸 pour Animation Spiral 2026. Sur la fiche du personnage, elle porte une robe bleue et tient un disque.",
+        "ja": "鯨蛸が Animation Spiral 2026 のために描いた短編に登場するファンの Nancy。設定画では青いドレスを着てレコードを抱えている。",
+        "ko": "鯨蛸가 Animation Spiral 2026을 위해 제작한 단편 속 팬 Nancy. 설정화에서는 파란 원피스를 입고 음반을 안고 있다."
+      },
+      "access": "links_only",
+      "part": {
+        "en": "Fan",
+        "zh": "歌迷",
+        "es": "Admiradora",
+        "pt": "Fã",
+        "fr": "Fan",
+        "ja": "ファン",
+        "ko": "팬"
+      },
+      "art": null,
+      "screen": "T2",
+      "checks": [
+        "S6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": null
+      }
+    },
+    {
+      "slug": "vivi-animation-spiral",
+      "name": "Vivi",
+      "work": "Animation Spiral 2026",
+      "credit": "鯨蛸 · キャラクターデザイン",
+      "source": "N83",
+      "page": "https://x.com/137syou/status/2136810275647205418",
+      "proofs": [
+        {
+          "title": "鯨蛸 · Nancy & Vivi",
+          "url": "https://x.com/137syou/status/2137158141745983928"
+        },
+        {
+          "title": "鯨蛸 · Animation Spiral 2026",
+          "url": "https://x.com/137syou/status/2136794363380564366"
+        }
+      ],
+      "summaries": {
+        "en": "Vivi is the singer in 鯨蛸’s short for Animation Spiral 2026. On the character sheet she wears a black dress and holds a microphone.",
+        "zh": "Vivi 是鯨蛸为 Animation Spiral 2026 短片绘制的歌手。角色表里，她穿黑裙，手持麦克风。",
+        "es": "Vivi es la cantante del corto de 鯨蛸 para Animation Spiral 2026. En la ficha lleva un vestido negro y sostiene un micrófono.",
+        "pt": "Vivi é a cantora do curta de 鯨蛸 para Animation Spiral 2026. Na ficha da personagem, ela usa um vestido preto e segura um microfone.",
+        "fr": "Vivi est la chanteuse du court métrage de 鯨蛸 pour Animation Spiral 2026. Sur la fiche du personnage, elle porte une robe noire et tient un micro.",
+        "ja": "鯨蛸が Animation Spiral 2026 のために描いた短編に登場する歌手の Vivi。設定画では黒いドレスを着てマイクを手にしている。",
+        "ko": "鯨蛸가 Animation Spiral 2026을 위해 제작한 단편 속 가수 Vivi. 설정화에서는 검은 원피스를 입고 마이크를 들고 있다."
+      },
+      "access": "links_only",
+      "part": {
+        "en": "Singer",
+        "zh": "歌手",
+        "es": "Cantante",
+        "pt": "Cantora",
+        "fr": "Chanteuse",
+        "ja": "歌手",
+        "ko": "가수"
+      },
+      "art": null,
+      "screen": "T3",
+      "checks": [
+        "S6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": null
+      }
     }
   ],
   "review": {
@@ -1567,13 +1731,46 @@
         "thoughts": 644,
         "total": 2154,
         "grounded": false
+      },
+      "S5": {
+        "boards": {
+          "H19": "f36f53c2aed7e78167ecb933ab4cb61652b13b8d51203c80c218e43c38de2e27",
+          "H19R": "a08fd492fa15416b02b6faef0e886c9665ed936e7487022210214ad9d7af7b6e"
+        },
+        "prompt": 2266,
+        "output": 149,
+        "thoughts": 0,
+        "total": 2415,
+        "grounded": true,
+        "model": "gemini-3.5-flash-lite",
+        "originals": true,
+        "kind": "image",
+        "pair": "SAME",
+        "source_search": "no_primary_match",
+        "safety": {
+          "H19": "PASS",
+          "H19R": "PASS"
+        }
+      },
+      "S6": {
+        "boards": {
+          "T2": "3e14cebc7650739b7bd3f8f3aefa121fd210c3f16d5fe4099e4a3c30536ae648",
+          "T3": "7c4507e907f63c184210f247216566b137f467fe4b4879217fd31a87ce095806"
+        },
+        "prompt": 187,
+        "output": 11,
+        "thoughts": 0,
+        "total": 198,
+        "grounded": false,
+        "model": "gemini-3.5-flash-lite",
+        "kind": "text"
       }
     },
     "totals": [
-      27374,
-      8674,
+      29827,
+      8834,
       16727,
-      52775
+      55388
     ],
     "screen": [
       {
@@ -1701,6 +1898,27 @@
         "sha256": "4a0de7d79615d4995a31c224ca832a93a885562211a8a5cb3926c1011e1ce038",
         "verdict": "PASS",
         "call": "S3"
+      },
+      {
+        "id": "H19",
+        "slug": "temictli-atl",
+        "sha256": "f36f53c2aed7e78167ecb933ab4cb61652b13b8d51203c80c218e43c38de2e27",
+        "verdict": "PASS",
+        "call": "S5"
+      },
+      {
+        "id": "T2",
+        "slug": "nancy-animation-spiral",
+        "text_sha256": "3e14cebc7650739b7bd3f8f3aefa121fd210c3f16d5fe4099e4a3c30536ae648",
+        "verdict": "PASS",
+        "call": "S6"
+      },
+      {
+        "id": "T3",
+        "slug": "vivi-animation-spiral",
+        "text_sha256": "7c4507e907f63c184210f247216566b137f467fe4b4879217fd31a87ce095806",
+        "verdict": "PASS",
+        "call": "S6"
       }
     ]
   }

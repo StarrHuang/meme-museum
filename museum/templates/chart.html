@@ -42,7 +42,7 @@
       {% set frame=post.frames.get(obj.slug) %}
       {% if frame %}
       <img src="{{frame.image}}" alt="{{local(frame.caption,lang)}}" loading="lazy" referrerpolicy="no-referrer">
-      {% else %}
+      {% elif obj.details.catalog_hero %}
       <img src="{{cover_for(obj)}}" alt="" style="object-position:{{obj.details.catalog_hero.focal_x or 50}}% 43%" loading="lazy" referrerpolicy="no-referrer">
       {% endif %}
       <span>{{display_name(obj)}}<small>{{platform}} · {{'{:,}'.format(post.event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}</small></span>

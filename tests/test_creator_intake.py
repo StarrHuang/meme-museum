@@ -26,7 +26,9 @@ def test_real_receipts_and_rank_cohorts():
     """榜单名次可从冻结数值重建，不把同系列和往期作品塞进样本。"""
     data=issue()
     readings=ci.validate(data)
-    assert len(data['entries'])==18 and len(readings)==13
+    assert len(data['entries'])==21 and len(readings)==15
+    assert (readings['N80']['rank'],readings['N80']['likes'])==(5,3185)
+    assert (readings['N83']['rank'],readings['N83']['likes'])==(8,2873)
     assert readings['P02']['likes']==1932 and readings['P02']['rank']==11
     assert (readings['P08']['likes'],readings['P08']['rank'],readings['P08']['total'])==(5815,3,17)
     assert readings['B134']['total']==238 and readings['B134']['rank']==1
@@ -35,7 +37,8 @@ def test_real_receipts_and_rank_cohorts():
     assert readings['R08']['published']=='2026-11-25'
     assert readings['N001']['rank']==1 and readings['N001']['total']==15
     assert 'likes' not in readings['N001'] and not readings['N001']['published']
-    assert len({r['art']['sha256']for r in data['entries']})==18
+    assert len({r['art']['sha256']for r in data['entries'] if r['art']})==19
+    assert len([c for c in data['entries'] if c.get('access')=='links_only'])==2
     calls=list(data['review']['calls'].values())
     assert [sum(r[field]for r in calls)for field in ('prompt','output','thoughts','total')]==data['review']['totals']
 
@@ -68,7 +71,7 @@ def test_changed_pictures_sources_and_pools_blocked():
         elif attack=='ordinary':data['sources']['P08']['published']='2025-04-04'
         elif attack=='board':data['native']['Newgrounds']['positions'].pop()
         elif attack=='timezone':data['sources']['R08']['published']='2026-11-26'
-        elif attack=='artist':data['entries'][-1]['page']='https://x.com/not_the_artist/status/2130032766796587324'
+        elif attack=='artist':next(c for c in data['entries'] if c['slug']=='mimika')['page']='https://x.com/not_the_artist/status/2130032766796587324'
         elif attack=='usage':data['review']['totals'][-1]+=1
         with pytest.raises(ValueError):
             ci.validate(data)
@@ -97,7 +100,8 @@ def test_real_route_names_and_sources(context):
         path=f'/memes/{lang}/rankings/animation/'
         body=http.get(path).get_data(as_text=True)
         assert path in http.get(f'/memes/{lang}/').get_data(as_text=True)
-        assert body.count('class="post-rank"')==8 and body.count('class="still"')==18
+        assert body.count('class="post-rank"')==10 and body.count('class="still"')==21
+        assert body.count('class="cast-name"')==2 and body.count('class="post-rank"><b>#8</b> / 17')==1
         assert body.count('https://x.com/d0msauce/status/2137243301699105000')==2
         assert 'None' not in body
     for obj in Entry.query.all():
@@ -106,9 +110,16 @@ def test_real_route_names_and_sources(context):
         html=http.get(f'/memes/zh/wiki/{obj.slug}/').get_data(as_text=True)
         rec=ci.record_for(obj)
         ev=rec['event']
-        src=rec['card']['art']['image']
-        assert ev['post'] in html and src in html
+        assert ev['post'] in html
         assert (f"#{ev['rank']} / {ev['total']}" in html if 'rank' in ev else '原帖样本排名' not in html)
+        if not rec['card']['art']:
+            assert 'catalog_hero' not in obj.details and 'pbs.twimg.com' not in html
+            assert 'class="sheet-link"' in html and 'rankings/animation/#'+obj.slug in html
+            assert len(obj.details['relations']) == 1 and rec['card']['page'] in html
+            assert '/wiki/'+obj.details['relations'][0]['slug']+'/' in html
+            continue
+        src=rec['card']['art']['image']
+        assert src in html
         assert absolute_image(src)==_source_url(src)==src
         if src.startswith('https://images.castingcall.club'):
             assert _source_url(src+'?new=1')=='' and not absolute_image(src+'?new=1')
@@ -131,6 +142,9 @@ def test_no_generic_text_matches(context):
     assert english.identify('Lostreak Chicken fan art',index)==['lostreak-chicken']
     assert english.identify('Chicken dinner with Bob',index)==[]
     assert english.identify('Clara and the Below premiere',index)==[]
+    assert english.identify('Vivi and Nancy sing together',index)==[]
+    assert english.identify('Nancy in Animation Spiral 2026',index)==['nancy-animation-spiral']
+    assert english.identify('Temictli Atl fan art',index)==['temictli-atl']
     zh=social.aliases(rows)
     assert not social.matches('今天的鸡哥打篮球',zh)
     assert social.matches('星有野的鸡哥',zh)==['lostreak-chicken']
@@ -142,6 +156,8 @@ def test_idempotence_and_rollback(context,monkeypatch):
     blobs={}
     for i,row in enumerate(records.values()):
         art=row['card']['art']
+        if not art:
+            continue
         mime='PNG' if art['image'].endswith('.png')else 'JPEG'
         f=BytesIO()
         Image.new('RGB',(260,230),(i*12,30,80)).save(f,mime)
@@ -160,12 +176,65 @@ def test_idempotence_and_rollback(context,monkeypatch):
     db.session.rollback()
     assert Entry.query.count()==ImageSample.query.count()==0
     result=ci.stage(fetch=fetch)
-    assert result['indexed']==18
+    assert result['indexed']==19
     db.session.commit()
-    assert ci.stage(fetch=lambda *_:pytest.fail('duplicate request'))['retained']==18
-    assert Entry.query.count()==ImageSample.query.count()==18
+    assert ci.stage(fetch=lambda *_:pytest.fail('duplicate request'))['retained']==21
+    assert Entry.query.count()==21 and ImageSample.query.count()==19
     obj=db.session.get(Entry,'tip-tat')
     obj.details={}
     db.session.commit()
     with pytest.raises(ValueError, match='slug_conflict'):
         ci.stage(fetch=fetch)
+
+
+@pytest.mark.parametrize('change', ['name','changed_text','image','extra','promotion','owner',
+                                     'same_post','verdict','missing_receipt','use_link_as_cover',
+                                     'held_reference','uncertain_pair'])
+def test_no_illustration_on_link_only_cards(change):
+    """仅文字的回执不可替换角色、插图、审核内容或署名来源。"""
+    data = issue()
+    card = next(c for c in data['entries'] if c['screen']=='T2')
+    if change == 'name':
+        card['name'] = 'Vivi'
+    elif change == 'changed_text':
+        card['summaries']['zh'] += ' 未审核内容'
+    elif change == 'image':
+        card['art'] = data['entries'][0]['art']
+    elif change == 'extra':
+        card['frame'] = {'image':'https://example.org/new'}
+    elif change == 'promotion':
+        card['eligibility']['paid_label'] = True
+    elif change == 'owner':
+        card['page'] = card['page'].replace('137syou','other')
+    elif change == 'same_post':
+        card['proofs'][0]['url'] = card['page']
+    elif change == 'verdict':
+        next(v for v in data['review']['screen'] if v['id']=='T2')['verdict']='HOLD'
+    elif change == 'missing_receipt':
+        data['review']['calls']['S6']['boards'].pop('T2')
+    elif change == 'held_reference':
+        data['review']['calls']['S5']['safety']['H19R'] = 'HOLD'
+    elif change == 'uncertain_pair':
+        data['review']['calls']['S5']['pair'] = 'UNSURE'
+    else:
+        data['review']['calls']['S5']['boards']['H19'] = 'a'*64
+    with pytest.raises(ValueError):
+        ci.validate(data)
+
+
+def test_source_only_has_no_fallback_art(context):
+    """模拟后续误挂图，确保主图、榜单、缩略图、向量和档案正文全部拒绝。"""
+    from museum.frog import cover_for
+    from museum.similarity import enroll_verified
+    obj=ci.build_record(ci.catalogue()['nancy-animation-spiral'])
+    forged=ci.catalogue()['temictli-atl']['card']['art']
+    url=forged['image']
+    obj.details={**obj.details,'catalog_hero':dict(src=url,reviewed_media_sha256=forged['sha256'])}
+    db.session.add(obj)
+    db.session.commit()
+    assert not cover_for(obj) and not ci.record_for(obj)
+    assert not enroll_verified(obj.slug,url,forged['sha256'],b'')
+    client=context.test_client()
+    assert client.get('/memes/zh/rankings/animation/').status_code==404
+    assert url not in client.get(f'/memes/zh/wiki/{obj.slug}/').get_data(as_text=True)
+    assert not client.get('/memes/zh/api/v1/visual-index?features=1').json['items']

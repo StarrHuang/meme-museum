@@ -61,3 +61,14 @@
 .animation-credit details {font-size:.93rem;line-height:1.75}
 .animation-credit summary {cursor:pointer;font-weight:650}
 .animation-credit details a {display:inline-block;padding:.2em 0}
+/* 限制转载的作品直接链接作者设定稿，榜单按片中分工列出角色。 */
+.animation-edition .publication+.publication {display:block;margin-top:.45rem}
+.animation-edition .cast-name {border-block:1px solid var(--ink);padding:clamp(14px,2.8vw,32px) .2rem}
+.animation-edition .cast-name>span {color:var(--muted);font-size:.95rem}
+.animation-edition .still .cast-name strong {font-size:clamp(1.5rem,3.8vw,3.4rem);letter-spacing:-.045em;line-height:1.1}
+.animation-edition .still:target .cast-name {border-bottom:4px solid var(--ink)}
+.collection-hero.sheet-entry {display:block;margin-block:1rem 2rem}
+.sheet-entry .intro {max-width:42em}
+.sheet-entry .sheet-link {display:inline-block;padding:.7em 1em;background:var(--lime);border-radius:.5rem;font-weight:650;text-decoration:none}
+.sheet-link:hover,.sheet-link:focus-visible {text-decoration:underline}
+.sheet-entry .source-reading {line-height:1.7;margin-top:1.25rem}

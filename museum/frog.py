@@ -29,6 +29,8 @@ def portraits():
 def cover_for(entry):
     """选择与当前角色有明确对应关系的封面。"""
     detail = entry.details or {}
+    if detail.get('source_only'):
+        return None
     if entry.slug == "milky-frog" and entry.status == "published":
         return gallery()["hero"]["src"]
     if entry.slug in portraits() and entry.status in {"basic","published"}:

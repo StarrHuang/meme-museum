@@ -30,7 +30,7 @@ def regions(path):
             raise ValueError('未知或重复角色')
         seen.add(slug)
         art = catalogue()[slug]['card']['art']
-        if row['sha256'] != art['sha256']:
+        if not art or row['sha256'] != art['sha256']:
             raise ValueError('主图与审核记录不一致')
         width, height = art['size']
         views = []

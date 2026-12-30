@@ -49,10 +49,21 @@ def read_manifest(path: Path) -> list[dict]:
             raise ValueError(f"{ident}: url 必须是正规 HTTPS 公开原帖 URL")
         if not isinstance(row.get("frames"), list) or len(row["frames"]) > MAX_FRAMES_PER_ROW:
             raise ValueError(f"{ident}: frames 必须是最多 {MAX_FRAMES_PER_ROW} 项的数组")
+        if 'access' in row and row['access'] != 'visual' and row['frames']:
+            raise ValueError(f"{ident}: 未开放画面的条目不得附带帧文件")
         for flag in ("safe", "real_person", "promotion", "product"):
             if not isinstance(row.get(flag), bool):
                 raise ValueError(f"{ident}: {flag} 必须为 JSON 布尔值")
     return rows
+
+
+def visual_allowed(row):
+    """兼容已审核的旧清单。新清单中仅限链接或未绑定的原帖不得用作视觉对照。"""
+    if any(k in row for k in ('access', 'bound', 'identity')):
+        if (row.get('access') != 'visual' or row.get('bound') is not True
+                or row.get('identity') not in ('open', 'known')):
+            return False
+    return row['safe'] is True and all(row[k] is False for k in ('real_person', 'promotion', 'product'))
 
 
 def _post_key(url: str) -> tuple[str, str]:
@@ -123,8 +134,7 @@ def author_pairs(rows, seeds, limit=20):
     by_id = {r['id']: r for r in rows}
     if any(key not in by_id for key in seeds):
         raise ValueError("发现清单中找不到起始帖")
-    eligible = {r['id']: r for r in rows if r['safe'] and r['frames'] and not any(
-        r[k] for k in ('promotion','product','real_person'))}
+    eligible = {r['id']: r for r in rows if visual_allowed(r) and r['frames']}
     authors = defaultdict(list)
     for key, row in eligible.items():
         owner = author_key(row)
@@ -281,7 +291,7 @@ def cluster_rows(rows: list[dict], base_dir: Path, threshold: float = 0.78, top_
 
 def _cluster(rows, base_dir, threshold, top_pairs, vision, compare=()):
     """筛选后流式提取特征，将重复画面、候选边和完全链接的簇分开输出。"""
-    accepted = [r for r in rows if r["safe"] and not r["real_person"] and not r["promotion"] and not r["product"]]
+    accepted = [r for r in rows if visual_allowed(r)]
     rejected = len(rows) - len(accepted)
     features = {}
     post_keys = {}
