@@ -1,0 +1,1707 @@
+{
+  "end": "2026-12-27",
+  "digests": {
+    "community.csv": "43cfdaa172f85ce80716929e3247ee91d187404232ab0980a20abdedf7cca779",
+    "author-series.json": "537da6c8a737914b650e7cad77f531e98f3537fd989ed864f51cc7b18acd23b5",
+    "matched-links.json": "276dbaf1865370a3920d4be790ecbdc3499ada48e423aefb0e1c29b4cc5f55aa",
+    "subject-groups.json": "884b7e08ab7d7388cb357cd3fb7a30527e0d7bd8430ad2b04b5c0396c52f9a51",
+    "blind-final.json": "5d266c8a05be343a61267d515e0ecf1f28f43f36b0b5b5ee11cf6853cd6d3480",
+    "subject-proof.json": "af43bde9a8252a00b5960dd033fad0883e035a7b7d1b27a8bcf908d81285586b",
+    "newgrounds-weekly.json": "fd8c5a5585eb21a604a4b9fadcf1a9708154dffff2b7c2e2ac50cc5f52454150",
+    "courtesy.json": "bd0d86cc8f01efa1ea40ceb040a5ae6627e5f8bbf30e7cff9777a03b05690498",
+    "untargeted.json": "c7a68233aeb531f0c07531faa88f12d489cf1b3574dc7ee4849cfc435469d04d",
+    "bluesky-final.json": "393ac3ce9d68dd01a55cf685becb590320de4c7da077029e6421323868ac7741",
+    "round5.json": "6c3ebf90ce1d6dcd5d45c8db832f0273f50d2d9536e8813b719b3f3fd9fa03ad",
+    "subjects-results.json": "7aef4768d9599279eb605bb94d247a543f2b056f794dc50728d6ffc0ec08c39b",
+    "original-ten.json": "5d770709fc7502dd60c709a785c2ea89d15448740ef03cbb2f9a4d77ac6900df"
+  },
+  "samples": {
+    "X": {
+      "collected": "2026-12-28",
+      "posts": {
+        "538a65f3f9e175bf9a0e912aa3a8c67752cea377464a272628b459baf22d16c2": 27136,
+        "8cbedf635d31b5b7dab745a78885cacb17fe9f68ffbf7c88da9c8b50a5560e39": 9574,
+        "531ddf550df52f6b433cbfb4926650eb78456083e1d9eff11eafeed254d1f296": 5815,
+        "6c2867ae637a8754ba82fe624e034134fc3a652dc69557ed4c904d688d39722d": 3294,
+        "709e8fcfbb458b47293bafa07a01e7fbf08cd9adfcb13448cbbc7c0700fb26b7": 3185,
+        "a87d76695cbd86c10974d7b7754ff667a53a02bc01384f211df5fb526e2ef8e3": 2931,
+        "e11ade5780e4c580c5661841fa83202ddf3da8e31bc5db607625ce0034db237b": 2889,
+        "51756fa6ac2a2c1d9af93a8726fbaa8bec8c88a4678d68daf4d272521d2742d4": 2873,
+        "b0428fa83736998d889deb695257c8daaeff69f2b9b244aa09e3bf76359eb7ef": 2515,
+        "c144d72571d79739b6f66065a41fe01ac3e0858a5d7a3a7f3cb90d8ae74b0db6": 2475,
+        "4a409864d43d716b2e4259e325f5ac22de7a5d38108c6a49d077ed124a8a52be": 1932,
+        "7470fa9bb27d50776c7c5dede64d6daa7f9079d7ad38bbf1b43a754963667896": 1470,
+        "267ad8d6d19a9df9c5495bb380fc96b1650b7bfcc079238fd008c5108ef735a6": 1222,
+        "94dd4ba2ed5820365eec9b014d7cb8b8f62d3064b59d9b12743f2cf736f1a1b4": 1171,
+        "bdbefcbd71cfc682bb82b014f8e4151b63d7e347ee6811ea841d7fe6b64c90bf": 1158,
+        "02a47fd43f56842187ddb58aa03c4d7b58422622ce4e326bd26ba77aebfd8b04": 1052,
+        "c24bfc40e793e1d8eea4defbdbe890a10f67793f7fbf7b3d0767de3b2625a28f": 1039
+      }
+    },
+    "YouTube": {
+      "collected": "2026-12-30",
+      "posts": {
+        "47a09b8c667cd4fe9ddd8c7e3df79479502b2a37b919c495046963c7e15fbec4": 28785,
+        "b51369c46d6cd238e70b84ffa6994433e62e8467c6991d16a0f9ae54601e2e79": 25577,
+        "a98f9afb8c23703801cdf177eb3be4d6b00ecb6c3041136b9d6309a637418434": 10092,
+        "564fa790d9a0fcc3b414b5aeb7b27ab5534deca9f24bea44fe9e89abd107c809": 8287,
+        "f65fe0878d731fd2e6baaf644a0ecda684acf3b923a2f543ecf78b13c1166c6f": 7272,
+        "31d7991bc725ae0efb0d740d5f8a9e026a49a1c7409f83fa376fc2b15eacc6e9": 6708,
+        "89216a9e0b245f53829f5666641a74e11bce45255ec9a24509792323b0bee275": 4951,
+        "8708ef485897fdef4e1e00448d4e1a804aa8985b84382cefd94f701e59e856ec": 4423,
+        "78c83c5cd8804676de84e4652c11db31e9fdd0b02bb9e73272deb66e5c9703c3": 4378,
+        "89bf3f69a71b5beba77cb1f2cd14f2f1525232a2c2ad5aac1b720c5957cf3e06": 4077,
+        "e4c3a189dd9d31d39af238d9c8cc7da1d8fc9f2cf979c8a6debf276ea4890f8f": 4077,
+        "a5122be5b5be9a1e01d50a7cdad6eacbb48a61706bbfc23e97c10121ba3ffc09": 3665,
+        "af98db59acaa22b3330d2c5ea35da7472a87ddf8df070e6a22b94a99e32cbd9d": 3471,
+        "0087f9acfe9b717702551b0a3742b412c195d1e081caf3e726fb8c859ffa6bff": 3215,
+        "86c91b8cb269b45702504f25b23fb708f69b26c480194dbef0bcfe053413f2c2": 2896,
+        "1f052e315c39162d60ebeb21e29c779077de1fbe18c0ffc16fe159fd404293f0": 2722,
+        "3892d3c355d7a774f7efeb8768c1ca013d6b5c85f57f4f11c8f93fbf8e2a3076": 1642,
+        "cdac09f2977733f28fc11bdf7b8ffeb121b3ed49516d261c72bb17556e98b209": 1623,
+        "761edb0d27f2e832f07e03f4fc5565290420e4208a4612f09392c42b4225bd57": 1440,
+        "ae27630b7ed1213d985ca7f8c497f3d6eb5a90b74498d0969d86dd92f0f1dd55": 1383,
+        "9fc963ba3bf704f06f82e159cbf04d461bf0160e1dac6d2e3aa6a4382aa3ecc7": 1208,
+        "5db7c0a5dbebe20ca6c731e74b1f24caa8ac209ea4d12d85bf86a81d013117ab": 1141,
+        "ba42df0af3c6709a6fb6d0cd3d4355f6ba9a197b1ccc431510057816b1cd3841": 998,
+        "7983cd990efd128316c5149263401b7262fa29f18f001a077284320b8d77c62f": 940,
+        "d4d1468d6ccb11759479fcf0002a7851ffdfba49fc3d2418bab998edfc2e6061": 858,
+        "c8bb3ecce7bee7ed908097ed89a476f7ee1f6e6bfbcf4b61202a2d18fa4f1bbe": 725,
+        "1dc1c3aa323f9de04917957266ee95078f74a9501bec2f9726894ee88bb9b490": 606,
+        "82c0e3252a27d508c86091758da6ee8af08f8c973914219f0a7ef482c5d72907": 583,
+        "9bcfb64f566a24aea4ddecdcc6147749ba3a9dd3e359a17b189fe954409d2f04": 531,
+        "ac27fe79aff6ca4f9bf6e52a0aa53fc2c35f601be78a3df2f110b8c0482a5094": 510,
+        "5715d2cab2bf28c0a201ed7e0d51ddeea2fa6264cdda2e11d16f80d19e23fa89": 473,
+        "f70654629a95ef9c1144acf2cc6e92e408d2606627864e5aa1924d71155a1405": 409,
+        "053fe2b9ac964d6292283014e879a99fb9d9c7ba1f845c6c451d5092db284ce1": 351,
+        "515d8dd51aa88d3b6fe2fef449cdcad224ffbf8490afe4338b6b6c5cf139ff71": 316,
+        "9763e4a4efb4d10ddc5e5a28942569ca52003d9d0151b82e9a0368d149483bf9": 275,
+        "0f35ad5dcb6e26296c9cf420e0949a8e00fe81ae9ab562281069d49515ee738e": 264,
+        "8fe4d365061f25d790c00b81b7264f662cb5c4c75316387f02536bbe94c29346": 186,
+        "839906b65c73c0d8ad9f1f993daa67f70d88f443b976a2f08b69f7268cc9567b": 175,
+        "945649facad2b844b4ea4943650e2229ea7dfb1aff1ff6887738d5ff76d2ccea": 148,
+        "8596e66c990e41082e4b7a5f160a81ea0a28b8aed180408e50d16ac1f513b594": 133,
+        "319a12fc38cd07153b406f23603f535e1f9b2048852ceb8b960f862f9701cb67": 124,
+        "57369e0c1f932c26ed3ca92a86d99a9ddaaf0c282dff5eed8d5a13739886594c": 101,
+        "573a8365231250e7b44406a56fa68454432ae3fc798730dae046d9a182cc34ef": 95,
+        "d3bfc04b3b0ee32d7eeb23b42595ababd7789f6c271b44aaebce3c79322dde25": 94,
+        "1190bcc4983f8d63c98522a27fe5822e525634afe1e0247009a82ae6ef1800d5": 91,
+        "6c361afe19c1372500fbf80ceae6c5f5c7734eeae92e9d10929e7253c602338d": 83,
+        "a2e28c5241ce7e3d231616c50938972c34a7066e6ccc8c3f12930bfcfedc3b7d": 80,
+        "7aceff75896da8ede12c2925da7c9d775241bb7a844eb7f095e8b50575c17b5c": 70,
+        "f4d4d9f6d4a1b26fbe1f2e083070ef1d06a897915717b0e140d50ef88818aa05": 60,
+        "b174ad4cdaea3bd022788ed93fa5762193bf824d97a32063f58dcfbfd2e78957": 46,
+        "7854460189f062614071b89ee8bb5125e8e179184cf7f799acad717f24349b56": 37,
+        "d2f8f67492957589ab89548b623809fcaac328161d739c87fdce9eb304b56aeb": 34,
+        "0ef6a960b6838e26df3b6e096c09da3bdbd2e6fcfdb1eed1aa1394ee69f82856": 33,
+        "c3c28e61c8cb22e5549ae4fcfca6328edf32c9d1f3350ab12d127a2e760d8924": 31,
+        "8c017869741b24b7201b7c3044efa75bd3513403eea301735b9c65384a37e2ba": 31,
+        "b57ceaf3215c10fcfe913878bc5d36018cf51cd35d7c531bd712dd4f165a09c3": 24,
+        "f201b032ac719def411b5457a4a176422e140e32a4e77c18683e0e1680e6da87": 18,
+        "f5e5dd352a07a661e1725e63b5c3197b069f7ae3a8b74fceb4f62ccefe3e10cc": 15,
+        "bf0b2e8502c7b33937d665a01b08ece8c6f9918f34b216a077d46eb2fbca7b33": 11,
+        "204e095d7ee595a6287364daf999a0dfc32b12babed35164a16acdc7f346072d": 11,
+        "53115363769f43e296af6ecb15e693b4c2bbe6fad881b2ecc8b2da7e907e75e5": 11,
+        "498d55dac4289a5c3265735436e1e5b383757209583c9db38355d17fd81bba1c": 8,
+        "9899efd0cb3e5a75a1c44a9fa5d10f6025eacf383b569c7772d8b0ea313bc725": 5,
+        "a1ef34ea32a0101be3466eb509858d3454c5b9748bb803775d5c849e75759fde": 5,
+        "af31247d9f66662d38e1c0cf7d8bf69ec7c1417757e349320f56d9f7a83f163e": 5,
+        "80497c8976a90766497378856ac3147f133eb30252ec97032ed4eed9545e4fcb": 4,
+        "7747c141d6f5c5d2be5561eb3859cdb051aa75c16d516a258b4f5c5d6066bd08": 4,
+        "fe86ce0746fd4cb041895d0cf553ab23e515927be9c8b968c8a3554c5068dc44": 4,
+        "e8a966a3ce2064f4095a99db1baec9717c828df32f6464ddf37b120dc6de0fe7": 3,
+        "889e408ddedb329dd0a0dfab16b6bfb822f27d38559f2bad2f50cc799ab8f087": 3,
+        "6d4aca77b324fffcf8b97d05dc1a28f9905de82303d37b852905583f3871ecd7": 3,
+        "71cd33f585d4601ce6a359efa85db7fb7e4c50e64b11c89380feaffcc690e0ef": 2,
+        "680d6733d4e4bc9dcdc73b30bffa0a1560fdaa2b00b253e5c77b4dd3b9f9d25b": 2,
+        "3e1279a681480dbd2132aa4464275f430b63852d8f425553cc414a0b9a89244c": 2,
+        "cea52d45ab0862d972837dc227bb045ef483b611e9e1783d05769f8e803ddf47": 2,
+        "4344788472951ccc54ee74979f6f1c0257e704402ee2be406e5eddf69aa6f1e8": 2,
+        "6f309cdff65a62fe685572f84cf5110917ddd43e2483cd8ebc30e10a89cce33d": 2,
+        "3cc2ded3888c60c7aa62bf38ad23ce3ea9fa976bd5f298e5ab77c23fb3484ed5": 2,
+        "e7080321ea9b811b3e1c63b986aa10231150cc9eacee5d10b8a680b8a4929014": 1,
+        "1213d08f0028ff714f92571ea4d16e3890f488b12f489d7f866950d9ce6b1aaa": 1,
+        "b62c34fbcc8e7b4cb405f1531945484dc2fa699b21adc15322cca0bbff6085bd": 1,
+        "8f06e741f98581ab7a0b6df914e35ec69fc5f6906d744de9035d3db3758a610e": 1,
+        "42ab472c763d71a4352ea20da232a92ebef182d4bb2bfa4b0dbb1185a96f0123": 1,
+        "3d27ee95cf965ec1c6f69fe92acd7f02b0823034e99e94a00cf0fe19f3b390d4": 0,
+        "1563ca80cf7ddab58ecb2e6a7dc50cd5c145c1f5f8a66844e0cf319148e1f68d": 0,
+        "226b701a0926f9757e4c72d5fded99bdaa17f118f024b8fcee243130e8831c8b": 0,
+        "f22fba91da2a4040b6d53dedec27420465f9dd86fa490c0e7a6cb83e09cc3c43": 0,
+        "e2e959a1519df5b0b0a906c456b139f58da4fa5e05b981cefdd0f09e6b1fa86b": 0,
+        "121415609cfaac3a1d7c278d58f2e545d1cbc54c798b5811056257b15f5043f5": 0,
+        "6c92f348a6cca3ee002d671b7d512eeecec738043ac5cc12fc4511be0e9ee603": 0,
+        "68aa41904f23ab88880de98f9bef49be00cd85b170ce9dbc7a3418d9bcc46dca": 0
+      }
+    },
+    "Bluesky": {
+      "collected": "2026-12-30",
+      "posts": {
+        "5666d7b0574cacdee47a08cf45b9158323bede3a9d888f2539ef3a3cef5cb0dd": 9571,
+        "9962ecff37f3121ead2168c4633f3117d2ef1c0047cd6eb650573ffe8f623bab": 8362,
+        "4987569f1f759fbd1059692a4716a7fcfe44529661a55d8e5ebc87e23df5ab41": 6074,
+        "64b3d11aa0e771bb5faecff08e28d49a7ff97a0e356a4b4ffdb57f98a884cd62": 5624,
+        "fe81c8ea89e16aeac2b81505230a0b09202c992cf8b74eacbb79f77fec999238": 2950,
+        "82304e92680d8aa26ac4331d2c399a20a4a27b801f1176e4fd84c682e56282ea": 2823,
+        "b8bba3de31d9e58398af3a332a686b37454e5618827803f3b37d46fd1e681419": 2499,
+        "195add757c3467319770d0c8181fe18351669c12874777107fe9d227411bf34d": 2329,
+        "cd8515329ea3d503cce43e228ceb556d481ff1b0d1b5486a415abb3154efe53c": 1853,
+        "30daf325de8fd4aa7f1f68cf4bd2122bba2cd02603b0aeda418eb08b1006cbe3": 1642,
+        "f7ba86a572d870cb83435d7c5414f8dc0cdb3faa3f7fda53611b783844dafeef": 1569,
+        "97b31dff2520356466c0bdd6d93afb777e64df23150bef0d70fad1d1181e5c1b": 1533,
+        "9182000373381a8d5318ab9164f31829eee5fe47cce33d7155771ac248f986bc": 1492,
+        "3cd9b347a6b3796d6905ab612a472a6d69b35ae2232b34aa982885cb6d29f14c": 1378,
+        "cba473a932815d0fc0b2c90db51a22f5490492526d7cd4fd3de45f64d0b1f273": 1354,
+        "78fdd82ece3cc03243f905e817d3fc95ca58c1dce5aefc874eeeefb48cfa9c31": 1224,
+        "e35ca905727793981e662cc0ae5da37225675086ca6342c76e901279a45778df": 1142,
+        "260603e798dd9dc97dd1a9fc345ea158056100776a441a07f407a1ca9860942b": 1117,
+        "3f883cf57644ded46adfd19b10cd3860131b8fcdcc3384274129377b8a7edd99": 1057,
+        "13f5283c7ec04973ce73c0cef615564d97b2311b13d177b9fa0f66bea299180f": 1004,
+        "68e16ba3c9d1e928deb2e1bd6be6b593053944fcb279ceca8f75f5be9e14c65e": 914,
+        "f752dc65f3e7dcc0d449905857977fe5f569fda32eacaf70c43ddcd8b655469d": 854,
+        "b282a4c892f1952ee03e5de6eea4dd23debc6b85e8883c8b3903beb46ce777e1": 791,
+        "2bc5337697c54d5348cdcb943d4e45f8d514c4400aff5d4940dbbafba1aeabc4": 785,
+        "ce516d6f3ecdb44705fe083027708f54e9b7ced4298953eb96255b99beff9de1": 702,
+        "26d0817d46b855a0c3544e58ac9343d6956a53f98213566f7e454b6d4b24ceda": 604,
+        "110d9cf16d063ee5f962bad673d3b26d65ae70f8fc0aae4536bb31917da593fb": 519,
+        "c742f3216241eeb5379dde6f88f70455724d89279ddd9ebc51ac4fd9b032f631": 445,
+        "9b33d8f69702eb35c71e55b9cd5bef4984fbaf091cf9b3c5b7abac3a7dfca157": 397,
+        "aa3daa75feec0b1302da89892d29696574b9725579864902f0f461de36abff84": 395,
+        "39ad3c7f4b25733747479d6b14122641d9ce0115c988b54e327123f26f6d45dd": 355,
+        "17fd3d8b9b9a15608783f7741483b391cc85998014dc45ad5befbd255b23b186": 332,
+        "b1017a0bde2e908e5712939287b832e718549a83f19ae1c22748221881e60ad8": 320,
+        "86c0c993dc740a3d61d9292f5e39af1e739523e891b6be3956b3bf2ea803b5ac": 319,
+        "adfb79d3bd58b12c7e13bcf03a2daf4895885cc16ea573445d9409946579dd79": 310,
+        "b1a8e0aa9e40225fa3e4c35cfc73e91ff647a048dc71a65c6f4dca7b592c80df": 304,
+        "93e17fb08c4a3854d83a463cd3c48465eafc0a0e7cf7617a20db9cf35138d9cb": 302,
+        "a4c82050e3841850e548a97870547cc9d1e2d0862444a76385e47b50d11dc787": 294,
+        "1c11887d7f391431157dfdd718b0348c6829aa3c0a5e56ffcd096f7931c3997e": 293,
+        "7f55654b02fc8b7c25276a4bb624a397d59653f524f8fb2f669fefd078e95a08": 289,
+        "b74638f8ce3f91194db2f9b080e16212aa5c10b629ba5bca5cac18f78fd468cd": 276,
+        "34f4be60cd1ebad1f9bf39f34c23d3f217ba58f9e0e74e783f28c5fd4ce753ec": 274,
+        "52fc10f0e48cf57e4080f37c70b385ba69d2466c95b77b90364dab25efb512a4": 268,
+        "e42893e011023628b106057becd9bc4410aceaa6f0a82f43b2bcccccdb5a9b4a": 253,
+        "ae02c77cab32c49c1db5bac99fd9e51f566345ab8bdcec3dc434b75f5ec5c77a": 247,
+        "285afd92d0a872b1a72d8d571b6b49dadaf11d9962694ca76777bec2e10da4ed": 239,
+        "7186141f1326973357a00ad7dd169efb74286174d4886f45c3bc49bf33816455": 231,
+        "fa801d1dca7237f3ee03474b1e2b3e25b91b7cc93cd136ceb3fa12bd646696cc": 225,
+        "f20c2d4de39d85cb9ad0d45b36eb79f5013d89f3fb9d71b32ff31e911a1f82ae": 219,
+        "cd804df98469cf834a014e3e91f71d27dcf781b12721cb0e9eba28ac788b073e": 212,
+        "5f9548133d4801a904c668e4b607e171a72ea3cd486d44b2cba9bd5ecfa9320a": 196,
+        "a0441ed5f676ff9c1e8821cb5ea024b28bd16bf3076bf281282d5bf32d9479de": 192,
+        "c035cfc59b7ba176c7474a620fa735e326da4f8c82b1eca95ade1e9a1ea33995": 189,
+        "37f34fda51cc98ca8ed0421c4f088c1c9825356eb5296a0ddbbdff33381eed0b": 187,
+        "abc5c19abda395f25d54c928702d2df66749bf3d7357e1b2265fc64d721fed7e": 185,
+        "e13ed5d640f4d3f924ead869554966851276d19416593a720945a58de8eb42ba": 166,
+        "5dec4bba5a814422408a299e18ea366953e7334a87289cc78249ccafcfe5de7e": 164,
+        "a04e611bce4220dd0bb6175948a2cb81723148451a7294e6651b260acb298090": 159,
+        "26a5c25d70d6d3586ba594f10ef53d49f2634ea7e08364959018ef00c95da6c5": 146,
+        "378d9846c6c159a03c8af1f235a12431bfd561a72034679dfbee35e8dff7bce4": 143,
+        "e070d4484450a18175e17aec28f92ca467c114216f7e503cf4fc816a25071934": 132,
+        "0e81f0f76e40a34fed1c17ec2dd29fff49c95a9e7acff2df4aef824281ef41ec": 124,
+        "31dd1f554a45c741269754c9d7b8bf4feef73d951c0509ff9ad5715ed58db39e": 123,
+        "5d03293a5d1bf1c399cd9901867495590e516bccf7c78e6021ed3bbd4af92506": 122,
+        "9e6603cf1db20b75fabc1454eb313ae6247b5a9dcf7598a4a499ebf526501fee": 107,
+        "481daa06f8c0d0b2d901e301b14af8b3da606315cf3391ffd01c8b045f1de278": 104,
+        "2365c026fd695853ee65aa806d2196930b5cb5dc45456182b01b972d8886f617": 102,
+        "f7859efe9c4de483b3bd5cb2bd21480bfc6f6874abb760c23abaa8a30bb578e1": 101,
+        "81f6cb00a8e94fe9b567f06c07fd331a973b6debf424214d9725e3171bacfbbc": 99,
+        "7fbc5f565c0b6f09c041a5b4259206aef717ea5b99d9965788ef8c24b1f70ddb": 96,
+        "07bc58dba551a635b5dc8b5b933fee118536b030f501285bf4cc0f889f7a8086": 92,
+        "d560926428145fcf4e3a48521b1d9c666b69b82e60f88195f7e36ff7f104c343": 80,
+        "514c70329b8a16b94057821bb68fe37f938f9d3f0409e7d701e2eae1ed4a8e64": 77,
+        "0f291ca25024f563d11d6c6d2dc9e8b97cf89f796d23c32b8226f4a68ff76433": 76,
+        "e4fb418bb599acaf441337b73c7c405f901f5bb3b29de98887b103c3269a974d": 76,
+        "47ec33755fcd5fa1f60bb4f24674b7f1103d7979f01e9ad523db45d08f5a8cba": 75,
+        "a01c26ee4e3b39ac8792a57289c742d578d9b1065e4a69f77b529bb96a7e191d": 74,
+        "693bf34824e2f0dcb5d9cae39bb06ec730c4842ef015ec9cc49fdf5859ab6415": 71,
+        "5ce098fce15eea96a9c8eb690fb389872d85beb7f9e36acaf8090157ae218306": 71,
+        "a2a550ef89818de6f90bf4cf2fc9d7d05f088f4dbaa9fa4ea2e5da9f4e004579": 70,
+        "e8653ebfdced4d4290741d9dff0d27d602f5490e5f50d745a141b102c8ec1624": 68,
+        "c216b6db9729f8347ddbc39392dcf70f4801845c0052c31cb8931342d344c37c": 68,
+        "1cf703b77f0d1c62487ec97576f7f26c75e76492a979133da370236b9e28691a": 66,
+        "37050aa15b791a0e9ef46141a279786f4aac163785df6bc9c1275f8cdd625862": 60,
+        "aab932e4ddc9b5f2308ac1ec69d565c34acd684ebd4f9bb22b43423e87a3595b": 59,
+        "6f7d55e4a5d0092825695e2b2cd5869cc47d33dcdb32c26b0dfdb6cca77d8f4f": 59,
+        "e1ec6ed22c2ad0483017d61b7cac3dbab4463ce59a46675326585fb1ac8c13f0": 52,
+        "cd43964a8e50fcdfeea07deeab20153dd30d0e7d3b0560f82630ec196f55a20b": 52,
+        "ae967100558a8dedc291767b7e2376d748cfa170e1c3d67a25deab889f30ed68": 51,
+        "ee079f583f972e95e7921a836e5d5e8adbe4ff41bcc8dad4257eda4709734812": 48,
+        "039185c837a13d7d3cf8da3a335ee08ce2f7e31c1db19b0615d58cccdd9b8411": 44,
+        "084031f2d30d545ad75da07c52c67c46b5efcf0730d08fc3b19a956ef6cf8705": 41,
+        "70b5e21d7de0cd3c8f0b24c14f5816bd38986fd37c2127894ea2cb8cc4e66072": 40,
+        "69c6443e250f2976080060645b5afab53a54bee9ccef6904525d99896dbe1afb": 40,
+        "ea9e41a1b71e144470597fc4017c0aabb7624c7e51ec0ef73bacfb1585090bcd": 39,
+        "e64a32e4ba2b017d3287f31ce7a5eb8ab0853d96d3703d3fbfd6502d68440d52": 38,
+        "44516db51d88eba1dfcc946d18ec5d60b106e2534fef1c31c8c082e18f92faef": 37,
+        "468fb3ee1857a76c041ceee6fec075bc5afc102fb38256d27697bba4774b3878": 34,
+        "1e47642f3322acdcc1af6aecfc9cf9ab063660d28fca7d91e0b334082798ed8b": 33,
+        "8a1e6d82e343cf3759794389c77b9b240d8845a39f9a1df0daba904a786e09ec": 33,
+        "de049422b73d824bcb2dcf00cd2cc8e59c95a28d5efcf623e20d82466a0dd116": 33,
+        "949046445652847f4c3df7000a773d3b424e351d4dc3103d8f09b54117ce319e": 32,
+        "098605f4c6d809594fe0ca49d282c6ecc2763791fdf4736910bbe682bf72071a": 31,
+        "347f700f763f61388f63f3a44153cffe31f3759a15f987262947553d90f9d3a0": 31,
+        "5b2e7cdbb2b5a13d02ccde91762e8569d2b11e837f2e182c2db3ef7d9bf3af5f": 30,
+        "a91fe180371c126639f68292e1c228806e6ee8018111d383accda874e40bb5e4": 30,
+        "c742cb33f79103ebe7ab21ea475886360bda37d6836caee0df817ecbd4557df3": 28,
+        "93386756320e55a39292ac4cdddad4e432ce2c0e65d4f7abf00d6908b40a72c4": 27,
+        "56eaea9b5cfc6d8f530dd8b3cc01efcc0c73e04c68c53617fae28410ffebbcb8": 26,
+        "dc544980a14b212ef417e79e84757b8ce1dd688afe148449755c9772ee199ee6": 26,
+        "3b2d5a4d35a29e56f3d77299cc76289b5edd688cce92d9ecfb5644375960b8bb": 25,
+        "21e1bdb1f8e7ac9be1aea5549876da2633e47bff828968c82d5da3c6945c9712": 25,
+        "d611f89bb59e3c781613b96152f049a92b25ae0b2784058c2dcff671fd722a19": 23,
+        "aa32ae3658d9b1813983c55c107ad78ce63dace46eaadb77e3e59def476ced4d": 22,
+        "9a74736561b3c0b995755a9473159bc8b8821e86428c97013a43f080403285dd": 21,
+        "460d6eda06e97f3b3891e12576fe1640caf756fd13109a8025589b1d9edf9b8a": 20,
+        "39d9bd51b0cbff351c9733d89d67178b5358db21ba1d883ae98f2ad80a468895": 19,
+        "050b3dd8a8ab5c9308cb18184047cd845cf3f671739084a8668cb71caca843c7": 19,
+        "ed0d03b0506a79ba2c87bdd8a4f7e9bca6511e012fb2cfb6476f43e6ca58286e": 18,
+        "8023ba0e7953369b666296906f877dc1e0705f49f5197d671e9ec4c994fffcc6": 16,
+        "8e76494dd8304d5d8f0f843b4ebe187fcfb6c979d83a2fa4cf135f95fbd16221": 16,
+        "0cca4bf2f426c16fb46b444123718c6509f827cd034f6f6fda873e85d85c144e": 16,
+        "a4dd6c75a4171473a659bbffed38fa47b1dc7b413a62f70793fbd0b0e9489551": 15,
+        "22ca02566e894c491e7843c2fea3b99560d08a78ad5c94dcfcdd6c58f052eabc": 15,
+        "49b6741337c6a3ed91225f921b4712a8c129965118dfa7317f98078515d24290": 14,
+        "8f36ce7e8c0eb9666b960b22a13a21723433aa56131980599f1c05a7ab7e43f2": 13,
+        "503c045b3709da6639327783a1b746a7d019fcf504edfbd79abcad37e5c9b6d6": 13,
+        "096e03d9c7021f19508a021a72208449b588cfc7fd715220cf60243091541860": 13,
+        "886a2eae1d8ff806d36e4f6841083e73a13598c38216f0600a702237a42c77a8": 13,
+        "5c3ffa3c4036976cadc96e08a79857ff1144afa5d1e6f8fc19001b47df3855e9": 12,
+        "eae4b1e812ccc7b696a69282f7fe4a40241c3ceebedbe97ecc04d9d2c70a2268": 12,
+        "d568211a28ecb3add49493736cf49d2fa96a6e2e0e362de4b9a45dbf82fd9570": 11,
+        "93bfdce7127ca979d006a9689186d1cfc81e5f3b40c50d5f65653a31816de3cc": 10,
+        "6d48b0738a5e36f7c377547f36a3f99f55db4e6b12d23519e19f49e916c7645d": 10,
+        "6729751aeb7a5780624b0d08e0701618b16c1a40bfde13c47a43d524c0d37d24": 10,
+        "b0d22a332564530410626d77334696539d78f3a14a3127311aeb9350deffaee4": 9,
+        "3a1e31051220631a69347af207deb7954b80dd49f77ee2a295f3d32e88924f44": 8,
+        "307bc177985fe4ce672815ed56b43de88fe087cdd334b294c64027685403f73c": 8,
+        "757d1dae52c3d865182e88841421bdcdc5e9b82b35f717dd2dfda3f4991f30bf": 8,
+        "3e9e7a973e1feac325c969900979085df641359450d19c07e4b27b17fefdfa41": 8,
+        "3c9458f54218414eefa89eddc364f5777786c903fa70e1290534affde73acb5f": 8,
+        "7b8875bb8f1a056c66b4327872a5a6989dc22a58d15053c871dafb146a58367c": 7,
+        "7ecadf242d92a6bc39d113286cf5def98ed8ec406db048376261199437d1c7c2": 7,
+        "b1b479e8671ff74241fdec27587cf2b966daafbd1c0f6b476de978e0a762d22b": 7,
+        "3f3f95a77f659960baf83dfe7ade4549225a556e292838d000b9178992d680db": 7,
+        "c84e5a591ab6d9d2fcce0845f66e5d906a2d8a475b7e20df5ff02ca038c64548": 7,
+        "739ca7dba387cbea36fef4c232bf7f68229febaa09d768964fa1c172f3b90c09": 7,
+        "46657caef950d91aa22e7a1639c720dd1ea46951c2942a1797e4ed694dd0951f": 6,
+        "64979c8ae66948ea7a20b1fe8d181c7163777d8cdd9214c80b0d904c3913c45e": 6,
+        "2d8eaa5a622625bef355049dd286a9f574de9012d25bed98722d899a77f315dc": 6,
+        "9d636396b3a3ea14680230ed29ff47db9a7bd88588e222448b9b9c9ecb49963b": 6,
+        "4953926d18afe34fcb3bb9a28c248c4face0df3fc214a92bf5439144192c48da": 6,
+        "d7b6016298151dc5e0068c4f2dcc5675eff3662ea78d480b9a0f838501f45837": 5,
+        "5c15a25bf04b435adb9bb57a9996959e4f3f1ac42e135513bdea3068e1197ee4": 5,
+        "24b1d06a48218c9aa35c87e9410fd8b0c81e4b806c48c7b9675572d2384e2cf3": 4,
+        "f0d5c33cdfaf779250e5dd93e77299b264b49abadda69b9473f934c241041900": 4,
+        "b72864bbf875f6d43bb1374d62e89c2ec26e4d2397ed23ae987bf9dd8b7ec48e": 4,
+        "02000f0f44a82e762a2d8c8c4d92edade43add4a3fb9cb1a99cd4b4b4f7584d6": 4,
+        "06a13d908fa67a516bad56c02d87bb78a1798183aa9e0919d31339a627bc7794": 4,
+        "5509cfbab5b1ab7fcd18233e44f5c290aa0e52a7bd1486555e5fc6af1beb29c8": 4,
+        "ad4538a743838cbafd25bd733cd20687933230d4b0d26b82e1a9f46e48e256bf": 4,
+        "0b42a85714547c5e98cf7498158a5274fe45e4a088b02e0781908eb1ebcc4d90": 4,
+        "7e9566a8faffda19bc8901a8cf7c9b6180baf7e6c854601469cb91a805f1ecbd": 4,
+        "0c6221276072a58963acb2204b61a5dd4208cf5e9784bb8346c009d1aef727fc": 4,
+        "65dbe07928f1f9e89dce3ec758853422e9498766254b994a73a6ee03f06586b8": 3,
+        "515b08f93c50ec3b6379af854d13ad137e2b18b7819051c580ecead562041771": 3,
+        "fd2b75c42089c1f8b3b87c0953e900ba65b63bdbe5d42d3fc228e1c068509042": 3,
+        "35eda02751577b8d11de330fa04b1dd97026545d5f3ba6f5a27e765091dd6797": 3,
+        "15579343a452caa050c4344bdd83aab40ebfac2e56653bebbac822ad6aa6541c": 3,
+        "f3298055381a40d16959d1d6c03a5705c13d3ed9d774aed288980a5237db8a6a": 3,
+        "25e3927f935e10931d8cfbe41a3a5177f4f7a6057ef4a36d5173967ec24fddb8": 3,
+        "6ad9ae91a2eceb4f187f296b7bdbd832d2e4d70f85152ff56303b96f03bf0029": 3,
+        "dd187ef3ca0e6da40b8015e40dbe252a3de3cadb048bed48d945df442a430c03": 3,
+        "025053bb85844ad35c655111ca52dd83cd920e9b41fb6d88e20b989c72d407be": 2,
+        "0a787d51d936c12ec2a6fbd4c5941d6da3848a07949f8898f65d8ecdb0c84201": 2,
+        "a8ace5e1f1431bb00523b944a3e5ba9c30a5baa873498dec4bd0d281c7f9f1d0": 2,
+        "7d5efdbc0bd3cc680b6117408fe4e0256b7e208658f5467a41ac0bcfbef59f47": 2,
+        "9f43761d953b57deccdf40b9a9c9da6e97cedf45d791e2b2fcc94dc736149385": 2,
+        "2f791971c47bba7a641295a0201b2a8874a5091ac3baba55274db93d52758cbc": 2,
+        "929508035614e8c0e7c1f96a321046b3584b20a4d36a7b0db6bc5269b74ebef0": 2,
+        "479ef220f2929c2d7dbc082091c2e7754843220f841d27ee18af1776e5ce656d": 2,
+        "6eb3833bf37909f994a426001b1302157713fd178268b03d00945b3094b93319": 2,
+        "2c86a7012028bf0aaf07dba9ad18d67b024f0b78a734d668ec5ba4e286ebd89f": 2,
+        "be1018c18804ae4aa6152ee64e4e6e37802c27bde8e94e3f5a4a42636617a6fd": 2,
+        "7e4bb01ab79c09f49b6953a9755df97a983ea1a207b374bbb1ca240274e3cf2e": 2,
+        "84b34903b4db58f84e8941f5cdf6756d4572650f88e6e080d703960c24bb2e8b": 2,
+        "d751886c51076a5c772d098c51dab93a77939f1246b73e9866f9114a53063f61": 2,
+        "9cbf6220476c2bb1c53234f0e3fa98143fcd687e433cdfc369257a16c2e228bc": 1,
+        "ccec84a51bc1f9b14ed8aba2174e0ed6d4aad689fd7d8f33fb61fe9050ef8456": 1,
+        "c3d31fee77ec9791e8c0a69ba9402246e99a4f1f4caf65c0fd8c92dd122f7825": 1,
+        "9fc953d3593f20cc1c388a84b6fc4757f175dc10420fef64963820e4c074c1be": 1,
+        "8430604444d3da44e174ae0f33b3308f4bd806966423d30944953ab2db6aebf5": 1,
+        "dd3fc5b57a8d33f21e8cc5e884c13b3d2cea02a7a927cf48b3fda981733fd5f6": 1,
+        "faed06cf8b03331d7c557ea453c9026a960e031c72118b5f211b203a69fc152d": 1,
+        "1382be2b97fd677054d8fe54a3ff6c3770eee2084e36dd0cde6e371b6414615d": 1,
+        "ebda5728c7c24623541f7d16e3a2def41faca8949d80d80fe66e6d34e4b90bcd": 1,
+        "5a8ddba89bde7300a5b05906e3254cf22df6a72e3f42d1f25b29436286da353f": 1,
+        "7d34aa6ab784f27bdc016be9237f0d638837913aedf720be84c0cf68c57e49c2": 1,
+        "fe09e86298afb42c84701a12478fb97669737b7d1518f7c9c273b396ed84faa1": 1,
+        "0190f27013eab66a9a331ec01fe088a64e909d1c3fdad01181f5e51e74131d8e": 1,
+        "7f3436ad16320a51be974ebc55edd16265a1a96daec5be9617192378b72a8b07": 1,
+        "0c346b0575e98071c3bdca91cbebb29b48c8be3e185c3097b3fb486019b5395f": 1,
+        "4eb4675800949e7aa237cd474484c3d2ecff0e755cdc0e41d3e07994a487a6db": 1,
+        "f23a318f74968ee51a688b1cfe63eb8f5ddcadbc85a314848e4d89e10d519b2f": 1,
+        "1b069f283f11d8e8c12159f42947fc7ad9297f7de9f96c6840a0d12845649ea0": 1,
+        "4c862b8ea5c5dc0331531764b25ad101b39b475bda24a02af14d3ce5a232a67d": 1,
+        "5d645b362e5af4e6a0fd6ec4815d1afed0e046083c595b25576e0c505243c5e9": 1,
+        "c3eb19ca5a68ce538ecd31e4c9ef22fad1bba75c85a33488192e543425d3ce2f": 1,
+        "a933c0387100edf3f9b3efc00889b768e12d6d944eeae156d6127ccab21eff12": 1,
+        "63be2c182dd7c9d8bfae84aab699ee0172ba38e2e4dda141fdc97e4b0b75fb19": 1,
+        "1b799d0f9e4c40780bf08821ae6ae595428515718bd0dfa2558acff4424d127b": 1,
+        "794e74133abd07f81af76463f24f02c8fcc927ef83cba9187833f379ab19c506": 0,
+        "2b30bb1f08c537d7840ee34a58b310f5a3b5b894439c3cde197d23fd9fdb184d": 0,
+        "f7e0ccdbe509fcc60d9b136815a334452fa821535ce0bdd716eef42c0140803f": 0,
+        "e66c3084230359d486e1158b772a7477c319b7fd886ce5f775ea9ea7be25118f": 0,
+        "3b2dfa723e3266bad7af9f091d543f9c7cdff8cdb79d32183ec0025ea2380ad2": 0,
+        "457f2b8b466f1f3089bcf8550462a2c7006d8d858d1a42b46b87b76ff2c1ca2a": 0,
+        "da6fe311523d009286c11deac13ce786592728aa344070f681a1dfe2b998862a": 0,
+        "3aee626e3bce40a20968628892068ae674e3a278613bb66174c8a51c4455be16": 0,
+        "617382164cba4de9fedcff37bec8ba47b95e9631640bbcad7c98f3fc58c70c3a": 0,
+        "9d33e3cd21f73993a2096b1f3dcc6f86976536b478324eca479dd97be398723c": 0,
+        "2cc5fd5b98729fbe2b5f252b2cf0534cbf5837f8ff9951817cd1db46640f8f29": 0,
+        "976b871552fc96c278e6cae970b125aaa4e2c051ded815c788273b5934dd7b09": 0,
+        "868773c5043c66afed462bd777f29808b687460823f8609dfe02016d9b11834e": 0,
+        "1a9092158292ddd9cce1c9995afac151b392641e83527ab37ce5c42b52dae49b": 0,
+        "b90b287f3d5d621b7558da81b901fda7d3c2d1673eb3954bf2dae1f969aeb631": 0,
+        "6a8a84bab77441fa6750ae4853cb57a06451a7e983342db98ea4164e27a13b46": 0,
+        "1ba039a5cb6c74e6bb587b2e96353208dfff72e465be419bcca2a1c9014df6f8": 0,
+        "6693c3f16e9f132565d01bc3f9703583bfca174aeb43e3de377b0e770486a434": 0,
+        "be5533429660cef447a6f88d5585dcc03562e624bc2ccc77b5b5df7ba6eb505e": 0,
+        "85c0bced230f6401281700b887d73bc8620f22a4132b4cb3fe32c053fb48a1cc": 0,
+        "ffd42486465e1f4123494868ede92fbbec4a8681e5a420e9b9e87c38337f0c38": 0,
+        "fbea0d183f6dec30ea7e5b9991540c85a996c883a29e548addb98106722200e3": 0,
+        "83b71616db135610f3f949b88db429daccf9ba82a8fee661417940e7974b2b7a": 0,
+        "de06f8a2717a55606478119a46ea358aeaed0c5e3f010e2d44ef0ef918e50d23": 0,
+        "627d1c433ce6d7aba5240cc4387be97876417e75929d8380b2973d45220d5d44": 0,
+        "3aa6bcf6a92338d7e7cebe48e492537fdf0f748d5113f5f18bd82a15dbbae88e": 0,
+        "56000b6ae62ea65e6ece4f11ca58ac1f72bb02147ac44623d5f4dd4edf09322b": 0
+      }
+    }
+  },
+  "native": {
+    "Newgrounds": {
+      "board": "Best of the Week",
+      "seen": "2026-12-30",
+      "url": "https://www.newgrounds.com/portal",
+      "positions": [
+        "f7dbb8adfbb6411f670b5bb75ad50251dd2b40177b5cc6ae53e52b1ff820aeb2",
+        "7c50255d4922a68dda9e6b732227c9f81db04963eabad4471ddf12d844652b28",
+        "94a5e6de468c67e1ed6c2cb8994402303ef1929253bdd49665af127e96b1aeff",
+        "debafd3678d13d6d93074172370553f8aabb6f8795410a43fe29809651221ab5",
+        "3a033fb4f50b31fddde5d984977786599ccc11e69fdb0b340b753512e225a7ca",
+        "d52a01f93ff166bfaa39489eee7bb0bc383c69534481f1a52df990d6c6cf1e60",
+        "49b8a6d89fbe846ede93322a0a845fe2d4a5bf46a90e9fb680794c9e527b144d",
+        "1493ebf346c9e85ad75797e27e15820f7114dd394bb8aeaec219ff0719904604",
+        "6e04075b601659c4896be82f0b39a406c083e27e0e50dff254dde8943aa2e524",
+        "d71b6a20b0cbccb8e79bd20c7f87c83c919a64c40381f7c89fdf461db45ef245",
+        "babc372747fbe89bc0d4ce425fc8cc5b3439778d3e7952c70c657e162e2c966f",
+        "407fda1bb4806402679439d894266e7bd898702ff912c9e40fac34722cdc1a35",
+        "b6a93e0a3cad89508083d3847bae2afdac7e8eef82f15f42bb617602315ec5da",
+        "110364afb299ca64e2ad173517f6f7b73ffe48e1e1f48d0d3d85a582a347adeb",
+        "0124de96c2d39debfc4aa9c1d5ec71674ec087a5c864ea55df66ba2fd55a6fd1"
+      ]
+    }
+  },
+  "sources": {
+    "P02": {
+      "platform": "X",
+      "post": "https://x.com/Dsand000/status/2136090301488148661",
+      "published": "2026-12-24",
+      "scope": "week",
+      "artist": "dsand00"
+    },
+    "P03": {
+      "platform": "X",
+      "post": "https://x.com/NAMs_CLINIC/status/2136976101499138236",
+      "published": "2026-12-27",
+      "scope": "week",
+      "artist": "Gallant & Splendid"
+    },
+    "P04": {
+      "platform": "X",
+      "post": "https://x.com/alistairdraws/status/2135146492989985103",
+      "published": "2026-12-21",
+      "scope": "week",
+      "artist": "Alistair Boubli"
+    },
+    "P08": {
+      "platform": "X",
+      "post": "https://x.com/d0msauce/status/2137243301699105000",
+      "published": "2026-12-27",
+      "scope": "week",
+      "artist": "Domsauce"
+    },
+    "C033": {
+      "platform": "YouTube",
+      "post": "https://www.youtube.com/watch?v=bKafHwTV0HU",
+      "published": "2026-12-23",
+      "scope": "week",
+      "artist": "GOBELINS Paris"
+    },
+    "C046": {
+      "platform": "YouTube",
+      "post": "https://www.youtube.com/watch?v=7CvCvv5Bv4M",
+      "published": "2026-12-25",
+      "scope": "week",
+      "artist": "Clara and the Below - Official"
+    },
+    "C123": {
+      "platform": "YouTube",
+      "post": "https://www.youtube.com/watch?v=8usiTfXsIoA",
+      "published": "2025-12-01",
+      "scope": "archive",
+      "artist": "星有野"
+    },
+    "C107": {
+      "platform": "YouTube",
+      "post": "https://www.youtube.com/watch?v=0ltzQznquXc",
+      "published": "2026-07-21",
+      "scope": "archive",
+      "artist": "PoundToundHound"
+    },
+    "B134": {
+      "platform": "Bluesky",
+      "post": "https://bsky.app/profile/did:plc:xoassxop4m6hb7jltfifb26e/post/3n5mx2yebmk23",
+      "published": "2026-12-27",
+      "scope": "week",
+      "artist": "Dana Terrace"
+    },
+    "R08": {
+      "platform": "X",
+      "post": "https://x.com/d0msauce/status/2125686428860363255",
+      "published": "2026-11-25",
+      "scope": "related",
+      "artist": "Domsauce"
+    },
+    "R03": {
+      "platform": "X",
+      "post": "https://x.com/NAMs_CLINIC/status/2134598998099124562",
+      "published": "2026-12-20",
+      "scope": "related",
+      "artist": "Gallant & Splendid"
+    },
+    "N001": {
+      "platform": "Newgrounds",
+      "post": "https://www.newgrounds.com/portal/view/1069034",
+      "published": null,
+      "scope": "native",
+      "artist": "Marbardan"
+    },
+    "R07": {
+      "platform": "X",
+      "post": "https://x.com/Nyan_Yan_404/status/2114802686696517984",
+      "published": "2026-10-26",
+      "scope": "archive",
+      "artist": "Nyan"
+    }
+  },
+  "entries": [
+    {
+      "slug": "tip-tat",
+      "name": "Tip Tat",
+      "work": "Tip Tat and the Alley Cats",
+      "credit": "Domsauce · Casting Call Club",
+      "source": "P08",
+      "page": "https://www.castingcall.club/projects/tip-tat-and-the-alley-cats-pilot#jumptorole1851910",
+      "proofs": [
+        {
+          "title": "Domsauce · Tip Tat",
+          "url": "https://x.com/d0msauce/status/2124919739344715801"
+        },
+        {
+          "title": "Tip Tat and the Alley Cats",
+          "url": "https://www.youtube.com/watch?v=8kTCTPPDmzo"
+        }
+      ],
+      "summaries": {
+        "en": "Tip Tat leads the alley cats. Look for a green cat in a red cap with a gold bell. His plans usually start with one thing on his mind, food.",
+        "zh": "红帽子、金铃铛、绿毛，领头的就是 Tip Tat。为了弄到吃的，他总能想出新点子。Snowball 和 Snuffles 是他在小巷里的搭档。",
+        "es": "Tip Tat lidera a los gatos del callejón. Se reconoce por el pelo verde, la gorra roja y el cascabel dorado. Siempre anda ideando cómo conseguir comida.",
+        "pt": "Tip Tat lidera os gatos do beco. Tem pelo verde, boné vermelho e um guizo dourado. Vive bolando planos para arranjar comida.",
+        "fr": "Tip Tat mène la bande des chats de gouttière. Pelage vert, casquette rouge et grelot doré, il a toujours un plan pour dénicher de quoi manger.",
+        "ja": "赤い帽子と金の鈴が目印の緑の猫。路地裏のリーダーで、食べ物を手に入れるためならどんな作戦でも考える。",
+        "ko": "빨간 모자에 금방울을 단 초록색 고양이. 골목 고양이들의 대장으로, 먹을 것을 구하려고 온갖 작전을 짠다."
+      },
+      "art": {
+        "image": "https://images.castingcall.club/role_images/image-1377023-TipTat.png",
+        "sha256": "4a213ffa4b9bdff04955f56ccd131bce84778bf309525a95fb30bbc7735247d3",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 358739
+      },
+      "screen": "H01",
+      "checks": [
+        "G2",
+        "M1",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "4a213ffa4b9bdff04955f56ccd131bce84778bf309525a95fb30bbc7735247d3"
+      },
+      "role_id": 1851910
+    },
+    {
+      "slug": "snowball-alley-cats",
+      "name": "Snowball",
+      "work": "Tip Tat and the Alley Cats",
+      "credit": "Domsauce · Casting Call Club",
+      "source": "P08",
+      "page": "https://www.castingcall.club/projects/tip-tat-and-the-alley-cats-pilot#jumptorole1851913",
+      "proofs": [
+        {
+          "title": "Domsauce · Snowball",
+          "url": "https://x.com/d0msauce/status/2125300384738750531"
+        },
+        {
+          "title": "Tip Tat and the Alley Cats",
+          "url": "https://www.youtube.com/watch?v=8kTCTPPDmzo"
+        }
+      ],
+      "summaries": {
+        "en": "Snowball is the white cat with a red scarf and a curl between his ears. He speaks softly, which makes his deadpan remarks all the more surprising.",
+        "zh": "耳朵中间有一撮卷毛，脖子上系着红围巾。白猫 Snowball 说起话来轻声细语，偶尔会面无表情地冒出一句冷笑话。",
+        "es": "Snowball es el gato blanco de bufanda roja y mechón rizado. Habla bajito y a veces suelta una broma sin cambiar de expresión.",
+        "pt": "Snowball é o gato branco de cachecol vermelho e topete enrolado. Fala baixinho e às vezes faz piada sem mudar de expressão.",
+        "fr": "Snowball est le chat blanc à l’écharpe rouge et à la mèche bouclée. Il parle tout bas et plaisante parfois sans esquisser un sourire.",
+        "ja": "赤いマフラーに、耳の間の巻き毛が目印の白猫。小さな声で、ときどき真顔のまま冗談を言う。",
+        "ko": "귀 사이에 곱슬머리 한 가닥이 있고 빨간 목도리를 두른 흰 고양이. 조용조용 말하다 가끔 무표정한 얼굴로 농담을 던진다."
+      },
+      "art": {
+        "image": "https://images.castingcall.club/role_images/image-1377025-Snowball.png",
+        "sha256": "147086c048f482aaa5704a7dc369bc9e6d239be6f65caf5594b26d4a3fb0342b",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 355299
+      },
+      "screen": "H02",
+      "checks": [
+        "G2",
+        "M1",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "147086c048f482aaa5704a7dc369bc9e6d239be6f65caf5594b26d4a3fb0342b"
+      },
+      "role_id": 1851913
+    },
+    {
+      "slug": "snuffles-alley-cats",
+      "name": "Snuffles",
+      "work": "Tip Tat and the Alley Cats",
+      "credit": "Domsauce · Casting Call Club",
+      "source": "P08",
+      "page": "https://www.castingcall.club/projects/tip-tat-and-the-alley-cats-pilot#jumptorole1853095",
+      "proofs": [
+        {
+          "title": "Domsauce · Snuffles",
+          "url": "https://x.com/d0msauce/status/2125412862453752245"
+        },
+        {
+          "title": "Tip Tat and the Alley Cats",
+          "url": "https://www.youtube.com/watch?v=8kTCTPPDmzo"
+        }
+      ],
+      "summaries": {
+        "en": "Snuffles looks like a black silhouette traced in gold around the eyes and whiskers. The third alley cat talks entirely in peculiar meows.",
+        "zh": "黑影里只勾出金色的眼圈和胡须。这是小巷三猫里的第三位 Snuffles，他说的话全是人听不懂的怪声喵叫。",
+        "es": "Snuffles parece una silueta negra con ojos y bigotes dorados. El tercer gato de la banda solo habla con maullidos extraños.",
+        "pt": "Snuffles parece uma silhueta preta com olhos e bigodes dourados. O terceiro gato do grupo só se comunica com miados estranhos.",
+        "fr": "Snuffles est une ombre noire aux yeux et aux moustaches soulignés d’or. Le troisième chat de la bande ne s’exprime que par de drôles de miaulements.",
+        "ja": "黒い影に金色の目の縁とひげが浮かぶ。路地裏の三匹目は、変わった鳴き声だけで会話する。",
+        "ko": "까만 실루엣에 금빛 눈 테두리와 수염이 돋보인다. 골목의 세 번째 고양이는 독특한 울음소리로만 말한다."
+      },
+      "art": {
+        "image": "https://images.castingcall.club/role_images/image-1377044-Snuffles.png",
+        "sha256": "9670650075aab492278ff851ac46f9b45ce06bb537f42bb6502a555f7c2051b3",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 180536
+      },
+      "screen": "H03",
+      "checks": [
+        "G2",
+        "M1",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "9670650075aab492278ff851ac46f9b45ce06bb537f42bb6502a555f7c2051b3"
+      },
+      "role_id": 1853095
+    },
+    {
+      "slug": "queenie-alley-cats",
+      "name": "Queenie",
+      "work": "Tip Tat and the Alley Cats",
+      "credit": "Domsauce · Casting Call Club",
+      "source": "R08",
+      "page": "https://www.castingcall.club/projects/tip-tat-and-the-alley-cats-pilot#jumptorole1851915",
+      "proofs": [
+        {
+          "title": "Domsauce · Queenie",
+          "url": "https://x.com/d0msauce/status/2125686428860363255"
+        },
+        {
+          "title": "Tip Tat and the Alley Cats",
+          "url": "https://www.youtube.com/watch?v=8kTCTPPDmzo"
+        }
+      ],
+      "summaries": {
+        "en": "Queenie lives in the record shop next door to the alley cats. The laid-back pink cat with the big ears spends much of her time listening to music.",
+        "zh": "粉色、大耳朵、额头一撮卷毛。Queenie 住在小巷隔壁的唱片店，最常做的事就是悠闲地听歌。",
+        "es": "Queenie vive en la tienda de discos de al lado. Esta gata rosa de orejas enormes se pasa el día escuchando música.",
+        "pt": "Queenie mora na loja de discos ao lado. A gata rosa de orelhas grandes adora passar o tempo ouvindo música.",
+        "fr": "Queenie habite chez le disquaire d’à côté. Cette chatte rose aux grandes oreilles passe son temps à écouter de la musique.",
+        "ja": "路地の隣のレコード店に住む、耳の大きなピンクの猫。のんびりと音楽を聴いて過ごす。",
+        "ko": "골목 옆 음반 가게에 사는 귀가 큰 분홍색 고양이. 느긋하게 음악을 들으며 시간을 보낸다."
+      },
+      "art": {
+        "image": "https://images.castingcall.club/role_images/image-1377026-Queenie.png",
+        "sha256": "1222aee32be5c5cab3e1a16a486c41fa4b6dc67cacae5d8573cdf5dec86a503b",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 418969
+      },
+      "screen": "H12",
+      "checks": [
+        "G2",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "1222aee32be5c5cab3e1a16a486c41fa4b6dc67cacae5d8573cdf5dec86a503b"
+      },
+      "role_id": 1851915
+    },
+    {
+      "slug": "susie-my-ghost-friend",
+      "name": "Susie",
+      "work": "My Ghost Friend",
+      "credit": "dsand · My Ghost Friend",
+      "source": "P02",
+      "page": "https://www.youtube.com/watch?v=2WZDDcMHuQY",
+      "proofs": [
+        {
+          "title": "dsand00 · Susie",
+          "url": "https://x.com/Dsand000/status/2129197682560557126"
+        },
+        {
+          "title": "My Ghost Friend · 122",
+          "url": "https://www.youtube.com/watch?v=etFY7DppnJo"
+        },
+        {
+          "title": "dsand00 · My Ghost Friend",
+          "url": "https://x.com/Dsand000/status/2116563924191785088"
+        }
+      ],
+      "summaries": {
+        "en": "Susie is the red-eyed ghost on the right of the sofa. In this scene from My Ghost Friend she settles in to watch TV with Bob.",
+        "zh": "沙发右边靠在 Bob 肩上的就是 Susie。《My Ghost Friend》里，这位银灰色长发、红眼睛的幽灵正和朋友一起看电视。",
+        "es": "Susie es la fantasma de ojos rojos sentada a la derecha del sofá. En esta escena de My Ghost Friend ve la tele junto a Bob.",
+        "pt": "Susie é a fantasma de olhos vermelhos à direita do sofá. Nesta cena de My Ghost Friend ela vê TV ao lado de Bob.",
+        "fr": "Susie est la fantôme aux yeux rouges assise à droite sur le canapé. Dans cette scène de My Ghost Friend, elle regarde la télé avec Bob.",
+        "ja": "ソファの右でボブとテレビを見ているのが、銀灰色の髪と赤い目の幽霊スージー。『My Ghost Friend』の一場面。",
+        "ko": "소파 오른쪽에서 밥과 함께 TV를 보는 은회색 머리에 빨간 눈을 가진 유령이 수지다. 《My Ghost Friend》의 한 장면이다."
+      },
+      "art": {
+        "image": "https://i.ytimg.com/vi/2WZDDcMHuQY/hqdefault.jpg",
+        "sha256": "2e86e579a45c02e44ee8c3df35b3cfc79ca94b07d356b47517b346949a4e59f1",
+        "size": [
+          480,
+          360
+        ],
+        "bytes": 30272
+      },
+      "screen": "H04",
+      "checks": [
+        "G1",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "2e86e579a45c02e44ee8c3df35b3cfc79ca94b07d356b47517b346949a4e59f1"
+      },
+      "channel": "UC5f7SMkMhIwMBAujIdt79zg"
+    },
+    {
+      "slug": "bob-my-ghost-friend",
+      "name": "Bob",
+      "work": "My Ghost Friend",
+      "credit": "dsand · My Ghost Friend 32",
+      "source": "P02",
+      "page": "https://www.youtube.com/watch?v=EKKqJQmshXQ",
+      "proofs": [
+        {
+          "title": "dsand00 · Gold Bob",
+          "url": "https://x.com/Dsand000/status/2128455827875045568"
+        },
+        {
+          "title": "dsand · My Ghost Friend",
+          "url": "https://www.youtube.com/watch?v=0epGYdbW5hE"
+        },
+        {
+          "title": "dsand00 · My Ghost Friend",
+          "url": "https://x.com/Dsand000/status/2116563924191785088"
+        }
+      ],
+      "summaries": {
+        "en": "Bob is the yellow figure with a round head and two tiny dot eyes. This still comes from the gift episode of My Ghost Friend, number 32.",
+        "zh": "淡黄色的圆脑袋，脸上只有两粒小小的点眼。图里的 Bob 出自《My Ghost Friend》第 32 集，这一集讲的是幽灵送来的礼物。",
+        "es": "Bob es la figura amarilla de cabeza redonda y ojos diminutos. La imagen procede del episodio 32 de My Ghost Friend, dedicado a un regalo.",
+        "pt": "Bob é a figura amarela de cabeça redonda e olhos minúsculos. A imagem vem do episódio 32 de My Ghost Friend, sobre um presente.",
+        "fr": "Bob a la tête ronde et jaune, avec deux points en guise d’yeux. Cette image vient de l’épisode 32 de My Ghost Friend, consacré à un cadeau.",
+        "ja": "丸くて黄色い頭に、点のような小さな目。幽霊からの贈り物を描いた『My Ghost Friend』第32話のボブ。",
+        "ko": "노랗고 둥근 머리에 점처럼 작은 두 눈이 밥의 특징이다. 유령의 선물을 다룬 《My Ghost Friend》 32화의 모습이다."
+      },
+      "art": {
+        "image": "https://i.ytimg.com/vi/EKKqJQmshXQ/hqdefault.jpg",
+        "sha256": "af5624c12602d7c579c4a66090db2ec5e70c54c45b3759030b5c39fd2eaf3984",
+        "size": [
+          480,
+          360
+        ],
+        "bytes": 8267
+      },
+      "screen": "H05",
+      "checks": [
+        "G1",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "af5624c12602d7c579c4a66090db2ec5e70c54c45b3759030b5c39fd2eaf3984"
+      },
+      "channel": "UC5f7SMkMhIwMBAujIdt79zg"
+    },
+    {
+      "slug": "st-nick-kringles-conundrum",
+      "name": "St. Nick",
+      "work": "Kringle’s Conundrum",
+      "credit": "Alistocrat · Kringle’s Conundrum",
+      "source": "P04",
+      "page": "https://www.youtube.com/watch?v=fT4vKJKmQvg",
+      "proofs": [
+        {
+          "title": "Alistair Boubli · Kringle’s Conundrum",
+          "url": "https://x.com/alistairdraws/status/2135146492989985103"
+        }
+      ],
+      "summaries": {
+        "en": "In the animated short Kringle’s Conundrum, St. Nick is the white-bearded figure in red, clutching his head beside the elf in a green hat.",
+        "zh": "动画短片《Kringle’s Conundrum》里，戴绿帽的小精灵身旁，穿红衣、捧着脑袋的白胡子角色就是这部短片里的 St. Nick。",
+        "es": "En el corto Kringle’s Conundrum, St. Nick es el personaje de rojo y barba blanca que se lleva las manos a la cabeza junto al elfo de gorro verde.",
+        "pt": "No curta Kringle’s Conundrum, St. Nick é o personagem de vermelho e barba branca com as mãos na cabeça, ao lado do elfo de gorro verde.",
+        "fr": "Dans le court métrage Kringle’s Conundrum, St. Nick est le personnage en rouge à barbe blanche qui se prend la tête entre les mains près du lutin au bonnet vert.",
+        "ja": "短編『Kringle’s Conundrum』で緑の帽子の妖精の横で頭を抱える、赤い服と白いひげのキャラクター。",
+        "ko": "단편 《Kringle’s Conundrum》에서 초록 모자를 쓴 요정 옆에서 머리를 감싸 쥔 빨간 옷의 흰 수염 캐릭터다."
+      },
+      "art": {
+        "image": "https://i.ytimg.com/vi/fT4vKJKmQvg/hqdefault.jpg",
+        "sha256": "3ce777aaf1641f4b014a32522acfa64ed60bf40ac2d3d3163ff1c8236519e643",
+        "size": [
+          480,
+          360
+        ],
+        "bytes": 39311
+      },
+      "screen": "H06",
+      "checks": [
+        "G1",
+        "M1"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "3ce777aaf1641f4b014a32522acfa64ed60bf40ac2d3d3163ff1c8236519e643"
+      },
+      "channel": "UC-1dFR5UDeoqfANLxsOI2hA"
+    },
+    {
+      "slug": "clara-and-the-below",
+      "name": "Clara",
+      "work": "Clara and the Below",
+      "credit": "Fantasy Project · Clara and the Below",
+      "source": "C046",
+      "page": "https://www.youtube.com/watch?v=7CvCvv5Bv4M",
+      "proofs": [
+        {
+          "title": "Cartoon Brew · Matt Braly",
+          "url": "https://www.cartoonbrew.com/series/clara-and-the-below-animation-is-film-268203.html"
+        }
+      ],
+      "summaries": {
+        "en": "Clara peers down from the top left of the first episode preview. The shapes gathering below her give the series its split between a familiar room and a strange world.",
+        "zh": "在《Clara and the Below》第一集预告图的左上角，Clara 从窗前俯下身。沿着她的视线看去，下方挤满了形态各异的怪物。",
+        "es": "Clara se asoma en la esquina superior izquierda del adelanto del primer episodio. Bajo su mirada se reúne una multitud de criaturas.",
+        "pt": "Clara aparece no alto à esquerda na prévia do primeiro episódio. Lá embaixo, uma multidão de criaturas se junta sob o seu olhar.",
+        "fr": "Clara se penche en haut à gauche de l’aperçu du premier épisode. Une foule de créatures se presse sous son regard.",
+        "ja": "第1話の先行映像の表紙で、左上から身を乗り出す少女がクララ。視線の先にはさまざまな姿の怪物が集まっている。",
+        "ko": "1화 미리 보기 이미지 왼쪽 위에서 아래를 내려다보는 아이가 클라라다. 시선 끝에 갖가지 모습의 괴물들이 모여 있다."
+      },
+      "art": {
+        "image": "https://i.ytimg.com/vi/7CvCvv5Bv4M/hqdefault.jpg",
+        "sha256": "e2a56315c3e8df4437e2566e671ede9c627803a544ec0b0367f1e28dbef34a22",
+        "size": [
+          480,
+          360
+        ],
+        "bytes": 21563
+      },
+      "screen": "H07",
+      "checks": [
+        "G4",
+        "G5"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "e2a56315c3e8df4437e2566e671ede9c627803a544ec0b0367f1e28dbef34a22"
+      },
+      "focal_x": 24,
+      "channel": "UCiVWQ2EHFP6qqnCJiO0_0Cw"
+    },
+    {
+      "slug": "lila-le-chat-bleu",
+      "name": "Lila",
+      "work": "Le Chat Bleu",
+      "credit": "GOBELINS Paris · Le Chat Bleu",
+      "source": "C033",
+      "page": "https://www.youtube.com/watch?v=bKafHwTV0HU",
+      "proofs": [
+        {
+          "title": "Miyu Distribution · Le Chat Bleu",
+          "url": "https://www.miyu.fr/distribution/le-chat-bleu/"
+        }
+      ],
+      "summaries": {
+        "en": "Lila sits on the right of the rooftop with a drink in her hand. The giant blue cat beside her gives this GOBELINS short its title.",
+        "zh": "《Le Chat Bleu》的屋顶上，坐在右边、手里端着饮料的女孩叫 Lila。她身边那只巨大的蓝猫给这部动画短片起了片名。",
+        "es": "Lila está sentada a la derecha en el tejado, con una bebida en la mano. El enorme gato azul que la acompaña da nombre al corto de GOBELINS.",
+        "pt": "Lila está sentada à direita no telhado, com uma bebida na mão. O enorme gato azul ao lado dela dá nome ao curta da GOBELINS.",
+        "fr": "Lila est assise à droite sur le toit, un verre à la main. L’immense chat bleu à ses côtés donne son nom à ce court métrage des GOBELINS.",
+        "ja": "屋根の右側で飲み物を手にしている少女がリラ。隣の大きな青い猫がゴブランの短編『Le Chat Bleu』の題名になった。",
+        "ko": "지붕 오른쪽에서 음료를 들고 있는 소녀가 릴라다. 곁에 앉은 커다란 파란 고양이가 고블랭 단편의 제목이 되었다."
+      },
+      "art": {
+        "image": "https://i.ytimg.com/vi/bKafHwTV0HU/hqdefault.jpg",
+        "sha256": "863333c3dbf78054c031477141e5356635e954121d61a225035d6754e9d65a57",
+        "size": [
+          480,
+          360
+        ],
+        "bytes": 15809
+      },
+      "screen": "H08",
+      "checks": [
+        "G3",
+        "G5"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "863333c3dbf78054c031477141e5356635e954121d61a225035d6754e9d65a57"
+      },
+      "focal_x": 81,
+      "channel": "UC-vrN89jIox3XqAKbEMeFgQ"
+    },
+    {
+      "slug": "lostreak-chicken",
+      "name": "Lostreak Chicken",
+      "work": "星有野 · Lostreak Chicken",
+      "credit": "星有野 · 当鸡哥参加掰手腕大赛",
+      "source": "C123",
+      "page": "https://www.youtube.com/watch?v=8usiTfXsIoA",
+      "proofs": [
+        {
+          "title": "星有野 · 鸡哥的生日",
+          "url": "https://www.bilibili.com/video/BV1Ai4y1m7x3/"
+        },
+        {
+          "title": "星有野 · 兄弟，这是你最后一次插队",
+          "url": "https://www.bilibili.com/video/BV1hy4y1k7Qj/"
+        }
+      ],
+      "summaries": {
+        "en": "The rooster with a tall red comb at the centre is Lostreak Chicken. In this short by Xingyouye he enters an arm-wrestling contest.",
+        "zh": "画面正中顶着高高红鸡冠、把胳膊架在桌上的就是鸡哥。这张图来自星有野的动画短片《当鸡哥参加掰手腕大赛》。",
+        "es": "El gallo de cresta roja en el centro es Lostreak Chicken. En este corto de Xingyouye participa en un torneo de pulsos.",
+        "pt": "O galo de crista vermelha no centro é Lostreak Chicken. Neste curta de Xingyouye ele disputa um campeonato de queda de braço.",
+        "fr": "Le coq à la grande crête rouge au centre est Lostreak Chicken. Dans ce court métrage de Xingyouye, il participe à un tournoi de bras de fer.",
+        "ja": "中央で大きな赤いとさかを立てているのが星有野の「鸡哥」。この短編では腕相撲大会に出場する。",
+        "ko": "한가운데 빨간 볏이 높게 솟은 수탉이 싱여우예의 캐릭터 ‘鸡哥’다. 이 단편에서 팔씨름 대회에 출전한다."
+      },
+      "art": {
+        "image": "https://i.ytimg.com/vi/8usiTfXsIoA/hqdefault.jpg",
+        "sha256": "d06971f38454d6540e8b5f7f719ee7c09b513abb69db1d3a9739f8b729a60094",
+        "size": [
+          480,
+          360
+        ],
+        "bytes": 17639
+      },
+      "screen": "H09",
+      "checks": [
+        "G4"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "d06971f38454d6540e8b5f7f719ee7c09b513abb69db1d3a9739f8b729a60094"
+      },
+      "chinese": "鸡哥（星有野）",
+      "channel": "UCErv4tZouOBZCPCmCunEUhw"
+    },
+    {
+      "slug": "frankie-knights-of-guinevere",
+      "name": "Frankie",
+      "work": "Knights of Guinevere",
+      "credit": "Dana Terrace · Frankie",
+      "source": "B134",
+      "page": "https://bsky.app/profile/did:plc:xoassxop4m6hb7jltfifb26e/post/3n5mx2yebmk23",
+      "proofs": [
+        {
+          "title": "GLITCH · Knights of Guinevere",
+          "url": "https://www.glitchprod.com/knights-of-guinevere"
+        }
+      ],
+      "summaries": {
+        "en": "Frankie wears a backwards cap in these gestures and expressions from Knights of Guinevere. Dana Terrace identifies her by name in the original drawing’s description.",
+        "zh": "这张《Knights of Guinevere》动作草图里，反戴帽子的角色叫 Frankie。创作者 Dana Terrace 在原帖的图片说明里写出了她的名字。",
+        "es": "Frankie lleva la gorra hacia atrás en estos bocetos de Knights of Guinevere. Dana Terrace la identifica en la descripción del dibujo original.",
+        "pt": "Frankie usa o boné para trás nestes esboços de Knights of Guinevere. Dana Terrace dá o nome dela na descrição do desenho original.",
+        "fr": "Frankie porte sa casquette à l’envers sur ces croquis de Knights of Guinevere. Dana Terrace la nomme dans la description du dessin original.",
+        "ja": "『Knights of Guinevere』で帽子を後ろ向きにかぶるフランキーの動作スケッチ。作者のダナ・テラスが元の画像説明に名前を記している。",
+        "ko": "《Knights of Guinevere》에서 모자를 거꾸로 쓴 프랭키의 동작 스케치다. 원작자 데이나 테라스가 원본 이미지 설명에 이름을 적었다."
+      },
+      "art": {
+        "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xoassxop4m6hb7jltfifb26e/bafkreifpa657sqxlyvxvzmel7yliwefqzfsrmrxiy6kvcyai35zayjiyzy",
+        "sha256": "1ca387ea0b72b02bbba0a368981a19f0f6bfd65ba362601e5ee73e522ecce343",
+        "size": [
+          1000,
+          652
+        ],
+        "bytes": 72362
+      },
+      "screen": "H10",
+      "checks": [
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "1ca387ea0b72b02bbba0a368981a19f0f6bfd65ba362601e5ee73e522ecce343"
+      }
+    },
+    {
+      "slug": "jay-sohn",
+      "name": "Jay Sohn",
+      "work": "Gallant & Splendid",
+      "credit": "Gallant & Splendid · Jay Sohn",
+      "source": "P03",
+      "page": "https://x.com/NAMs_CLINIC/status/2132807602291855437",
+      "proofs": [
+        {
+          "title": "Nam’s Clinic · Gallant & Splendid",
+          "url": "https://x.com/NAMs_CLINIC/status/2133622760786256014"
+        }
+      ],
+      "summaries": {
+        "en": "In the patient chart from Gallant & Splendid, Jay Sohn keeps the same orange hair and red shoes as the proportions of her body change from sketch to sketch.",
+        "zh": "《Gallant & Splendid》的这张设定图被画成一份病历。Jay Sohn 从小短腿变成了细长的高个子，一头橙发和红鞋始终没变。",
+        "es": "La ficha de paciente de Jay Sohn en Gallant & Splendid cambia las proporciones del personaje en cada dibujo, pero mantiene el pelo naranja y los zapatos rojos.",
+        "pt": "Na ficha de paciente de Gallant & Splendid, as proporções de Jay Sohn mudam de um desenho para outro. O cabelo laranja e os sapatos vermelhos continuam iguais.",
+        "fr": "Sur la fiche médicale de Gallant & Splendid, les proportions de Jay Sohn changent au fil des dessins. Elle garde sa chevelure orange et ses chaussures rouges.",
+        "ja": "『Gallant & Splendid』のカルテ風の設定画。ジェイの体の比率は絵ごとに変わるが、オレンジの髪と赤い靴は同じだ。",
+        "ko": "《Gallant & Splendid》의 진료 기록 형식 설정화에서 제이의 신체 비율은 그림마다 달라지지만 주황색 머리와 빨간 신발은 그대로다."
+      },
+      "art": {
+        "image": "https://pbs.twimg.com/media/HZlBNHGbUAEoEp9.jpg",
+        "sha256": "a58a47ed24a7164066a2eff068f87d308cc0f4a142d1b1b65789659d50378996",
+        "size": [
+          1200,
+          479
+        ],
+        "bytes": 121165
+      },
+      "screen": "H11",
+      "checks": [
+        "G1",
+        "M1",
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "a58a47ed24a7164066a2eff068f87d308cc0f4a142d1b1b65789659d50378996"
+      }
+    },
+    {
+      "slug": "monty-shin",
+      "name": "Monty Shin",
+      "work": "Gallant & Splendid",
+      "credit": "Gallant & Splendid · Monty Shin",
+      "source": "R03",
+      "page": "https://x.com/NAMs_CLINIC/status/2134598998099124562",
+      "proofs": [
+        {
+          "title": "Nam’s Clinic · Gallant & Splendid",
+          "url": "https://x.com/NAMs_CLINIC/status/2135624935477518518"
+        }
+      ],
+      "summaries": {
+        "en": "Monty Shin is the first long-term resident at Nam’s Clinic in Gallant & Splendid. The clinic’s dog stands on two legs with his arms tucked into a white wrap.",
+        "zh": "在《Gallant & Splendid》里，Monty Shin 是 Nam 诊所第一位长期住客。这只狗用两条腿站着，双臂裹在白色衣服里。",
+        "es": "Monty Shin es el primer residente de larga estancia de la clínica de Nam en Gallant & Splendid. Este perro camina erguido y lleva los brazos envueltos en tela blanca.",
+        "pt": "Monty Shin é o primeiro residente de longa permanência da clínica de Nam em Gallant & Splendid. O cão fica de pé com os braços envolvidos em tecido branco.",
+        "fr": "Monty Shin est le premier pensionnaire de longue durée de la clinique de Nam dans Gallant & Splendid. Ce chien se tient debout, les bras enveloppés dans un vêtement blanc.",
+        "ja": "『Gallant & Splendid』のナム診療所で最初の長期滞在者となった犬。白い服で両腕を包み、二本足で立っている。",
+        "ko": "《Gallant & Splendid》에서 남의 진료소에 처음으로 장기 입원한 개. 두 발로 서 있고 두 팔은 흰옷에 감싸여 있다."
+      },
+      "art": {
+        "image": "https://pbs.twimg.com/media/HZ-eTo7bUAAg2y4.jpg",
+        "sha256": "870d1fc9e9e2ac9712238b2de733b8717bbf51847246bdd2da81c26ccaa04a35",
+        "size": [
+          987,
+          1200
+        ],
+        "bytes": 72846
+      },
+      "screen": "H13",
+      "checks": [
+        "G6"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "870d1fc9e9e2ac9712238b2de733b8717bbf51847246bdd2da81c26ccaa04a35"
+      }
+    },
+    {
+      "slug": "dotty-duette",
+      "name": "Dotty Duette",
+      "work": "Sinking Road",
+      "credit": "PoundToundHound · Casting Call Club",
+      "source": "C107",
+      "page": "https://www.castingcall.club/projects/sinking-road-2d-animated-short-film#jumptorole479580",
+      "proofs": [
+        {
+          "title": "PoundToundHound · Dotty Duette",
+          "url": "https://www.newgrounds.com/art/view/poundtoundhound/dotty-duette"
+        },
+        {
+          "title": "PoundToundHound · Teaser",
+          "url": "https://www.youtube.com/watch?v=N1IjwhSkHCI"
+        },
+        {
+          "title": "Sinking Road · FilmFreeway",
+          "url": "https://filmfreeway.com/SinkingRoad"
+        }
+      ],
+      "summaries": {
+        "en": "Dotty Duette is the heroine of Sinking Road. Her green nose and two-tone hair are easy to spot on the original casting sheet. A golden road leads her to a village underwater.",
+        "zh": "《Sinking Road》主角 Dotty Duette 的鼻尖是浅绿色的，头发一半浅黄、一半棕色。选角时的头像里就有这两个特征。故事里，她沿着一条金色的路来到水下村庄。",
+        "es": "Dotty Duette protagoniza Sinking Road. En la ficha de reparto se ven su nariz verde y su pelo de dos colores. Un camino dorado la lleva a una aldea submarina.",
+        "pt": "Dotty Duette protagoniza Sinking Road. O nariz verde e o cabelo de duas cores já aparecem na ficha de elenco. Uma estrada dourada a leva a uma vila submarina.",
+        "fr": "Dotty Duette est l’héroïne de Sinking Road. La fiche de casting montre son nez vert et ses cheveux bicolores. Une route dorée la mène à un village sous-marin.",
+        "ja": "『Sinking Road』の主人公。緑色の鼻と、左右で色が違う髪がオーディションの設定画でも目を引く。金色の道に導かれて水中の村にたどり着く。",
+        "ko": "《Sinking Road》의 주인공. 초록색 코와 양쪽 색이 다른 머리카락은 초기 캐스팅 그림에서도 보인다. 황금빛 길을 따라 물속 마을에 도착한다."
+      },
+      "art": {
+        "image": "https://images.castingcall.club/role_images/479580-dotty-duette.png",
+        "sha256": "f715ed1bf526828e13d1fb5a9432878998ce9fb55afd60a447b5874e8a5ee44c",
+        "size": [
+          200,
+          200
+        ],
+        "bytes": 21079
+      },
+      "screen": "H14",
+      "checks": [
+        "G4",
+        "G7"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "f715ed1bf526828e13d1fb5a9432878998ce9fb55afd60a447b5874e8a5ee44c"
+      },
+      "role_id": 479580
+    },
+    {
+      "slug": "cashy-the-hamster",
+      "name": "Cashy the Hamster",
+      "work": "Adventures of Cashy the Hamster",
+      "credit": "Marbardan · Spotlight Delaware",
+      "source": "N001",
+      "page": "https://spotlightdelaware.org/2026/12/14/delaware-animator-pitches-pilot-for-retro-comedy-series-about-hamster-heroes/",
+      "proofs": [
+        {
+          "title": "Marbardan · Pitch pilot",
+          "url": "https://www.newgrounds.com/portal/view/1069034"
+        },
+        {
+          "title": "Marbardan · Sneak peek",
+          "url": "https://www.newgrounds.com/portal/view/1060858"
+        },
+        {
+          "title": "Marbardan · Festival trailer",
+          "url": "https://www.youtube.com/watch?v=KrfhgdJzVNo"
+        }
+      ],
+      "summaries": {
+        "en": "Cashy is the hamster with orange curls in the middle of this still. Her children Pecca and Chester and their seagull friend Scram join her in a Christmas showdown with Dr. Korn.",
+        "zh": "探出头来的这一家子里，中间那只顶着橙色卷毛的仓鼠就是 Cashy。圣诞篇里，她和孩子 Pecca、Chester，还有海鸥朋友 Scram，一起去阻止 Dr. Korn。",
+        "es": "Cashy es la hámster de rizos naranjas en el centro. Sus hijos Pecca y Chester y su amiga la gaviota Scram la acompañan en su aventura navideña contra el Dr. Korn.",
+        "pt": "Cashy é a hamster de cachos alaranjados no centro. Seus filhos Pecca e Chester e a gaivota Scram a ajudam a enfrentar o Dr. Korn no Natal.",
+        "fr": "Cashy est la maman hamster aux boucles orange au centre. Ses enfants Pecca et Chester et la mouette Scram l’aident à déjouer les plans de Dr. Korn à Noël.",
+        "ja": "中央から顔を出しているオレンジ色の巻き毛のハムスターがキャシー。クリスマス編では子どものペッカとチェスター、カモメのスクラムと一緒にコーン博士に立ち向かう。",
+        "ko": "가운데서 고개를 내민 주황색 곱슬머리 햄스터가 캐시다. 크리스마스 편에서 아이들 페카, 체스터와 갈매기 친구 스크램과 함께 콘 박사를 막으러 나선다."
+      },
+      "art": {
+        "image": "https://spotlightdelaware.org/wp-content/uploads/2026/12/12159.jpg",
+        "sha256": "95912dd977e1b29fdbbca15563dce678bfca5cfb4616f02057baf24b93c3f886",
+        "size": [
+          1440,
+          1080
+        ],
+        "bytes": 378652
+      },
+      "screen": "H15",
+      "checks": [
+        "G7"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "95912dd977e1b29fdbbca15563dce678bfca5cfb4616f02057baf24b93c3f886"
+      }
+    },
+    {
+      "slug": "dr-korn",
+      "name": "Dr. Korn",
+      "work": "Adventures of Cashy the Hamster",
+      "credit": "Marbardan · Spotlight Delaware",
+      "source": "N001",
+      "page": "https://spotlightdelaware.org/2026/12/14/delaware-animator-pitches-pilot-for-retro-comedy-series-about-hamster-heroes/",
+      "proofs": [
+        {
+          "title": "Marbardan · Pitch pilot",
+          "url": "https://www.newgrounds.com/portal/view/1069034"
+        },
+        {
+          "title": "Marbardan · Sneak peek",
+          "url": "https://www.newgrounds.com/portal/view/1060858"
+        },
+        {
+          "title": "Marbardan · Festival trailer",
+          "url": "https://www.youtube.com/watch?v=KrfhgdJzVNo"
+        }
+      ],
+      "summaries": {
+        "en": "Dr. Korn is the geneticist who experiments on the hamsters in Adventures of Cashy the Hamster. In the Christmas episode he wears dark goggles and a high collar edged in red.",
+        "zh": "在《Adventures of Cashy the Hamster》里，Dr. Korn 是拿仓鼠做实验的遗传学家。圣诞篇里，他戴着深色护目镜，身上那件高领外套镶了一圈红边。",
+        "es": "El Dr. Korn es el genetista que experimenta con hámsteres en Adventures of Cashy the Hamster. En el episodio navideño lleva gafas oscuras y un cuello alto con ribetes rojos.",
+        "pt": "Dr. Korn é o geneticista que faz experimentos com hamsters em Adventures of Cashy the Hamster. No episódio de Natal usa óculos escuros e gola alta com bordas vermelhas.",
+        "fr": "Dr. Korn est le généticien qui mène des expériences sur les hamsters dans Adventures of Cashy the Hamster. À Noël, il porte des lunettes sombres et un col haut bordé de rouge.",
+        "ja": "『Adventures of Cashy the Hamster』でハムスターを実験に使う遺伝学者。クリスマス編では黒いゴーグルと赤い縁取りの高い襟が目を引く。",
+        "ko": "《Adventures of Cashy the Hamster》에서 햄스터를 실험에 이용하는 유전학자. 크리스마스 편에서 어두운 고글을 쓰고 빨간 테두리가 있는 높은 깃의 옷을 입는다."
+      },
+      "art": {
+        "image": "https://spotlightdelaware.org/wp-content/uploads/2026/12/12156.jpg",
+        "sha256": "a55be6a9ad6e9c7559f8c1d7162bd8fcb5550d599cd0dbdfdbcca154d193949c",
+        "size": [
+          1440,
+          1080
+        ],
+        "bytes": 391504
+      },
+      "screen": "H16",
+      "checks": [
+        "G7"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "a55be6a9ad6e9c7559f8c1d7162bd8fcb5550d599cd0dbdfdbcca154d193949c"
+      }
+    },
+    {
+      "slug": "q-nyan",
+      "name": "Q",
+      "work": "Q and Mimika",
+      "credit": "Nyan · Q",
+      "source": "R07",
+      "page": "https://x.com/Nyan_Yan_404/status/2114802686696517984",
+      "proofs": [
+        {
+          "title": "Nyan · Four of my characters",
+          "url": "https://x.com/Nyan_Yan_404/status/2131940223558750580"
+        },
+        {
+          "title": "Nyan · Mimika",
+          "url": "https://x.com/Nyan_Yan_404/status/2130032766796587324"
+        }
+      ],
+      "summaries": {
+        "en": "Q is on the left in Nyan’s drawing of the pair. Q has short blue hair, a loose tie and a raised hand. The artist labels both characters in white.",
+        "zh": "在 Nyan 画的双人图里，左边举手、系着松领带的蓝发角色是 Q。画家用白色箭头给 Q 和右边的 Mimika 标了名字。",
+        "es": "Q está a la izquierda en el dibujo de Nyan. Lleva el pelo corto y azul y la corbata floja. Las flechas blancas señalan a Q y a Mimika.",
+        "pt": "Q aparece à esquerda no desenho de Nyan, com cabelo azul curto, gravata solta e a mão erguida. As setas brancas identificam Q e Mimika.",
+        "fr": "Sur le dessin de Nyan, Q est à gauche, avec les cheveux courts et bleus, la cravate desserrée et la main levée. Les flèches blanches désignent Q et Mimika.",
+        "ja": "Nyan のイラストで左側にいるのが Q。青い短髪と緩めたネクタイが目印で、片手を上げている。白い矢印が Q と Mimika の名前を示す。",
+        "ko": "Nyan이 그린 두 인물 중 왼쪽이 Q다. 짧은 파란 머리에 넥타이를 느슨하게 매고 한 손을 들고 있다. 작가는 흰 화살표로 Q와 Mimika의 이름을 표시했다."
+      },
+      "art": {
+        "image": "https://pbs.twimg.com/media/HVlJ0q-W4AAqDV_.jpg",
+        "size": [
+          1200,
+          1000
+        ],
+        "bytes": 179696,
+        "sha256": "dfc9d97752f6eb5fead279d06f7347c0c47528cd6ac4d4b7acc27cf28cb6c300"
+      },
+      "screen": "H17",
+      "checks": [
+        "G8",
+        "S3"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "dfc9d97752f6eb5fead279d06f7347c0c47528cd6ac4d4b7acc27cf28cb6c300"
+      },
+      "focal_x": 28
+    },
+    {
+      "slug": "mimika",
+      "name": "Mimika",
+      "work": "Q and Mimika",
+      "credit": "Nyan · Mimika",
+      "source": "R07",
+      "page": "https://x.com/Nyan_Yan_404/status/2130032766796587324",
+      "proofs": [
+        {
+          "title": "Nyan · Four of my characters",
+          "url": "https://x.com/Nyan_Yan_404/status/2131940223558750580"
+        },
+        {
+          "title": "Nyan · Q and Mimika",
+          "url": "https://x.com/Nyan_Yan_404/status/2114802686696517984"
+        }
+      ],
+      "summaries": {
+        "en": "Two tufts curl out from Mimika’s orange hair. Nyan drew three poses on a blue sheet, each with the same yellow sweater. Mimika also appears alongside Q.",
+        "zh": "橙色头发顶上翘出两绺。Nyan 在蓝底人物图里画了三个穿黄毛衣的 Mimika，在另一张双人图里又让 Mimika 和 Q 并肩出现。",
+        "es": "A Mimika se le levantan dos mechones de pelo naranja. Nyan dibujó tres poses con el mismo jersey amarillo sobre fondo azul. En otra ilustración aparece con Q.",
+        "pt": "Duas mechas se destacam no cabelo laranja de Mimika. Nyan desenhou três poses com o mesmo suéter amarelo sobre fundo azul. Em outra cena, Mimika aparece com Q.",
+        "fr": "Deux mèches se dressent sur la tête orange de Mimika. Nyan a dessiné trois poses sur fond bleu, toujours avec le même pull jaune. Mimika apparaît aussi aux côtés de Q.",
+        "ja": "オレンジの髪が頭の上で二房はねている。Nyan は青い背景に黄色いセーター姿の Mimika を三つのポーズで描いた。別の絵では Q と並んでいる。",
+        "ko": "Mimika의 주황색 머리 위로 두 가닥이 솟아 있다. Nyan은 파란 배경에 노란 스웨터를 입은 Mimika를 세 가지 자세로 그렸다. 다른 그림에는 Q와 함께 등장한다."
+      },
+      "art": {
+        "image": "https://pbs.twimg.com/media/HY9levBXcAAug-R.jpg",
+        "size": [
+          1200,
+          1200
+        ],
+        "bytes": 256107,
+        "sha256": "4a0de7d79615d4995a31c224ca832a93a885562211a8a5cb3926c1011e1ce038"
+      },
+      "screen": "H18",
+      "checks": [
+        "G8",
+        "S3"
+      ],
+      "eligibility": {
+        "paid_label": false,
+        "product": false,
+        "depicts_real_people": false,
+        "artist_verified": true,
+        "identity_verified": true,
+        "source_checked": true,
+        "published_art_sha256": "4a0de7d79615d4995a31c224ca832a93a885562211a8a5cb3926c1011e1ce038"
+      }
+    }
+  ],
+  "review": {
+    "model": "gemini-4-hydrogen",
+    "thinking": "Low",
+    "channel": "Google AI Studio",
+    "calls": {
+      "G1": {
+        "boards": {
+          "trace1.jpg": "aa24ad2cbf9e6fa4ea7c6841cabee48591d3c7ceead195efa046068e7c11c63e"
+        },
+        "prompt": 1354,
+        "output": 800,
+        "thoughts": 1413,
+        "total": 3567,
+        "grounded": true
+      },
+      "G2": {
+        "boards": {
+          "trace2.jpg": "e0dc02eb00acc43d757cc3039fc9ecaf323a69ba032446b8c0506688d0ccccb5"
+        },
+        "prompt": 1376,
+        "output": 1005,
+        "thoughts": 1081,
+        "total": 3462,
+        "grounded": true
+      },
+      "G3": {
+        "boards": {
+          "weekview1.jpg": "4738e282cebf467bf5921e9005822cad380dcac023078e919051bda8cede41aa"
+        },
+        "prompt": 1404,
+        "output": 750,
+        "thoughts": 1065,
+        "total": 3219,
+        "grounded": true
+      },
+      "G4": {
+        "boards": {
+          "weekview2.jpg": "6986a7109abcadaf58ea30ab556b9757db5041f34f65fcbc324120d64302229e"
+        },
+        "prompt": 1405,
+        "output": 1075,
+        "thoughts": 544,
+        "total": 3024,
+        "grounded": true
+      },
+      "A": {
+        "boards": {
+          "question1.jpg": "fa5591898a58ecfe0bb2e733f385ba34689ad92f8bd0ed55ac05806d073eb166",
+          "question2.jpg": "fbc7947a68811a3b2b624cc6270c693e6a63112be0b1cf1d67ef92cb6046b37c"
+        },
+        "prompt": 2509,
+        "output": 164,
+        "thoughts": 1225,
+        "total": 3898,
+        "grounded": false
+      },
+      "B": {
+        "boards": {
+          "guide.jpg": "4de7d8add723c0e8ab02818c37a39f0401435dcbc3597dc2cb827ac948e57e70",
+          "question1.jpg": "fa5591898a58ecfe0bb2e733f385ba34689ad92f8bd0ed55ac05806d073eb166",
+          "question2.jpg": "fbc7947a68811a3b2b624cc6270c693e6a63112be0b1cf1d67ef92cb6046b37c"
+        },
+        "prompt": 3679,
+        "output": 174,
+        "thoughts": 1019,
+        "total": 4872,
+        "grounded": false
+      },
+      "M1": {
+        "boards": {
+          "compare1.jpg": "b5ebaebf5a865ae8159c4c698b78bb38d11c6300530572418b8962237b9900b1",
+          "compare2.jpg": "a7e451b932e87b7db03652597bf7851cf3c103681a45c9b85d2918d9b5a6529c"
+        },
+        "prompt": 2491,
+        "output": 483,
+        "thoughts": 2042,
+        "total": 5016,
+        "grounded": false
+      },
+      "M2": {
+        "boards": {
+          "compare3.jpg": "15b93360593bd5227d56fb6d177dc5df70561fe680d4dbca5a540257ce6ce98f",
+          "compare4.jpg": "a864d961aa0f290f8adb387df79d142fb08596dc5320fb646ebfcc45e601f319"
+        },
+        "prompt": 2490,
+        "output": 444,
+        "thoughts": 2307,
+        "total": 5241,
+        "grounded": false
+      },
+      "G5": {
+        "boards": {
+          "fedoras.jpg": "01555877d35099105ccec76fe7223284bddee54b9b41906b4ed1cddd6be9d7bb",
+          "compare4.jpg": "a864d961aa0f290f8adb387df79d142fb08596dc5320fb646ebfcc45e601f319"
+        },
+        "prompt": 2546,
+        "output": 980,
+        "thoughts": 1010,
+        "total": 4536,
+        "grounded": true
+      },
+      "G6": {
+        "boards": {
+          "evidence.jpg": "bf9452b2d7d27c3f93ab8eb815922225b332cf6c5cb0aa875ef246b7e037fc3f"
+        },
+        "prompt": 1415,
+        "output": 1099,
+        "thoughts": 1975,
+        "total": 4489,
+        "grounded": true
+      },
+      "S1": {
+        "boards": {
+          "screen.jpg": "bf0da071cfd6ac1214bb7deb9395690617630ccef66d6f2ed34b3d943b1ed48f"
+        },
+        "prompt": 1302,
+        "output": 222,
+        "thoughts": 571,
+        "total": 2095,
+        "grounded": false
+      },
+      "G7": {
+        "boards": {
+          "ground7.jpg": "d2645fda390f416db43762e692e8375886043bfd097a853b158074241b63d7eb"
+        },
+        "prompt": 1344,
+        "output": 513,
+        "thoughts": 887,
+        "total": 2744,
+        "grounded": true
+      },
+      "S2": {
+        "boards": {
+          "screen2.jpg": "32f1b02c72eafd36b1b69acc39c792bf536ecc3229a95ae7bcbd16ec2cd15fef"
+        },
+        "prompt": 1267,
+        "output": 36,
+        "thoughts": 0,
+        "total": 1303,
+        "grounded": false
+      },
+      "G8": {
+        "boards": {
+          "nyan-check.jpg": "2d4bc35175707740326aebebba27e426d5bd9bd67885a417e2aad7e7ce3f090d"
+        },
+        "prompt": 1435,
+        "output": 776,
+        "thoughts": 944,
+        "total": 3155,
+        "grounded": true
+      },
+      "S3": {
+        "boards": {
+          "nyan-review.jpg": "0e42f6b90ee250cb03d6782433790a531f1995d67abafe5d6551624bd9777b55"
+        },
+        "prompt": 1357,
+        "output": 153,
+        "thoughts": 644,
+        "total": 2154,
+        "grounded": false
+      }
+    },
+    "totals": [
+      27374,
+      8674,
+      16727,
+      52775
+    ],
+    "screen": [
+      {
+        "id": "H01",
+        "slug": "tip-tat",
+        "sha256": "4a213ffa4b9bdff04955f56ccd131bce84778bf309525a95fb30bbc7735247d3",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H02",
+        "slug": "snowball-alley-cats",
+        "sha256": "147086c048f482aaa5704a7dc369bc9e6d239be6f65caf5594b26d4a3fb0342b",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H03",
+        "slug": "snuffles-alley-cats",
+        "sha256": "9670650075aab492278ff851ac46f9b45ce06bb537f42bb6502a555f7c2051b3",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H04",
+        "slug": "susie-my-ghost-friend",
+        "sha256": "2e86e579a45c02e44ee8c3df35b3cfc79ca94b07d356b47517b346949a4e59f1",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H05",
+        "slug": "bob-my-ghost-friend",
+        "sha256": "af5624c12602d7c579c4a66090db2ec5e70c54c45b3759030b5c39fd2eaf3984",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H06",
+        "slug": "st-nick-kringles-conundrum",
+        "sha256": "3ce777aaf1641f4b014a32522acfa64ed60bf40ac2d3d3163ff1c8236519e643",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H07",
+        "slug": "clara-and-the-below",
+        "sha256": "e2a56315c3e8df4437e2566e671ede9c627803a544ec0b0367f1e28dbef34a22",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H08",
+        "slug": "lila-le-chat-bleu",
+        "sha256": "863333c3dbf78054c031477141e5356635e954121d61a225035d6754e9d65a57",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H09",
+        "slug": "lostreak-chicken",
+        "sha256": "d06971f38454d6540e8b5f7f719ee7c09b513abb69db1d3a9739f8b729a60094",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H10",
+        "slug": "frankie-knights-of-guinevere",
+        "sha256": "1ca387ea0b72b02bbba0a368981a19f0f6bfd65ba362601e5ee73e522ecce343",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H11",
+        "slug": "jay-sohn",
+        "sha256": "a58a47ed24a7164066a2eff068f87d308cc0f4a142d1b1b65789659d50378996",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H12",
+        "slug": "queenie-alley-cats",
+        "sha256": "1222aee32be5c5cab3e1a16a486c41fa4b6dc67cacae5d8573cdf5dec86a503b",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H13",
+        "slug": "monty-shin",
+        "sha256": "870d1fc9e9e2ac9712238b2de733b8717bbf51847246bdd2da81c26ccaa04a35",
+        "verdict": "PASS",
+        "call": "S1"
+      },
+      {
+        "id": "H14",
+        "slug": "dotty-duette",
+        "sha256": "f715ed1bf526828e13d1fb5a9432878998ce9fb55afd60a447b5874e8a5ee44c",
+        "verdict": "PASS",
+        "call": "S2"
+      },
+      {
+        "id": "H15",
+        "slug": "cashy-the-hamster",
+        "sha256": "95912dd977e1b29fdbbca15563dce678bfca5cfb4616f02057baf24b93c3f886",
+        "verdict": "PASS",
+        "call": "S2"
+      },
+      {
+        "id": "H16",
+        "slug": "dr-korn",
+        "sha256": "a55be6a9ad6e9c7559f8c1d7162bd8fcb5550d599cd0dbdfdbcca154d193949c",
+        "verdict": "PASS",
+        "call": "S2"
+      },
+      {
+        "id": "H17",
+        "slug": "q-nyan",
+        "sha256": "dfc9d97752f6eb5fead279d06f7347c0c47528cd6ac4d4b7acc27cf28cb6c300",
+        "verdict": "PASS",
+        "call": "S3"
+      },
+      {
+        "id": "H18",
+        "slug": "mimika",
+        "sha256": "4a0de7d79615d4995a31c224ca832a93a885562211a8a5cb3926c1011e1ce038",
+        "verdict": "PASS",
+        "call": "S3"
+      }
+    ]
+  }
+}

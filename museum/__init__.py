@@ -112,6 +112,8 @@ def create_app(config=None):
     app.cli.add_command(proof_command)
     from .intake import intake_command
     app.cli.add_command(intake_command)
+    from .creator_intake import creator_intake_command
+    app.cli.add_command(creator_intake_command)
     from .observations import visual_posts_command
     app.cli.add_command(visual_posts_command)
     from .discovery_pool import discovery_pool_command

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% from 'atlas/macros.html' import rank_tabs with context %}
+{% block head %}<link rel="stylesheet" href="/memes/static/animation.css?v=1">{% endblock %}
+{% macro cast(row) %}
+<div class="cast">
+  {% for obj in row.characters %}
+  <a id="{{obj.slug}}" class="still" href="/memes/{{lang}}/wiki/{{obj.slug}}/">
+    {% set hero=obj.details.catalog_hero %}
+    <figure><img alt="{{display_name(obj)}}" src="{{cover_for(obj)}}" width="{{hero.width}}" height="{{hero.height}}" referrerpolicy="no-referrer" {% if row.event.scope!='week' or row.event.rank>1 %}loading="lazy"{% endif %}></figure>
+    <strong>{{display_name(obj)}} <span aria-hidden="true">↗</span></strong>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}
+{% block content %}
+<div class="animation-edition">
+{{rank_tabs()}}
+<header><h1>{{title}}</h1><p>{{description}}</p></header>
+{% for issue in animation %}
+<div class="animation-period"><time>{{issue.start}}</time> — <time>{{issue.end}}</time> UTC</div>
+{% for platform,posts in issue.platforms.items() %}
+<section class="animation-section" id="{{platform|lower}}-{{issue.end}}">
+  <header><h2>{{platform}}</h2><span>{{L('Likes observed','点赞采于','Recuento del','Coleta em','Relevé du','集計日','집계일')}} {{posts[0].event.collected}}</span></header>
+  <div class="animation-posts">
+  {% for row in posts %}{% set event=row.event %}
+    <article{% if row.characters|length>1 or posts|length==1 %} class="ensemble"{% endif %}>
+      <div class="work-info">
+        <div class="post-rank"><b>#{{event.rank}}</b> / {{event.total}}</div>
+        <h3>{{row.work}}</h3>
+        <p>{{'{:,}'.format(event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}</p>
+        <a class="publication" href="{{event.post}}" rel="noreferrer">{{event.artist}} · {{event.published}} ↗</a>
+      </div>
+      {{cast(row)}}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% for row in issue.native %}{% set event=row.event %}
+<section class="animation-section">
+  <header><h2>{{event.platform}}</h2>
+    <a class="publication" href="{{event.board_url}}" rel="noreferrer">{{event.board}} ↗</a>
+  </header>
+  <div class="animation-posts">
+    <article class="ensemble">
+      <div class="work-info">
+        <div class="post-rank"><b>#{{event.rank}}</b> / {{event.total}}</div>
+        <h3>{{row.work}}</h3>
+        <p>{{L('Platform chart','平台周选','Lista de la plataforma','Lista da plataforma','Sélection de la plateforme','公式週間ランキング','플랫폼 주간 순위')}} · {{event.collected}}</p>
+        <a class="publication" href="{{event.post}}" rel="noreferrer">{{event.artist}} ↗</a>
+      </div>
+      {{cast(row)}}
+    </article>
+  </div>
+</section>
+{% endfor %}
+{% if issue.additional %}
+<section class="animation-section" id="collection-{{issue.end}}">
+  <header><h2>{{L('More from the artists','顺着作者找角色','Más de los artistas','Mais dos artistas','Du même atelier','作者のほかの作品','작가의 다른 작품')}}</h2></header>
+  <div class="animation-outside">{% for row in issue.additional %}
+    <article>{{cast(row)}}<h3>{{row.work}}</h3>
+      {% if row.event.scope=='archive' %}{{L('Earlier work','往期作品','Obra anterior','Obra anterior','Œuvre antérieure','過去の作品','이전 작품')}}{% else %}{{L('Related character','关联角色','Personaje relacionado','Personagem relacionado','Personnage associé','関連キャラクター','관련 캐릭터')}}{% endif %}
+      · <a class="publication" href="{{row.event.post}}" rel="noreferrer">{{row.event.artist}} ↗</a>
+    </article>
+  {% endfor %}</div>
+</section>
+{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

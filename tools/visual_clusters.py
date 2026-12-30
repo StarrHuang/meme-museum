@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import array
 import math
+import re
 import subprocess
 import json
 import sys
@@ -81,11 +82,71 @@ def _post_key(url: str) -> tuple[str, str]:
             return "youtube", parts[1]
     if host == "youtu.be" and parts:
         return "youtube", parts[0]
+    if host == "bsky.app" and len(parts) == 4 and parts[0] == "profile" and parts[2] == "post":
+        return "bluesky", parts[1].lower() + "/" + parts[3]
     if host == "reddit.com":
         for i, part in enumerate(parts[:-1]):
             if part == "comments":
                 return "reddit", parts[i + 1]
     return host, path
+
+
+def author_key(row):
+    """只从已经采到的原帖提取平台内署名，不依据昵称或同名跨平台拼接。"""
+    parsed = urlparse(row['url'])
+    host = (parsed.hostname or '').removeprefix('www.')
+    route = unquote(parsed.path).rstrip('/')
+    if host in ('twitter.com', 'x.com'):
+        found = re.fullmatch(r'/([a-zA-Z0-9_]{1,15})/status/\d+(?:/(?:photo|video)/\d+)?', route)
+        if found and found[1].lower() != 'i':
+            return 'x', found[1].lower()
+    if host == 'tiktok.com':
+        found = re.fullmatch(r'/@([a-zA-Z0-9_.]{1,32})/(?:video|photo)/\d+', route)
+        if found:
+            return 'tiktok', found[1].lower()
+    if host == 'bsky.app':
+        found = re.fullmatch(r'/profile/(did:plc:[a-z2-7]{24})/post/[a-z2-7]{13}', route)
+        if found:
+            return 'bluesky', found[1]
+    if host in ('youtube.com', 'youtu.be') and _post_key(row['url'])[0] == 'youtube':
+        if re.fullmatch(r'UC[A-Za-z0-9_-]{22}', row.get('channel_id') or ''):
+            return 'youtube', row['channel_id']
+    return None
+
+
+def author_pairs(rows, seeds, limit=20):
+    """在锁定的自然发现原帖之后补齐作者对照。只生成待查边，不增榜单样本、不指定角色。"""
+    if (not isinstance(seeds, list) or not seeds or len(seeds) > 500
+            or not all(isinstance(s, str) for s in seeds) or len(set(seeds)) != len(seeds)
+            or not 1 <= limit <= 20):
+        raise ValueError("作者核对入口需提供不重复的原帖编号")
+    by_id = {r['id']: r for r in rows}
+    if any(key not in by_id for key in seeds):
+        raise ValueError("发现清单中找不到起始帖")
+    eligible = {r['id']: r for r in rows if r['safe'] and r['frames'] and not any(
+        r[k] for k in ('promotion','product','real_person'))}
+    authors = defaultdict(list)
+    for key, row in eligible.items():
+        owner = author_key(row)
+        if owner:
+            authors[owner].append(key)
+    result = set()
+    for key in seeds:
+        if key not in eligible:
+            continue
+        row = eligible[key]
+        visited = {_post_key(row['url'])}
+        for other in authors.get(author_key(row), []):
+            target = _post_key(eligible[other]['url'])
+            if target in visited:
+                continue
+            visited.add(target)
+            result.add(tuple(sorted((key, other))))
+            if len(result) > 500:
+                raise ValueError("作者对照超过 500 对，请拆分种子清单")
+            if len(visited) > limit:
+                break
+    return sorted(result)
 
 
 def _load_thumb(image_path: Path) -> Image.Image:
@@ -204,19 +265,21 @@ def _vector(process, path):
 
 
 def cluster_rows(rows: list[dict], base_dir: Path, threshold: float = 0.78, top_pairs: int = 500,
-                 vision_bin: Path | None = None) -> dict:
+                 vision_bin: Path | None = None, *, compare=()) -> dict:
     """便携模式只用 Pillow，审核机可主动启用逐图处理的本地 Vision。"""
     if vision_bin is None:
-        return _cluster(rows, base_dir, threshold, top_pairs, None)
+        return _cluster(rows, base_dir, threshold, top_pairs, None, compare)
     with subprocess.Popen([str(vision_bin.resolve())], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
-        result = _cluster(rows, base_dir, threshold, top_pairs, child)
-        child.stdin.close()
+        try:
+            result = _cluster(rows, base_dir, threshold, top_pairs, child, compare)
+        finally:
+            child.stdin.close()
         if child.wait() != 0:
             raise ValueError("本机特征进程异常退出")
         return result
 
 
-def _cluster(rows, base_dir, threshold, top_pairs, vision):
+def _cluster(rows, base_dir, threshold, top_pairs, vision, compare=()):
     """筛选后流式提取特征，将重复画面、候选边和完全链接的簇分开输出。"""
     accepted = [r for r in rows if r["safe"] and not r["real_person"] and not r["promotion"] and not r["product"]]
     rejected = len(rows) - len(accepted)
@@ -260,9 +323,20 @@ def _cluster(rows, base_dir, threshold, top_pairs, vision):
                         if pair not in candidate_pairs and len(candidate_pairs) >= MAX_CANDIDATE_PAIRS:
                             raise ValueError(f"候选对超过 {MAX_CANDIDATE_PAIRS} 上限；请拆分清单重跑，未生成不完整结果")
                         candidate_pairs.add(pair)
+    # 相同创作者的不同作品可能换装或同框。仅另列点对点核对项，绝不降低自动聚类阈值。
+    requested = set()
+    for pair in compare:
+        if (not isinstance(pair, (tuple, list)) or len(pair) != 2
+                or any(not isinstance(item, str) or item not in features for item in pair)
+                or post_keys[pair[0]] == post_keys[pair[1]]):
+            raise ValueError("核对项必须来自不同的合格原帖")
+        requested.add(tuple(sorted(pair)))
+        if len(requested) > 500:
+            raise ValueError("请分批核对，每批最多 500 对")
+    reviewed = []
     scored = []
     duplicate_pairs = []
-    for left, right in sorted(candidate_pairs):
+    for left, right in sorted(candidate_pairs | requested):
         duplicate_frames = set()
         duplicate_best = None
         for fa in features[left]:
@@ -289,12 +363,15 @@ def _cluster(rows, base_dir, threshold, top_pairs, vision):
                 result = _similarity(fa, fb)
                 if best is None or result["score"] > best["score"]:
                     best = dict(result,frame_a=fa["frame"],frame_b=fb["frame"])
-        if best and best["score"] >= threshold:
+        if best and (left, right) in requested:
+            reviewed.append({"a": left, "b": right, **best})
+        if best and (left, right) in candidate_pairs and best["score"] >= threshold:
             scored.append({"a": left, "b": right, **best})
     scored.sort(key=lambda item: (-item["score"], item["a"], item["b"]))
     clusters = _groups(scored)
     duplicate_pairs.sort(key=lambda item: (-item["score"], item["a"], item["b"]))
-    return {"clusters": clusters, "pairs": scored[:top_pairs], "duplicate_pairs": duplicate_pairs[:top_pairs], "stats": {
+    extra = {"source_pairs": reviewed, "source_pair_count": len(requested)} if requested else {}
+    return {**extra, "clusters": clusters, "pairs": scored[:top_pairs], "duplicate_pairs": duplicate_pairs[:top_pairs], "stats": {
         "input_rows": len(rows), "eligible_rows": len(accepted), "screened_out_rows": rejected,
         "rows_with_frames": sum(bool(features[i]) for i in features), "frame_variants": sum(map(len, features.values())),
         "candidate_pairs": len(candidate_pairs), "qualified_pairs": len(scored),
@@ -351,6 +428,20 @@ def reviewed_groups(pairs, decisions):
     return _groups(sorted(accepted, key=lambda p: (-p["score"], p["a"], p["b"])))
 
 
+def source_groups(report, votes):
+    """核对同一作品系列中的不同帖子。每条边需图像比对和角色出处双重支持。"""
+    if not isinstance(votes, list) or any(not isinstance(v, dict) for v in votes):
+        raise ValueError("跨帖核对结论必须是对象数组")
+    verified = []
+    for vote in votes:
+        if vote.get("decision") == "SAME" and vote.get("reviewed_same") is True:
+            if (vote.get("source_checked") is not True or vote.get("independent_art") is not True
+                    or vote.get("model_checked") is not True):
+                raise ValueError("跨帖核对缺少出处、独立图或图像复核")
+        verified.append(vote)
+    return reviewed_groups(report.get("source_pairs", []), verified)
+
+
 def main(argv: list[str] | None = None) -> int:
     """运行独立 CLI 并把候选 JSON 写入指定文件。"""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -360,11 +451,32 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--top-pairs", type=int, default=500, help="输出最高分对数 (默认 500)")
     parser.add_argument("--decisions", type=Path, help="可选，输入复核员已确认的匿名对，单独生成确认簇")
     parser.add_argument("--vision-bin", type=Path, help="本机可信的 visual_features 可执行文件，由操作员指定")
+    parser.add_argument("--compare", type=Path, help="跨帖角色局部核对清单，最多 500 对匿名编号")
+    parser.add_argument("--source-decisions", type=Path, help="角色局部核对结果，不能混入整帧聚类")
+    parser.add_argument("--seeds", type=Path, help="已锁定的自然发现原帖编号，从合格帧中生成同作者待查边")
     args = parser.parse_args(argv)
     if not 0 <= args.threshold <= 1 or not 1 <= args.top_pairs <= 100_000:
         parser.error("threshold 须在 0 到 1，top-pairs 须在 1 到 100000")
     try:
-        result = cluster_rows(read_manifest(args.input), args.input.resolve().parent, args.threshold, args.top_pairs, args.vision_bin)
+        compare = []
+        if args.compare:
+            if args.compare.stat().st_size > MAX_INPUT_BYTES:
+                raise ValueError("跨帖核对清单过大")
+            compare = json.loads(args.compare.read_text(encoding="utf-8"))
+            if not isinstance(compare, list) or len(compare) > 500:
+                raise ValueError("跨帖核对清单必须是最多 500 对的数组")
+        rows = read_manifest(args.input)
+        if args.seeds:
+            if args.seeds.stat().st_size > MAX_INPUT_BYTES:
+                raise ValueError("原始编号文件过大")
+            compare.extend(author_pairs(rows, json.loads(args.seeds.read_text(encoding='utf-8'))))
+        result = cluster_rows(rows, args.input.resolve().parent, args.threshold,
+                              args.top_pairs, args.vision_bin, compare=compare)
+        if args.source_decisions:
+            if not compare or args.source_decisions.stat().st_size > MAX_INPUT_BYTES:
+                raise ValueError("需提供对应的跨帖清单及大小受限的核对结果")
+            votes = json.loads(args.source_decisions.read_text(encoding="utf-8"))
+            result["source_clusters"] = source_groups(result, votes)
         if args.decisions:
             if args.decisions.stat().st_size > MAX_INPUT_BYTES:
                 raise ValueError("复核文件过大")

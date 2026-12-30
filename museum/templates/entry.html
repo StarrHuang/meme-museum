@@ -1,4 +1,5 @@
 {% extends 'base.html' %}{% from 'collection_credit.html' import caption with context %}{% set hero=detail.catalog_hero %}
+{% block title %}{% if animation_record %}{{title}} · {{animation_record.card.work}} · Meme Museum{% else %}{{super()}}{% endif %}{% endblock %}
 {% block head %}{% if detail.scout_id %}<link rel="stylesheet" href="/memes/static/dimension.css?v=14a">{% endif %}{% if interest %}<link rel="stylesheet" href="/memes/static/weekly.css">{% endif %}{% if hero or detail.catalog_sections %}<link rel="stylesheet" href="/memes/static/collection.css?v=14c">{% endif %}{% endblock %}
 {% block content %}<div class="crumb"><a href="/memes/{{lang}}/wiki/">Wiki</a> / {{title}}</div><article>
 {% if hero %}
@@ -14,11 +15,19 @@
       <img class="portrait-{{hero.framing}}" src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" width="{{hero.width}}" height="{{hero.height}}" referrerpolicy="no-referrer" fetchpriority="high">
     </a>
     {% else %}<img src="{{hero.src}}" alt="{{local(hero.alt,lang)}}" fetchpriority="high">{% endif %}
-    <figcaption><span>{{caption(hero)}}</span>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}">{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</figcaption>
+    <figcaption><span>{{caption(hero)}}</span>{% if hero.original_url %}<a class="original-art" href="{{hero.original_url}}" rel="noreferrer">{% if animation_record %}{{ L('View original image','查看原图','Ver imagen original','Ver imagem original','Voir l’image originale','原画を見る','원본 이미지 보기') }}{% else %}{{ L('View official artwork','查看官方原图','Ver imagen oficial','Ver imagem oficial','Voir le visuel officiel','公式画像を見る','공식 이미지 보기') }}{% endif %}{% if hero.original_position %} · #{{hero.original_position}}{% endif %} ↗</a>{% endif %}</figcaption>
   </figure>
   <div><h1>{{title}}</h1>
     {% if hero.version %}<p class="intro">{{local(hero.version,lang)}}</p>{% if hero.origin=="publisher" and description %}<p>{{description}}</p>{% endif %}{% else %}<p class="intro">{{description}}</p>{% endif %}
-    {% if detail.scout_id %}
+    {% if animation_record %}
+    {% set event=animation_record.event %}
+    <p class="source-reading">
+      <a href="/memes/{{lang}}/rankings/animation/#{{item.slug}}">{{animation_record.card.work}}</a><br>
+      <a href="{{event.post}}" rel="noreferrer">{{event.artist}} · {{event.platform}} ↗</a>{% if event.published %} · {{event.published}}{% endif %}
+      {% if event.scope=='native' %}<br><a href="{{event.board_url}}" rel="noreferrer">{{event.board}}</a> <b>#{{event.rank}} / {{event.total}}</b> · {{event.collected}}{% endif %}
+      {% if event.scope=='week' %}<br>{{L('Post in sample','原帖样本排名','Puesto de la publicación','Posição da publicação','Rang de la publication','投稿の標本内順位','표본 내 게시물 순위')}} <b>#{{event.rank}} / {{event.total}}</b> · {{'{:,}'.format(event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}{% endif %}
+    </p>
+    {% elif detail.scout_id %}
     {% set signal=detail.discovery %}
     <p class="source-reading"><a href="{{signal.url}}" rel="noreferrer">{{signal.title}}{% if signal.board=='meta' %} · UTC{% elif signal.rank %} · #{{signal.rank}}{% else %} · {{'{:,}'.format(signal.views)}} {{L('views','次阅读','visitas','visitas','vues','閲覧','조회')}}{% endif %} ↗</a><br>{% if signal.start %}{{signal.start}} – {% endif %}{{signal.date}}{% if not detail.intake_id or signal.sample %} UTC{% endif %}</p>
     {% endif %}

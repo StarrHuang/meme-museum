@@ -175,6 +175,21 @@ def index_names(entries):
     """只用公开英文全称及唯一别名，短名和常见歧义词需要语境。"""
     names={}
     for entry in entries:
+        # 作者角色中常见短名很多，只有同一标题还出现作品名时才允许进入文本榜。
+        if (getattr(entry, 'details', None) or {}).get('creator_evidence'):
+            from .creator_intake import catalogue
+            rec = catalogue().get(entry.slug)
+            if rec and entry.details['creator_evidence'] == rec['identity']:
+                parts = [re.findall('[a-z0-9]+', rec['card'][field].lower()) for field in ('name', 'work')]
+                name, work = (r'[\W_]*'.join(words) for words in parts)
+                if name == work and len(parts[0]) >= 2:
+                    # 角色与作品同名时，一次完整的多词专名已经包含作品语境。
+                    names.setdefault(name, set()).add(entry.slug)
+                elif name and work and name != work:
+                    for left, right in ((name, work), (work, name)):
+                        key = r'(?P<cast_context>'+left+r'(?!\w).{0,100}?(?<!\w)'+right+')'
+                        names.setdefault(key, set()).add(entry.slug)
+            continue
         for alias in re.split(r'[/()]',entry.names.get('en') or ''):
             words=re.findall('[a-z0-9]+',alias.lower())
             if not words or len(''.join(words))<4 or 'mascot' in words:
@@ -197,9 +212,12 @@ def identify(title,names):
     """按完整词匹配，避免演员姓名、普通词和嵌套名称误命中。"""
     context=re.search(r'\b(marvel|dc|comic|x-men|mutant|superhero|dune|villain|cartoon|character|disney)\b',title,re.I)
     text=re.sub(r'@\w+',' ',title)
+    original=text
     hits=set()
     for pattern,slug in names:
-        match=pattern.search(text)
+        # 多个角色可以共享一次作品名。匹配时保留完整上下文，不吞掉同帖的其他名字。
+        shared='cast_context' in pattern.groupindex
+        match=pattern.search(original if shared else text)
         if not match:
             continue
         hint=WORK_HINTS.get(match[0].lower())
@@ -208,7 +226,8 @@ def identify(title,names):
         if not context and match[0].lower() in {'logan','static','nomad','mystique','nightcrawler','chani','casimir','magneto'}:
             continue
         hits.add(slug)
-        text=pattern.sub('|',text)
+        if not shared:
+            text=pattern.sub('|',text)
     return sorted(hits)
 
 

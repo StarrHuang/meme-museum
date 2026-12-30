@@ -10,6 +10,7 @@ from .exhibitions import EXHIBITS, exhibition, citations, depicts_real_people
 from .frog import PIXEL_WORK, cover_for, gallery, portraits, work_credit, work_text
 from .studio import _eligible_source
 from .models import Entry, Work, User, db
+from .creator_intake import approved_image, catalogue as creator_catalogue, record_for
 from .regions import RegionDay, REGIONS
 from .trends import Trend, WeeklyBaseline, weekly_rankings, available_weeks
 
@@ -65,6 +66,8 @@ def public_works():
 def absolute_image(src):
     """为分享卡和结构化数据生成同一份受支持的绝对图片地址。"""
     if src and src.startswith("https://"):
+        if approved_image(src):
+            return src
         from .editions import catalogue
         from .intake import IMAGE
         if IMAGE.fullmatch(src) and '..' not in src and any(
@@ -168,7 +171,8 @@ def chart(lang,edition="all",week=None):
     live = live_entry_cards(limit=5) if front else None
     if live and live.get("window_end"):
         live["through"] = (date.fromisoformat(live["window_end"][:10])-timedelta(days=1)).isoformat()
-    return page("chart.html",title,desc,front=front,english=english,live=live,social=social,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
+    animation = _animation_groups(entries.values()) if front else []
+    return page("chart.html",title,desc,front=front,english=english,live=live,social=social,animation=animation,scenes=groups("situations") if front else [],featured=featured_works() if front else [],highlights=highlights,index=bool(rows) or edition=="all",editions=editions,rows=rows,result=result,entries=entries,weeks=weeks,edition=edition,week=week,countries=REGIONS,social_image=image,
         structured={"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n,"url":current_app.config["PUBLIC_ORIGIN"]+f"/memes/{lang}/wiki/{r['slug']}/","name":display_name(entries[r["slug"]])} for n,r in enumerate(rows,1)]}})
 
 @bp.get("/<lang>/")
@@ -183,6 +187,74 @@ def history(lang,edition,week=None):
     if edition=="all" and not week:
         return redirect(f"/memes/{lang}/",301)
     return chart(lang,edition,week)
+
+def _animation_groups(entries):
+    """同周同平台先按原帖合并，再按原帖的样本排名排序。单独展示往期和关系发现。"""
+    works = {}
+    for obj in entries:
+        row = record_for(obj)
+        if row:
+            ev = row['event']
+            works.setdefault(ev['post'], dict(event=ev, work=row['card']['work'],
+                                               characters=[]))['characters'].append(obj)
+    weeks = {}
+    order = {key: i for i, key in enumerate(creator_catalogue())}
+    for item in works.values():
+        event = item['event']
+        group = weeks.setdefault(event['end'], dict(start=event['start'], end=event['end'],
+                                                      platforms={}, additional=[], native=[]))
+        item['characters'].sort(key=lambda e: order[e.slug])
+        if event['scope'] == 'week':
+            group['platforms'].setdefault(event['platform'], []).append(item)
+        elif event['scope'] == 'native':
+            group['native'].append(item)
+        else:
+            group['additional'].append(item)
+    for group in weeks.values():
+        for rows in group['platforms'].values():
+            rows.sort(key=lambda v: (v['event']['rank'], v['event']['post']))
+        group['platforms'] = dict(sorted(group['platforms'].items(), key=lambda p: (-len(p[1]), p[0])))
+        group['native'].sort(key=lambda v: (v['event']['platform'], v['event']['rank']))
+        group['additional'].sort(key=lambda v: (v['event']['scope'], v['work']))
+    return [weeks[key] for key in sorted(weeks, reverse=True)]
+
+
+@bp.get("/<lang>/rankings/animation/")
+def animation_chart(lang):
+    """只列能直接追溯角色和图源的作品，保留所有原始位置及分母。"""
+    items = public_entries().filter(Entry.slug.in_(creator_catalogue().keys())).all()
+    groups = _animation_groups(items)
+    if not groups:
+        abort(404)
+    title = L('Original animation','原创动画榜','Animación original','Animação original',
+              'Animation originale','オリジナルアニメ','오리지널 애니메이션')
+    desc = L('Posts from the week rank by total likes at collection within each platform sample. Only verified characters are shown. Newgrounds uses its own weekly chart.',
+             '各平台当周发布的原帖按采集时的累计赞数排名。只展示已核实角色的作品，保留原帖在样本中的名次。Newgrounds 沿用平台周选。',
+             'Las publicaciones de la semana se ordenan por los «Me gusta» acumulados al recoger cada muestra. Solo se muestran personajes verificados. Newgrounds usa su propia lista semanal.',
+             'Os posts da semana são ordenados pelas curtidas acumuladas até a coleta em cada plataforma. Só aparecem personagens verificados. O Newgrounds usa sua própria lista semanal.',
+             'Les publications de la semaine gardent leur rang par cumul de J’aime au relevé, par plateforme. Seuls les personnages vérifiés sont présentés. Newgrounds suit son propre classement.',
+             '週内の投稿を収集時点の累計いいね数でサービスごとに集計。キャラクターを確認できた作品だけ元の順位で掲載します。Newgrounds は公式の週間順位です。',
+             '해당 주 게시물을 플랫폼별 수집 시점의 누적 좋아요 수로 집계합니다. 캐릭터가 확인된 작품만 표본 내 순위로 표시합니다. Newgrounds는 자체 주간 순위를 따릅니다.')
+    origin = current_app.config['PUBLIC_ORIGIN']
+    listings = []
+    for group in groups:
+        for platform, rows in group['platforms'].items():
+            listings.append({'@type':'ItemList','name':platform+' · '+group['start']+' – '+group['end'],
+                             'itemListElement':[{'@type':'ListItem','position':row['event']['rank'],
+                               'item':{'@type':'CreativeWork','url':row['event']['post'],'name':row['work'],
+                                 'mentions':[{'@type':'Thing','name':display_name(e),
+                                     'url':origin+f'/memes/{lang}/wiki/{e.slug}/'} for e in row['characters']]}}
+                                 for row in rows]})
+        for row in group['native']:
+            event = row['event']
+            listings.append({'@type':'ItemList','name':event['platform']+' · '+event['board'],
+                             'url':event['board_url'],'itemListElement':[{'@type':'ListItem',
+                             'position':event['rank'],'name':row['work'],'url':event['post']}]})
+    first = groups[0]
+    rows = next(iter(first['platforms'].values()), None) or first['native'] or first['additional']
+    return page('animation.html',title,desc,animation=groups,structured={'mainEntity':listings},
+                social_image=cover_for(rows[0]['characters'][0]))
+
 
 @bp.get("/<lang>/charts/creations/")
 def creative_chart(lang):
@@ -265,6 +337,7 @@ def entry(lang,slug):
     owner=db.session.get(User,e.owner_id) if e.owner_id else None
     template="entry.html"
     exhibit={"portrait": portraits().get(slug)}
+    exhibit["animation_record"] = record_for(e)
     if slug=="milky-frog" and e.status=="published":
         template="frog.html"
         relation_slugs=[row["slug"] for row in gallery()["relations"]]
@@ -350,6 +423,8 @@ def _sitemap_paths():
             tails.append(f"regions/{row.region.lower()}/{row.day.isoformat()}/")
     from .atlas import public_tails
     tails.extend(public_tails())
+    if any(record_for(obj) for obj in public_entries().filter(Entry.slug.in_(creator_catalogue().keys()))):
+        tails.append('rankings/animation/')
     from .signals import live_ranking
     from .english import current as english_chart
     if english_chart(public_entries().all())['seen']:

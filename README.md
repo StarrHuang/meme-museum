@@ -205,3 +205,42 @@ flask --app wsgi social-intake --end YYYY-MM-DD
 可信审核端在原始观察上补充 `slug`、模型识别归一后的 `matched_slug`、`model`、`frames`。每帧留采样秒数 time、原始截图 sha256，图片一帧，视频至少两帧，首末相隔至少一秒。核对原帖日期、商业披露、画面和独立来源，确认后方可将 reviewed、safe、identity_verified、screened 置为 true，product、promotion、real_person 置为 false。原图、长文和签名媒体链接不入库。同平台短码重复时跳过相同回执，冲突停止。只有已公开角色才在原帖栏显示。
 
 新身份生成 `visual-post` 私有待核项。依照基础建档回执要求补齐七语资料，沿用候选 slug，origin 填原帖，page 填出版页，并提供独立出处。两种新候选均须 screened、visual_identity_confirmed 为 true，product、paid_label 为 false。初审只建立基础档案，完整内容和创作授权另审。
+
+### 原创动画周选与无名角色核验
+
+`/memes/zh/rankings/animation/` 按原帖展示，不把角色数当传播次数。每个平台在同一发帖周内，以采样时能读到的累计点赞数降序排列，点赞相同并列。日期采用 UTC。只展示已核准的角色，因此允许跳号。广告、真人和身份不明的帖子不建角色页，但原榜里的位置不会让给下一名。Newgrounds 按它自己公布的 Best of the Week 原序单列。旧作和关联发现不带名次。这些数据不会覆盖全网趋势、中文或英文榜。
+
+在工作站采样，私有输出目录放在仓库外。命令以周日为结束日期，不接收角色名或预选账号。YouTube 用七语动画题材和通用目录，Bluesky 使用公开动画与原创角色社区，Reddit 讨论仅作追溯线索。只保存公开元数据、来源和明确请求的有限预览。禁止提交原始影像、登录状态或凭据。
+
+```sh
+python -m tools.animation_community work/round1 --end 2026-12-27 --pages 7 --previews 64
+python -m tools.animation_community work/round2 --end 2026-12-27 --previous work/round1
+```
+
+目录先冻结，随后逐帖取证。遇到限流停止访问该批作品。恢复时使用新目录，保留已成功原帖的首次读数。缺赞不计零。可选的 `--native` 接受完整周选的 JSON，包含 gateway、board、period（platform）、seen 以及 15 个按原序的 rows。每行保留原始 position 和 url。公开包只留名次对应的网址摘要。未知时间、未能读取、来源归属不符要分开记录。
+
+确认非真人、无广告和安全后，再按上节的清单格式给每幅图标号。起始帖清单只列自然发现时冻结的匿名编号。作者追溯阶段可以加入原作者的往期图、公开选角表和独立发行资料。同账号只说明值得比较，不能证明同一角色。
+
+用下列命令为最多 25 条匿名起始帖找同作者的往作。默认离线，复用此前的观测，YouTube 需在清单里保留经核实的频道编号 `channel_id`。补充文件也可用已采得的原帖链接对象组成的数组，每项只需 `url`。加上 `--public` 后，如果对照不足，再按原帖的署名读取一页 Bluesky 公开动态、TikTok 公开主页或 X 的公开链接索引（teapaw.org）。仅采集链接。页面被限制时停止访问该平台。
+
+```sh
+python -m tools.creator_context work/seeds-manifest.json --seeds work/seeds.json --extra work/round2/observations.json --output work/links.json --public
+```
+
+所有线索先回原站核实作者和作品编号，再取静帧并审核。将合格的对照图加入原清单，得到 `contexts.json`。待核链接没有名次，不在未复核的情况下用作图库或建档依据。
+
+```sh
+python -m tools.visual_clusters work/contexts.json --seeds work/seeds.json --output work/authors.json
+python -m tools.visual_clusters work/subjects.json --compare work/pairs.json --source-decisions work/votes.json --output work/checked.json
+```
+
+`--seeds` 自动连接同平台署名的不同原帖，每个起始帖最多 20 条，整批至多 500 对。群像按主体拆分，`--compare` 另收匿名编号对数组。其分数和整帧自动聚类独立。同一原帖、镜像和近重复不能充当第二条证据。保留模型第一轮只看图的结论。对不确定的画面再检索作者原帖和设定，另存有出处的复查结果。除原复核字段外，确认边需要 `model_checked`、`source_checked`、`independent_art` 均为真。仅凭画风、声库、共同出镜或同一电影的不同截图不能认定身份。
+
+将核准的证据包放入 `museum/data/animation/YYYY-MM-DD.json`，格式见 2026-12-27 样本。先核对每个角色的点名出处、具体画面、逐图初审回执与原图 SHA-256。用 `animation_sources.frozen_sample` 保留筛选前的可读样本，用 `native_board` 保留平台周选原序。按作品建立双向连接。检索特征先在工作站生成，再随版本提交，VPS 只逐张校验原图和录入颜色特征。
+
+```sh
+flask --app wsgi creator-intake
+flask --app wsgi creator-intake --apply
+```
+
+第一条在事务中试导入并回滚。第二条只提交通过校验的基础档案，复跑跳过已写入的相同档案。遇到重名冲突、图源替换或审核回执缺失，整批失败。人工复审前不发布完整内容，不开放改编、故事和 AI 使用权限。来源链接和检索特征不构成图片授权。

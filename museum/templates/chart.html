@@ -30,6 +30,21 @@
 </section>
 {% endif %}
 {% if lang=='zh' %}{{english_cards()}}{% endif %}
+{% if animation %}
+{% set issue=animation[0] %}
+<section class="web-now">
+  <div class="sectionhead"><h2>{{L('Original animation','原创动画','Animación original','Animação original','Animation originale','オリジナルアニメ','오리지널 애니메이션')}}</h2>
+    <a href="/memes/{{lang}}/rankings/animation/">{{L('Posts & ranks','看原帖排名','Ver puestos','Ver posições','Voir les rangs','投稿ランキング','게시물 순위')}} ↗</a>
+  </div>
+  <ol>{% for platform,posts in issue.platforms.items() %}{% for post in posts[:2] %}
+    {% set obj=post.characters[0] %}
+    <li><a href="/memes/{{lang}}/wiki/{{obj.slug}}/">
+      <img src="{{cover_for(obj)}}" alt="" style="object-position:{{obj.details.catalog_hero.focal_x or 50}}% 43%" loading="lazy" referrerpolicy="no-referrer">
+      <span>{{display_name(obj)}}<small>{{platform}} · {{'{:,}'.format(post.event.likes)}} {{L('likes','赞','Me gusta','curtidas','J’aime','いいね','좋아요')}}</small></span>
+    </a></li>
+  {% endfor %}{% endfor %}</ol>
+</section>
+{% endif %}
 {% if front and live.rows %}
 <section class="web-now">
   <div class="sectionhead">
